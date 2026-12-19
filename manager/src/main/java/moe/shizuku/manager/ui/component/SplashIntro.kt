@@ -6,7 +6,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,13 +38,12 @@ import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 
 /**
- * Brief animated intro over the already-composed UI.
- *
- * The content underneath is composed and usable immediately; this overlay
- * only plays a ~450 ms icon scale/fade inside a liquid-glass bubble and
- * then removes itself. It never blocks input longer than that, and it is
- * skipped entirely when the system animator duration scale is 0
- * (reduced motion / animations off).
+ * Brief animated intro over the already-composed UI, continuing the system
+ * splash: the full Shizaki logo (docs/logo.svg geometry, regenerated as
+ * splash_logo with transparent padding so nothing is cropped) floats in
+ * with a sheen sweep and a soft blink-like settle, mirroring the SVG's
+ * badgeFloat / sheenSweep / eyeBlink. It never blocks input longer than
+ * ~600 ms and is skipped when animations are off (reduced motion).
  */
 @Composable
 internal fun SplashIntro() {
@@ -67,10 +65,10 @@ internal fun SplashIntro() {
     val fade = remember { Animatable(1f) }
     LaunchedEffect(Unit) {
         launch {
-            progress.animateTo(1f, tween(320, easing = FastOutSlowInEasing))
+            progress.animateTo(1f, tween(420, easing = FastOutSlowInEasing))
         }
-        delay(300)
-        fade.animateTo(0f, tween(180, easing = FastOutSlowInEasing))
+        delay(420)
+        fade.animateTo(0f, tween(200, easing = FastOutSlowInEasing))
         visible = false
     }
 
@@ -78,72 +76,63 @@ internal fun SplashIntro() {
         modifier = Modifier
             .fillMaxSize()
             .graphicsLayer { alpha = fade.value }
-            .background(if (dark) Color(0xFF141114) else Color(0xFFFFF8F5)),
+            .background(if (dark) Color(0xFF0D1117) else Color(0xFFFFF8F5)),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
                 modifier = Modifier
-                    .size(112.dp)
+                    .size(168.dp)
                     .graphicsLayer {
-                        val scale = 0.82f + 0.18f * progress.value
+                        val p = progress.value
+                        val scale = 0.86f + 0.14f * p
                         scaleX = scale
-                        scaleY = scale
-                        // Gentle float, mirroring docs/logo.svg.
-                        translationY = -8f * progress.value * (1f - progress.value) * 4f
-                        alpha = progress.value
-                    }
-                    .clip(CircleShape)
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(
-                                Color.White.copy(alpha = if (dark) 0.14f else 0.55f),
-                                Color(0xFFD81F3E).copy(alpha = 0.18f)
-                            )
-                        )
-                    )
-                    .border(
-                        1.dp,
-                        Brush.verticalGradient(
-                            listOf(
-                                Color.White.copy(alpha = 0.8f),
-                                Color(0xFFD81F3E).copy(alpha = 0.35f)
-                            )
-                        ),
-                        CircleShape
-                    ),
+                        // Soft blink-like dip near the end of the settle.
+                        val blink = if (p in 0.72f..0.9f) {
+                            1f - 0.05f * kotlin.math.sin((p - 0.72f) / 0.18f * Math.PI).toFloat()
+                        } else 1f
+                        scaleY = scale * blink
+                        // Gentle float up then settle, like badgeFloat.
+                        translationY = -10f * p * (1f - p) * 4f
+                        alpha = p
+                    },
                 contentAlignment = Alignment.Center
             ) {
-                // Sheen sweep across the bubble, mirroring docs/logo.svg.
+                Image(
+                    painter = painterResource(R.drawable.splash_logo),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize()
+                )
+                // Sheen sweep clipped to the badge circle (badge is 88% of
+                // the padded logo asset), like sheenSweep in the SVG.
                 Box(
                     Modifier
-                        .fillMaxSize()
-                        .graphicsLayer {
-                            translationX = (progress.value * 2f - 1f) * size.width
-                            rotationZ = 18f
-                        }
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(
-                                    Color.Transparent,
-                                    Color.White.copy(alpha = 0.35f),
-                                    Color.Transparent
+                        .size(148.dp)
+                        .clip(CircleShape)
+                ) {
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .graphicsLayer {
+                                translationX = (progress.value * 2.2f - 1.1f) * size.width
+                                rotationZ = 18f
+                            }
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(
+                                        Color.Transparent,
+                                        Color.White.copy(alpha = 0.28f),
+                                        Color.Transparent
+                                    )
                                 )
                             )
-                        )
-                )
-                Image(
-                    painter = painterResource(R.mipmap.ic_launcher),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(84.dp)
-                        .clip(CircleShape)
-                )
+                    )
+                }
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(18.dp))
             Text(
                 text = stringResource(R.string.app_name),
-                fontSize = 22.sp,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 color = if (dark) Color.White else Color(0xFF1C1B1F),
                 modifier = Modifier.graphicsLayer { alpha = progress.value }

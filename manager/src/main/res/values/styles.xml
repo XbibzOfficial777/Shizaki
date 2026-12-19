@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="AppTheme" parent="Theme.Light" />
+    <style name="AppTheme" parent="Theme.Light">
+        <item name="android:windowBackground">#FFF8F5</item>
+    </style>
 
     <style name="Card">
         <item name="android:duplicateParentState">true</item>
