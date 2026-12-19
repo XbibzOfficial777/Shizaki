@@ -18,7 +18,9 @@ import moe.shizuku.manager.home.showAccessibilityDialog
 import moe.shizuku.manager.receiver.ManualStartReceiver
 import moe.shizuku.manager.receiver.ManualStopReceiver
 import moe.shizuku.manager.receiver.authenticateIntent
+import androidx.compose.foundation.layout.Box
 import moe.shizuku.manager.ui.ShizukuApp
+import moe.shizuku.manager.ui.component.SplashIntro
 import moe.shizuku.manager.ui.screen.SetupScreen
 import moe.shizuku.manager.ui.theme.ShizukuTheme
 import moe.shizuku.manager.utils.AppLocale
@@ -93,6 +95,7 @@ class MainActivity : FragmentActivity() {
 
         setContent {
             var setup by rememberSaveable { mutableStateOf(showSetup) }
+            Box {
             if (setup) {
                 ShizukuTheme {
                     SetupScreen(
@@ -111,6 +114,10 @@ class MainActivity : FragmentActivity() {
                     openShell = openShell,
                     onShellOpened = { openShell = false }
                 )
+            }
+            // Animated intro over the live UI; removes itself in ~0.5 s and
+            // is skipped under reduced motion. See SplashIntro.
+            if (savedInstanceState == null) SplashIntro()
             }
         }
     }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ SplashScreen API: system splash, then the in-app intro. -->
+    <style name="AppTheme" parent="Theme.Light">
+        <item name="android:windowSplashScreenBackground">#FFF8F5</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenAnimationDuration">300</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#D81F3E</item>
+    </style>
+</resources>
