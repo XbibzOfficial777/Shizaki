@@ -50,6 +50,11 @@ class UpdateHelperTest {
         assertEquals(bare, next)
         // The shipped bug: a .3 install must see .4 as an update.
         assertTrue(rev4 > Version.parse("14.0.46-next-shizaki.3")!!)
+        // And a .5 install must see .6 (same base, next revision).
+        assertTrue(
+            Version.parse("v14.0.47-next-shizaki.6")!! >
+                Version.parse("14.0.47-next-shizaki.5")!!
+        )
     }
 
     @Test

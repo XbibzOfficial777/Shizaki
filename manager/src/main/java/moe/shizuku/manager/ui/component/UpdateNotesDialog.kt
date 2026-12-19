@@ -61,7 +61,7 @@ fun UpdateNotesDialog(
                 }.getOrNull()
                 val size = if (release.sizeBytes > 0)
                     "%.1f MB".format(Locale.US, release.sizeBytes / 1048576.0) else null
-                listOfNotNull(release.filename, date, size).joinToString("  ·  ")
+                listOfNotNull(date, size).joinToString("  ·  ")
             }
             Column(
                 modifier = Modifier
@@ -119,24 +119,24 @@ fun UpdateNotesDialog(
                         val line = raw.trim()
                         when {
                             line.isEmpty() -> Spacer(Modifier.height(8.dp))
-                            line.startsWith("#") -> Text(
-                                text = line.trimStart('#', ' ').replace("**", ""),
+                            line.startsWith("## ") -> Text(
+                                text = line.removePrefix("## "),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(top = 6.dp, bottom = 4.dp)
                             )
-                            line.startsWith("- ") || line.startsWith("* ") -> Row(
+                            line.startsWith("• ") -> Row(
                                 modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
                             ) {
                                 Text("•  ", style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.primary)
                                 Text(
-                                    text = line.drop(2).replace("**", "").replace("`", ""),
+                                    text = line.removePrefix("• "),
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                             }
                             else -> Text(
-                                text = line.replace("**", "").replace("`", ""),
+                                text = line,
                                 style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.padding(bottom = 4.dp)
                             )

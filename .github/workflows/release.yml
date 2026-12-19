@@ -109,33 +109,48 @@ jobs:
           done
           ls -lh dist
 
-      - name: Build release notes (changelog since previous tag + ABI table)
+      - name: Build release notes (human changelog first, downloads after marker)
         env:
           REPO: ${{ github.repository }}
         run: |
           # Previous release tag reachable from HEAD, excluding this release's own tag
           # (present on tag pushes, absent on manual runs of a not-yet-created tag).
           prev=$(git tag --merged HEAD --sort=-v:refname | grep -vx "$TAG" | head -n 1 || true)
-          if [ -n "$prev" ]; then
-            range="$prev..HEAD"
-          else
-            range="HEAD"
-          fi
-          changelog=$(git log --no-merges --pretty='- %s (%h)' "$range")
-          [ -n "$changelog" ] || changelog="- Maintenance release."
+          if [ -n "$prev" ]; then range="$prev..HEAD"; else range="HEAD"; fi
+          # Human changelog grouped by conventional-commit type. The in-app updater
+          # shows only this part; everything after the shizaki:downloads marker
+          # (variant table, sizes, SHA-256) is for the GitHub page only.
+          subjects=$(git log --no-merges --pretty='%s' "$range")
+          section() {
+            title="$1"; pattern="$2"
+            items=$(printf '%s\n' "$subjects" | grep -iE "$pattern" \
+              | sed -E 's/^[a-z]+(\(([^)]+)\))?!?:[[:space:]]*/\2: /; s/^: //' \
+              | sed -E 's/^(.)/\U\1/' | sed 's/^/- /' || true)
+            if [ -n "$items" ]; then printf '### %s\n\n%s\n\n' "$title" "$items"; fi
+          }
           {
-            echo "## What's changed"
+            echo "## What's new"
             echo
-            if [ -n "$prev" ]; then
-              echo "Changes since $prev:"
+            section "✨ New" '^feat(\(|!|:)'
+            section "🐛 Fixes" '^fix(\(|!|:)'
+            section "⚡ Performance" '^perf(\(|!|:)'
+            other=$(printf '%s\n' "$subjects" | grep -ivE '^(feat|fix|perf)(\(|!|:)' \
+              | grep -ivE '^(chore|ci|build|docs|style|test)(\(|!|:)' \
+              | sed -E 's/^[a-z]+(\(([^)]+)\))?!?:[[:space:]]*/\2: /; s/^: //' \
+              | sed -E 's/^(.)/\U\1/' | sed 's/^/- /' || true)
+            if [ -n "$other" ]; then printf '### 🔧 Improvements\n\n%s\n\n' "$other"; fi
+            # Nothing user-facing grouped (e.g. only chores): say so plainly.
+            if ! printf '%s\n' "$subjects" | grep -iqE '^(feat|fix|perf|refactor)(\(|!|:)' \
+               && [ -z "$other" ]; then
+              echo "- Maintenance release."
               echo
             fi
-            echo "$changelog"
-            echo
             if [ -n "$prev" ]; then
               echo "**Full changelog**: https://github.com/$REPO/compare/$prev...$TAG"
               echo
             fi
+            echo "<!-- shizaki:downloads -->"
+            echo
             echo "## Downloads"
             echo
             echo "Pick the build for your device — not sure? Take **universal**. The in-app updater picks the right one automatically."
