@@ -107,6 +107,12 @@ Release 构建启用 R8 混淆与资源压缩，APK 保持小巧（通用版约 
 没有自己的 keystore 时会用 debug 密钥签名——个人使用没问题，
 公开发布请使用自己的 keystore。
 
+只有一个组件用 Rust：校验下载的更新 APK 的流式 SHA-256
+（`manager/src/main/rust/shizaki-hash`）。CI 会在 Gradle 之前用
+`./ci/build-rust-hash.sh` 构建它；本地没有 Rust 也能构建，运行时会
+回退到流式 `MessageDigest`。为什么只在这里用 Rust：
+[docs/RUST_AUDIT.md](docs/RUST_AUDIT.md)。
+
 玻璃效果如何做到低开销，见 [docs/LIQUID_GLASS.md](docs/LIQUID_GLASS.md)。
 
 ## 致谢

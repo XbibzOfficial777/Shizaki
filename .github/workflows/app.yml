@@ -103,6 +103,9 @@ jobs:
           build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"
           build-scan-terms-of-use-agree: "yes"
 
+      - name: Build Rust streaming SHA-256 (libshizaki_hash.so, all ABIs)
+        run: ./ci/build-rust-hash.sh
+
       - name: Build with Gradle
         id: buildWithGradle
         run: |

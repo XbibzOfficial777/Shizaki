@@ -100,3 +100,10 @@
 
 -dontwarn androidx.window.extensions.**
 -dontwarn androidx.window.sidecar.**
+
+# The Rust hash library resolves this class and method by their JNI name
+# (Java_moe_shizuku_manager_utils_NativeHash_sha256File), so R8 must not
+# rename or repackage either, or the native call silently falls back.
+-keep class moe.shizuku.manager.utils.NativeHash {
+    native <methods>;
+}

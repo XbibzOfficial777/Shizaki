@@ -112,6 +112,13 @@ Build release menjalankan minifikasi R8 dan shrink resources, jadi APK tetap
 kecil (~7,4 MB universal). Tanpa keystore sendiri, signing memakai debug key —
 cukup untuk pemakaian pribadi, pakai keystore sendiri untuk rilis publik.
 
+Satu komponen memakai Rust: SHA-256 streaming yang memverifikasi APK
+update yang diunduh (`manager/src/main/rust/shizaki-hash`). CI
+membangunnya dengan `./ci/build-rust-hash.sh` sebelum Gradle; build lokal
+tanpa Rust tetap jalan dan fallback ke `MessageDigest` streaming saat
+runtime. Kenapa Rust dipakai di situ dan tidak di tempat lain:
+[docs/RUST_AUDIT.md](docs/RUST_AUDIT.md).
+
 Catatan desain soal bagaimana kacanya tetap murah ada di
 [docs/LIQUID_GLASS.md](docs/LIQUID_GLASS.md).
 

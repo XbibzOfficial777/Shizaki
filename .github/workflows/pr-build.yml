@@ -111,6 +111,9 @@ jobs:
           printf 'KEYSTORE_FILE=../key.jks\n' >> signing.properties
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > key.jks
 
+      - name: Build Rust streaming SHA-256 (libshizaki_hash.so, all ABIs)
+        run: ./ci/build-rust-hash.sh
+
       - name: Build debug and release APKs
         shell: bash
         run: |

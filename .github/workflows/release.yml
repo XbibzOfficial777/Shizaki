@@ -63,6 +63,9 @@ jobs:
             echo "No KEYSTORE_BASE64 secret; falling back to debug signing."
           fi
 
+      - name: Build Rust streaming SHA-256 (libshizaki_hash.so, all ABIs)
+        run: ./ci/build-rust-hash.sh
+
       - name: Build release APK (R8 + shrink resources)
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}

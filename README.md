@@ -111,6 +111,12 @@ Release builds run R8 minification and resource shrinking, so the APK stays
 small (~7.4 MB universal). Without your own keystore it signs with the debug
 key — fine for personal use, bring your own keystore for public releases.
 
+One component is Rust: the streaming SHA-256 that verifies a downloaded
+update APK (`manager/src/main/rust/shizaki-hash`). CI builds it with
+`./ci/build-rust-hash.sh` before Gradle; a local build without Rust still
+works and falls back to a streaming `MessageDigest` at runtime. Why Rust
+is used there and nowhere else: [docs/RUST_AUDIT.md](docs/RUST_AUDIT.md).
+
 Design notes on how the glass stays cheap live in
 [docs/LIQUID_GLASS.md](docs/LIQUID_GLASS.md).
 

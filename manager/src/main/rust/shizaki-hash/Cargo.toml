@@ -1,0 +1,32 @@
+[package]
+name = "shizaki-hash"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Streaming SHA-256 of the downloaded update APK for Shizaki (JNI)"
+
+# cdylib is what Android loads as libshizaki_hash.so; rlib lets `cargo test`
+# exercise the same code on the host.
+[lib]
+name = "shizaki_hash"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The one dependency: RustCrypto's SHA-256. It is the widely audited Rust
+# implementation and uses the CPU's SHA extensions where available, so the
+# bulk hashing does not give up hardware acceleration. The JNI glue is
+# hand-written below instead of pulling in the `jni` crate for three calls.
+sha2 = "0.10"
+
+[profile.release]
+# Hashing is a tight loop, so optimise for speed; the crate is tiny either
+# way and LTO + one codegen unit + strip keep the .so small.
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+# Deliberately NOT panic = "abort": the JNI entry point catches unwinds and
+# returns null, and Kotlin then falls back to MessageDigest. An abort would
+# turn a hashing bug into a crashed update check, which is exactly what the
+# fallback exists to prevent.
+panic = "unwind"

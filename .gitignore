@@ -21,3 +21,9 @@ __pycache__/
 *.jks
 *.keystore
 *.p12
+
+# Rust streaming-hash library: build artifacts and the generated .so files
+# placed in jniLibs by ci/build-rust-hash.sh are never committed. A build
+# without them falls back to streaming MessageDigest at runtime.
+/manager/src/main/rust/shizaki-hash/target/
+/manager/src/main/jniLibs/*/libshizaki_hash.so

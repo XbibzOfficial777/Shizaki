@@ -1,7 +1,6 @@
 package moe.shizuku.manager.utils
 
 import android.content.Context
-import android.os.Build
 import android.widget.Toast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -350,17 +349,11 @@ object UpdateHelper {
                     // Each release carries the debug APK as well, and the API lists it
                     // first, so prefer the one that is not debug: it is the only one
                     // signed with the release key and able to install over this build.
-                    // Releases carry per-ABI splits plus universal: pick the split matching
-                    // this device's first supported ABI, else universal, else any release APK.
-                    val apks = release.assets.filter {
-                        it.name.endsWith(".apk") && !it.name.endsWith("-debug.apk")
-                    }
-                    val asset = Build.SUPPORTED_ABIS.firstNotNullOfOrNull { abi ->
-                        apks.firstOrNull { it.name.contains(abi) }
-                    } ?: apks.firstOrNull { it.name.contains("universal") }
-                        ?: apks.firstOrNull()
-                        ?: release.assets.firstOrNull { it.name.endsWith(".apk") }
-                        ?: return@mapNotNull null
+                    val asset =
+                        release.assets.firstOrNull {
+                            it.name.endsWith(".apk") && !it.name.endsWith("-debug.apk")
+                        } ?: release.assets.firstOrNull { it.name.endsWith(".apk") }
+                            ?: return@mapNotNull null
 
                     Release(
                         version = version,
@@ -398,16 +391,24 @@ object UpdateHelper {
             }
 
             val downloadedDigest = "sha256:" + apkFile.sha256()
-            if (downloadedDigest != digest)
+            // Constant-time comparison: the digest is not a secret, but
+            // there is no reason for the check to leak how much of a
+            // forged digest matched through timing.
+            if (!MessageDigest.isEqual(
+                    downloadedDigest.toByteArray(Charsets.UTF_8),
+                    digest.toByteArray(Charsets.UTF_8),
+                )
+            )
                 throw SecurityException("Digest of downloaded file does not match the one reported by GitHub")
 
             apkFile
         }
 
-    fun File.sha256(): String {
-        val bytes = readBytes()
-        val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
-        return digest.joinToString("") { "%02x".format(it) }
-    }
+    /**
+     * Streamed SHA-256 (Rust `libshizaki_hash` when present, streaming
+     * [MessageDigest] otherwise — see [NativeHash]). This used to
+     * `readBytes()` the whole APK into memory before hashing it.
+     */
+    fun File.sha256(): String = NativeHash.sha256(this)
 
 }
