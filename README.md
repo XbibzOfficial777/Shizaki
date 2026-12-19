@@ -9,6 +9,10 @@
 Let your apps use system APIs through ADB or root — wrapped in an interface
 that feels like a clear glass bubble sliding under your thumb.
 
+[![Stars](https://img.shields.io/github/stars/XbibzOfficial777/Shizaki?style=for-the-badge&color=D81F3E)](https://github.com/XbibzOfficial777/Shizaki/stargazers)
+[![Contributors](https://img.shields.io/github/contributors/XbibzOfficial777/Shizaki?style=for-the-badge&color=D81F3E)](https://github.com/XbibzOfficial777/Shizaki/graphs/contributors)
+[![Release](https://img.shields.io/github/v/release/XbibzOfficial777/Shizaki?style=for-the-badge&color=D81F3E)](https://github.com/XbibzOfficial777/Shizaki/releases/latest)
+[![Discussions](https://img.shields.io/badge/Discussions-join-D81F3E?style=for-the-badge&logo=github)](https://github.com/XbibzOfficial777/Shizaki/discussions)
 [![License](https://img.shields.io/badge/license-Apache--2.0-D81F3E?style=for-the-badge)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#install)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#build-it-yourself)
@@ -109,3 +113,10 @@ Shizaki stands on generous shoulders:
 ## License
 
 [Apache License 2.0](LICENSE), same as upstream.
+
+---
+
+## Contributing
+
+⭐ Star the repo if Shizaki makes your phone happier — it genuinely helps.
+Questions and ideas live in [Discussions](https://github.com/XbibzOfficial777/Shizaki/discussions); code, translations and UI polish start at [CONTRIBUTING.md](CONTRIBUTING.md). Found a security issue? [Report it privately](SECURITY.md).

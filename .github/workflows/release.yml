@@ -1,0 +1,58 @@
+name: Release
+
+# Push a tag like v14.0.46-next-shizaki (or run manually) to build the
+# R8-shrunk release APK and publish it as a GitHub Release.
+# Without signing secrets the APK is signed with the debug key
+# (see signing.gradle) — add KEYSTORE secrets for a public release key.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, e.g. v14.0.46-next-shizaki'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Build release APK (R8 + shrink resources)
+        run: ./gradlew --console=plain :manager:assembleRelease
+
+      - name: Collect APK
+        run: |
+          mkdir -p dist
+          cp manager/build/outputs/apk/release/*.apk dist/shizaki-release.apk
+          ls -lh dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/shizaki-release.apk --clobber
+          else
+            gh release create "$TAG" dist/shizaki-release.apk \
+              --title "Shizaki $TAG" --generate-notes --latest
+          fi

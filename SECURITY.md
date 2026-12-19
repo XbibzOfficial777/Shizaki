@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Security updates are provided **only** for the following versions of Shizuku:
+Security updates are provided **only** for the following versions of Shizaki:
 
 | Version | Supported |
 | ------- | --------- |
@@ -16,9 +16,9 @@ Reports affecting unsupported versions may be closed without action.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in Shizuku, please report it **privately** and practice responsible disclosure. [See how](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-a-vulnerability/privately-reporting-a-security-vulnerability).
+If you discover a security vulnerability in Shizaki, please report it **privately** and practice responsible disclosure. [See how](https://github.com/XbibzOfficial777/Shizaki/security/advisories/new).
 
-Shizuku provides access to **ADB-level and/or root-level privileges**, so security issues may have a high impact.
+Shizaki (like Shizuku) provides access to **ADB-level and/or root-level privileges**, so security issues may have a high impact.
 
 When reporting a vulnerability, you may include any of the following:
 
@@ -76,3 +76,7 @@ However, **responsible security reporters will be credited in release notes** or
 ## Acknowledgements
 
 We appreciate the efforts of security researchers and community members who help improve Shizuku's security. Responsible disclosure helps keep users safe and the ecosystem healthy.
+
+---
+
+Shizaki keeps the original package name (`moe.shizuku.privileged.api`) for compatibility and pairs as `shizaki-team-dev`. Reports about the inherited engine are welcome here too — if a flaw also affects upstream Shizuku, please say so, and we will coordinate disclosure with them.
