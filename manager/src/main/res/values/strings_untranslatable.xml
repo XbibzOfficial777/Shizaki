@@ -9,5 +9,6 @@
     <string name="diagnostics_write_secure" translatable="false">WRITE_SECURE_SETTINGS</string>
     <string name="automation_apps_url" translatable="false">https://github.com/XbibzOfficial777/Shizaki/discussions</string>
     <!-- The same page GitHub's sponsor button points at, from FUNDING.yml. -->
-    <string name="buymeacoffee_url" translatable="false">https://saweria.co/XbibzOfficial</string>
+    <string name="donate_url" translatable="false">https://sociabuzz.com/xbibzofficial/donate</string>
+    <string name="developer_name" translatable="false">Xbibz Official Technology ID</string>
 </resources>

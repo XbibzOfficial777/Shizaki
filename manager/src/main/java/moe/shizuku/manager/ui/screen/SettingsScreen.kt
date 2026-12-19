@@ -33,7 +33,7 @@ import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Coffee
+import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Contrast
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.DeveloperMode
@@ -1388,6 +1388,14 @@ fun SettingsScreen(
                     item {
                         SegmentedListItem(
                             centerSlots = true,
+                            leadingContent = { SettingsIcon(Icons.Outlined.DeveloperMode) },
+                            headlineContent = { Text(stringResource(R.string.about_developer)) },
+                            supportingContent = { Text(stringResource(R.string.developer_name)) }
+                        )
+                    }
+                    item {
+                        SegmentedListItem(
+                            centerSlots = true,
                             leadingContent = { SettingsIcon(Icons.Outlined.SystemUpdate) },
                             headlineContent = { Text(stringResource(R.string.check_for_updates)) },
                             supportingContent = {
@@ -1457,7 +1465,7 @@ fun SettingsScreen(
                     item {
                         SegmentedListItem(
                             centerSlots = true,
-                            leadingContent = { SettingsIcon(Icons.Outlined.Coffee) },
+                            leadingContent = { SettingsIcon(Icons.Outlined.Favorite) },
                             headlineContent = {
                                 Text(stringResource(R.string.settings_support_coffee))
                             },
@@ -1472,7 +1480,7 @@ fun SettingsScreen(
                             onClick = {
                                 CustomTabsHelper.launchUrlOrCopy(
                                     context,
-                                    context.getString(R.string.buymeacoffee_url)
+                                    context.getString(R.string.donate_url)
                                 )
                             }
                         )

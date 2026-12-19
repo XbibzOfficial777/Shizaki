@@ -45,7 +45,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Coffee
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Numbers
@@ -1046,13 +1046,13 @@ fun HomeScreen(bottomPadding: Dp) {
                 // has scrolled past the device details is the one who has got something out
                 // of it. Same page, same way of opening it.
                 ExpressiveCard(
-                    icon = Icons.Rounded.Coffee,
+                    icon = Icons.Rounded.Favorite,
                     title = stringResource(R.string.settings_support_coffee),
                     body = stringResource(R.string.home_support_body),
                     onClick = {
                         CustomTabsHelper.launchUrlOrCopy(
                             context,
-                            context.getString(R.string.buymeacoffee_url)
+                            context.getString(R.string.donate_url)
                         )
                     }
                 )

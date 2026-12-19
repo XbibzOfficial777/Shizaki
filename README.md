@@ -54,6 +54,8 @@ spring when you let go.
 - 🏷️ **Pairs as `shizaki-team-dev`** — that's the name you'll see in your
   phone's paired-devices list.
 
+Developed by **Xbibz Official Technology ID**.
+
 ## Compatibility
 
 Shizaki deliberately keeps the original package name:

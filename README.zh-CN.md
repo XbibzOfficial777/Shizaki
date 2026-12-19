@@ -51,6 +51,8 @@ Shizaki 保留了让 Shizuku 成为 Shizuku 的一切——相同的包名、相
 - 🏷️ **配对名为 `shizaki-team-dev`**——这就是你在手机已配对设备
   列表里看到的名字。
 
+由 **Xbibz Official Technology ID** 开发。
+
 ## 兼容性
 
 Shizaki 特意保留原始包名：

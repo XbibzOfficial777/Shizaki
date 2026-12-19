@@ -55,6 +55,8 @@ mendarat dengan spring lembut saat dilepas.
 - 🏷️ **Pairing sebagai `shizaki-team-dev`** — nama itu yang muncul di daftar
   paired devices HP lu.
 
+Dikembangkan oleh **Xbibz Official Technology ID**.
+
 ## Kompatibilitas
 
 Shizaki sengaja mempertahankan nama package aslinya:
