@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shizaki SVG Logo — Pratinjau &amp; Kode</title>
+  <style>
+    :root {
+      --bg-page: #0a0c10;
+      --bg-card: #12161f;
+      --bg-header: #171c28;
+      --border: #262e3f;
+      --text-main: #f0f3f9;
+      --text-muted: #929db5;
+      --accent: #e52538;
+      --accent-hover: #ff3b4f;
+      --success: #10b981;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 24px 16px 40px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f2444d, #ab0e24);
+      box-shadow: 0 0 12px rgba(229, 37, 56, 0.7);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .badge-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(229, 37, 56, 0.12);
+      border: 1px solid rgba(229, 37, 56, 0.35);
+      color: #ff8e96;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        align-items: stretch;
+      }
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Toggle Buttons */
+    .toggle-group {
+      display: inline-flex;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      color: var(--text-main);
+    }
+
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Preview Stage */
+    .preview-stage {
+      flex: 1;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      transition: background-color 0.25s ease;
+      position: relative;
+    }
+
+    .preview-stage.bg-transparent {
+      background-color: #1a1f29;
+      background-image:
+        linear-gradient(45deg, #252c3b 25%, transparent 25%),
+        linear-gradient(-45deg, #252c3b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #252c3b 75%),
+        linear-gradient(-45deg, transparent 75%, #252c3b 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    .preview-stage.bg-dark {
+      background-color: #0d1117;
+      background-image: none;
+    }
+
+    .preview-stage.bg-light {
+      background-color: #ffffff;
+      background-image: none;
+    }
+
+    .svg-wrapper {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-wrapper svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .preview-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #1f2636;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: #283146;
+      border-color: #3a4661;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    /* Code Panel */
+    .code-container {
+      flex: 1;
+      background: #0d1117;
+      padding: 16px;
+      overflow: auto;
+      max-height: 520px;
+    }
+
+    pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #d6deeb;
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    /* Toast feedback */
+    .status-note {
+      font-size: 0.78rem;
+      color: var(--success);
+      min-height: 1em;
+    }
+
+    /* Custom subtle scrollbar */
+    .code-container::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .code-container::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    .code-container::-webkit-scrollbar-thumb {
+      background: #2b3344;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>Shizaki SVG Logo</h1>
+          <p class="brand-sub">Vektor transparan dengan animasi CSS halus</p>
+        </div>
+      </div>
+      <span class="badge-info">viewBox 500×500 • SVG Murni</span>
+    </header>
+
+    <!-- Main Content Grid -->
+    <section class="grid">
+      <!-- Live Preview Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Pratinjau Langsung</span>
+          <div class="toggle-group" role="group" aria-label="Pilih latar belakang pratinjau">
+            <button type="button" class="toggle-btn active" data-bg="bg-transparent">Transparan</button>
+            <button type="button" class="toggle-btn" data-bg="bg-dark">Gelap</button>
+            <button type="button" class="toggle-btn" data-bg="bg-light">Terang</button>
+          </div>
+        </div>
+
+        <div id="previewStage" class="preview-stage bg-transparent">
+          <div id="svgMount" class="svg-wrapper" aria-label="Animasi Logo Shizaki">
+            <!-- Exact animated SVG embedded verbatim -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <!-- Gradien Lingkaran Merah -->
+    <radialGradient id="circleGrad" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#f2444d" />
+      <stop offset="58%" stop-color="#d91e31" />
+      <stop offset="100%" stop-color="#ab0e24" />
+    </radialGradient>
+
+    <!-- Gradien Segienam Kaca -->
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8e96" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#ff4757" stop-opacity="0.20" />
+    </linearGradient>
+
+    <!-- Gradien Kilauan (Sheen) -->
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Gradien Kucing Putih -->
+    <linearGradient id="catGrad" x1="0%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#f7f4f9" />
+      <stop offset="100%" stop-color="#e3dce8" />
+    </linearGradient>
+
+    <!-- Bayangan Lembut Kucing -->
+    <filter id="catShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="8" stdDeviation="9" flood-color="#5c0412" flood-opacity="0.26" />
+    </filter>
+
+    <!-- Bayangan Lembut Badge -->
+    <filter id="badgeShadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#610514" flood-opacity="0.22" />
+    </filter>
+
+    <!-- Clip Path Lingkaran -->
+    <clipPath id="circleClip">
+      <circle cx="250" cy="250" r="220" />
+    </clipPath>
+
+    <!-- Clip Path Segienam Presisi (Flat-Top) -->
+    <clipPath id="hexClip">
+      <polygon points="200.5,140.4 315.5,140.4 373,240 315.5,339.6 200.5,339.6 143,240" />
+    </clipPath>
+
+    <style>
+      .badge {
+        transform-origin: 250px 250px;
+        animation: badgeFloat 4.6s ease-in-out infinite;
+      }
+
+      .hex-layer {
+        transform-origin: 258px 240px;
+        animation: hexBreathe 5.5s ease-in-out infinite;
+      }
+
+      .sheen {
+        animation: sheenSweep 4.8s ease-in-out infinite;
+      }
+
+      .cat-pivot {
+        transform-origin: 155px 410px;
+        animation: catBob 4s ease-in-out infinite;
+      }
+
+      .eye {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: eyeBlink 4.2s ease-in-out infinite;
+      }
+
+      @keyframes badgeFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+      }
+
+      @keyframes hexBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+      }
+
+      @keyframes sheenSweep {
+        0% { transform: translateX(-260px) skewX(-24deg); }
+        52%, 100% { transform: translateX(300px) skewX(-24deg); }
+      }
+
+      @keyframes catBob {
+        0%, 100% { transform: rotate(0deg) translateY(0px); }
+        50% { transform: rotate(1.8deg) translateY(-4px); }
+      }
+
+      @keyframes eyeBlink {
+        0%, 44%, 50%, 92%, 100% { transform: scaleY(1); }
+        47% { transform: scaleY(0.1); }
+      }
+    </style>
+  </defs>
+
+  <g class="badge">
+    <!-- Lingkaran Utama (Latar Transparan) -->
+    <circle cx="250" cy="250" r="220" fill="url(#circleGrad)" filter="url(#badgeShadow)" />
+
+    <g clip-path="url(#circleClip)">
+      <!-- Segienam Flat-Top Presisi -->
+      <g class="hex-layer">
+        <polygon
+          points="200.5,140.4 315.5,140.4 373,240 315.5,339.6 200.5,339.6 143,240"
+          fill="url(#hexGrad)"
+          stroke="#ffa3aa"
+          stroke-opacity="0.65"
+          stroke-width="2"
+        />
+
+        <!-- Pantulan Diagonal Halus -->
+        <g clip-path="url(#hexClip)">
+          <polygon points="140,140 278,140 218,345 140,345" fill="#ffffff" fill-opacity="0.1" />
+          <rect class="sheen" x="120" y="130" width="90" height="220" fill="url(#sheenGrad)" />
+        </g>
+      </g>
+
+      <!-- Kucing Putih (Dirotasi presisi sekitar 21° agar simetris) -->
+      <g class="cat-pivot" filter="url(#catShadow)">
+        <g transform="translate(155, 365) rotate(21)">
+          <!-- Kepala & Telinga Simetris -->
+          <path
+            d="M -148,180
+               L -148,-22
+               C -148,-78 -132,-128 -114,-154
+               C -104,-168 -88,-168 -74,-150
+               L -48,-112
+               C -18,-122 18,-122 48,-112
+               L 74,-150
+               C 88,-168 104,-168 114,-154
+               C 132,-128 148,-78 148,-22
+               L 148,180 Z"
+            fill="url(#catGrad)"
+          />
+
+          <!-- Highlight Halus Telinga -->
+          <path d="M -98,-126 L -74,-96" stroke="#ece6f2" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+          <path d="M 98,-126 L 74,-96" stroke="#ece6f2" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+
+          <!-- Sepasang Mata Simetris -->
+          <circle class="eye" cx="-58" cy="-34" r="11" fill="#8f0f29" />
+          <circle class="eye" cx="58" cy="-34" r="11" fill="#8f0f29" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
+          </div>
+        </div>
+
+        <div class="preview-footer">
+          <span id="bgLabel">Latar: Transparan (Checkerboard)</span>
+          <span>shizaki-logo.svg</span>
+        </div>
+      </div>
+
+      <!-- Source Code Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Kode Sumber SVG</span>
+          <div class="actions">
+            <button type="button" id="copyBtn" class="btn">Salin Kode SVG</button>
+            <button type="button" id="downloadBtn" class="btn btn-primary">Unduh .svg</button>
+          </div>
+        </div>
+
+        <div class="code-container">
+          <pre><code id="svgCodeDisplay"></code></pre>
+        </div>
+
+        <div class="preview-footer">
+          <span>Siap ditempel ke GitHub / Web</span>
+          <span id="statusNote" class="status-note" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const previewStage = document.getElementById("previewStage");
+      const bgLabel = document.getElementById("bgLabel");
+      const toggleButtons = document.querySelectorAll(".toggle-btn");
+      const svgMount = document.getElementById("svgMount");
+      const svgCodeDisplay = document.getElementById("svgCodeDisplay");
+      const copyBtn = document.getElementById("copyBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const statusNote = document.getElementById("statusNote");
+
+      // Ambil kode SVG persis dari elemen pratinjau agar selalu identik 100%
+      const svgElement = svgMount.querySelector("svg");
+      const rawSvgCode = svgElement ? svgElement.outerHTML : "";
+
+      // Tampilkan kode sumber di panel monospace
+      svgCodeDisplay.textContent = rawSvgCode;
+
+      const bgLabels = {
+        "bg-transparent": "Latar: Transparan (Checkerboard)",
+        "bg-dark": "Latar: Gelap (#0d1117 GitHub)",
+        "bg-light": "Latar: Terang (#ffffff)"
+      };
+
+      // Switcher latar belakang pratinjau
+      toggleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const targetClass = btn.getAttribute("data-bg");
+          previewStage.classList.remove("bg-transparent", "bg-dark", "bg-light");
+          previewStage.classList.add(targetClass);
+
+          toggleButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+
+          bgLabel.textContent = bgLabels[targetClass] || "";
+        });
+      });
+
+      // Fungsi salin kode ke clipboard (kompatibel di dalam iFrame / Canvas)
+      function copySvgToClipboard() {
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = rawSvgCode;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+
+          copyBtn.textContent = "Tersalin!";
+          copyBtn.classList.add("copied");
+          statusNote.textContent = "Kode SVG berhasil disalin.";
+
+          setTimeout(function () {
+            copyBtn.textContent = "Salin Kode SVG";
+            copyBtn.classList.remove("copied");
+            statusNote.textContent = "";
+          }, 2000);
+        } catch (err) {
+          statusNote.textContent = "Gagal menyalin otomatis. Silakan blok & salin manual.";
+        }
+      }
+
+      // Fungsi unduh file shizaki-logo.svg
+      function downloadSvgFile() {
+        try {
+          const blob = new Blob([rawSvgCode], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "shizaki-logo.svg";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
+          statusNote.textContent = "Mengunduh shizaki-logo.svg...";
+          setTimeout(function () {
+            statusNote.textContent = "";
+          }, 2500);
+        } catch (err) {
+          statusNote.textContent = "Gagal mengunduh file.";
+        }
+      }
+
+      copyBtn.addEventListener("click", copySvgToClipboard);
+      downloadBtn.addEventListener("click", downloadSvgFile);
+    })();
+  </script>
+</body>
+</html>
