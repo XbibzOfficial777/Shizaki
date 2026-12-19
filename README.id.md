@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/logo.png" width="128" alt="Logo Shizaki">
+<img src="docs/logo.svg" width="128" alt="Logo Shizaki">
 
 # Shizaki
 

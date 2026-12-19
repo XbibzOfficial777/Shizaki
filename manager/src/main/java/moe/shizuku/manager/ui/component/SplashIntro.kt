@@ -89,6 +89,8 @@ internal fun SplashIntro() {
                         val scale = 0.82f + 0.18f * progress.value
                         scaleX = scale
                         scaleY = scale
+                        // Gentle float, mirroring docs/logo.svg.
+                        translationY = -8f * progress.value * (1f - progress.value) * 4f
                         alpha = progress.value
                     }
                     .clip(CircleShape)
@@ -112,6 +114,24 @@ internal fun SplashIntro() {
                     ),
                 contentAlignment = Alignment.Center
             ) {
+                // Sheen sweep across the bubble, mirroring docs/logo.svg.
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            translationX = (progress.value * 2f - 1f) * size.width
+                            rotationZ = 18f
+                        }
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(
+                                    Color.Transparent,
+                                    Color.White.copy(alpha = 0.35f),
+                                    Color.Transparent
+                                )
+                            )
+                        )
+                )
                 Image(
                     painter = painterResource(R.mipmap.ic_launcher),
                     contentDescription = null,
