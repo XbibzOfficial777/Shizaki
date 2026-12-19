@@ -2,6 +2,7 @@ package moe.shizuku.manager.service
 
 import android.app.KeyguardManager
 import android.app.PendingIntent
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
@@ -9,6 +10,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.widget.Toast
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -37,6 +39,13 @@ abstract class LabTileService(private val switch: LabSwitch) : TileService() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    /**
+     * One tap at a time. A toggle can take a second of shell work, and a second tap landing in
+     * that second used to queue a second toggle behind it - the tile ended where it started and
+     * the tap read as ignored, or worse, as the opposite of what was asked.
+     */
+    private val toggling = AtomicBoolean(false)
+
     override fun onStartListening() {
         super.onStartListening()
         refresh()
@@ -53,24 +62,30 @@ abstract class LabTileService(private val switch: LabSwitch) : TileService() {
             return
         }
 
+        if (!toggling.compareAndSet(false, true)) return
+
         scope.launch {
-            // A state that cannot be read is not a reason to do nothing: a redacted debug setting
-            // still writes without the server, so the tap turns it on. Only a feature that could
-            // not be moved at all - most often one that needs a server that is not there - lands
-            // here with nothing.
-            val current = readState()
-            if (switch.toggle(this@LabTileService, current) == null) {
-                // Opening the app is where that is fixed; the tile already says Unavailable, and
-                // a tap that did nothing would be read as a broken tile.
-                withContext(Dispatchers.Main) { openApp() }
-                return@launch
+            try {
+                // A state that cannot be read is not a reason to do nothing: a redacted debug
+                // setting still writes without the server, so the tap turns it on. Only a
+                // feature that could not be moved at all - most often one that needs a server
+                // that is not there - lands here with nothing.
+                val current = readState()
+                if (switch.toggle(this@LabTileService, current) == null) {
+                    // Opening the app is where that is fixed; the tile already says Unavailable,
+                    // and a tap that did nothing would be read as a broken tile.
+                    withContext(Dispatchers.Main) { openApp() }
+                    return@launch
+                }
+
+                LabSwitch.notifyChanged(this@LabTileService, switch)
+
+                val state = readState()
+                show(state)
+                switch.announce(this@LabTileService, state)
+            } finally {
+                toggling.set(false)
             }
-
-            LabSwitch.notifyChanged(this@LabTileService, switch)
-
-            val state = readState()
-            show(state)
-            switch.announce(this@LabTileService, state)
         }
     }
 
@@ -143,6 +158,38 @@ abstract class LabTileService(private val switch: LabSwitch) : TileService() {
             @Suppress("DEPRECATION")
             startActivityAndCollapse(intent)
         }
+    }
+}
+
+/**
+ * Asks the tile for [switch] to redraw, for a change made somewhere that is not the tile.
+ *
+ * The tile already tells the widget when it changes something ([LabSwitch.notifyChanged]); the
+ * widget had no way to answer in kind, so a switch flipped on the home screen left the shade
+ * showing the old state until the tile happened to be rebound. [TileService.requestListeningState]
+ * is that way: the system binds the tile, [LabTileService.onStartListening] reads the state
+ * afresh, and nothing here has to remember what the state was.
+ */
+internal fun requestTileRefresh(context: Context, switch: LabSwitch) {
+    val tile = when (switch) {
+        LabSwitch.SERVICE -> ServiceTileService::class.java
+        LabSwitch.FIREWALL -> FirewallTileService::class.java
+        LabSwitch.AUTOSTART -> AutoStartTileService::class.java
+        LabSwitch.HIDING -> HidingTileService::class.java
+        LabSwitch.DEVELOPER_OPTIONS -> DeveloperOptionsTileService::class.java
+        LabSwitch.USB_DEBUGGING -> UsbDebuggingTileService::class.java
+        LabSwitch.WIRELESS_DEBUGGING -> WirelessDebuggingTileService::class.java
+        LabSwitch.HIDE_DEVELOPER_OPTIONS -> HideDeveloperOptionsTileService::class.java
+        LabSwitch.HIDE_USB_DEBUGGING -> HideUsbTileService::class.java
+        LabSwitch.HIDE_WIRELESS_DEBUGGING -> HideWirelessTileService::class.java
+        LabSwitch.HIDE_ACCESSIBILITY -> HideAccessibilityTileService::class.java
+        LabSwitch.HIDE_PRIVATE_DNS -> HidePrivateDnsTileService::class.java
+        LabSwitch.HIDE_VPN -> HideVpnTileService::class.java
+        LabSwitch.FORCE_DARK -> ForceDarkTileService::class.java
+        LabSwitch.WATCHDOG -> WatchdogTileService::class.java
+    }
+    runCatching {
+        TileService.requestListeningState(context, ComponentName(context, tile))
     }
 }
 

@@ -1554,4 +1554,19 @@
     <string name="toast_foreground_denied">OP_START_FOREGROUND 被拒绝。你在做什么？</string>
     <string name="apps_last_updated">更新于 %1$s</string>
     <string name="update_no_notes">此版本没有更新日志。</string>
+    <string name="permission_expiry_title">临时访问</string>
+    <string name="permission_expiry_1h">1 小时</string>
+    <string name="permission_expiry_24h">24 小时</string>
+    <string name="permission_expiry_7d">7 天</string>
+    <string name="permission_expiry_permanent">永久</string>
+    <string name="permission_expiry_until">至 %1$s</string>
+    <string name="permission_expiry_set">访问将于 %1$s 到期</string>
+    <string name="permission_expiry_cleared">访问现为永久</string>
+    <string name="widget_status_title">Shizaki 状态</string>
+    <string name="widget_status_running">运行中</string>
+    <string name="widget_status_stopped">已停止</string>
+    <string name="update_channel_beta_note">Beta 先收到预发布版</string>
+    <string name="update_channel_stable_note">Stable 收到已测试版本</string>
+    <string name="update_downloading_percent">正在下载更新… %1$d%%</string>
+    <string name="update_installing">正在安装更新…</string>
 </resources>

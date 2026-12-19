@@ -112,6 +112,18 @@ private enum class UpdatedWithin(val label: Int, val days: Int) {
     LAST_90(R.string.catalog_updated_last_90, 90),
 }
 
+/**
+ * A star count at the width a card row has for it: 999 stays itself, 1234 reads 1.2k, 12345 12k.
+ *
+ * The exact count is the sort's business, not the reader's - nobody chooses between 12,345 and
+ * 12,346 - and the digits it saves are what let the version sit on the same row.
+ */
+private fun compactStars(stars: Int): String = when {
+    stars < 1_000 -> stars.toString()
+    stars < 10_000 -> "%.1fk".format(Locale.US, stars / 1_000.0).replace(".0k", "k")
+    else -> "${stars / 1_000}k"
+}
+
 /** Newest first, with an app that has no such date at all last rather than first. */
 private fun latestFirst(date: (ModuleRepo) -> String): Comparator<ModuleRepo> =
     compareBy<ModuleRepo> { date(it).isEmpty() }.thenByDescending { date(it) }
@@ -528,7 +540,30 @@ fun CatalogScreen(
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
-                            Text(text = " ${repo.stars}", style = MaterialTheme.typography.labelMedium)
+                            Text(text = " ${compactStars(repo.stars)}", style = MaterialTheme.typography.labelMedium)
+                            // The version and the category are already in the index; making the
+                            // reader expand the card to learn either was the gap. Both yield
+                            // first when the row is narrow - the stars and the date are the
+                            // two that stay readable at any width.
+                            repo.release?.let { it.tag.ifEmpty { it.name } }
+                                ?.takeIf { it.isNotEmpty() }?.let { version ->
+                                    Text(
+                                        text = "  -  $version",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f, fill = false)
+                                    )
+                                }
+                            repo.category.takeIf { it.isNotBlank() }?.let { category ->
+                                Text(
+                                    text = "  -  $category",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f, fill = false)
+                                )
+                            }
                             repo.language?.let { language ->
                                 Text(text = "  -  $language", style = MaterialTheme.typography.labelMedium)
                             }

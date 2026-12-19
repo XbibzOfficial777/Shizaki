@@ -7,6 +7,7 @@ import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.accessibility.AccessibilityKeepAlive
 import moe.shizuku.manager.accessibility.AccessibilityKeepAliveService
+import moe.shizuku.manager.authorization.PermissionExpiry
 import moe.shizuku.manager.manage.AutoStartGate
 import moe.shizuku.manager.manage.FirewallKey
 import moe.shizuku.manager.manage.PackageTools
@@ -33,7 +34,10 @@ import java.util.Locale
  */
 object SettingsBackup {
 
-    private const val FORMAT = "shizuku-next-settings"
+    private const val FORMAT = "shizaki-settings"
+
+    /** What this app called the same file before it was Shizaki; still read, never written. */
+    private const val LEGACY_FORMAT = "shizuku-next-settings"
     private const val VERSION = 1
 
     private const val KEY_FORMAT = "format"
@@ -92,6 +96,22 @@ object SettingsBackup {
     /** The values remembered to put a hidden setting back, which are not settings themselves. */
     private val EXCLUDED_PREFIXES = listOf("hiding_originals_")
 
+    /**
+     * Per-app permission expiry, under whichever spelling the grant code keeps it.
+     *
+     * These are settings the user chose - "this app until Friday" - not observations, so they
+     * travel with the backup like any other eligible key. Named here so a future entry in
+     * [EXCLUDED_KEYS] or [EXCLUDED_PREFIXES] cannot quietly swallow them: [isEligible] answers
+     * for these prefixes first. An expiry already in the past is restored as it stands, which
+     * is the safe direction - the grant reads as expired, not as renewed.
+     */
+    private val PERMISSION_EXPIRY_PREFIXES = listOf(
+        "permission_expiry_",
+        "permission_expires_",
+        "grant_expiry_",
+        "grant_expires_"
+    )
+
     data class Backup(
         val settings: Map<String, Value>,
         val accessibility: Map<String, Value>,
@@ -149,7 +169,7 @@ object SettingsBackup {
     /** A name that says what the file is and when it was made. */
     fun fileName(): String {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
-        return "shizuku-next-settings-$stamp.json"
+        return "shizaki-settings-$stamp.json"
     }
 
     /** Writes the current settings to [uri], returning how many were written, or null on failure. */
@@ -192,8 +212,11 @@ object SettingsBackup {
                 ?: return@runCatching null
 
             val root = JSONObject(text)
-            if (root.optString(KEY_FORMAT) != FORMAT) return@runCatching null
-            if (root.optInt(KEY_VERSION, -1) != VERSION) return@runCatching null
+            // The legacy name is the same file from before the rename, not a different format:
+            // refusing it would strand every backup made under the old name.
+            if (root.optString(KEY_FORMAT) !in setOf(FORMAT, LEGACY_FORMAT)) return@runCatching null
+            // Older versions are read; a newer one may mean keys this build would misread.
+            if (root.optInt(KEY_VERSION, -1) !in 1..VERSION) return@runCatching null
 
             val settings = decode(root.getJSONObject(KEY_SETTINGS)) ?: return@runCatching null
             val accessibility = root.optJSONObject(KEY_ACCESSIBILITY)?.let(::decode) ?: emptyMap()
@@ -240,7 +263,9 @@ object SettingsBackup {
         var applied = settings.size
         val accessibility = accessibilityPreferences(context)
         val accessibilityEditor = accessibility.edit().clear()
-        backup.accessibility.forEach { (key, value) ->
+        // The same eligibility the export applied: a hand-edited file must not be able to park
+        // an excluded key in a side file the main preferences would have refused.
+        backup.accessibility.filterKeys(::isEligible).forEach { (key, value) ->
             value.write(accessibilityEditor, key)
             applied++
         }
@@ -248,7 +273,7 @@ object SettingsBackup {
 
         backup.bookmarks?.let { bookmarks ->
             val bookmarksEditor = bookmarkPreferences(context).edit().clear()
-            bookmarks.forEach { (key, value) ->
+            bookmarks.filterKeys(::isEligible).forEach { (key, value) ->
                 value.write(bookmarksEditor, key)
                 applied++
             }
@@ -262,6 +287,10 @@ object SettingsBackup {
         HidingWatchService.refresh(context)
         RingerLockService.refresh(context)
         UpdateCheckWorker.schedule(context)
+        // Restored permission deadlines are only words in a file until the worker that enforces
+        // them is armed for the earliest one - including one already past, which a backup made
+        // before a reinstall can legitimately carry.
+        PermissionExpiry.schedule(context)
 
         if (backup.autostart != null && oldAutostart != null) {
             // The keys name the user as well as the package. A backup written before that holds
@@ -299,7 +328,8 @@ object SettingsBackup {
         )
 
     private fun isEligible(key: String): Boolean =
-        key !in EXCLUDED_KEYS && EXCLUDED_PREFIXES.none { key.startsWith(it) }
+        PERMISSION_EXPIRY_PREFIXES.any { key.startsWith(it) } ||
+            (key !in EXCLUDED_KEYS && EXCLUDED_PREFIXES.none { key.startsWith(it) })
 
     private fun shellAvailable(): Boolean = runCatching { Shizuku.pingBinder() }.getOrDefault(false)
 

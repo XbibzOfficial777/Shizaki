@@ -14,6 +14,7 @@ object UpdateNotifier {
 
     private const val CHANNEL_ID = "updates"
     private const val NOTIFICATION_ID = 1454
+    private const val PROGRESS_NOTIFICATION_ID = 1455
 
     /**
      * Shows the update notification, or reports that it could not be shown.
@@ -63,5 +64,46 @@ object UpdateNotifier {
     /** Takes the offer away once it no longer applies, or once the update is installed. */
     fun cancel(context: Context) {
         context.getSystemService(NotificationManager::class.java)?.cancel(NOTIFICATION_ID)
+    }
+
+    /**
+     * The in-flight download/install progress, on its own notification so it never
+     * replaces the offer. [percent] null means indeterminate (unknown download length,
+     * or installing). Silent and ongoing: it updates in place as the percent changes and
+     * is removed by [cancelProgress] when the update finishes or fails. Best-effort —
+     * with notifications off the dialog's progress bar is the only display, and that is
+     * fine, so this never reports failure.
+     */
+    fun showProgress(context: Context, percent: Int?, installing: Boolean) {
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        manager.createChannelCompat(
+            CHANNEL_ID,
+            context.getString(R.string.update_notification_channel),
+            NotificationManager.IMPORTANCE_DEFAULT
+        )
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+
+        val title = when {
+            installing -> context.getString(R.string.update_installing)
+            percent != null -> context.getString(R.string.update_downloading_percent, percent)
+            else -> context.getString(R.string.update_downloading)
+        }
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_system_icon)
+            .setContentTitle(title)
+            .setProgress(100, percent ?: 0, percent == null)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
+            .setCategory(NotificationCompat.CATEGORY_PROGRESS)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .build()
+
+        runCatching { manager.notify(PROGRESS_NOTIFICATION_ID, notification) }
+    }
+
+    /** Removes the progress notification once the update is done or has failed. */
+    fun cancelProgress(context: Context) {
+        context.getSystemService(NotificationManager::class.java)?.cancel(PROGRESS_NOTIFICATION_ID)
     }
 }

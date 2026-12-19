@@ -8,10 +8,17 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -30,6 +37,15 @@ fun UpdateNotesDialog(
     onDismiss: () -> Unit,
     onUpdate: () -> Unit,
 ) {
+    // Once Update is tapped the dialog stays up and shows the download/install progress
+    // (mirrored in a notification if it is dismissed); when the update finishes or
+    // fails, progress returns to Idle and the dialog closes itself.
+    val progress by UpdateHelper.progress.collectAsState()
+    var started by remember { mutableStateOf(false) }
+    LaunchedEffect(started, progress) {
+        if (started && progress is UpdateHelper.UpdateProgress.Idle) onDismiss()
+    }
+
     AppAlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -58,6 +74,41 @@ fun UpdateNotesDialog(
                     color = MaterialTheme.colorScheme.primary
                 )
                 Spacer(Modifier.height(12.dp))
+                when (val state = progress) {
+                    is UpdateHelper.UpdateProgress.Downloading -> {
+                        if (state.percent != null) {
+                            LinearProgressIndicator(
+                                progress = { state.percent / 100f },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = stringResource(
+                                    R.string.update_downloading_percent, state.percent
+                                ),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        } else {
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = stringResource(R.string.update_downloading),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                        Spacer(Modifier.height(12.dp))
+                    }
+                    UpdateHelper.UpdateProgress.Installing -> {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = stringResource(R.string.update_installing),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Spacer(Modifier.height(12.dp))
+                    }
+                    UpdateHelper.UpdateProgress.Idle -> Unit
+                }
                 if (notes.isEmpty()) {
                     Text(
                         text = stringResource(R.string.update_no_notes),
@@ -95,10 +146,13 @@ fun UpdateNotesDialog(
             }
         },
         confirmButton = {
-            PillButton(onClick = {
-                onDismiss()
-                onUpdate()
-            }) { Text(stringResource(R.string.snackbar_action_update)) }
+            PillButton(
+                onClick = {
+                    started = true
+                    onUpdate()
+                },
+                enabled = progress is UpdateHelper.UpdateProgress.Idle
+            ) { Text(stringResource(R.string.snackbar_action_update)) }
         },
         dismissButton = {
             PillButtonQuiet(onClick = onDismiss) {

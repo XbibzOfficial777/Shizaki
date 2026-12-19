@@ -1646,4 +1646,19 @@
     <string name="toast_foreground_denied">OP_START_FOREGROUND is denied. What are you doing?</string>
     <string name="apps_last_updated">Updated %1$s</string>
     <string name="update_no_notes">No changelog for this release.</string>
+    <string name="permission_expiry_title">Temporary access</string>
+    <string name="permission_expiry_1h">1 hour</string>
+    <string name="permission_expiry_24h">24 hours</string>
+    <string name="permission_expiry_7d">7 days</string>
+    <string name="permission_expiry_permanent">Permanent</string>
+    <string name="permission_expiry_until">Until %1$s</string>
+    <string name="permission_expiry_set">Access expires %1$s</string>
+    <string name="permission_expiry_cleared">Access is now permanent</string>
+    <string name="widget_status_title">Shizaki status</string>
+    <string name="widget_status_running">Running</string>
+    <string name="widget_status_stopped">Stopped</string>
+    <string name="update_channel_beta_note">Beta gets prereleases first</string>
+    <string name="update_channel_stable_note">Stable gets tested releases</string>
+    <string name="update_downloading_percent">Downloading update… %1$d%%</string>
+    <string name="update_installing">Installing update…</string>
 </resources>

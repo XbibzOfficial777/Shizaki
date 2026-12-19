@@ -85,6 +85,7 @@ import moe.shizuku.manager.R
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.authorization.ClientProcessInfo
 import moe.shizuku.manager.authorization.GrantAuthenticator
+import moe.shizuku.manager.authorization.PermissionExpiry
 import moe.shizuku.manager.manage.InstalledPackages
 import moe.shizuku.manager.manage.firewallKey
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
@@ -174,6 +175,7 @@ fun AppsScreen(
     var clientProcessesByUid by remember { mutableStateOf<Map<Int, List<ClientProcessInfo>>>(emptyMap()) }
     var expandedProcessUid by remember { mutableStateOf<Int?>(null) }
     var pendingStopProcess by remember { mutableStateOf<ClientProcessInfo?>(null) }
+    var pendingExpiry by remember { mutableStateOf<PackageInfo?>(null) }
 
     // The list comes from the server, so it has to be re-read when that comes or goes
     // (and the answer while it is down is "there is nothing to list", not an empty page).
@@ -367,6 +369,7 @@ fun AppsScreen(
     fun updateGrant(pi: PackageInfo, grant: Boolean) {
         if (!grant) {
             val result = runCatching { AuthorizationManager.revoke(pi.packageName, pi.applicationInfo!!.uid) }
+            PermissionExpiry.clear(context, pi.packageName, pi.applicationInfo!!.uid)
             if (result.exceptionOrNull() is SecurityException) permissionLimited = true
             version++
             return
@@ -911,6 +914,15 @@ fun AppsScreen(
                                         hidden = pi.firewallKey() in launcherless,
                                         oneTime = oneTime
                                     )
+                                    if (!selectionMode && granted) {
+                                        val expiry = PermissionExpiry.expiryFor(context, pi.packageName, uid)
+                                        StatusChip(
+                                            text = if (expiry == null) stringResource(R.string.permission_expiry_permanent)
+                                            else stringResource(R.string.permission_expiry_until, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(expiry))),
+                                            emphasis = ChipEmphasis.SOFT,
+                                            modifier = Modifier.combinedClickable(onClick = { pendingExpiry = pi })
+                                        )
+                                    }
                                     if (selectionMode) {
                                         Checkbox(checked = isSelected, onCheckedChange = null)
                                     } else {
@@ -1004,6 +1016,38 @@ fun AppsScreen(
         bottomPadding = bottomPadding,
         modifier = Modifier.align(Alignment.BottomEnd)
     )
+    }
+
+    pendingExpiry?.let { pi ->
+        val uid = pi.applicationInfo!!.uid
+        AppAlertDialog(
+            onDismissRequest = { pendingExpiry = null },
+            title = { Text(stringResource(R.string.permission_expiry_title)) },
+            text = {
+                Column {
+                    listOf(
+                        R.string.permission_expiry_1h to 3_600_000L,
+                        R.string.permission_expiry_24h to 86_400_000L,
+                        R.string.permission_expiry_7d to 604_800_000L,
+                        R.string.permission_expiry_permanent to 0L
+                    ).forEach { (label, duration) ->
+                        DropdownMenuItem(
+                            text = { Text(stringResource(label)) },
+                            onClick = {
+                                if (duration == 0L) PermissionExpiry.clear(context, pi.packageName, uid)
+                                else PermissionExpiry.set(context, pi.packageName, uid, System.currentTimeMillis() + duration)
+                                pendingExpiry = null
+                                version++
+                            }
+                        )
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                PillButtonQuiet(onClick = { pendingExpiry = null }) { Text(stringResource(android.R.string.cancel)) }
+            }
+        )
     }
 
     if (permissionLimited) {

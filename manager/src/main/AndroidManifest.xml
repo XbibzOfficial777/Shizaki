@@ -891,6 +891,22 @@
             android:enabled="true"
             android:exported="false" />
 
+        <!-- Temporary access expiry. WorkManager keeps its jobs across a reboot, but a
+             deadline that passed while the device was off, or a clock change that moved
+             every wall-clock deadline, needs the check re-armed at once rather than at the
+             next periodic window. Exported because these system broadcasts require it;
+             all three are protected broadcasts no other app can send. -->
+        <receiver
+            android:name=".receiver.PermissionExpiryReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
         <receiver android:name=".receiver.NotifAttemptReceiver" />
         <receiver android:name=".receiver.NotifCancelReceiver" />
         <receiver android:name=".receiver.NotifRestoreReceiver" />

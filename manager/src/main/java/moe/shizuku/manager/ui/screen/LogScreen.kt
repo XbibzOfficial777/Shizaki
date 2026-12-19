@@ -191,6 +191,7 @@ private fun AppLogTab(bottomPadding: Dp) {
     var filter by remember { mutableStateOf(LogFilter.ALL) }
     var tag by remember { mutableStateOf<String?>(null) }
     var pulling by remember { mutableStateOf(false) }
+    var confirmingClear by remember { mutableStateOf(false) }
     var version by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(version) {
@@ -298,14 +299,10 @@ private fun AppLogTab(bottomPadding: Dp) {
             ) {
                 Icon(Icons.Outlined.Share, contentDescription = stringResource(R.string.log_session_share))
             }
-            IconButton(
-                onClick = {
-                    Diag.clear()
-                    setPulledUpTo(0L)
-                    version++
-                    Toast.makeText(context, context.getString(R.string.log_cleared), Toast.LENGTH_SHORT).show()
-                }
-            ) {
+            // The one destructive button on the row, sitting between share and the search field:
+            // it asks first, because a day of lines cleared by a stray tap is the evidence for
+            // whatever the reader came here to look at.
+            IconButton(onClick = { confirmingClear = true }, enabled = entries.isNotEmpty()) {
                 Icon(Icons.Outlined.DeleteSweep, contentDescription = stringResource(R.string.log_clear))
             }
         }
@@ -327,14 +324,43 @@ private fun AppLogTab(bottomPadding: Dp) {
                 CenteredMessage {
                     Text(
                         text = stringResource(
-                            if (query.isNotBlank() || tag != null) R.string.apps_no_match
-                            else R.string.log_empty
+                            // A filter with nothing under it is "no match", not an empty log:
+                            // the capture tab already says so, and this tab said the log was
+                            // empty while its own chips counted the lines above it.
+                            if (query.isNotBlank() || tag != null || filter != LogFilter.ALL) {
+                                R.string.apps_no_match
+                            } else {
+                                R.string.log_empty
+                            }
                         ),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
             }
         }
+    }
+
+    if (confirmingClear) {
+        AppAlertDialog(
+            onDismissRequest = { confirmingClear = false },
+            title = { Text(stringResource(R.string.log_clear)) },
+            confirmButton = {
+                PillButtonQuiet(onClick = {
+                    confirmingClear = false
+                    Diag.clear()
+                    setPulledUpTo(0L)
+                    version++
+                    Toast.makeText(context, context.getString(R.string.log_cleared), Toast.LENGTH_SHORT).show()
+                }) {
+                    Text(stringResource(R.string.log_clear))
+                }
+            },
+            dismissButton = {
+                PillButtonQuiet(onClick = { confirmingClear = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            }
+        )
     }
 }
 

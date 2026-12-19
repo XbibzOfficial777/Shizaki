@@ -29,7 +29,14 @@ subprojects { subproject ->
 def gitCommitCount = Integer.parseInt("git rev-list --count HEAD".execute([], project.rootDir).text.trim())
 def baseVersionName = "14.0.46"
 def isBeta = project.hasProperty("beta")
+// Shizaki fork revision: the N in tag v14.0.46-next-shizaki.N. The in-app updater orders
+// builds by it, so versionName must carry it — a build without the suffix compares as
+// revision 0 and its users are never offered the next revision. Bump this together with
+// the release tag; the release workflow also passes -PshizakiRevision parsed from the tag,
+// so a tagged build always matches its tag even if this default lags.
+def shizakiRevision = (project.findProperty("shizakiRevision") ?: "4").toString().toInteger()
 ext {
     versionCode = gitCommitCount
-    versionName = "${baseVersionName}${if (isBeta) "-beta" else ""}-next"
+    versionName = "${baseVersionName}${if (isBeta) "-beta" else ""}-next" +
+            (shizakiRevision > 0 ? "-shizaki.${shizakiRevision}" : "")
 }

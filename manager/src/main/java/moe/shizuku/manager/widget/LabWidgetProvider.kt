@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 import moe.shizuku.manager.manage.LabSwitch
 import moe.shizuku.manager.manage.SwitchIcon
+import moe.shizuku.manager.service.requestTileRefresh
 
 /**
  * One whole-feature switch as a home screen widget.
@@ -70,7 +71,16 @@ abstract class LabWidgetProvider(private val switch: LabSwitch) : AppWidgetProvi
 
     /** Switches the feature, then draws whatever it ended up as. */
     private fun toggle(context: Context) {
+        // One tap at a time per switch, across every instance of it: a toggle can take a second
+        // of shell work, and a second tap in that second queued a second toggle behind it, so
+        // the card ended where it started and the tap read as ignored. The tile guards itself
+        // the same way; this is the widget's half. A refused tap still answers goAsync below.
+        val claimed = synchronized(toggling) { toggling.add(switch) }
         val pending = goAsync()
+        if (!claimed) {
+            pending.finish()
+            return
+        }
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 // A state that cannot be read is taken as off, so the click still turns a redacted
@@ -83,8 +93,12 @@ abstract class LabWidgetProvider(private val switch: LabSwitch) : AppWidgetProvi
                 // does not know, rather than naming a state the feature never reported.
                 val state = if (changed != null) readState() else null
                 drawNow(context, widgetIds(context), state)
+                // The shade's half of the same switch: the tile tells the widget when it
+                // changes something, and until now nothing told the tile back.
+                requestTileRefresh(context, switch)
                 switch.announce(context, state)
             } finally {
+                synchronized(toggling) { toggling.remove(switch) }
                 pending.finish()
             }
         }
@@ -178,6 +192,13 @@ abstract class LabWidgetProvider(private val switch: LabSwitch) : AppWidgetProvi
         // again on every inflation, and only the alpha is set from here.
         views.setFloat(R.id.widget_icon, "setAlpha", if (look == LabSwitch.Look.ON) 1f else 0.42f)
 
+        // What a screen reader says for the card, and for the icon-only tile that has no text
+        // at all: which switch this is, and the state it is showing.
+        views.setContentDescription(
+            R.id.widget_root,
+            "${context.getString(switch.label)}: ${context.getString(look.label)}"
+        )
+
         views.setOnClickPendingIntent(R.id.widget_root, toggleIntent(context))
         return views
     }
@@ -198,6 +219,9 @@ abstract class LabWidgetProvider(private val switch: LabSwitch) : AppWidgetProvi
 
     companion object {
         private val autostartDrawLock = Any()
+
+        /** Switches with a toggle in flight, guarded by itself; see [toggle]. */
+        private val toggling = mutableSetOf<LabSwitch>()
 
         /** A click, from any instance. */
         const val ACTION_TOGGLE = "moe.shizuku.manager.action.LAB_WIDGET_TOGGLE"

@@ -37,7 +37,7 @@
     <string name="diagnostics_started_with">Dimulai dengan</string>
     <string name="diagnostics_default">Metode bawaan</string>
     <string name="diagnostics_hiding">Sembunyikan</string>
-    <string name="diagnostics_phantom">Process killer</string>
+    <string name="diagnostics_phantom">Pembunuh proses</string>
     <string name="diagnostics_root">Root</string>
     <string name="diagnostics_granted">diizinkan</string>
     <string name="diagnostics_missing">hilang</string>
@@ -132,30 +132,30 @@
     <string name="home_dialog_duplicate_app_detected_title">Aplikasi duplikat terdeteksi</string>
     <string name="home_dialog_duplicate_app_detected_message">Versi lain aplikasi ini terinstal di perangkat Anda. Untuk melanjutkan, silakan uninstal semua versi duplikat dan mulai ulang perangkat.</string>
     <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
-    <string name="home_permission_owned_by">Apps look Shizaki up by its permission, and Android says %1$s declares it - a copy of Shizaki, or what is left of one. Those apps will ask that one until it is uninstalled and the device is rebooted.</string>
-    <string name="home_permission_not_registered">Apps look Shizaki up by its permission, and Android has not registered it yet, which a reinstall can leave behind until the device is rebooted. Shizaki itself is unaffected; other apps may not find it.</string>
-    <string name="home_dialog_button_exit">Exit</string>
+    <string name="home_permission_owned_by">Aplikasi mencari Shizaki lewat izinnya, dan Android menyebut %1$s yang menyatakan izin itu — salinan Shizaki, atau sisa-sisanya. Aplikasi tersebut akan meminta ke yang itu sampai di-uninstall dan perangkat di-reboot.</string>
+    <string name="home_permission_not_registered">Aplikasi mencari Shizaki lewat izinnya, dan Android belum mendaftarkannya, yang bisa tertinggal setelah install ulang sampai perangkat di-reboot. Shizaki sendiri tidak terpengaruh; aplikasi lain mungkin tidak menemukannya.</string>
+    <string name="home_dialog_button_exit">Keluar</string>
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Izin adb terbatas</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Kemungkinan besar merk perangkat Anda membatasi perizinan adb.<p>Solusi untuk perangkat Anda mungkin ada pada <b><a href="%1$s">dokumentasi ini</a></b>.]]></string>
     <string name="app_management_toggle_all">Beralih semua</string>
-    <string name="app_management_search_hint">Search apps</string>
-    <string name="app_management_sort">Sort</string>
-    <string name="apps_needs_shizuku">Start Shizaki to see apps</string>
-    <string name="apps_empty">No apps to show</string>
-    <string name="apps_filter_empty">No apps in this filter</string>
+    <string name="app_management_search_hint">Cari aplikasi</string>
+    <string name="app_management_sort">Urutkan</string>
+    <string name="apps_needs_shizuku">Jalankan Shizaki untuk melihat aplikasi</string>
+    <string name="apps_empty">Tidak ada aplikasi untuk ditampilkan</string>
+    <string name="apps_filter_empty">Tidak ada aplikasi di filter ini</string>
     <string name="apps_filter_title">Filter aplikasi</string>
-    <string name="apps_filter_all">All</string>
-    <string name="apps_filter_granted">Granted</string>
-    <string name="apps_filter_revoked">Revoked</string>
-    <string name="apps_filter_hidden">Hidden</string>
-    <string name="apps_no_match">No apps match your search</string>
-    <string name="app_management_sort_last_added">Recently added</string>
-    <string name="app_management_sort_updated">Updated</string>
+    <string name="apps_filter_all">Semua</string>
+    <string name="apps_filter_granted">Diizinkan</string>
+    <string name="apps_filter_revoked">Dicabut</string>
+    <string name="apps_filter_hidden">Tersembunyi</string>
+    <string name="apps_no_match">Tidak ada aplikasi yang cocok dengan pencarianmu</string>
+    <string name="app_management_sort_last_added">Baru ditambahkan</string>
+    <string name="app_management_sort_updated">Diperbarui</string>
     <string name="app_management_sort_alphabetical">A-Z</string>
     <string name="apps_sort_keep_in_place">Biarkan aplikasi tetap terpasang</string>
-    <string name="apps_processes_show">Show %1$d process(es)</string>
-    <string name="apps_processes_hide">Hide %1$d process(es)</string>
+    <string name="apps_processes_show">Tampilkan %1$d proses</string>
+    <string name="apps_processes_hide">Sembunyikan %1$d proses</string>
     <string name="apps_process_pid">PID %1$d</string>
     <string name="apps_process_api">API %1$d</string>
     <string name="apps_process_allowed">Diizinkan</string>
@@ -163,7 +163,7 @@
     <string name="apps_status_one_time">Sekali saja</string>
     <string name="apps_process_stop">Berhentikan proses</string>
     <string name="apps_process_stop_title">Hentikan proses?</string>
-    <string name="apps_process_stop_message">Stop PID %1$d for %2$s? The app may start it again.</string>
+    <string name="apps_process_stop_message">Hentikan PID %1$d untuk %2$s? Aplikasi mungkin menjalankannya lagi.</string>
     <string name="apps_process_stop_failed">Tidak bisa menghentikan prosesnya.</string>
     <string name="apps_processes_title">Proses terlampir (%1$d)</string>
     <plurals name="apps_processes_count">
@@ -171,8 +171,8 @@
     </plurals>
     <string name="apps_processes_hide_short">Sembunyikan</string>
     <string name="apps_processes_empty">Tidak ada proses terlampir.</string>
-    <string name="tab_home">Home</string>
-    <string name="tab_apps">Apps</string>
+    <string name="tab_home">Beranda</string>
+    <string name="tab_apps">Aplikasi</string>
     <string name="tab_shell">Shell</string>
     <string name="tab_labs">Laboratorium</string>
     <string name="lab_more_apps">Aplikasi Lainnya</string>
@@ -435,7 +435,7 @@
     <string name="device_shizuku">Shizaki</string>
     <string name="device_server">Server</string>
     <string name="device_start_method">Dimulai dengan</string>
-    <string name="device_transport">Transport</string>
+    <string name="device_transport">Transportasi</string>
     <string name="device_watchdog">Penjaga</string>
     <string name="device_app_in_front">Aplikasi di depan</string>
     <string name="device_hiding_held">Teknik menyembunyikan</string>
@@ -450,11 +450,11 @@
     <string name="permission_history_granted">Diizinkan</string>
     <string name="permission_history_granted_once">Diizinkan sekali</string>
     <string name="permission_history_denied">Ditolak</string>
-    <string name="permission_history_revoked">Revoked</string>
+    <string name="permission_history_revoked">Dicabut</string>
     <string name="log_count">%1$d baris, 24 jam terakhir</string>
     <string name="log_search_hint">Mencari catatan</string>
     <string name="log_empty">Tidak ada yang dicatat dalam 24 jam terakhir.</string>
-    <string name="log_filter_all">All</string>
+    <string name="log_filter_all">Semua</string>
     <string name="log_filter_problems">Kesalahan</string>
     <string name="log_refresh">Tarik data terbaru dari logcat</string>
     <string name="log_save">Simpan</string>
@@ -513,7 +513,7 @@
     <string name="hiding_carries_session_wireless">Tidak berlaku: Shizaki menggunakan debugging nirkabel, sehingga menyembunyikannya mungkin menghentikan Shizaki.</string>
     <string name="hiding_carries_session_usb">Tidak berlaku: Shizaki menggunakan debugging USB, sehingga menyembunyikannya mungkin menghentikan Shizaki.</string>
     <string name="tab_settings">Pengaturan</string>
-    <string name="home_status_transport_label">Transport</string>
+    <string name="home_status_transport_label">Transportasi</string>
     <string name="home_status_started_with">Saat ini</string>
     <string name="home_status_started_default">Bawaan</string>
     <string name="uid_label">UID</string>
@@ -1034,7 +1034,7 @@
          picker offers. -->
     <string name="app_info_uid">UID</string>
     <string name="app_info_target_sdk">SDK target</string>
-    <string name="app_info_updated">Updated</string>
+    <string name="app_info_updated">Diperbarui</string>
     <string name="accessibility_boot">Mulai saat boot</string>
     <string name="accessibility_filter_off">Mati</string>
     <string name="accessibility_filter_on">Nyala</string>
@@ -1564,4 +1564,19 @@
     <string name="install_source_aosp_package_installer">Penginstal Paket AOSP</string>
     <string name="apps_last_updated">Diperbarui %1$s</string>
     <string name="update_no_notes">Tidak ada catatan perubahan untuk rilis ini.</string>
+    <string name="permission_expiry_title">Akses sementara</string>
+    <string name="permission_expiry_1h">1 jam</string>
+    <string name="permission_expiry_24h">24 jam</string>
+    <string name="permission_expiry_7d">7 hari</string>
+    <string name="permission_expiry_permanent">Permanen</string>
+    <string name="permission_expiry_until">Sampai %1$s</string>
+    <string name="permission_expiry_set">Akses berakhir %1$s</string>
+    <string name="permission_expiry_cleared">Akses sekarang permanen</string>
+    <string name="widget_status_title">Status Shizaki</string>
+    <string name="widget_status_running">Berjalan</string>
+    <string name="widget_status_stopped">Berhenti</string>
+    <string name="update_channel_beta_note">Beta menerima prerelease lebih dulu</string>
+    <string name="update_channel_stable_note">Stable menerima rilis teruji</string>
+    <string name="update_downloading_percent">Mengunduh pembaruan… %1$d%%</string>
+    <string name="update_installing">Memasang pembaruan…</string>
 </resources>

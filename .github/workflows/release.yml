@@ -1,7 +1,11 @@
 name: Release
 
-# Push a tag like v14.0.46-next-shizaki (or run manually) to build the
-# R8-shrunk release APK and publish it as a GitHub Release.
+# Push a tag like v14.0.46-next-shizaki.4 (or run manually) to build the
+# R8-shrunk release APK and publish it as a GitHub Release. The .N fork
+# revision is parsed from the tag and passed to Gradle, so the APK's
+# versionName always matches the tag the in-app updater compares against.
+# Manual runs can mark the release as a prerelease (beta channel only in
+# the app); tag pushes publish a stable release.
 # Signing: if the repo secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD,
 # KEY_ALIAS and KEY_PASSWORD are set, the APK is signed with that release
 # key. Without them it falls back to the debug key (see signing.gradle).
@@ -13,8 +17,12 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag, e.g. v14.0.46-next-shizaki'
+        description: 'Release tag, e.g. v14.0.46-next-shizaki.4'
         required: true
+      prerelease:
+        description: 'Publish as prerelease (beta channel only)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,6 +35,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          # Full history + tags: the changelog is built from the commits
+          # since the previous release tag.
+          fetch-depth: 0
+
+      - name: Resolve tag and Shizaki revision
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          revision=$(printf '%s' "$TAG" | sed -n 's/.*-shizaki\.\([0-9][0-9]*\)$/\1/p')
+          echo "SHIZAKI_REVISION=${revision:-0}" >> "$GITHUB_ENV"
+          echo "Tag $TAG, Shizaki revision ${revision:-0}"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -71,7 +91,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew --console=plain :manager:assembleRelease
+        run: ./gradlew --console=plain :manager:assembleRelease -PshizakiRevision="$SHIZAKI_REVISION"
 
       - name: Collect APKs (universal + per-ABI splits)
         run: |
@@ -88,8 +108,37 @@ jobs:
             esac
           done
           ls -lh dist
+
+      - name: Build release notes (changelog since previous tag + ABI table)
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          # Previous release tag reachable from HEAD, excluding this release's own tag
+          # (present on tag pushes, absent on manual runs of a not-yet-created tag).
+          prev=$(git tag --merged HEAD --sort=-v:refname | grep -vx "$TAG" | head -n 1 || true)
+          if [ -n "$prev" ]; then
+            range="$prev..HEAD"
+          else
+            range="HEAD"
+          fi
+          changelog=$(git log --no-merges --pretty='- %s (%h)' "$range")
+          [ -n "$changelog" ] || changelog="- Maintenance release."
           {
-            echo "Pick the build for your device — not sure? Take **universal**."
+            echo "## What's changed"
+            echo
+            if [ -n "$prev" ]; then
+              echo "Changes since $prev:"
+              echo
+            fi
+            echo "$changelog"
+            echo
+            if [ -n "$prev" ]; then
+              echo "**Full changelog**: https://github.com/$REPO/compare/$prev...$TAG"
+              echo
+            fi
+            echo "## Downloads"
+            echo
+            echo "Pick the build for your device — not sure? Take **universal**. The in-app updater picks the right one automatically."
             echo
             echo "| Variant | Size | SHA-256 |"
             echo "|---|---|---|"
@@ -104,11 +153,20 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag || github.ref_name }}
+          # Tag pushes have no inputs: they publish a stable release. Manual runs
+          # choose via the prerelease input (beta channel only in the app).
+          PRERELEASE: ${{ inputs.prerelease || false }}
         run: |
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" dist/*.apk --clobber
-            gh release edit "$TAG" --notes-file dist/notes.md
+            if [ "$PRERELEASE" = "true" ]; then
+              gh release edit "$TAG" --notes-file dist/notes.md --prerelease --latest=false
+            else
+              gh release edit "$TAG" --notes-file dist/notes.md --prerelease=false --latest
+            fi
+          elif [ "$PRERELEASE" = "true" ]; then
+            gh release create "$TAG" dist/*.apk \
+              --title "Shizaki $TAG" --notes-file dist/notes.md --prerelease --latest=false
           else
             gh release create "$TAG" dist/*.apk \
               --title "Shizaki $TAG" --notes-file dist/notes.md --latest

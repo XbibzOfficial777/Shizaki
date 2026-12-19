@@ -1,8 +1,12 @@
 package moe.shizuku.manager.utils
 
 import android.content.Context
+import android.os.Build
 import android.widget.Toast
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -26,11 +30,20 @@ object UpdateHelper {
     private val client = OkHttpClient()
     private val json = Json { ignoreUnknownKeys = true }
 
+    /**
+     * A release version. [revision] is the Shizaki fork revision: tags and versionNames look
+     * like `v14.0.46-next-shizaki.4`, where `.4` is the fourth Shizaki build on the same
+     * upstream base. A build with no `-shizaki.N` suffix is revision 0, so
+     * `…-shizaki.4` > `…-shizaki.3` > `…-shizaki` = `…-next`. Without this, every fork
+     * revision compared equal to the base and nobody on `.3` was ever offered `.4`.
+     * [commit] is the older upstream `.rN` suffix, kept so old tags still order.
+     */
     data class Version(
         val major: Int,
         val minor: Int,
         val patch: Int,
         val commit: Int = 0,
+        val revision: Int = 0,
     ) : Comparable<Version> {
         override fun compareTo(other: Version): Int =
             compareValuesBy(
@@ -39,22 +52,41 @@ object UpdateHelper {
                 { it.major },
                 { it.minor },
                 { it.patch },
+                { it.revision },
                 { it.commit },
             )
 
-        override fun toString(): String =
-            if (commit == 0)  "$major.$minor.$patch" else "$major.$minor.$patch.r$commit"
+        override fun toString(): String = buildString {
+            append("$major.$minor.$patch")
+            if (commit != 0) append(".r$commit")
+            if (revision != 0) append("-next-shizaki.$revision")
+        }
 
         companion object {
+            // Strict, fully anchored: a semver core (no leading zeros) plus only the
+            // suffixes this fork actually ships, in the order it ships them. Anything
+            // else — `14.0`, `14.0.46.1`, `v14.0.46-next-shizaki.4-evil`, a stray
+            // `-rc1` — does not parse, so a malformed or unexpected tag can never be
+            // mistaken for an update (or for the running version). Accepted shapes:
+            // `14.0.46`, `14.0.46.r5`, `14.0.46-next`, `14.0.46-beta-next`,
+            // `v14.0.46-next-shizaki`, `v14.0.46-next-shizaki.4`,
+            // `14.0.46-beta-next-shizaki.4`.
+            private val versionRegex = Regex(
+                """^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)""" +
+                    """(?:\.r(0|[1-9]\d*))?(?:-beta)?(?:-next)?(?:-shizaki(?:\.(0|[1-9]\d*))?)?$"""
+            )
+
             fun parse(tag: String): Version? {
-                val regex = Regex("""(\d+)\.(\d+)\.(\d+)(?:\.r(\d+))?""")
-                val match = regex.find(tag) ?: return null
-                val (major, minor, patch, commit) = match.destructured
+                val match = versionRegex.matchEntire(tag) ?: return null
+                val groups = match.groupValues
+                // toIntOrNull, not toInt: an absurdly long number in a tag must reject
+                // the tag, not crash the check.
                 return Version(
-                    major.toInt(),
-                    minor.toInt(),
-                    patch.toInt(),
-                    commit.toIntOrNull() ?: 0
+                    major = groups[1].toIntOrNull() ?: return null,
+                    minor = groups[2].toIntOrNull() ?: return null,
+                    patch = groups[3].toIntOrNull() ?: return null,
+                    commit = groups[4].let { if (it.isEmpty()) 0 else it.toIntOrNull() ?: return null },
+                    revision = groups[5].let { if (it.isEmpty()) 0 else it.toIntOrNull() ?: return null },
                 )
             }
         }
@@ -76,19 +108,24 @@ object UpdateHelper {
         val prerelease: Boolean,
         val assets: List<GitHubAsset>,
         val body: String = "",
-        val published_at: String = ""
+        val published_at: String = "",
+        val draft: Boolean = false
     )
 
     @Serializable
     data class GitHubAsset(
         val name: String,
         val browser_download_url: String,
-        val digest: String,
+        // Nullable: GitHub omits the digest on some older assets. A missing digest must
+        // not fail decoding the whole release list; it makes that asset unverifiable,
+        // and unverifiable APKs are never installed (see downloadVerified).
+        val digest: String? = null,
         val size: Long = 0
     )
 
     private lateinit var latestRelease: Release
     private var fetchedAt = 0L
+    private var fetchedForBeta: Boolean? = null
 
     /**
      * The outcome of one check. Keeping the failure separate from "nothing newer" is what
@@ -106,17 +143,54 @@ object UpdateHelper {
         Exception(message, cause)
 
     /**
+     * Where an in-flight [update] is, for the dialog's progress bar. The same state is
+     * mirrored into a progress notification, so dismissing the dialog does not lose it.
+     * [Downloading.percent] is null when the server gave no length to measure against.
+     */
+    sealed interface UpdateProgress {
+        data object Idle : UpdateProgress
+        data class Downloading(val percent: Int?) : UpdateProgress
+        data object Installing : UpdateProgress
+    }
+
+    private val _progress = MutableStateFlow<UpdateProgress>(UpdateProgress.Idle)
+    val progress: StateFlow<UpdateProgress> = _progress.asStateFlow()
+
+    private fun setProgress(state: UpdateProgress) {
+        _progress.value = state
+        when (state) {
+            is UpdateProgress.Downloading ->
+                UpdateNotifier.showProgress(appContext, state.percent, installing = false)
+            UpdateProgress.Installing ->
+                UpdateNotifier.showProgress(appContext, null, installing = true)
+            UpdateProgress.Idle -> UpdateNotifier.cancelProgress(appContext)
+        }
+    }
+
+    /**
      * The check without the install, for a screen that shows the notes before downloading.
      * Every failure comes back as [CheckResult.Failed], so the caller can say why nothing
      * happened instead of reporting a silent "up to date".
      */
     suspend fun checkNow(): CheckResult = check()
 
-    /** Downloaded update APKs are single-use: clear leftovers from earlier installs. */
-    fun cleanupDownloads() {
+    /**
+     * Clears downloaded update APKs from the cache, keeping [keepFilename] — the APK for
+     * the release currently on offer, which [update] reuses after re-verifying its digest
+     * instead of downloading it again. Everything else (older versions, partial `.part`
+     * files, leftovers from an install that already happened) goes. With no [keepFilename]
+     * every update APK is deleted: that is the state after a successful install or once
+     * the running version has caught up with the newest release.
+     */
+    fun cleanupDownloads(keepFilename: String? = null) {
+        // Never pull files from under an in-flight download/install.
+        if (_progress.value != UpdateProgress.Idle) return
         runCatching {
             appContext.cacheDir.listFiles()
-                ?.filter { it.isFile && it.name.endsWith(".apk") }
+                ?.filter {
+                    it.isFile && it.name != keepFilename &&
+                        (it.name.endsWith(".apk") || it.name.endsWith(".apk.part"))
+                }
                 ?.forEach { it.delete() }
         }
     }
@@ -168,91 +242,142 @@ object UpdateHelper {
      */
     private suspend fun check(): CheckResult =
         try {
-            cleanupDownloads()
             val current = Version.parse(getVersionName())
             val latest = fetchLatestRelease()
-            if (current == null || latest.version <= current) CheckResult.UpToDate
-            else CheckResult.Available(latest)
+            if (current == null || !isUpdateCandidate(current, latest.version)) {
+                // Nothing newer on this channel — including the downgrade case, where the
+                // channel's newest is older than what is running. Any downloaded APK is
+                // now stale (already installed, or for a version we have passed), so it
+                // is deleted rather than kept for reuse.
+                cleanupDownloads()
+                CheckResult.UpToDate
+            } else {
+                // Keep a previously downloaded copy of exactly this release: update()
+                // re-verifies its digest and installs it without downloading again.
+                cleanupDownloads(keepFilename = latest.filename)
+                CheckResult.Available(latest)
+            }
         } catch (e: UpdateCheckException) {
             CheckResult.Failed(e.message ?: appContext.getString(R.string.update_check_failed))
         } catch (e: Exception) {
             CheckResult.Failed(appContext.getString(R.string.update_check_failed))
         }
 
+    /**
+     * Downloads (or reuses) the offered release and installs it directly.
+     *
+     * Guards, in order: a second tap while one update is in flight does nothing; the
+     * release is re-compared against the running version at install time, so a stale
+     * cached offer can never install the same version again or downgrade; the APK must
+     * verify against GitHub's SHA-256 digest and its own archive versionName must equal
+     * the release version before anything is installed. On success the downloaded APK is
+     * deleted; on failure the verified download is kept, so a retry installs it without
+     * downloading again.
+     */
     suspend fun update() {
+        if (_progress.value != UpdateProgress.Idle) return
         if (!::latestRelease.isInitialized && !isUpdateAvailable()) return
 
-        Toast
-            .makeText(
-                appContext,
-                appContext.getString(R.string.update_downloading),
-                Toast.LENGTH_SHORT,
-            ).show()
+        val release = latestRelease
+        val current = Version.parse(getVersionName())
+        if (current == null || !isUpdateCandidate(current, release.version)) {
+            cleanupDownloads()
+            return
+        }
 
-        val apk =
-            latestRelease.download()?.run {
-                val pm = appContext.packageManager
-                val apkPackageName = pm.getPackageArchiveInfo(
-                    this.path, 0
-                )?.packageName
-                if (app.packageName != apkPackageName) {
-                    try {
-                        android.util.Log.d("UpdateHelper", "Changing package name from $apkPackageName to ${app.packageName}")
-
-                        // The name this copy is listed under goes with it: rebuilding the copy
-                        // rebuilds the label too, and an update that quietly put this app's name
-                        // back would undo what the user chose when they hid.
-                        changePackageName(
-                            app.packageName,
-                            displayName = displayNameToKeep(
-                                currentLabel = app.applicationInfo.loadLabel(pm).toString(),
-                                appName = appContext.getString(R.string.app_name)
-                            )
-                        )
-                    } catch (e: Exception) {
-                        Toast
-                            .makeText(
-                                appContext,
-                                appContext.getString(R.string.update_failed),
-                                Toast.LENGTH_SHORT,
-                            ).show()
-                        return@update
-                    }
-                } else {
-                    this
-                }
-            }
-        if (apk == null) {
-            Toast
-                .makeText(
+        var installingViaSession = false
+        setProgress(UpdateProgress.Downloading(null))
+        try {
+            val downloaded = release.downloadVerified()
+            if (downloaded == null) {
+                Toast.makeText(
                     appContext,
                     appContext.getString(R.string.update_download_failed),
                     Toast.LENGTH_SHORT,
                 ).show()
-            return
-        }
+                return
+            }
 
-        // The server first: it installs the same file with no confirmation, because it runs as
-        // shell. The session installer below is what a phone without a running server gets, and
-        // for an app that cannot hold INSTALL_PACKAGES that one always stops at the system's
-        // dialog - there is no version of it that does not.
-        if (installWithShizuku(apk)) {
-            Diag.info("UpdateHelper", "the update was installed through the server, with no prompt")
-            UpdateNotifier.cancel(appContext)
-            apk.delete()
-            Toast.makeText(appContext, appContext.getString(R.string.update_success), Toast.LENGTH_SHORT).show()
-            return
-        }
+            // The digest proves the file is the one GitHub listed; the archive check
+            // proves that file really is the version the tag claimed. Both must hold.
+            val pm = appContext.packageManager
+            val archive = pm.getPackageArchiveInfo(downloaded.path, 0)
+            val archiveVersion = archive?.versionName?.let { Version.parse(it) }
+            if (archive == null || archiveVersion != release.version) {
+                Diag.warn(
+                    "UpdateHelper",
+                    "downloaded APK version ${archive?.versionName} does not match release ${release.version}; discarding it"
+                )
+                downloaded.delete()
+                Toast.makeText(
+                    appContext,
+                    appContext.getString(R.string.update_failed),
+                    Toast.LENGTH_SHORT,
+                ).show()
+                return
+            }
 
-        appContext.installPackage(apk) { isSuccess, _ ->
-            val toastMsg =
-                if (isSuccess) appContext.getString(R.string.update_success)
-                else appContext.getString(R.string.update_failed)
-            Toast.makeText(appContext, toastMsg, Toast.LENGTH_SHORT).show()
-            if (isSuccess) {
+            val apk = if (app.packageName != archive.packageName) {
+                try {
+                    android.util.Log.d("UpdateHelper", "Changing package name from ${archive.packageName} to ${app.packageName}")
+                    // The name this copy is listed under goes with it: rebuilding the copy
+                    // rebuilds the label too, and an update that quietly put this app's name
+                    // back would undo what the user chose when they hid.
+                    downloaded.changePackageName(
+                        app.packageName,
+                        displayName = displayNameToKeep(
+                            currentLabel = app.applicationInfo.loadLabel(pm).toString(),
+                            appName = appContext.getString(R.string.app_name)
+                        )
+                    )
+                } catch (e: Exception) {
+                    Toast.makeText(
+                        appContext,
+                        appContext.getString(R.string.update_failed),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                    return
+                }
+            } else {
+                downloaded
+            }
+
+            setProgress(UpdateProgress.Installing)
+
+            // The server first: it installs the same file with no confirmation, because it
+            // runs as shell. The session installer below is what a phone without a running
+            // server gets, and for an app that cannot hold INSTALL_PACKAGES that one always
+            // stops at the system's dialog - there is no version of it that does not.
+            if (installWithShizuku(apk)) {
+                Diag.info("UpdateHelper", "the update was installed through the server, with no prompt")
                 UpdateNotifier.cancel(appContext)
                 apk.delete()
+                if (apk != downloaded) downloaded.delete()
+                Toast.makeText(appContext, appContext.getString(R.string.update_success), Toast.LENGTH_SHORT).show()
+                return
             }
+
+            installingViaSession = true
+            appContext.installPackage(apk) { isSuccess, _ ->
+                val toastMsg =
+                    if (isSuccess) appContext.getString(R.string.update_success)
+                    else appContext.getString(R.string.update_failed)
+                Toast.makeText(appContext, toastMsg, Toast.LENGTH_SHORT).show()
+                if (isSuccess) {
+                    UpdateNotifier.cancel(appContext)
+                    apk.delete()
+                    if (apk != downloaded) downloaded.delete()
+                } else if (apk != downloaded) {
+                    // Keep the verified download for a retry; the renamed copy is
+                    // regenerated from it next time.
+                    apk.delete()
+                }
+                setProgress(UpdateProgress.Idle)
+            }
+        } finally {
+            // The session installer reports back asynchronously; its callback is what
+            // clears the progress state in that path.
+            if (!installingViaSession) setProgress(UpdateProgress.Idle)
         }
     }
 
@@ -301,16 +426,20 @@ object UpdateHelper {
 
     private suspend fun fetchLatestRelease(useCache: Boolean = true): Release =
         withContext(Dispatchers.IO) {
-            if (useCache && ::latestRelease.isInitialized &&
+            val beta = ShizukuSettings.getUpdateMode() == ShizukuSettings.UpdateMode.BETA
+            // The cache is per channel: switching stable<->beta must not keep serving the
+            // other channel's answer for the rest of the TTL.
+            if (useCache && ::latestRelease.isInitialized && fetchedForBeta == beta &&
                 System.currentTimeMillis() - fetchedAt < CACHE_TTL_MS
             ) {
                 return@withContext latestRelease
             }
 
             try {
-                requestLatestRelease().also {
+                requestLatestRelease(beta).also {
                     latestRelease = it
                     fetchedAt = System.currentTimeMillis()
+                    fetchedForBeta = beta
                 }
             } catch (e: UpdateCheckException) {
                 throw e
@@ -320,7 +449,7 @@ object UpdateHelper {
             }
         }
 
-    private fun requestLatestRelease(): Release {
+    private fun requestLatestRelease(beta: Boolean): Release {
         val url = "https://api.github.com/repos/XbibzOfficial777/Shizaki/releases"
         val request =
             Request.Builder()
@@ -352,37 +481,7 @@ object UpdateHelper {
                     )
                 }
 
-            val filtered =
-                if (ShizukuSettings.getUpdateMode() == ShizukuSettings.UpdateMode.BETA) {
-                    releases
-                } else {
-                    releases.filter { !it.prerelease }
-                }
-
-            return filtered
-                .mapNotNull { release ->
-                    val version =
-                        Version.parse(release.tag_name)
-                            ?: return@mapNotNull null
-                    // Each release carries the debug APK as well, and the API lists it
-                    // first, so prefer the one that is not debug: it is the only one
-                    // signed with the release key and able to install over this build.
-                    val asset =
-                        release.assets.firstOrNull {
-                            it.name.endsWith(".apk") && !it.name.endsWith("-debug.apk")
-                        } ?: release.assets.firstOrNull { it.name.endsWith(".apk") }
-                            ?: return@mapNotNull null
-
-                    Release(
-                        version = version,
-                        filename = asset.name,
-                        url = asset.browser_download_url,
-                        digest = asset.digest,
-                        notes = release.body,
-                        publishedAt = release.published_at,
-                        sizeBytes = asset.size
-                    )
-                }.maxByOrNull { it.version }
+            return pickLatestRelease(releases, beta, Build.SUPPORTED_ABIS.toList())
                 ?: throw UpdateCheckException(
                     appContext.getString(R.string.update_check_no_release)
                 )
@@ -400,29 +499,88 @@ object UpdateHelper {
         return appContext.getString(R.string.update_check_rate_limited)
     }
 
-    private suspend fun Release.download(): File =
-        withContext(Dispatchers.IO) {
-            val request = Request.Builder().url(url).build()
-            val response = client.newCall(request).execute()
-
-            val apkFile = File(appContext.cacheDir, filename)
-            apkFile.outputStream().use { out ->
-                response.body?.byteStream()?.copyTo(out)
-            }
-
-            val downloadedDigest = "sha256:" + apkFile.sha256()
-            // Constant-time comparison: the digest is not a secret, but
-            // there is no reason for the check to leak how much of a
-            // forged digest matched through timing.
-            if (!MessageDigest.isEqual(
-                    downloadedDigest.toByteArray(Charsets.UTF_8),
-                    digest.toByteArray(Charsets.UTF_8),
-                )
-            )
-                throw SecurityException("Digest of downloaded file does not match the one reported by GitHub")
-
-            apkFile
+    /**
+     * The release APK on disk, verified against GitHub's SHA-256 digest, or null when it
+     * cannot be obtained verified.
+     *
+     * A copy already in the cache from an earlier attempt is reused — after its size and
+     * digest are re-checked — so retrying an install never downloads twice. A fresh
+     * download lands in a `.part` file first and is only renamed into place once complete
+     * and verified, so an interrupted download can never be mistaken for a finished one.
+     * A release whose asset carries no usable digest is refused outright: installing an
+     * unverifiable APK is not an option.
+     */
+    private suspend fun Release.downloadVerified(): File? = withContext(Dispatchers.IO) {
+        if (!isValidSha256Digest(digest)) {
+            Diag.warn("UpdateHelper", "release $version asset $filename has no usable SHA-256 digest; refusing to download it")
+            return@withContext null
         }
+
+        val target = File(appContext.cacheDir, filename)
+        if (target.isFile && (sizeBytes <= 0 || target.length() == sizeBytes) && verifyDigest(target)) {
+            Diag.info("UpdateHelper", "reusing already-downloaded verified APK $filename")
+            setProgress(UpdateProgress.Downloading(100))
+            return@withContext target
+        }
+        // Stale, truncated, or for a different release under the same asset name.
+        target.delete()
+
+        val part = File(appContext.cacheDir, "$filename.part")
+        part.delete()
+        try {
+            val request = Request.Builder().url(url).build()
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) {
+                    Diag.warn("UpdateHelper", "update download failed with HTTP ${response.code}")
+                    return@withContext null
+                }
+                val body = response.body ?: return@withContext null
+                val total = body.contentLength().takeIf { it > 0 } ?: sizeBytes.takeIf { it > 0 }
+                body.byteStream().use { input ->
+                    part.outputStream().use { output ->
+                        val buffer = ByteArray(64 * 1024)
+                        var downloaded = 0L
+                        var lastPercent = -1
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read < 0) break
+                            output.write(buffer, 0, read)
+                            downloaded += read
+                            val percent = downloadPercent(downloaded, total)
+                            if (percent != null && percent != lastPercent) {
+                                lastPercent = percent
+                                setProgress(UpdateProgress.Downloading(percent))
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (e: IOException) {
+            Diag.warn("UpdateHelper", "update download failed", e)
+            part.delete()
+            return@withContext null
+        }
+
+        if ((sizeBytes > 0 && part.length() != sizeBytes) || !verifyDigest(part)) {
+            Diag.warn("UpdateHelper", "downloaded APK failed size/digest verification; discarding it")
+            part.delete()
+            return@withContext null
+        }
+        if (!part.renameTo(target)) {
+            part.copyTo(target, overwrite = true)
+            part.delete()
+        }
+        setProgress(UpdateProgress.Downloading(100))
+        target
+    }
+
+    /** Constant-time digest comparison; the digest is not a secret, but there is no
+     *  reason for the check to leak how much of a forged digest matched through timing. */
+    private fun Release.verifyDigest(file: File): Boolean =
+        MessageDigest.isEqual(
+            ("sha256:" + file.sha256()).lowercase().toByteArray(Charsets.UTF_8),
+            digest.lowercase().toByteArray(Charsets.UTF_8),
+        )
 
     /**
      * Streamed SHA-256 (Rust `libshizaki_hash` when present, streaming
@@ -431,4 +589,109 @@ object UpdateHelper {
      */
     fun File.sha256(): String = NativeHash.sha256(this)
 
+}
+
+/** ABI tokens a release asset name can carry, for telling a wrong-arch split from a plain APK. */
+private val knownAbis = listOf("arm64-v8a", "armeabi-v7a", "armeabi", "x86_64", "x86", "riscv64")
+
+private fun String.namesAbi(abi: String): Boolean =
+    Regex("""(^|[-_])${Regex.escape(abi)}([-_.]|$)""").containsMatchIn(lowercase())
+
+/**
+ * Picks the APK to download from one release's assets for a device supporting
+ * [supportedAbis] (in the device's preference order, as `Build.SUPPORTED_ABIS` gives it).
+ *
+ * Releases carry per-ABI splits plus a universal APK, and some also carry a debug APK.
+ * Preference: the split matching the device's first supported ABI, then universal, then
+ * the legacy `shizaki-release.apk` universal alias, then any other non-debug APK that does
+ * not name a foreign ABI. A debug APK is the last resort only: it is not signed with the
+ * release key, so it cannot install over a release build. Null when the release has no
+ * usable APK at all, so the caller can fall back to an older release.
+ */
+internal fun selectReleaseAsset(
+    assets: List<UpdateHelper.GitHubAsset>,
+    supportedAbis: List<String>,
+): UpdateHelper.GitHubAsset? {
+    val apks = assets.filter { it.name.lowercase().endsWith(".apk") }
+    val releaseApks = apks.filter { !it.name.lowercase().endsWith("-debug.apk") }
+
+    for (abi in supportedAbis) {
+        releaseApks.firstOrNull { it.name.namesAbi(abi) }?.let { return it }
+    }
+    releaseApks.firstOrNull { it.name.lowercase().contains("universal") }?.let { return it }
+    releaseApks.firstOrNull { it.name.lowercase() == "shizaki-release.apk" }?.let { return it }
+    releaseApks.firstOrNull { asset -> knownAbis.none { asset.name.namesAbi(it) } }?.let { return it }
+    // Last resort: a debug APK this device could at least run. A split naming a foreign
+    // ABI is never returned — offering it would only fail at install time.
+    return apks.firstOrNull { asset ->
+        asset.name.lowercase().endsWith("-debug.apk") &&
+            (supportedAbis.any { asset.name.namesAbi(it) } || knownAbis.none { asset.name.namesAbi(it) })
+    }
+}
+
+/**
+ * The newest release the channel allows, with its download asset chosen for this device.
+ *
+ * Drafts are never offered on either channel. The beta channel sees prereleases and stable
+ * releases; the stable channel excludes prereleases. "Newest" is by parsed [UpdateHelper.Version]
+ * (so `-shizaki.4` beats `-shizaki.3`), not by publish date or list order. A release whose
+ * tag does not parse or which has no usable APK is skipped rather than failing the check.
+ */
+internal fun pickLatestRelease(
+    releases: List<UpdateHelper.GitHubRelease>,
+    beta: Boolean,
+    supportedAbis: List<String>,
+): UpdateHelper.Release? =
+    releases
+        .filter { !it.draft && (beta || !it.prerelease) }
+        .mapNotNull { release ->
+            val version = UpdateHelper.Version.parse(release.tag_name) ?: return@mapNotNull null
+            val asset = selectReleaseAsset(release.assets, supportedAbis) ?: return@mapNotNull null
+            UpdateHelper.Release(
+                version = version,
+                filename = safeAssetFilename(asset.name) ?: return@mapNotNull null,
+                url = asset.browser_download_url,
+                digest = asset.digest.orEmpty(),
+                notes = release.body,
+                publishedAt = release.published_at,
+                sizeBytes = asset.size,
+            )
+        }
+        .maxByOrNull { it.version }
+
+/**
+ * Whether [candidate] may be offered to a build running [current]: strictly newer, never
+ * the same version under a different tag spelling and never a downgrade. This is the one
+ * comparison both the check and the install-time re-validation go through.
+ */
+internal fun isUpdateCandidate(
+    current: UpdateHelper.Version,
+    candidate: UpdateHelper.Version,
+): Boolean = candidate > current
+
+/** A GitHub asset digest this updater will trust: exactly `sha256:` plus 64 hex digits. */
+internal fun isValidSha256Digest(digest: String?): Boolean =
+    digest != null && Regex("""sha256:[0-9a-fA-F]{64}""").matches(digest)
+
+/**
+ * Download completion as a whole percent, or null when the total is unknown (no
+ * Content-Length and no asset size). Clamped to 0..100: a server that sends more than it
+ * promised must not produce 101%.
+ */
+internal fun downloadPercent(downloadedBytes: Long, totalBytes: Long?): Int? {
+    if (totalBytes == null || totalBytes <= 0) return null
+    return ((downloadedBytes * 100) / totalBytes).toInt().coerceIn(0, 100)
+}
+
+/**
+ * The cache filename for a release asset, or null when the asset name is not a plain APK
+ * filename. Asset names come from the network; anything carrying a path separator or
+ * traversal segment is rejected rather than sanitised into a different file.
+ */
+internal fun safeAssetFilename(name: String): String? {
+    val trimmed = name.trim()
+    if (trimmed.isEmpty() || trimmed.contains('/') || trimmed.contains('\\')) return null
+    if (trimmed == "." || trimmed == "..") return null
+    if (!trimmed.lowercase().endsWith(".apk")) return null
+    return trimmed
 }

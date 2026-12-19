@@ -19,6 +19,7 @@ import moe.shizuku.manager.utils.AppLocale
 import moe.shizuku.manager.utils.BootTimeline
 import moe.shizuku.manager.utils.Diag
 import moe.shizuku.manager.worker.UpdateCheckWorker
+import moe.shizuku.manager.authorization.PermissionExpiry
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.core.util.BuildUtils.atLeast30
 import rikka.shizuku.Shizuku
@@ -94,7 +95,7 @@ class ShizukuApplication : Application() {
         // The background update check looks for a release and offers it in a notification.
         // WorkManager needs the unlock, so a process that woke earlier leaves it to the next
         // ordinary start; the periodic request itself survives if it was scheduled already.
-        if (context.isUserUnlockedCompat()) UpdateCheckWorker.schedule(context)
+        if (context.isUserUnlockedCompat()) { UpdateCheckWorker.schedule(context); PermissionExpiry.schedule(context) }
 
         // Hiding and force dark are both rules about the app in front, and the same watch holds
         // both. A process that died while either was armed starts it again rather than leaving the
