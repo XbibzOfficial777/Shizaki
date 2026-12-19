@@ -1645,4 +1645,5 @@
 
     <string name="toast_foreground_denied">OP_START_FOREGROUND is denied. What are you doing?</string>
     <string name="apps_last_updated">Updated %1$s</string>
+    <string name="update_no_notes">No changelog for this release.</string>
 </resources>

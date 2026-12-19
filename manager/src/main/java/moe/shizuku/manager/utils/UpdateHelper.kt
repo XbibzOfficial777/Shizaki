@@ -65,7 +65,9 @@ object UpdateHelper {
         val filename: String,
         val url: String,
         val digest: String,
-        val notes: String = ""
+        val notes: String = "",
+        val publishedAt: String = "",
+        val sizeBytes: Long = 0
     )
 
     @Serializable
@@ -73,14 +75,16 @@ object UpdateHelper {
         val tag_name: String,
         val prerelease: Boolean,
         val assets: List<GitHubAsset>,
-        val body: String = ""
+        val body: String = "",
+        val published_at: String = ""
     )
 
     @Serializable
     data class GitHubAsset(
         val name: String,
         val browser_download_url: String,
-        val digest: String
+        val digest: String,
+        val size: Long = 0
     )
 
     private lateinit var latestRelease: Release
@@ -107,6 +111,15 @@ object UpdateHelper {
      * happened instead of reporting a silent "up to date".
      */
     suspend fun checkNow(): CheckResult = check()
+
+    /** Downloaded update APKs are single-use: clear leftovers from earlier installs. */
+    fun cleanupDownloads() {
+        runCatching {
+            appContext.cacheDir.listFiles()
+                ?.filter { it.isFile && it.name.endsWith(".apk") }
+                ?.forEach { it.delete() }
+        }
+    }
 
     fun isCheckForUpdatesEnabled(): Boolean = ShizukuSettings.getUpdateMode() != ShizukuSettings.UpdateMode.OFF
 
@@ -155,6 +168,7 @@ object UpdateHelper {
      */
     private suspend fun check(): CheckResult =
         try {
+            cleanupDownloads()
             val current = Version.parse(getVersionName())
             val latest = fetchLatestRelease()
             if (current == null || latest.version <= current) CheckResult.UpToDate
@@ -225,6 +239,7 @@ object UpdateHelper {
         if (installWithShizuku(apk)) {
             Diag.info("UpdateHelper", "the update was installed through the server, with no prompt")
             UpdateNotifier.cancel(appContext)
+            apk.delete()
             Toast.makeText(appContext, appContext.getString(R.string.update_success), Toast.LENGTH_SHORT).show()
             return
         }
@@ -234,7 +249,10 @@ object UpdateHelper {
                 if (isSuccess) appContext.getString(R.string.update_success)
                 else appContext.getString(R.string.update_failed)
             Toast.makeText(appContext, toastMsg, Toast.LENGTH_SHORT).show()
-            if (isSuccess) UpdateNotifier.cancel(appContext)
+            if (isSuccess) {
+                UpdateNotifier.cancel(appContext)
+                apk.delete()
+            }
         }
     }
 
@@ -360,7 +378,9 @@ object UpdateHelper {
                         filename = asset.name,
                         url = asset.browser_download_url,
                         digest = asset.digest,
-                        notes = release.body
+                        notes = release.body,
+                        publishedAt = release.published_at,
+                        sizeBytes = asset.size
                     )
                 }.maxByOrNull { it.version }
                 ?: throw UpdateCheckException(

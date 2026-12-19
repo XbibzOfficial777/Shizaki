@@ -1,28 +1,29 @@
 package moe.shizuku.manager.ui.component
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import moe.shizuku.manager.R
 import moe.shizuku.manager.utils.UpdateHelper
 import moe.shizuku.manager.utils.releaseNotesText
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.Locale
 
-/**
- * The notes for [release], with the one action both callers offer: install it.
- *
- * The home card and the settings check show the same dialog from here, so the title, the scroll
- * limit and what Update does cannot drift apart.
- *
- * [onUpdate] runs in the caller's scope, not this dialog's: dismissing the dialog must not take
- * the download with it.
- */
+/** Changelog dialog: version/date/size meta plus markdown-ish sections and bullets. */
 @Composable
 fun UpdateNotesDialog(
     release: UpdateHelper.Release,
@@ -32,22 +33,64 @@ fun UpdateNotesDialog(
     AppAlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(
-                stringResource(
-                    R.string.update_whats_new_title,
-                    release.version.toString()
-                )
-            )
+            Text(stringResource(R.string.update_whats_new_title, release.version.toString()))
         },
         text = {
-            val notes = releaseNotesText(release.notes)
-            if (notes.isNotEmpty()) {
-                Column(
-                    modifier = Modifier
-                        .heightIn(max = 360.dp)
-                        .verticalScroll(rememberScrollState())
-                ) {
-                    Text(text = notes, style = MaterialTheme.typography.bodyMedium)
+            val notes = remember(release.notes) { releaseNotesText(release.notes) }
+            val meta = remember(release) {
+                val date = runCatching {
+                    val parsed = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
+                        .parse(release.publishedAt)
+                    DateFormat.getDateInstance(DateFormat.MEDIUM).format(parsed!!)
+                }.getOrNull()
+                val size = if (release.sizeBytes > 0)
+                    "%.1f MB".format(Locale.US, release.sizeBytes / 1048576.0) else null
+                listOfNotNull(release.filename, date, size).joinToString("  ·  ")
+            }
+            Column(
+                modifier = Modifier
+                    .heightIn(max = 420.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                Text(
+                    text = meta,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(Modifier.height(12.dp))
+                if (notes.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.update_no_notes),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                } else {
+                    notes.lineSequence().forEach { raw ->
+                        val line = raw.trim()
+                        when {
+                            line.isEmpty() -> Spacer(Modifier.height(8.dp))
+                            line.startsWith("#") -> Text(
+                                text = line.trimStart('#', ' ').replace("**", ""),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(top = 6.dp, bottom = 4.dp)
+                            )
+                            line.startsWith("- ") || line.startsWith("* ") -> Row(
+                                modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
+                            ) {
+                                Text("•  ", style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.primary)
+                                Text(
+                                    text = line.drop(2).replace("**", "").replace("`", ""),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                            else -> Text(
+                                text = line.replace("**", "").replace("`", ""),
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.padding(bottom = 4.dp)
+                            )
+                        }
+                    }
                 }
             }
         },
