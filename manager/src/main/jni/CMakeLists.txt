@@ -9,8 +9,8 @@ add_compile_options(-Werror=format -fdata-sections -ffunction-sections -fno-exce
 if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
     message("Builing Release...")
 
-    add_compile_options(-Os -flto -fvisibility=hidden -fvisibility-inlines-hidden)
-    add_link_options(-flto -Wl,--exclude-libs,ALL -Wl,--gc-sections -Wl,--strip-all)
+    add_compile_options(-O2 -flto -fvisibility=hidden -fvisibility-inlines-hidden -fno-semantic-interposition)
+    add_link_options(-flto -Wl,--exclude-libs,ALL -Wl,--gc-sections -Wl,--strip-all -Wl,--icf=all)
 else ()
     message("Builing Debug...")
 
