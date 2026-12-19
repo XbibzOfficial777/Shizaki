@@ -6,9 +6,9 @@ Security updates are provided **only** for the following versions of Shizaki:
 
 | Version | Supported |
 | ------- | --------- |
-| Latest stable release | ✅* |
-| Latest debug / prerelease | ✅ |
-| Older versions | ❌ |
+| Latest stable release | Yes* |
+| Latest debug / prerelease | Yes |
+| Older versions | No |
 
 Reports affecting unsupported versions may be closed without action.
 
@@ -67,7 +67,7 @@ This delay allows users adequate time to update and helps reduce the risk of act
 
 ## Bug Bounty
 
-Shizuku does **not** offer a bug bounty or monetary rewards.
+Shizaki does **not** offer a bug bounty or monetary rewards.
 
 However, **responsible security reporters will be credited in release notes** or other public acknowledgements, at the maintainer's discretion.
 
@@ -75,7 +75,7 @@ However, **responsible security reporters will be credited in release notes** or
 
 ## Acknowledgements
 
-We appreciate the efforts of security researchers and community members who help improve Shizuku's security. Responsible disclosure helps keep users safe and the ecosystem healthy.
+We appreciate the efforts of security researchers and community members who help improve Shizaki's security. Responsible disclosure helps keep users safe and the ecosystem healthy.
 
 ---
 

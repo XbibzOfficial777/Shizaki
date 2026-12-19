@@ -1,14 +1,14 @@
-# Contributing to Shizaki 🫧
+# Contributing to Shizaki
 
-Thanks for stopping by! Shizaki is Shizuku's power with a liquid-glass soul, and it gets better with every person who files a sharp bug report, translates a string, or ships a small fix. You don't need to be an Android wizard to help.
+Shizaki is a maintained Shizuku fork by Xbibz Official Technology ID. Contributions are welcome: bug reports, translations, documentation, and code.
 
 ## Ways to help
 
-- 🐛 **Report bugs** with the [bug template](.github/ISSUE_TEMPLATE/bug_report.yml) — device, Android version, Shizaki version and steps to reproduce make fixes 10× faster.
-- 💡 **Suggest features** in [Discussions](https://github.com/XbibzOfficial777/Shizaki/discussions) or the feature template.
-- 🌍 **Translate** — strings live in the usual `values-*/` resource folders.
-- 🎨 **UI/UX polish** — glass should feel liquid, not heavy. Performance is a feature here: no realtime backdrop blur in scrolling lists, no per-frame allocations, animations on `graphicsLayer` where possible.
-- 🧑‍💻 **Code** — look for [`good first issue`](https://github.com/XbibzOfficial777/Shizaki/labels/good%20first%20issue) and [`help wanted`](https://github.com/XbibzOfficial777/Shizaki/labels/help%20wanted).
+- **Report bugs** with the [bug template](.github/ISSUE_TEMPLATE/bug_report.yml) — device, Android version, Shizaki version and steps to reproduce make fixes 10× faster.
+- **Suggest features** in [Discussions](https://github.com/XbibzOfficial777/Shizaki/discussions) or the feature template.
+- **Translate** — strings live in the usual `values-*/` resource folders.
+- **UI/UX polish** — glass should feel liquid, not heavy. Performance is a feature here: no realtime backdrop blur in scrolling lists, no per-frame allocations, animations on `graphicsLayer` where possible.
+- **Code** — look for [`good first issue`](https://github.com/XbibzOfficial777/Shizaki/labels/good%20first%20issue) and [`help wanted`](https://github.com/XbibzOfficial777/Shizaki/labels/help%20wanted).
 
 ## Build it
 
@@ -37,7 +37,7 @@ Without a `signing.properties`, the release build falls back to the debug key �
 
 ## Pull request flow
 
-1. Fork, branch from `master` (`feat/bubble-haptics`, `fix/pairing-crash`…).
+1. Fork the repository and branch from `dev` (for example `feat/bubble-haptics` or `fix/pairing-crash`). The `stable` branch is the default branch and tracks releases; pull requests target `dev`.
 2. Make the change, build `:manager:assembleDebug`, test on a real device if you can.
 3. Open the PR with the template filled in — screenshots or a short screen recording for UI changes are gold.
 4. CI builds a debug APK automatically; keep it green.
