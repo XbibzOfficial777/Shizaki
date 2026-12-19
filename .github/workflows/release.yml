@@ -70,11 +70,33 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew --console=plain :manager:assembleRelease
 
-      - name: Collect APK
+      - name: Collect APKs (universal + per-ABI splits)
         run: |
           mkdir -p dist
-          cp manager/build/outputs/apk/release/*.apk dist/shizaki-release.apk
+          for apk in manager/build/outputs/apk/release/*.apk; do
+            name=$(basename "$apk")
+            case "$name" in
+              *universal*) cp "$apk" dist/shizaki-universal.apk
+                           cp "$apk" dist/shizaki-release.apk ;;
+              *arm64-v8a*) cp "$apk" dist/shizaki-arm64-v8a.apk ;;
+              *armeabi-v7a*) cp "$apk" dist/shizaki-armeabi-v7a.apk ;;
+              *x86_64*) cp "$apk" dist/shizaki-x86_64.apk ;;
+              *) echo "Unexpected APK: $name"; exit 1 ;;
+            esac
+          done
           ls -lh dist
+          {
+            echo "Pick the build for your device — not sure? Take **universal**."
+            echo
+            echo "| Variant | Size | SHA-256 |"
+            echo "|---|---|---|"
+            for f in dist/shizaki-universal.apk dist/shizaki-arm64-v8a.apk dist/shizaki-armeabi-v7a.apk dist/shizaki-x86_64.apk; do
+              echo "| $(basename "$f") | $(stat -c%s "$f") bytes | \`$(sha256sum "$f" | cut -d' ' -f1)\` |"
+            done
+            echo
+            echo "arm64-v8a: most modern phones. armeabi-v7a: older 32-bit ARM. x86_64: emulators/ChromeOS. universal: everything in one file."
+          } > dist/notes.md
+          cat dist/notes.md
 
       - name: Publish GitHub Release
         env:
@@ -82,8 +104,9 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" dist/shizaki-release.apk --clobber
+            gh release upload "$TAG" dist/*.apk --clobber
+            gh release edit "$TAG" --notes-file dist/notes.md
           else
-            gh release create "$TAG" dist/shizaki-release.apk \
-              --title "Shizaki $TAG" --generate-notes --latest
+            gh release create "$TAG" dist/*.apk \
+              --title "Shizaki $TAG" --notes-file dist/notes.md --latest
           fi

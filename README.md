@@ -68,6 +68,14 @@ Apps built for Shizuku work with Shizaki unchanged. Minimum Android 7.0
 ## Install
 
 Grab the APK from [Releases](../../releases), or build it yourself below.
+Pick the variant for your device — not sure? Take **universal**.
+
+| Variant | For |
+|---|---|
+| `shizaki-universal.apk` | Any device, one file for everything |
+| `shizaki-arm64-v8a.apk` | Most modern phones (smaller download) |
+| `shizaki-armeabi-v7a.apk` | Older 32-bit ARM phones |
+| `shizaki-x86_64.apk` | Emulators and ChromeOS |
 
 > ⚠️ **Different signing key.** Shizaki is not signed with the official
 > Shizuku key. Uninstall the official Shizuku (or other forks) before

@@ -65,6 +65,14 @@ moe.shizuku.privileged.api
 ## 安装
 
 从 [Releases](../../releases) 下载 APK，或按下方说明自己编译。
+按设备选择版本——不确定就选 **universal**。
+
+| 版本 | 适用 |
+|---|---|
+| `shizaki-universal.apk` | 任何设备，一个文件全搞定 |
+| `shizaki-arm64-v8a.apk` | 大多数现代手机（下载更小） |
+| `shizaki-armeabi-v7a.apk` | 较旧的 32 位 ARM 手机 |
+| `shizaki-x86_64.apk` | 模拟器和 ChromeOS |
 
 > ⚠️ **签名不同。** Shizaki 并非使用官方 Shizuku 密钥签名。
 > 安装前请先卸载官方 Shizuku（或其他分支），并停止旧应用启动的

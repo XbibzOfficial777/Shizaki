@@ -69,6 +69,14 @@ Minimum Android 7.0 (API 24), target Android 16 (API 36).
 ## Instalasi
 
 Ambil APK dari [Releases](../../releases), atau build sendiri di bawah.
+Pilih varian sesuai perangkat lu — ragu? Ambil **universal**.
+
+| Varian | Buat |
+|---|---|
+| `shizaki-universal.apk` | Perangkat apa pun, satu file buat semua |
+| `shizaki-arm64-v8a.apk` | Kebanyakan HP modern (download lebih kecil) |
+| `shizaki-armeabi-v7a.apk` | HP ARM 32-bit lama |
+| `shizaki-x86_64.apk` | Emulator dan ChromeOS |
 
 > ⚠️ **Kunci signing berbeda.** Shizaki tidak ditandatangani kunci resmi
 > Shizuku. Uninstall Shizuku resmi (atau fork lain) sebelum memasang Shizaki,
