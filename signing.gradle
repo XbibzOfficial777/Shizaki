@@ -1,14 +1,22 @@
+// Release signing resolution order:
+// 1. Environment variables (CI): KEYSTORE_FILE, KEYSTORE_PASSWORD,
+//    KEY_ALIAS, KEY_PASSWORD — injected from GitHub Secrets by release.yml
+// 2. Local signing.properties (never committed)
+// 3. Debug key fallback
+def envKeystore = System.getenv("KEYSTORE_FILE")
 def ksFile = rootProject.file("signing.properties")
-def props = new Properties()
-if (ksFile.canRead()) {
+if (envKeystore) {
+    android.signingConfigs.sign.storeFile file(envKeystore)
+    android.signingConfigs.sign.storePassword System.getenv("KEYSTORE_PASSWORD")
+    android.signingConfigs.sign.keyAlias System.getenv("KEY_ALIAS")
+    android.signingConfigs.sign.keyPassword System.getenv("KEY_PASSWORD")
+} else if (ksFile.canRead()) {
+    def props = new Properties()
     props.load(new FileInputStream(ksFile))
-
-    if (props != null) {
-        android.signingConfigs.sign.storeFile file(props["KEYSTORE_FILE"])
-        android.signingConfigs.sign.storePassword props["KEYSTORE_PASSWORD"]
-        android.signingConfigs.sign.keyAlias props["KEYSTORE_ALIAS"]
-        android.signingConfigs.sign.keyPassword props["KEYSTORE_ALIAS_PASSWORD"]
-    }
+    android.signingConfigs.sign.storeFile file(props["KEYSTORE_FILE"])
+    android.signingConfigs.sign.storePassword props["KEYSTORE_PASSWORD"]
+    android.signingConfigs.sign.keyAlias props["KEYSTORE_ALIAS"]
+    android.signingConfigs.sign.keyPassword props["KEYSTORE_ALIAS_PASSWORD"]
 } else {
     android.signingConfigs.sign.storeFile = android.signingConfigs.debug.storeFile
     android.signingConfigs.sign.storePassword = android.signingConfigs.debug.storePassword
