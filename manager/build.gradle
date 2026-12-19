@@ -113,7 +113,7 @@ autoResConfig {
 materialThemeBuilder {
     themes {
         shizuku {
-            primaryColor = "#3F51B5"
+            primaryColor = "#D81F3E"
             lightThemeFormat = "Theme.Material3Expressive.Light.%s"
             lightThemeParent = "Theme.Material3Expressive.Light"
             darkThemeFormat = "Theme.Material3Expressive.Dark.%s"

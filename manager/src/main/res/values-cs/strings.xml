@@ -14,11 +14,11 @@
     <string name="home_wireless_adb_starting_without_wifi">Začíná bez sítě: zařízení je požádáno o bezdrátové ladění, dokud nezůstane zapnuto. To může trvat až dvě minuty, než začne nebo se vzdá.</string>
     <string name="home_usb_adb_needs_network">Spouštění USB používá klasický ADB port a opětovné otevření vyžaduje síť. Připojte se jednou k Wi-Fi nebo zvolte <b>Spustit bez Wi-Fi</b> jako způsob startu a místo toho spusťte bezdrátové ladění.</string>
     <string name="home_usb_adb_needs_network_no_option">Spouštění USB používá klasický ADB port a opětovné otevření vyžaduje síť. Připojte se k Wi-Fi jednou, nebo začněte z počítače příkazem ADB v jiných metodách.</string>
-    <string name="home_usb_adb_needs_computer">Spouštění USB vyžaduje klasický ADB port. V této verzi Androidu se připojte k počítači a spusťte Shizuku pomocí ADB příkazu v jiných metodách.</string>
+    <string name="home_usb_adb_needs_computer">Spouštění USB vyžaduje klasický ADB port. V této verzi Androidu se připojte k počítači a spusťte Shizaki pomocí ADB příkazu v jiných metodách.</string>
     <string name="home_wireless_adb_summary">Začne používat bezdrátové ladění.</string>
     <string name="home_usb_adb_title"><![CDATA[Spustit přes USB ladění]]></string>
     <string name="home_usb_adb_summary">Začne používat ladění USB.</string>
-    <string name="home_support_body">Shizuku-Next je zdarma a nemá žádné reklamy. Káva jde až na dobu, kterou je třeba pro vývoj.</string>
+    <string name="home_support_body">Shizaki je zdarma a nemá žádné reklamy. Káva jde až na dobu, kterou je třeba pro vývoj.</string>
     <string name="diagnostics_title">Diagnostika</string>
     <string name="diagnostics_copy">Kopírovat diagnostiku</string>
     <string name="diagnostics_copied">Diagnostika zkopírována</string>
@@ -60,7 +60,7 @@
     <string name="dialog_adb_pairing_discovery">Hledání zařízení pro párování</string>
     <string name="dialog_adb_pairing_paring_code">Kód pro párování</string>
     <string name="paring_code_is_wrong">Chybný kód pro párování.</string>
-    <string name="cannot_connect_port">Nelze se připojit k bezdrátové ladicí službě.\n\nUjistěte se prosím, že je Shizuku na bílé listině ve všech firewallech, blokovačích reklam, VPN nebo podobných aplikacích, které mohou omezovat přístup k síti.</string>
+    <string name="cannot_connect_port">Nelze se připojit k bezdrátové ladicí službě.\n\nUjistěte se prosím, že je Shizaki na bílé listině ve všech firewallech, blokovačích reklam, VPN nebo podobných aplikacích, které mohou omezovat přístup k síti.</string>
     <string name="dialog_adb_pairing_message">Párování zahajte provedením následujících kroků:\n- Přejděte do sekce „Možnosti pro vývojáře“\n- Povolte „Ladění USB“ a „Bezdrátové ladění“\n- Klepněte na levou stranu sekce „Bezdrátové ladění“\n- Klepněte na „Spárovat zařízení s párovacím kódem“\n- Zadejte párovací kód z oznámení</string>
     <!-- The in-app dialog's steps differ from the notification flow's, so they get their own key:
          a translation of dialog_adb_pairing_message would still tell the user to type the code
@@ -74,35 +74,35 @@
     <!-- The TV form of dialog_adb_pairing_accessibility_permission. TV Settings has no menu in
          App info, so there is no "Allow restricted settings" to point at; ^1 is the app-ops
          command. -->
-    <string name="dialog_adb_pairing_accessibility_permission_tv">Android blokuje tento přepínač pro aplikace nainstalované mimo obchod s aplikacemi a v televizi, Informace o aplikaci nemají žádnou možnost \"Povolit omezená nastavení\" pro její odblokování. Počítač připojený k této televizi přes ADB je potřeba jednou: buď udělte výše uvedené svolení. která umožňuje Shizuku zapnout službu sama, nebo odblokovat přepínač pomocí:\n\n^1</string>
-    <string name="dialog_adb_pairing_accessibility_enable_watch">Automatické párování čte kód ze systémového dialogu, takže musí být zapnuto Shizuku služba přístupnosti. Povolte jej na další obrazovce.\n\nPokud je přepínač šedý, otevřete informace o aplikaci a povolte omezené nastavení.</string>
+    <string name="dialog_adb_pairing_accessibility_permission_tv">Android blokuje tento přepínač pro aplikace nainstalované mimo obchod s aplikacemi a v televizi, Informace o aplikaci nemají žádnou možnost \"Povolit omezená nastavení\" pro její odblokování. Počítač připojený k této televizi přes ADB je potřeba jednou: buď udělte výše uvedené svolení. která umožňuje Shizaki zapnout službu sama, nebo odblokovat přepínač pomocí:\n\n^1</string>
+    <string name="dialog_adb_pairing_accessibility_enable_watch">Automatické párování čte kód ze systémového dialogu, takže musí být zapnuto Shizaki služba přístupnosti. Povolte jej na další obrazovce.\n\nPokud je přepínač šedý, otevřete informace o aplikaci a povolte omezené nastavení.</string>
     <string name="dialog_adb_pairing_open_app_info">Informace o aplikaci</string>
-    <string name="dialog_adb_pairing_accessibility_enable">Funkce automatického párování načítá kód z dialogového okna systému prostřednictvím služby usnadnění přístupu aplikace Shizuku, takže musí být tato služba zapnutá, a to pouze po dobu nezbytně nutnou: služba se sama vypne, jakmile kód najde, nebo po uplynutí jedné minuty z důvodu úspory energie. Shizuku ji obvykle zapíná sama, k čemuž potřebuje oprávnění WRITE_SECURE_SETTINGS, které u čerstvé instalace ještě nebylo uděleno.\n\nZapněte ji na další obrazovce, zadejte kód ručně v části „Manual“ nebo oprávnění udělejte jednorázově:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">Párování spusťte provedením následujících kroků:\n- Přejděte do sekce „Možnosti pro vývojáře“\n- Povolte „Ladění USB“ a „Bezdrátové ladění“\n- Klepněte na levou stranu sekce „Bezdrátové ladění“\n- Klepněte na „Spárovat zařízení s párovacím kódem“. Shizuku automaticky detekuje párovací kód.</string>
+    <string name="dialog_adb_pairing_accessibility_enable">Funkce automatického párování načítá kód z dialogového okna systému prostřednictvím služby usnadnění přístupu aplikace Shizaki, takže musí být tato služba zapnutá, a to pouze po dobu nezbytně nutnou: služba se sama vypne, jakmile kód najde, nebo po uplynutí jedné minuty z důvodu úspory energie. Shizaki ji obvykle zapíná sama, k čemuž potřebuje oprávnění WRITE_SECURE_SETTINGS, které u čerstvé instalace ještě nebylo uděleno.\n\nZapněte ji na další obrazovce, zadejte kód ručně v části „Manual“ nebo oprávnění udělejte jednorázově:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">Párování spusťte provedením následujících kroků:\n- Přejděte do sekce „Možnosti pro vývojáře“\n- Povolte „Ladění USB“ a „Bezdrátové ladění“\n- Klepněte na levou stranu sekce „Bezdrátové ladění“\n- Klepněte na „Spárovat zařízení s párovacím kódem“. Shizaki automaticky detekuje párovací kód.</string>
     <string name="adb_pairing_requires_multi_window">Nejprve prosím přejděte do režimu rozdělené obrazovky (více oken).</string>
     <string name="adb_pairing_requires_multi_window_reason">Systém vyžaduje, aby byl dialog pro párování vždy viditelný. Použití režimu rozdělené obrazovky je jediný způsob, jak zajistit, aby tato aplikace a dialogové okno systému byly viditelné současně.</string>
     <string name="adb_error_key_store">Nelze vygenerovat klíč pro bezdrátové ladění.\nMůže to být způsobeno chybou mechanismu úložiště klíčů v tomto zařízení.</string>
     <string name="adb_error_stop_tcp">Nepodařilo se zastavit ADB přes TCP</string>
     <string name="adb_pair_required">Nejprve projděte krok párování.</string>
     <string name="enable">Zapnout</string>
-    <string name="auto_pair_instructions">Párovat bez zadání kódu:\n\n1. Možnosti vývojáře → Bezdrátové ladění\n2. Párovat zařízení s párovacím kódem\n\nShizuku čte kód a portuje přímo z tohoto dialogového okna a spustí se. Ponechat dialogové okno otevřené, dokud neskončí párování.</string>
-    <string name="auto_pair_instructions_watch">Shizuku otevře možnosti vývojáře a bezdrátové ladění, přečte si párovací kód a začne. Ponechte systémové dialogové okno otevřené, dokud neskončí párování.</string>
+    <string name="auto_pair_instructions">Párovat bez zadání kódu:\n\n1. Možnosti vývojáře → Bezdrátové ladění\n2. Párovat zařízení s párovacím kódem\n\nShizaki čte kód a portuje přímo z tohoto dialogového okna a spustí se. Ponechat dialogové okno otevřené, dokud neskončí párování.</string>
+    <string name="auto_pair_instructions_watch">Shizaki otevře možnosti vývojáře a bezdrátové ladění, přečte si párovací kód a začne. Ponechte systémové dialogové okno otevřené, dokud neskončí párování.</string>
     <string name="auto_pair_manual">Ruční</string>
     <string name="adb_pairing_developer_options">Možnosti vývojáře</string>
     <string name="development_settings">Možnosti vývojářů</string>
     <string name="notification_settings">Nastavení oznámení</string>
-    <string name="adb_pairing_tutorial_content_notification">Notifikace od Shizuku vám pomůže dokončit párování.</string>
+    <string name="adb_pairing_tutorial_content_notification">Notifikace od Shizaki vám pomůže dokončit párování.</string>
     <string name="adb_pairing_tutorial_content_steps">Přejděte do části „Možnosti pro vývojáře“ a poté povolte „Ladění USB“ a „Bezdrátové ladění“.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Klepněte na levou stranu „Bezdrátové ladění“ a poté klepněte na „Spárovat zařízení s párovacím kódem“. Zadejte kód z oznámení pro dokončení párování.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">Proces párování vyžaduje interakci s oznámením od Shizuku. Prosím povolte Shizuku posílat oznámení.</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Proces párování vyžaduje interakci s oznámením od Shizaki. Prosím povolte Shizaki posílat oznámení.</string>
     <string name="adb_pairing_tutorial_content_miui">Uživatelé MIUI možná budou muset přepnout styl oznámení na \"Android\" z \"Oznámení\" - \"Lišta Oznámení\" v nastavení systému.</string>
     <string name="adb_pairing_tutorial_content_miui_2">Jinak se vám nemusí podařit zadat párovací kód z oznámení.</string>
-    <string name="adb_pairing_tutorial_content_finish">Vraťte se do Shizuku a začněte Shizuku.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku potřebuje přístup k místní síti. Je řízen síťovými oprávněními.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Některé systémy (například MIUI) neumožňují aplikacím přístup k síti, když nejsou viditelné, a to i v případě, že aplikace používá službu v popředí. V takových systémech prosím vypněte funkce optimalizace baterie pro aplikaci Shizuku.</string>
+    <string name="adb_pairing_tutorial_content_finish">Vraťte se do Shizaki a začněte Shizaki.</string>
+    <string name="adb_pairing_tutorial_content_network">Shizaki potřebuje přístup k místní síti. Je řízen síťovými oprávněními.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Některé systémy (například MIUI) neumožňují aplikacím přístup k síti, když nejsou viditelné, a to i v případě, že aplikace používá službu v popředí. V takových systémech prosím vypněte funkce optimalizace baterie pro aplikaci Shizaki.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Start (pro rootovaná zařízení)]]></string>
-    <string name="home_root_description"><![CDATA[Pokud používáte Magisk, můžete zkusit %1$s. Pro uživatele root nakonec nahradí Shizuku. Upozorňujeme, že stávající aplikace se musí trochu změnit, aby mohly používat %2$s.]]></string>
+    <string name="home_root_description"><![CDATA[Pokud používáte Magisk, můžete zkusit %1$s. Pro uživatele root nakonec nahradí Shizaki. Upozorňujeme, že stávající aplikace se musí trochu změnit, aby mohly používat %2$s.]]></string>
     <string name="home_root_button_start">Spustit</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -117,12 +117,12 @@
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
     <string name="home_dialog_reboot_required_title">Vyžadován restart</string>
-    <string name="home_dialog_reboot_required_message">Pro správnou funkci Shizuku je vyžadován restart zařízení. Chcete-li pokračovat, restartujte zařízení.</string>
+    <string name="home_dialog_reboot_required_message">Pro správnou funkci Shizaki je vyžadován restart zařízení. Chcete-li pokračovat, restartujte zařízení.</string>
     <string name="home_dialog_duplicate_app_detected_title">Detekována duplicitní aplikace</string>
     <string name="home_dialog_duplicate_app_detected_message">Jiná verze této aplikace je nainstalována na vašem zařízení. Chcete-li pokračovat, odinstalujte prosím všechny duplicitní verze a restartujte zařízení.</string>
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
-    <string name="home_permission_owned_by">Aplikace vypadající jako Shizuku na základě svého oprávnění, a Android říká, že %1$s to prohlašuje - kopie Shizuku, nebo to, co zbývá. Tyto aplikace požádají, aby byly odinstalovány a zařízení bude restartováno.</string>
-    <string name="home_permission_not_registered">Aplikace vypadají podle svého oprávnění a Shizuku a Android jej ještě neregistrovali. Přeinstalování to můžete vrátit zpátky, dokud nebude zařízení restartováno. Samotné Shizuku není ovlivněno. Ostatní aplikace jej nemusí najít.</string>
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
+    <string name="home_permission_owned_by">Aplikace vypadající jako Shizaki na základě svého oprávnění, a Android říká, že %1$s to prohlašuje - kopie Shizaki, nebo to, co zbývá. Tyto aplikace požádají, aby byly odinstalovány a zařízení bude restartováno.</string>
+    <string name="home_permission_not_registered">Aplikace vypadají podle svého oprávnění a Shizaki a Android jej ještě neregistrovali. Přeinstalování to můžete vrátit zpátky, dokud nebude zařízení restartováno. Samotné Shizaki není ovlivněno. Ostatní aplikace jej nemusí najít.</string>
     <string name="home_dialog_button_exit">Ukončit</string>
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Oprávnění adb je omezené</string>
@@ -130,7 +130,7 @@
     <string name="app_management_toggle_all">Přepnout vše</string>
     <string name="app_management_search_hint">Hledat aplikace</string>
     <string name="app_management_sort">Seřadit</string>
-    <string name="apps_needs_shizuku">Spustit Shizuku pro zobrazení aplikací</string>
+    <string name="apps_needs_shizuku">Spustit Shizaki pro zobrazení aplikací</string>
     <string name="apps_empty">Žádné aplikace k zobrazení</string>
     <string name="apps_filter_empty">Žádné aplikace v tomto filtru</string>
     <string name="apps_filter_title">Filtrovat aplikace</string>
@@ -206,7 +206,7 @@
     <string name="rotation_note">Automaticky sledovat otáčení systému. Na výšku a na šířku podržte displej, když je aplikace otevřena a vraťte ji zpět, když odejdete.</string>
     <string name="rotation_filter_configured">Nastaveno</string>
     <string name="rotation_empty">Žádná aplikace nemá režim otáčení.</string>
-    <string name="rotation_needs_shizuku">Spustit Shizuku pro změnu otáčení.</string>
+    <string name="rotation_needs_shizuku">Spustit Shizaki pro změnu otáčení.</string>
     <string name="rotation_mode_title">Režim otáčení</string>
     <string name="rotation_mode_off">Vypnuto</string>
     <string name="rotation_mode_off_note">Použít vlastní orientaci aplikace.</string>
@@ -251,7 +251,7 @@
     <string name="ringer_lock_switch">Uzamknout hlasitost vyzvánění během uzamčení zařízení</string>
     <string name="ringer_lock_on_summary">Změna provedená na zamykací obrazovce je vrácena.</string>
     <string name="ringer_lock_off_summary">Režim vyzvánění lze změnit na zamykací obrazovce.</string>
-    <string name="ringer_lock_requirements">Využívá prostředí Shizuku, proto musí být Shizuku spuštěno. Změna se neblokuje, ale je vrácena zpět krátce po jejím provedení. Vyžaduje Android 15 nebo novější.</string>
+    <string name="ringer_lock_requirements">Využívá prostředí Shizaki, proto musí být Shizaki spuštěno. Změna se neblokuje, ale je vrácena zpět krátce po jejím provedení. Vyžaduje Android 15 nebo novější.</string>
     <string name="ringer_lock_notification_channel">Zvukový zámek</string>
     <string name="ringer_lock_notification_title">Režim zvuku uzamčen</string>
     <string name="ringer_lock_notification_text">Zůstává na %1$s, když je zařízení uzamčeno.</string>
@@ -275,7 +275,7 @@
     <string name="tab_activities">Aktivity spouštěče</string>
     <string name="tab_power">Napájení</string>
     <string name="power_description">Restartovat nebo vypnout obrazovku bez použití tlačítek telefonu.</string>
-    <string name="power_needs_shizuku">Nejprve spusťte Shizuku pro použití těchto možností.</string>
+    <string name="power_needs_shizuku">Nejprve spusťte Shizaki pro použití těchto možností.</string>
     <string name="power_reboot">Restartovat</string>
     <string name="power_reboot_summary">Restartovat telefon.</string>
     <string name="power_reboot_confirm">Telefon se nyní restartuje. Neuložená práce bude ztracena.</string>
@@ -294,15 +294,15 @@
     <string name="power_confirm">Pokračovat</string>
     <string name="power_soft_reboot">Rychlý restart</string>
     <string name="power_soft_reboot_summary">Restartovat Android bez restartování jádra. Vyžaduje root.</string>
-    <string name="power_soft_reboot_confirm">Android se restartuje. Všechny aplikace a systémové uživatelské rozhraní budou zavřeny a znovu otevřeny, ale telefon se nerestartuje. Potom možná budete muset spustit Shizuku.</string>
+    <string name="power_soft_reboot_confirm">Android se restartuje. Všechny aplikace a systémové uživatelské rozhraní budou zavřeny a znovu otevřeny, ale telefon se nerestartuje. Potom možná budete muset spustit Shizaki.</string>
     <string name="power_restart_system_ui">Restartovat System UI</string>
     <string name="power_restart_system_ui_summary">Restartujte stavovou lištu, navigační lištu a stín oznámení. Vyžaduje root.</string>
     <string name="power_needs_root">Root je vyžadován, ale toto zařízení není rootnuté.</string>
-    <string name="power_needs_shizuku_rooted">Shizuku není spuštěn. K dispozici je pouze soft restart.</string>
+    <string name="power_needs_shizuku_rooted">Shizaki není spuštěn. K dispozici je pouze soft restart.</string>
     <string name="power_failed">Nelze spustit %1$s</string>
     <string name="tab_display">Obrazovka</string>
     <string name="display_description">Změňte rozlišení obrazovky, hustotu a obnovu frekvenc. Pokud se obrazovka obtížně používá, klepněte na tlačítko Obnovit vedle nastavení.</string>
-    <string name="display_needs_shizuku">Spustit Shizuku pro zobrazení nebo změnu těchto nastavení.</string>
+    <string name="display_needs_shizuku">Spustit Shizaki pro zobrazení nebo změnu těchto nastavení.</string>
     <string name="display_resolution">Rozlišení</string>
     <string name="display_resolution_summary">Velikost obrazovky v pixelech (šířka x výška). To změní, jak systém vykreslí displej, nikoli fyzickou obrazovku.</string>
     <string name="display_density">Hustota</string>
@@ -325,7 +325,7 @@
     <string name="activities_exported">Exportováno</string>
     <string name="activities_not_exported">Neexportováno</string>
     <string name="activities_empty">Tato aplikace neprohlašuje žádné aktivity.</string>
-    <string name="activities_needs_shizuku">Shizuku není spuštěn a pouze může spustit aktivitu, kterou aplikace udržuje sám.</string>
+    <string name="activities_needs_shizuku">Shizaki není spuštěn a pouze může spustit aktivitu, kterou aplikace udržuje sám.</string>
     <string name="activities_refused">Aktivitu nelze spustit.</string>
     <string name="activities_long_press">Dlouhým stiskem řádku zobrazíte celé jméno.</string>
     <string name="activities_detail_package">Balíček</string>
@@ -427,7 +427,7 @@
     <string name="device_uptime">Doba provozu</string>
     <string name="device_memory">Paměť</string>
     <string name="device_storage">Úložiště</string>
-    <string name="device_shizuku">Shizuku</string>
+    <string name="device_shizuku">Shizaki</string>
     <string name="device_server">Server</string>
     <string name="device_start_method">Založil</string>
     <string name="device_transport">Přenos</string>
@@ -475,7 +475,7 @@
     <string name="log_capture_waiting">Nahrávání. Zatím nebylo nic zaznamenáno.</string>
     <string name="log_capture_empty">Zatím nebylo nic zaznamenáno.</string>
     <string name="log_capture_jump">Nejnovější pád</string>
-    <string name="log_capture_needs_shizuku">Záznam protokolu zařízení potřebuje Shizuku: čtení protokolu jiné aplikace je oprávnění shell a tato aplikace si vypůjčuje shell.</string>
+    <string name="log_capture_needs_shizuku">Záznam protokolu zařízení potřebuje Shizaki: čtení protokolu jiné aplikace je oprávnění shell a tato aplikace si vypůjčuje shell.</string>
     <string name="log_capture_stopped_size">Nahrávání zastaveno: dosáhlo limitu velikosti.</string>
     <string name="log_capture_stopped_time">Nahrávání zastaveno: dosáhlo časového limitu.</string>
     <string name="log_capture_stopped_ended">Nahrávání zastaveno: stream protokolu skončil.</string>
@@ -487,11 +487,11 @@
     <string name="log_session_busy">%1$s je stále zaznamenáván.</string>
     <string name="log_session_running">nahrávání</string>
     <string name="permissions_usage_access">Přístup k použití</string>
-    <string name="permissions_usage_access_summary">Skryje seznamy, které aplikace je otevřena. Uděleno Shizuku nebo v nastavení přístupu k použití Androidu.</string>
+    <string name="permissions_usage_access_summary">Skryje seznamy, které aplikace je otevřena. Uděleno Shizaki nebo v nastavení přístupu k použití Androidu.</string>
     <string name="permissions_dump">Příčiny pro čtení ukončení aplikace</string>
     <string name="permissions_dump_summary">Skrývající seznamy říkají, kdy je aplikace uzavřena namísto běhu na pozadí. Uděleno Šizukem.</string>
     <string name="home_other_methods">Jiné metody spuštění</string>
-    <string name="home_hiding_active_note">Shizuku se může zastavit, když je otevřena skrytá aplikace, protože skrytí může vypnout připojení k ladění. Shizuku se znovu spustí, když je aplikace uzavřena.</string>
+    <string name="home_hiding_active_note">Shizaki se může zastavit, když je otevřena skrytá aplikace, protože skrytí může vypnout připojení k ladění. Shizaki se znovu spustí, když je aplikace uzavřena.</string>
     <string name="hiding_vpn_client_none">Nevybráno: vyberte VPN aplikaci</string>
     <string name="hiding_notification_channel">Skrytí</string>
     <string name="hiding_notification_idle_channel">Čekání na uvedené aplikace</string>
@@ -508,9 +508,9 @@
     <string name="hiding_resume">Pokračovat</string>
     <string name="hiding_start_again">Začít znovu</string>
     <string name="hiding_notification_stopped_title">Skrývání zastaveno</string>
-    <string name="hiding_notification_stopped_text">Shizuku není spuštěn, takže skrytí nemůže zjistit, která aplikace je otevřená. Všechna skrytá nastavení byla obnovena.</string>
-    <string name="hiding_carries_session_wireless">Není použito: Shizuku používá bezdrátové ladění, takže jeho skrytí by zastavilo Shizuku.</string>
-    <string name="hiding_carries_session_usb">Není použito: Shizuku používá ladění USB, takže jeho skrytí by zastavilo Shizuku.</string>
+    <string name="hiding_notification_stopped_text">Shizaki není spuštěn, takže skrytí nemůže zjistit, která aplikace je otevřená. Všechna skrytá nastavení byla obnovena.</string>
+    <string name="hiding_carries_session_wireless">Není použito: Shizaki používá bezdrátové ladění, takže jeho skrytí by zastavilo Shizaki.</string>
+    <string name="hiding_carries_session_usb">Není použito: Shizaki používá ladění USB, takže jeho skrytí by zastavilo Shizaki.</string>
     <string name="tab_settings">Nastavení</string>
     <string name="home_status_transport_label">Přenos</string>
     <string name="home_status_started_with">Aktuální</string>
@@ -536,8 +536,8 @@
     <string name="status_value_none">-</string>
     <string name="status_running_short">Spuštěno</string>
     <string name="status_stopped_short">Zastaveno</string>
-    <string name="home_status_service_active">Služba Shizuku je aktivní</string>
-    <string name="home_status_service_stopped">Služba Shizuku není spuštěna</string>
+    <string name="home_status_service_active">Služba Shizaki je aktivní</string>
+    <string name="home_status_service_stopped">Služba Shizaki není spuštěna</string>
     <string name="action_start">Spustit</string>
     <string name="tools_stealth">Režim neviditelnosti</string>
     <string name="tools_modules">Moduly</string>
@@ -610,8 +610,8 @@
     <string name="modules_action_short">Akce</string>
     <string name="modules_service_short">Služba</string>
     <string name="modules_service_running_short">Spuštěno</string>
-    <string name="modules_summary">Přidat funkce do Shizuku s moduly z komunity</string>
-    <string name="modules_warning">Modul je skript někoho jiného a probíhá přes Shizuku se stejným přístupem Shizuku. Nainstalujte pouze to, čemu důvěřujete, a zkonotrlujte si příkazy, které vyžaduje spustit.</string>
+    <string name="modules_summary">Přidat funkce do Shizaki s moduly z komunity</string>
+    <string name="modules_warning">Modul je skript někoho jiného a probíhá přes Shizaki se stejným přístupem Shizaki. Nainstalujte pouze to, čemu důvěřujete, a zkonotrlujte si příkazy, které vyžaduje spustit.</string>
     <string name="modules_none">Zatím nejsou nainstalovány žádné moduly.</string>
     <string name="modules_search">Vyhledat moduly</string>
     <string name="modules_no_match">Žádný modul tomu neodpovídá.</string>
@@ -630,7 +630,7 @@
     <string name="modules_delete_confirm">Smazat %1$s?</string>
     <string name="modules_delete_confirm_message">Modul a vše v jeho adresáři je odstraněno, záznamy jsou zahrnuty.</string>
     <string name="modules_review_title">Spustit tento příkaz?</string>
-    <string name="modules_review_message">%1$s požádal Shizuku o spuštění:</string>
+    <string name="modules_review_message">%1$s požádal Shizaki o spuštění:</string>
     <string name="modules_review_approve">Spustit</string>
     <string name="modules_review_trust">Věřte %1$s a přestaňte se ptát</string>
     <string name="modules_result_title">%1$s</string>
@@ -647,28 +647,28 @@
     <string name="intents_title">Zásady</string>
     <string name="about_package">Balíček</string>
     <string name="check_for_updates_now">Zkontrolovat nyní</string>
-    <string name="start_failed">Shizuku nelze spustit</string>
-    <string name="start_failed_write_secure_settings">Aplikace Shizuku nemůže zapnout bezdrátové ladění bez oprávnění WRITE_SECURE_SETTINGS. Zapněte jej sami v nabídce Možnosti pro vývojáře &gt; Bezdrátové ladění, nebo oprávnění udělte pomocí příkazu <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Jakmile je aplikace Shizuku spuštěna, toto oprávnění si uchovává sama, takže se jedná o jednorázový úkon.</string>
+    <string name="start_failed">Shizaki nelze spustit</string>
+    <string name="start_failed_write_secure_settings">Aplikace Shizaki nemůže zapnout bezdrátové ladění bez oprávnění WRITE_SECURE_SETTINGS. Zapněte jej sami v nabídce Možnosti pro vývojáře &gt; Bezdrátové ladění, nebo oprávnění udělte pomocí příkazu <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Jakmile je aplikace Shizaki spuštěna, toto oprávnění si uchovává sama, takže se jedná o jednorázový úkon.</string>
     <string name="action_open_wireless_debugging">Bezdrátové ladění</string>
     <string name="start_failed_unsupported">Toto zařízení nemůže spustit na pozadí</string>
     <string name="start_failed_wifi_required">Připojte se k síti Wi-Fi, systém vypne bezdrátové ladění. Nebo spusťte z počítače pomocí příkazu ADB níže.</string>
     <string name="start_failed_binder_went_away">Služba byla spuštěna a pak znovu zastavena, takže ještě nic nemůže použít. To se stane, když je server sejmut s aplikací, kterou spustí, co dělá užitečné zatížení po jeho spuštění. Zkuste to znovu.</string>
     <string name="start_failed_no_port">Nebyl nalezen bezdrátový port pro ladění. Ujistěte se, že bezdrátové ladění je povoleno a že je připojeno Wi-Fi.</string>
-    <string name="start_failed_no_port_no_permission">Nebyl nalezen žádný port pro bezdrátové ladění a Shizuku nemůže bez oprávnění WRITE_SECURE_SETTINGS zapnout bezdrátové ladění: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Nebo spusťte Shizuku přes ladění USB, jakmile si toto oprávnění následně samo udělí.</string>
+    <string name="start_failed_no_port_no_permission">Nebyl nalezen žádný port pro bezdrátové ladění a Shizaki nemůže bez oprávnění WRITE_SECURE_SETTINGS zapnout bezdrátové ladění: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Nebo spusťte Shizaki přes ladění USB, jakmile si toto oprávnění následně samo udělí.</string>
     <string name="start_failed_no_auth">Bezdrátové ladění není v této síti povoleno. Znovu spusťte zařízení.</string>
     <string name="action_dismiss">Odmítnout</string>
     <string name="action_connect_wifi">Připojit</string>
     <string name="action_pair">Pár</string>
     <string name="start_failed_pairing_required">Toto zařízení není spárováno pro bezdrátové ladění. Znovu ho spárovat.</string>
     <string name="start_failed_connection_lost">ADB připojení bylo při spouštění uzavřeno. Zkuste to znovu.</string>
-    <string name="start_failed_usb_no_port">Žádný lokální port ADB není otevřený – systém Android jej při každém restartu uzavře a jeho opětovné otevření vyžaduje připojení k síti. Připojte se k Wi-Fi a Shizuku port znovu otevře prostřednictvím bezdrátového ladění, spusťte na počítači příkaz <b>adb tcpip 5555</b>, nebo jako způsob spuštění vyberte možnost <b>Spustit bez Wi-Fi</b>, aby se spustilo bezdrátové ladění.</string>
+    <string name="start_failed_usb_no_port">Žádný lokální port ADB není otevřený – systém Android jej při každém restartu uzavře a jeho opětovné otevření vyžaduje připojení k síti. Připojte se k Wi-Fi a Shizaki port znovu otevře prostřednictvím bezdrátového ladění, spusťte na počítači příkaz <b>adb tcpip 5555</b>, nebo jako způsob spuštění vyberte možnost <b>Spustit bez Wi-Fi</b>, aby se spustilo bezdrátové ladění.</string>
     <string name="start_failed_usb_no_port_no_option">Žádný lokální ADB port není otevřen. Android jej vymaže při každém restartu a opětovné otevření vyžaduje připojení k síti. Připojte se k Wi-Fi jednou, nebo spusťte <b>adb tcpip 5555</b> z počítače.</string>
-    <string name="start_failed_root_unavailable">Root již není na tomto zařízení k dispozici, takže Shizuku nemůže začínat přes root. Vyberte jinou metodu spuštění.</string>
+    <string name="start_failed_root_unavailable">Root již není na tomto zařízení k dispozici, takže Shizaki nemůže začínat přes root. Vyberte jinou metodu spuštění.</string>
     <string name="start_failed_root_no_fallback">Oprávnění Root není k dispozici a možnost „Povolit náhradní řešení ADB“ je vypnutá. Zapněte ji v Nastavení &gt; Spuštění nebo vyberte jiný způsob spuštění.</string>
     <string name="start_failed_adb_root">ADB root není dostupný. Povolte ladění USB na sestavení nebo vyberte jinou metodu spuštění.</string>
     <string name="start_failed_system_needs_app">Metoda startu systému musí být spuštěna z aplikace.</string>
     <string name="start_failed_system_no_exploit">Toto zařízení neodesílá agenta Samsung FOTA (com.sdet. otaagent), který je jedinou komponentou, kterou systém může použít jako startovací metodu, takže zde není nic co eskalovat. Přepněte metodu startu systému na vlastní příkaz: aplikace vám ukáže, co má běžet s eskalací, kterou vaše zařízení má.</string>
-    <string name="start_failed_no_binder">Služba se neobjevila během minuty. Obě poloviny vedou log: startér pod ShizukuServiceStarter a předání pod BinderSender. Čtečka logcat filtrovaná do těchto dvou ukazuje, zda se startér dostal až k vytvoření serveru, a zda server někdy požádal o binder.</string>
+    <string name="start_failed_no_binder">Služba se neobjevila během minuty. Obě poloviny vedou log: startér pod ShizakiServiceStarter a předání pod BinderSender. Čtečka logcat filtrovaná do těchto dvou ukazuje, zda se startér dostal až k vytvoření serveru, a zda server někdy požádal o binder.</string>
     <string name="start_system_custom_intro">Eskalujte však, jak můžete, své vlastní vykořisťování, automatizaci nebo kořenový shell, a spusťte tento příkaz: spustí službu jako systém uid. Aplikace čeká na její zobrazení.</string>
     <string name="start_system_custom_lookup">Spustit tento, kde se může shell zeptat správce balíčků. Řeší spustitelný běh, takže aktualizace tahů nemůže rozbít příkaz:</string>
     <string name="start_system_custom_plain">A tento, kde to nemusí, což je absolutní cesta, jak to tato aplikace zná právě teď:</string>
@@ -687,11 +687,11 @@
     <string name="settings_backup_restore_summary">Načíst nastavení aplikace a seznamy Labs z Json souboru.</string>
     <string name="settings_backup_exported">%1$d nastavení uloženo.</string>
     <string name="settings_backup_export_failed">Záloha se nepodařilo uložit.</string>
-    <string name="settings_backup_unreadable">Tento soubor není záloha nastavení Shizuku.</string>
+    <string name="settings_backup_unreadable">Tento soubor není záloha nastavení Shizaki.</string>
     <string name="settings_backup_restore_title">Obnovit nastavení?</string>
     <string name="settings_backup_restore_message">Toto nahrazuje nastavení a seznamy %1$d.</string>
     <string name="settings_backup_restore_action">Obnovit</string>
-    <string name="settings_backup_restored">Obnoveno %1$d nastavení. Restartujte Shizuku pro aplikování změn.</string>
+    <string name="settings_backup_restored">Obnoveno %1$d nastavení. Restartujte Shizaki pro aplikování změn.</string>
     <string name="settings_backup_restore_failed">Záloha se nepodařilo obnovit.</string>
     <string name="settings_section_appearance">Vzhled</string>
     <string name="settings_section_appearance_summary">Motivy, barvy a jazyk</string>
@@ -700,7 +700,7 @@
     <string name="settings_theme_system">Sledovat systém</string>
     <string name="settings_theme_light">Světlý</string>
     <string name="settings_theme_dark">Tmavý</string>
-    <string name="intents_description">Automatizační aplikace mohou ovládat Shizuku pomocí těchto vysílání. Autentizační token musí být předán v extra \"autentizace\".</string>
+    <string name="intents_description">Automatizační aplikace mohou ovládat Shizaki pomocí těchto vysílání. Autentizační token musí být předán v extra \"autentizace\".</string>
     <string name="intents_require_token">Vyžaduje ověřovací token</string>
     <string name="intents_require_token_summary">Začátek a zastavení záměru vyžaduje níže uvedený token. Vypněte tento token pro odeslání bez tokenu.</string>
     <string name="intents_token">Auth token</string>
@@ -718,7 +718,7 @@
     <string name="intents_values">Pro automatizační aplikace</string>
     <string name="intents_package">Balíček</string>
     <string name="intents_action_for">%1$s akce</string>
-    <string name="home_battery_warning">Shizuku může být ukončeno na pozadí. Umožňuje ignorovat optimalizaci baterie.</string>
+    <string name="home_battery_warning">Shizaki může být ukončeno na pozadí. Umožňuje ignorovat optimalizaci baterie.</string>
     <string name="batch_selected_count">%1$d vybráno</string>
     <string name="app_management_action_select_all">Vybrat vše</string>
     <string name="app_management_action_grant">Udělit</string>
@@ -732,22 +732,22 @@
     <string name="action_undo">Zpět</string>
     <!-- Terminal -->
     <string name="terminal_tutorial_miui">Uživatelé hlásili, že MIUI narušuje rámec pro přístup k úložišti (Storage Access Framework), který používá funkce exportu.</string>
-    <string name="terminal_tutorial_miui_2">Pokud používáte MIUI, budete možná muset soubor extrahovat ze složky assets v APK souboru Shizuku.</string>
+    <string name="terminal_tutorial_miui_2">Pokud používáte MIUI, budete možná muset soubor extrahovat ze složky assets v APK souboru Shizaki.</string>
     <string name="terminal_tutorial_1">Exportujte soubory do nové složky.</string>
     <string name="terminal_tutorial_1_description">Budou exportovány dva soubory: %1$s a %2$s. Pokud soubory již ve vybrané složce existují, budou smazány.</string>
     <string name="terminal_tutorial_2">Pomocí terminálové aplikace zkopírujte soubory do jejího soukromého adresáře souborů.</string>
     <string name="terminal_tutorial_2_description">Tip: Pokud se domovský adresář (~) vaší terminálové aplikace nachází v adresáři soukromých souborů, umístění souborů tam vám umožní spustit %1$s bez zápisu cesty.\n\nV opačném případě můžete vytvořit alias pro %2$s v konfiguračním souboru %3$s vaší terminálové aplikace.</string>
     <string name="terminal_tutorial_3">Otevřete shell pomocí následujícího příkazu:</string>
     <!-- Stealth -->
-    <string name="stealth_description">Skrýt Shizuku v aplikacích, které odmítají spustit, když je nainstalován. Pro instalaci se exportuje klon s jiným názvem balíčku.</string>
-    <string name="stealth_warning_compatibility">Některé aplikace, které používají Shizuku, nemusí fungovat, když je Shizuku skrytý, protože se snaží zjistit, zda je Shizuku nainstalován.</string>
-    <string name="stealth_warning_compatibility_2">Jako řešení můžete dočasně odkrýt Shizuku, který nainstaluje stub s původním názvem balíčku. Po dokončení můžete Shizuku znovu skrýt.</string>
-    <string name="stealth_warning_compatibility_3">Klepnutím na tuto kartu zkopírujete snippet, který můžete odeslat vývojáři, aby jejich kontrola \"Shizuku nainstalována\" fungovala, když je Shizuku skrytý.</string>
-    <string name="stealth_warning_detection">Některé aplikace mohou stále detekovat Shizuku, i když jsou skryté.</string>
-    <string name="stealth_info_reconfigure">Po instalaci skryté verze budete muset opravit a znovu nakonfigurovat Shizuku.</string>
+    <string name="stealth_description">Skrýt Shizaki v aplikacích, které odmítají spustit, když je nainstalován. Pro instalaci se exportuje klon s jiným názvem balíčku.</string>
+    <string name="stealth_warning_compatibility">Některé aplikace, které používají Shizaki, nemusí fungovat, když je Shizaki skrytý, protože se snaží zjistit, zda je Shizaki nainstalován.</string>
+    <string name="stealth_warning_compatibility_2">Jako řešení můžete dočasně odkrýt Shizaki, který nainstaluje stub s původním názvem balíčku. Po dokončení můžete Shizaki znovu skrýt.</string>
+    <string name="stealth_warning_compatibility_3">Klepnutím na tuto kartu zkopírujete snippet, který můžete odeslat vývojáři, aby jejich kontrola \"Shizaki nainstalována\" fungovala, když je Shizaki skrytý.</string>
+    <string name="stealth_warning_detection">Některé aplikace mohou stále detekovat Shizaki, i když jsou skryté.</string>
+    <string name="stealth_info_reconfigure">Po instalaci skryté verze budete muset opravit a znovu nakonfigurovat Shizaki.</string>
     <string name="stealth_info_rish">Rish uživatelé: znovu exportovat soubory po instalaci skryté verze.</string>
     <string name="stealth_info_intents">Inteligentní uživatelé: Aktualizujte své záměry s názvem nového balíčku.</string>
-    <string name="stealth_info_update">Při používání skryté verze musíte aktualizovat Shizuku přes aplikaci, protože má jiný podpis.</string>
+    <string name="stealth_info_update">Při používání skryté verze musíte aktualizovat Shizaki přes aplikaci, protože má jiný podpis.</string>
     <string name="stealth_package_name">Název balíčku (volitelné)</string>
     <string name="stealth_package_name_helper_text">Ponecháte-li prázdné, bude do názvu balíčku přidána náhodná přípona.</string>
     <string name="stealth_error_ends_with_period">Název balíčku nemůže končit s určitým obdobím.</string>
@@ -758,11 +758,11 @@
     <string name="stealth_display_name_helper_text">Zobrazeno jako název kopie v launcheru a seznamu aplikací. Ponechte prázdné, kopie udržuje název této aplikace.</string>
     <string name="stealth_error_display_name_too_long">Dodržte limit na %1$d nebo méně.</string>
     <string name="stealth_uninstall_required">Vyžadována odinstalace</string>
-    <string name="stealth_uninstall_message">Systém vás nyní vyzve k odinstalaci Shizuku. Poté nainstalujte klon.</string>
+    <string name="stealth_uninstall_message">Systém vás nyní vyzve k odinstalaci Shizaki. Poté nainstalujte klon.</string>
     <string name="stealth_uninstall">Odinstalovat</string>
     <string name="stealth_hide">Skrýt</string>
     <string name="stealth_unhide">Odkrýt se stubem</string>
-    <string name="stealth_stub_note">Odkrytím vytvoří malý stub na originálním názvu balíčku Shizuku, takže hledající aplikace mohou stále fungovat. Stub vyžaduje skrytou aplikaci Shizuku. Nejde o druhou kopii. Skrytí odstraní stub.</string>
+    <string name="stealth_stub_note">Odkrytím vytvoří malý stub na originálním názvu balíčku Shizaki, takže hledající aplikace mohou stále fungovat. Stub vyžaduje skrytou aplikaci Shizaki. Nejde o druhou kopii. Skrytí odstraní stub.</string>
     <!-- Settings -->
     <string name="settings_start_on_boot">Spustit při startu systému</string>
     <string name="settings_use_system_color">Použít barvu systémového motivu</string>
@@ -776,11 +776,11 @@
     <string name="settings_secure_quick_tiles">Zabezpečené dlaždice</string>
     <string name="settings_secure_quick_tiles_summary">Blokovat změny dlaždic, když je telefon uzamčen.</string>
     <string name="settings_require_grant_authentication">Potvrdit ověření aplikaci</string>
-    <string name="settings_require_grant_authentication_summary">Před udělením přístupu k aplikaci Shizuku požádat o biometriku nebo zámek obrazovky.</string>
+    <string name="settings_require_grant_authentication_summary">Před udělením přístupu k aplikaci Shizaki požádat o biometriku nebo zámek obrazovky.</string>
     <string name="settings_watchdog">Hlídací pes</string>
-    <string name="settings_watchdog_summary">Automaticky restartovat Shizuku v případě pádu</string>
+    <string name="settings_watchdog_summary">Automaticky restartovat Shizaki v případě pádu</string>
     <string name="settings_auto_disable_wireless_debugging">Zakázat bezdrátové ladění</string>
-    <string name="settings_auto_disable_wireless_debugging_summary">Vypnout bezdrátové ladění při zastavení Shizuku.</string>
+    <string name="settings_auto_disable_wireless_debugging_summary">Vypnout bezdrátové ladění při zastavení Shizaki.</string>
     <string name="settings_auto_disable_wireless_after_start_summary">Bezdrátové ladění také vypínejte po každém spuštění, nejen po spuštění TCP. Tato funkce se neuplatní, pokud je zapnuta volba „Spustit bez Wi-Fi“.</string>
     <string name="settings_start_method">Výchozí metoda startu</string>
     <string name="settings_adb_fallback">Povolit záložní ADB</string>
@@ -795,24 +795,24 @@
     <string name="start_method_root_unavailable_detail">Root není k dispozici: toto zařízení nemá root. Zvolte jinou metodu nebo zapněte funkci Povolit záložní ADB.</string>
     <string name="transport_adb">adb</string>
     <string name="settings_adb_without_developer_options">Zakázat možnosti vývojáře</string>
-    <string name="settings_adb_without_developer_options_summary">Vypne možnosti vývojáře, ale udržuje ADB nastavení Shizuku potřebuje. Shizuku bude fungovat a tato nastavení budou obnovena po každém restartu.</string>
-    <string name="settings_adb_without_developer_options_after_start_summary">Po startu Shizuku znovu skrýt možnosti vývojáře.</string>
+    <string name="settings_adb_without_developer_options_summary">Vypne možnosti vývojáře, ale udržuje ADB nastavení Shizaki potřebuje. Shizaki bude fungovat a tato nastavení budou obnovena po každém restartu.</string>
+    <string name="settings_adb_without_developer_options_after_start_summary">Po startu Shizaki znovu skrýt možnosti vývojáře.</string>
     <string name="start_failed_developer_options_off">Vývojářské možnosti jsou vypnuty, protože je povoleno ADB bez možností Vývojáře</string>
     <string name="action_turn_on_developer_options">Zapnout možnosti vývojáře</string>
     <string name="toast_developer_options_required">Vypnout ADB bez možností vývojáře</string>
     <string name="settings_adb_without_developer_options_confirm_title">Vypnout možnosti vývojáře?</string>
-    <string name="settings_adb_without_developer_options_confirm_message">Shizuku bude fungovat a po restartu obnoví nastavení ADB. Nebudete moci otevřít možnosti vývojáře pro změnu nastavení USB nebo bezdrátového ladění nebo pro párování nového zařízení. Vypnout vývojářské možnosti?</string>
+    <string name="settings_adb_without_developer_options_confirm_message">Shizaki bude fungovat a po restartu obnoví nastavení ADB. Nebudete moci otevřít možnosti vývojáře pro změnu nastavení USB nebo bezdrátového ladění nebo pro párování nového zařízení. Vypnout vývojářské možnosti?</string>
     <string name="settings_adb_without_developer_options_confirm">Vypnout</string>
-    <string name="settings_adb_without_developer_options_failed">Shizuku se nepodařilo změnit nastavení. Nejprve udělte WRITE_SECURE_SETTINGS na stránce s oprávněními.</string>
+    <string name="settings_adb_without_developer_options_failed">Shizaki se nepodařilo změnit nastavení. Nejprve udělte WRITE_SECURE_SETTINGS na stránce s oprávněními.</string>
     <string name="settings_wait_for_wifi">Čekat na Wi-Fi</string>
-    <string name="settings_wait_for_wifi_summary">Automatický Shizuku restartuje čeká na neomezené Wi-Fi připojení.</string>
+    <string name="settings_wait_for_wifi_summary">Automatický Shizaki restartuje čeká na neomezené Wi-Fi připojení.</string>
     <string name="settings_forced_off_override">Spuštění bez Wi-Fi tuto funkci obvykle vypne. Můžete to změnit, ale daný způsob spuštění pak možná přestane fungovat.</string>
     <string name="settings_forced_on_override">Spuštění bez Wi-Fi to tady vyžaduje. Můžete to vypnout, ale pak už to spouštění nebude fungovat.</string>
     <string name="settings_force_wireless_debugging">Spustit bez Wi-Fi (experimentální)</string>
-    <string name="settings_force_wireless_debugging_summary">Snaží se spustit Shizuku bez ladění Wi-Fi nebo USB. To také vypne čekání na Wi-Fi a automatické bezdrátové ladění.</string>
+    <string name="settings_force_wireless_debugging_summary">Snaží se spustit Shizaki bez ladění Wi-Fi nebo USB. To také vypne čekání na Wi-Fi a automatické bezdrátové ladění.</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
-    <string name="settings_needs_write_secure_settings">Potřebuje oprávnění WRITE_SECURE_SETTINGS. Spusťte Shizuku jednou a poté se vraťte.</string>
+    <string name="settings_needs_write_secure_settings">Potřebuje oprávnění WRITE_SECURE_SETTINGS. Spusťte Shizaki jednou a poté se vraťte.</string>
     <string name="state_on">Zapnuto</string>
     <string name="state_off">Vypnuto</string>
     <string name="settings_persist_adb_port">Zachovat ADB port po restartu</string>
@@ -822,11 +822,11 @@
     <string name="adb_persist_target">Vybraný TCP port · %1$d</string>
     <string name="adb_persist_previous">Naposledy potvrzené nastavení · %1$s</string>
     <string name="adb_persist_busy">Kontrola ADB nastavení…</string>
-    <string name="adb_persist_choose">Díky trvalému portu se může Shizuku po restartu spustit v režimu offline. Vyberte způsob, jak nastavení zkontrolovat. Veškeré změny budete potvrzovat samostatně.</string>
+    <string name="adb_persist_choose">Díky trvalému portu se může Shizaki po restartu spustit v režimu offline. Vyberte způsob, jak nastavení zkontrolovat. Veškeré změny budete potvrzovat samostatně.</string>
     <string name="adb_persist_root">Zkontrolovat pomocí rootu</string>
-    <string name="adb_persist_server">Zkontrolovat pomocí Shizuku</string>
+    <string name="adb_persist_server">Zkontrolovat pomocí Shizaki</string>
     <string name="adb_persist_via_root">Zvolená metoda · Root</string>
-    <string name="adb_persist_via_server">Vybraná metoda · server Shizuku</string>
+    <string name="adb_persist_via_server">Vybraná metoda · server Shizaki</string>
     <string name="adb_persist_warning">ADB může být po každém restartu přístupné ze sítě. Zrušení tohoto nastavení může opět vyžadovat oprávnění root. Vypnutí trvalého nastavení nezavře port aktivní relace.</string>
     <string name="adb_persist_overwrite">Aktuální nastavení není známo. To může přepsat existující konfiguraci.\n\nNové nastavení · %1$s</string>
     <string name="adb_persist_save">Uložit port %1$d</string>
@@ -837,32 +837,32 @@
     <string name="adb_persist_refused">Změna se nezdařila. Zkontrolujte oprávnění pro zvolenou metodu.</string>
     <string name="adb_persist_unverified">Zápis nelze potvrdit. Před dalším pokusem zkontrolujte hodnotu.</string>
     <string name="adb_persist_changed">Hodnota se před uložením změnila. Zkontrolujte aktuální nastavení a zkuste to znovu.</string>
-    <string name="adb_persist_unavailable">Vybraná metoda není dostupná. Zkontrolujte root přístup správce nebo spusťte Shizuku.</string>
+    <string name="adb_persist_unavailable">Vybraná metoda není dostupná. Zkontrolujte root přístup správce nebo spusťte Shizaki.</string>
     <string name="adb_persist_cancelled">Nebyla provedena žádná změna.</string>
-    <string name="settings_persist_adb_port_summary">Udržuje ADB port otevřený po každém restartu, takže Shizuku může začít bez Wi-Fi nebo hotspotu.</string>
+    <string name="settings_persist_adb_port_summary">Udržuje ADB port otevřený po každém restartu, takže Shizaki může začít bez Wi-Fi nebo hotspotu.</string>
     <string name="settings_persist_adb_port_ok">ADB port zůstane otevřen po restartu</string>
-    <string name="settings_persist_adb_port_refused">Android to odmítl. Shizuku musí být spuštěn jako root nebo jako uživatel systému.</string>
-    <string name="settings_persist_adb_port_unavailable">Nejprve spusťte Shizuku. Toto nastavení lze změnit pouze přes Shizuku.</string>
+    <string name="settings_persist_adb_port_refused">Android to odmítl. Shizaki musí být spuštěn jako root nebo jako uživatel systému.</string>
+    <string name="settings_persist_adb_port_unavailable">Nejprve spusťte Shizaki. Toto nastavení lze změnit pouze přes Shizaki.</string>
     <string name="settings_system_start_method">Metoda startu systému</string>
     <string name="settings_system_start_method_exploit">Samsung (FOTA agent)</string>
     <string name="settings_system_start_method_custom">Vlastní příkaz</string>
     <string name="home_system_title">Spustit přes systémové UID</string>
-    <string name="home_system_summary">Spusťte Shizuku jako systémového uživatele (UID 1000) namísto jako adb: platí pouze pro Samsung, tyto verze se dodávají prostřednictvím agenta FOTA</string>
-    <string name="home_adb_command_summary">Spustit Shizuku z počítače přes ADB. Klepnutím zkopírujete příkaz</string>
+    <string name="home_system_summary">Spusťte Shizaki jako systémového uživatele (UID 1000) namísto jako adb: platí pouze pro Samsung, tyto verze se dodávají prostřednictvím agenta FOTA</string>
+    <string name="home_adb_command_summary">Spustit Shizaki z počítače přes ADB. Klepnutím zkopírujete příkaz</string>
     <string name="settings_tcp_mode">TCP režim</string>
-    <string name="settings_tcp_mode_summary">"Umožňuje Shizuku restartovat bez Wi-Fi. (Shizuku musela od restartu začít jednou)"</string>
+    <string name="settings_tcp_mode_summary">"Umožňuje Shizaki restartovat bez Wi-Fi. (Shizaki musela od restartu začít jednou)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP bude okamžitě uzavřen. Pro opětovné zapnutí režimu TCP budete potřebovat Wi-Fi. Pokračovat?"</string>
     <string name="settings_tcp_mode_close_wireless">Není zavřeno: bezdrátové ladění je zapnuto. Zavřením portu ho zastavíte. Port se zavře při restartu telefonu.</string>
     <string name="settings_tcp_mode_close_usb_off">Není zavřeno: Ladění USB je vypnuto. Zapněte je a zkuste to znovu.</string>
     <string name="settings_tcp_mode_close_nothing">Žádný TCP port nebyl otevřen.</string>
     <string name="settings_restart_dialog_title">Vyžadován restart</string>
-    <string name="settings_restart_dialog_message">Aby se toto nastavení projevilo, je nutné restartovat Shizuku.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Je vyžadováno připojení k Wi-Fi. Shizuku bude pokračovat v běhu a počká na připojení k Wi-Fi, než se restartuje na pozadí.</b>]]></string>
+    <string name="settings_restart_dialog_message">Aby se toto nastavení projevilo, je nutné restartovat Shizaki.</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Je vyžadováno připojení k Wi-Fi. Shizaki bude pokračovat v běhu a počká na připojení k Wi-Fi, než se restartuje na pozadí.</b>]]></string>
     <string name="settings_tcp_port">TCP port</string>
     <string name="settings_auto_disable_usb_debugging">Zakázat ladění USB</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Zakázat ladění USB při zastavení Shizuku</string>
-    <string name="settings_after_start">Po spuštění Shizuku</string>
-    <string name="settings_auto_disable_usb_after_start_summary">Po spuštění aplikace Shizuku vypněte ladění přes USB. Tato funkce se neuplatní, pokud je zapnuta možnost „Spustit bez Wi-Fi“.</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Zakázat ladění USB při zastavení Shizaki</string>
+    <string name="settings_after_start">Po spuštění Shizaki</string>
+    <string name="settings_auto_disable_usb_after_start_summary">Po spuštění aplikace Shizaki vypněte ladění přes USB. Tato funkce se neuplatní, pokud je zapnuta možnost „Spustit bez Wi-Fi“.</string>
     <string name="settings_language">Jazyk</string>
     <string name="settings_language_system">Výchozí nastavení systému</string>
     <string name="settings_black_night_theme">Motiv černé noci</string>
@@ -892,7 +892,7 @@
     <string name="settings_update_stable">Stabilní</string>
     <string name="settings_update_beta">Dev</string>
     <string name="settings_permissions">Práva</string>
-    <string name="settings_permissions_summary">Co Shizuku potřebuje a co je povoleno</string>
+    <string name="settings_permissions_summary">Co Shizaki potřebuje a co je povoleno</string>
     <string name="permissions_allowed">Povoleno</string>
     <string name="permissions_action_allow">Povolit</string>
     <string name="permissions_action_settings">Nastavení</string>
@@ -902,44 +902,44 @@
     <string name="permissions_nearby">Zařízení v blízkosti</string>
     <string name="permissions_nearby_summary">Nalezne bezdrátový debugging port na vaší síti.</string>
     <string name="permissions_hotspot">Místní hotspot</string>
-    <string name="permissions_hotspot_summary">Umožňuje Shizuku spustit bez Wi-Fi vytvořením lokálního hotspotu.</string>
+    <string name="permissions_hotspot_summary">Umožňuje Shizaki spustit bez Wi-Fi vytvořením lokálního hotspotu.</string>
     <string name="permissions_write_secure_settings">Zápis bezpečného nastavení</string>
-    <string name="permissions_write_secure_settings_summary">Umožňuje Shizuku zapnout bezdrátové ladění. Pouze ADB může udělit toto oprávnění.</string>
+    <string name="permissions_write_secure_settings_summary">Umožňuje Shizaki zapnout bezdrátové ladění. Pouze ADB může udělit toto oprávnění.</string>
     <string name="permissions_accessibility">Služba přístupnosti</string>
     <string name="permissions_accessibility_summary">Automaticky čte párovací kód.</string>
-    <string name="permissions_battery_summary">Zastaví Android od zabíjení Shizuku na pozadí.</string>
+    <string name="permissions_battery_summary">Zastaví Android od zabíjení Shizaki na pozadí.</string>
     <string name="permissions_pairing_service">Párování</string>
     <string name="permissions_pairing_service_reason">Čte párovací kód.</string>
     <string name="permissions_pairing_service_restricted">Povolit omezená nastavení v informacích o aplikaci.</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="setup_step">Krok %1$d z %2$d</string>
     <string name="setup_action_skip">Přeskočit</string>
     <string name="setup_action_continue">Pokračovat</string>
     <string name="setup_action_done">Hotovo</string>
-    <string name="setup_welcome_title">Vítejte v Shizuku-Next</string>
-    <string name="setup_welcome_body">Shizuku-Next startuje a spravuje službu Shizuku, která umožňuje aplikacím používat oprávnění, která normálně potřebují adb nebo root. Vše zde lze později změnit v Nastavení.</string>
-    <string name="setup_start_title">Jak by měl Shizuku začít?</string>
+    <string name="setup_welcome_title">Vítejte v Shizaki</string>
+    <string name="setup_welcome_body">Shizaki startuje a spravuje službu Shizaki, která umožňuje aplikacím používat oprávnění, která normálně potřebují adb nebo root. Vše zde lze později změnit v Nastavení.</string>
+    <string name="setup_start_title">Jak by měl Shizaki začít?</string>
     <string name="setup_start_body">Toto určuje, kde služba získá oprávnění. Později ji ji můžete změnit v Nastavení, podle metody Start.</string>
     <string name="setup_root_title">Root</string>
-    <string name="setup_root_body">Jedním klepnutím, bez kabelu a bez párování. Potřebuje root manažera, který poskytne Shizuku přístup.</string>
+    <string name="setup_root_body">Jedním klepnutím, bez kabelu a bez párování. Potřebuje root manažera, který poskytne Shizaki přístup.</string>
     <string name="setup_wireless_title">Bezdrátové ladění</string>
     <string name="setup_wireless_body">Funguje bez rootu. Potřebuje možnosti vývojáře a jednorázové párování; poté startuje z aplikace.</string>
     <string name="setup_usb_title">Ladění USB</string>
-    <string name="setup_usb_body">Funguje bez rootu. Potřebuje klasický ADB port; pokud není otevřený, připojte se jednou k počítači a spusťte Shizuku.</string>
+    <string name="setup_usb_body">Funguje bez rootu. Potřebuje klasický ADB port; pokud není otevřený, připojte se jednou k počítači a spusťte Shizaki.</string>
     <string name="setup_permissions_title">Volitelná oprávnění</string>
     <string name="setup_permissions_body">Můžete některé z nich přeskočit a později je změnit v Nastavení.</string>
     <string name="settings_run_setup">Znovu spustit nastavení</string>
-    <string name="settings_run_setup_summary">Uvítací kroky: jak se Shizuku spouští a co potřebuje</string>
+    <string name="settings_run_setup_summary">Uvítací kroky: jak se Shizaki spouští a co potřebuje</string>
     <string name="settings_help">Pomoc</string>
     <string name="settings_translate">Účast na překladu</string>
     <string name="settings_translate_note">Překládejte aplikaci na Crowdin.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
     <string name="settings_report_bug">Nahlásit chybu</string>
     <string name="settings_support_coffee">Kupte mi kávu</string>
-    <string name="settings_support_coffee_note">Podpořte vývoj Shizuku-Next</string>
+    <string name="settings_support_coffee_note">Podpořte vývoj Shizaki</string>
     <string name="settings_contributors">Přispěvatelé</string>
     <string name="settings_contributors_hint">Potažením prozkoumat · Přiblížit přibížením dvěma prsty · Klepnout pro detaily</string>
     <!--
@@ -990,8 +990,8 @@
     <string name="update_available_version">Verze %1$s je k dispozici</string>
     <string name="update_whats_new_title">Co je nového ve verzi %1$s</string>
     <string name="update_notification_channel">Aktualizace aplikací</string>
-    <string name="update_notification_title">Aktualizace Shizuku je k dispozici</string>
-    <string name="update_notification_text">Verze %1$s je k dispozici. Klepnutím otevřete Shizuku.</string>
+    <string name="update_notification_title">Aktualizace Shizaki je k dispozici</string>
+    <string name="update_notification_text">Verze %1$s je k dispozici. Klepnutím otevřete Shizaki.</string>
     <string name="snackbar_action_update">Aktualizovat</string>
     <!-- Updates -->
     <string name="check_for_updates">Zkontrolovat aktualizace</string>
@@ -1007,7 +1007,7 @@
     <string name="update_success">Aktualizace dokončena</string>
     <string name="update_failed">Aktualizace se nezdařila</string>
     <!-- Toast -->
-    <string name="toast_pairing_timeout">Časový limit párovací služby Shizuku vypršel.</string>
+    <string name="toast_pairing_timeout">Časový limit párovací služby Shizaki vypršel.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Téma</string>
     <string name="dark_theme_off">Vždy světlé</string>
@@ -1027,7 +1027,7 @@
     <string name="notification_adb_pairing_stop_searching">Přestaňte hledat</string>
     <string name="notification_adb_pairing_working_title">Párování probíhá</string>
     <string name="notification_adb_pairing_succeed_title">Párování bylo úspěšné</string>
-    <string name="notification_adb_pairing_succeed_text">Nyní můžete spustit službu Shizuku.</string>
+    <string name="notification_adb_pairing_succeed_text">Nyní můžete spustit službu Shizaki.</string>
     <string name="notification_adb_pairing_failed_title">Párování selhalo</string>
     <string name="notification_adb_pairing_retry">Zkusit znovu</string>
     <string name="notification_auth_missing_title">Auth token je vyžadován</string>
@@ -1035,42 +1035,42 @@
     <string name="notification_auth_invalid_title">Neplatný ověřovací token</string>
     <string name="notification_auth_invalid_message">Ujistěte se, že token ve vašem záměru odpovídá toku, který se v aplikaci zobrazuje pod \"Zobrazit záměry\".</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">přístup k Shizuku</string>
-    <string name="permission_description">povolí aplikaci používat systémová rozhraní API s vyššími oprávněními (Shizuku).</string>
+    <string name="permission_label">přístup k Shizaki</string>
+    <string name="permission_description">povolí aplikaci používat systémová rozhraní API s vyššími oprávněními (Shizaki).</string>
     <string name="permission_warning_template"><![CDATA[Povolit aplikaci </b>%1$s</b> %2$s\?]]></string>
     <string name="grant_dialog_button_allow_always">Povolit vždy</string>
     <string name="grant_dialog_button_allow_once">Povolit jednou</string>
     <string name="grant_auth_title">Potvrďte, že jste to vy</string>
-    <string name="grant_auth_subtitle">Ověřit pro udělení přístupu Shizuku.</string>
+    <string name="grant_auth_subtitle">Ověřit pro udělení přístupu Shizaki.</string>
     <string name="grant_auth_unavailable">Nastavte zámek obrazovky nebo biometriku pro potvrzení grantů.</string>
     <string name="grant_dialog_button_deny">"Zakázat"</string>
     <!-- Starter -->
     <string name="starter">Spouštěč</string>
     <string name="start_with_root_failed">Službu nelze spustit, protože není uděleno oprávnění k rootu nebo toto zařízení není rootováno.</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">Startování Shizuku…</string>
+    <string name="wadb_notification_title">Startování Shizaki…</string>
     <string name="wadb_notification_wifi_required">Čekání na připojení k Wi-Fi před pokračováním</string>
     <string name="wadb_notification_retry">Čekání na opakování</string>
-    <string name="wadb_notification_connecting">Spouštění Shizuku s bezdrátovým ADB</string>
+    <string name="wadb_notification_connecting">Spouštění Shizaki s bezdrátovým ADB</string>
     <string name="wadb_notification_waiting_for_unlock">Chcete-li pokračovat, odemkněte zařízení</string>
     <string name="wadb_notification_forcing_wireless">Ponechat bezdrátové ladění zapnuto</string>
     <string name="wadb_error_title">Chyba při startu při startu</string>
     <string name="wadb_error_notify_dev">Klepněte pro upozornění vývojáře.</string>
     <string name="wadb_permission_error_notification_title">Chyba oprávnění</string>
-    <string name="wadb_permission_error_notification_content">Shizuku potřebuje WRITE_SECURE_SETTINGS začít na startu. Klepněte a zjistěte, jak ji udělit.</string>
+    <string name="wadb_permission_error_notification_content">Shizaki potřebuje WRITE_SECURE_SETTINGS začít na startu. Klepněte a zjistěte, jak ji udělit.</string>
     <!-- Shell -->
     <string name="shell_title">Příkazová řádka</string>
-    <string name="shell_backend_shizuku">Shizuku</string>
+    <string name="shell_backend_shizuku">Shizaki</string>
     <string name="shell_backend_root">Root</string>
-    <string name="shell_backend_shizuku_status">Shizuku, uid %1$d</string>
+    <string name="shell_backend_shizuku_status">Shizaki, uid %1$d</string>
     <string name="shell_backend_shizuku_status_short">uid %1$d</string>
     <string name="shell_backend_root_status">Root, uid 0</string>
     <string name="shell_backend_offline">Žádný běh příkazu není aktivní</string>
     <string name="shell_backend_offline_short">Žádný běh</string>
-    <string name="shell_needs_a_backend">Spustit Shizuku, nebo vybrat Root na rootovaném zařízení: jeden ze dvou běží na příkazy. Root funguje s Shizuku zastaven.</string>
-    <string name="shell_intro">Spustí jako uid Shizuku běží jako (2000 přes adb, 0 s rootem), aby dosáhla všeho, co uid může: /sdcard, /system a data aplikace s rootem. Otevírá se v /sdcard, jeden příkaz najednou; bez odstínu, programy, které potřebují terminál (nano, ssh prompt) zde nebudou běžet.</string>
+    <string name="shell_needs_a_backend">Spustit Shizaki, nebo vybrat Root na rootovaném zařízení: jeden ze dvou běží na příkazy. Root funguje s Shizaki zastaven.</string>
+    <string name="shell_intro">Spustí jako uid Shizaki běží jako (2000 přes adb, 0 s rootem), aby dosáhla všeho, co uid může: /sdcard, /system a data aplikace s rootem. Otevírá se v /sdcard, jeden příkaz najednou; bez odstínu, programy, které potřebují terminál (nano, ssh prompt) zde nebudou běžet.</string>
     <string name="shell_root_granted">Root je k dispozici: příkazy spuštěné jako uid 0.</string>
-    <string name="shell_root_refused">Root přístup byl odepřen, takže příkazy budou používat Shizuku. Povolte root aplikaci přístup k používání Rootu.</string>
+    <string name="shell_root_refused">Root přístup byl odepřen, takže příkazy budou používat Shizaki. Povolte root aplikaci přístup k používání Rootu.</string>
     <string name="shell_search">Hledat</string>
     <string name="shell_search_hint">Najít</string>
     <string name="shell_search_position">%1$d z %2$d</string>
@@ -1114,10 +1114,10 @@
     <string name="shell_quick_force_stop">Vynutit zastavení</string>
     <string name="shell_adb_prefix_dropped">Ano na zařízení: prefix adb shell je to, co byste mohli napsat na počítači.</string>
     <string name="shell_adb_host_devices">Seznam zařízení připojených k počítači. Toto je zařízení, takže není nic na seznamu: `pm packes` je to, co je na něm nainstalováno.</string>
-    <string name="shell_adb_host_install">Instalace patří na stranu počítače tohoto příkazu. Zde je stejná úloha <b>pm nainstalovat /path/to/app. pk</b>, běžet přes Shizuku jako jakýkoli jiný příkaz.</string>
+    <string name="shell_adb_host_install">Instalace patří na stranu počítače tohoto příkazu. Zde je stejná úloha <b>pm nainstalovat /path/to/app. pk</b>, běžet přes Shizaki jako jakýkoli jiný příkaz.</string>
     <string name="shell_adb_host_transfer">Ta potřebuje počítač na jednom konci. Na zařízení jsou soubory přesunuty s <b>cp</b>a cesty jsou takové, na které může tento shell dosáhnout.</string>
     <string name="shell_adb_host_generic">To je polovina adb, která běží na počítači a nemá nic co dělat zevnitř. Spustit příkaz zařízení samotný zde: <b>adb shell ps</b> a <b>ps</b> jsou totéž.</string>
-    <string name="shell_adb_host_help">Toto je shell samotného zařízení místo adb na počítači: příkazy spuštěné tak, jak uid Shizuku běží jako: jeden najednou. Začněte s balíčky <b>pm seznamem</b>, <b>dumpsys baterie</b> nebo knihovnou nad vstupem.</string>
+    <string name="shell_adb_host_help">Toto je shell samotného zařízení místo adb na počítači: příkazy spuštěné tak, jak uid Shizaki běží jako: jeden najednou. Začněte s balíčky <b>pm seznamem</b>, <b>dumpsys baterie</b> nebo knihovnou nad vstupem.</string>
     <string name="shell_paste">Vložit příkaz</string>
     <string name="shell_paste_empty">Ve schránce není nic k vložení.</string>
     <string name="shell_jump_to_newest">Přejít na nejnovější výstup</string>
@@ -1135,13 +1135,13 @@
     <!-- Watchdog -->
     <string name="watchdog_running">Hlídací pes běží</string>
     <string name="watchdog_turn_off">Vypnout</string>
-    <string name="watchdog_shizuku_crashed_title">Shizuku nedávno havarovala</string>
+    <string name="watchdog_shizuku_crashed_title">Shizaki nedávno havarovala</string>
     <string name="watchdog_shizuku_crashed_text">Hlídací pes službu znovu spustil. Klepněte a zjistěte o možných řešeních, jak předejít budoucím pádům.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Vypnout upozornění</string>
-    <string name="watchdog_shizuku_recovered_title">Shizuku je znovu spuštěn</string>
+    <string name="watchdog_shizuku_recovered_title">Shizaki je znovu spuštěn</string>
     <string name="watchdog_shizuku_recovered_text">Hlídací pes to znovu spustil poté, co se zastavil sám.</string>
-    <string name="watchdog_given_up_title">Shizuku nelze spustit</string>
-    <string name="watchdog_given_up_text">Shizuku bylo spuštěno %1$d krát a nevrátilo se zpět. Znovu to nepomůže, dokud nebude opraven důvod.</string>
+    <string name="watchdog_given_up_title">Shizaki nelze spustit</string>
+    <string name="watchdog_given_up_text">Shizaki bylo spuštěno %1$d krát a nevrátilo se zpět. Znovu to nepomůže, dokud nebude opraven důvod.</string>
     <string name="watchdog_given_up_action_start">Spustit</string>
     <string name="watchdog_not_running_title">Hlídací pes není spuštěn</string>
     <string name="watchdog_not_running_text">Android by ho nenechal spustit na vlastní pěst. Klepnutím ho spustíte znovu.</string>
@@ -1151,13 +1151,13 @@
     <string name="dialog_cannot_open_browser_title">Prohlížeč nelze spustit</string>
     <string name="toast_copied_to_clipboard">Zkopírováno do schránky</string>
     <string name="toast_press_back_again">Pro ukončení stiskněte znovu tlačítko zpět</string>
-    <string name="accessibility_service_description">Podporuje párování zařízení (např. televizorů s Androidem 14+), kde nelze používat oznámení nebo rozdělenou obrazovku.\n\nUmožňuje Shizuku extrahovat párovací kód z obrazovky pro ladění bezdrátového ladění. Jakmile najdete párovací kód, deaktivuje se.</string>
+    <string name="accessibility_service_description">Podporuje párování zařízení (např. televizorů s Androidem 14+), kde nelze používat oznámení nebo rozdělenou obrazovku.\n\nUmožňuje Shizaki extrahovat párovací kód z obrazovky pro ladění bezdrátového ladění. Jakmile najdete párovací kód, deaktivuje se.</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s nepodporuje moderní Shizuku</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Podpora starší verze Shizuku je od března 2019. Starší verze Shizuku také nefunguje na novějších systémech Android. <p> O aktualizaci požádejte vývojáře <b>%1$s </b>.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s vyžaduje starší Shizuku</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s </b> má podporu pro moderní Shizuku, ale vyžaduje starší Shizuku. Mohlo by to být proto, že Shizuku není spuštěno, zkontrolujte aplikaci Shizuku. <p> Podpora staršího Shizuku je od března 2019 ukončena.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Otevřít Shizuku</string>
+    <string name="dialog_legacy_not_support_title">%1$s nepodporuje moderní Shizaki</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Podpora starší verze Shizaki je od března 2019. Starší verze Shizaki také nefunguje na novějších systémech Android. <p> O aktualizaci požádejte vývojáře <b>%1$s </b>.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s vyžaduje starší Shizaki</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s </b> má podporu pro moderní Shizaki, ale vyžaduje starší Shizaki. Mohlo by to být proto, že Shizaki není spuštěno, zkontrolujte aplikaci Shizaki. <p> Podpora staršího Shizaki je od března 2019 ukončena.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Otevřít Shizaki</string>
     <string name="wadb_notification_attempt_now">Zkusit znovu</string>
     <!-- Manage tab -->
     <string name="tab_manage">Operace aplikací</string>
@@ -1177,7 +1177,7 @@
     <string name="permissions_phantom">Procesy na pozadí</string>
     <string name="permissions_phantom_summary">Android 12 a novější může zastavit procesy spuštěné aplikací poté, co je aplikace uzavřena. To může zastavit server po startu systému. Toto nastavení ovlivní celé zařízení a může vyžadovat restart.</string>
     <string name="permissions_action_deny">Zakázat</string>
-    <string name="permissions_phantom_failed">Nelze změnit. Shizuku nebo WRITE_SECURE_SETTINGS oprávnění je vyžadováno.</string>
+    <string name="permissions_phantom_failed">Nelze změnit. Shizaki nebo WRITE_SECURE_SETTINGS oprávnění je vyžadováno.</string>
     <string name="manage_status_removed">Odstraněno, data uchována</string>
     <string name="manage_status_disabled">Zakázáno</string>
     <string name="manage_status_suspended">Pozastaveno</string>
@@ -1221,7 +1221,7 @@
     <string name="app_section_actions">Akce</string>
     <string name="app_section_battery">Baterie</string>
     <string name="app_section_info">Info</string>
-    <string name="app_permissions_note">Prostřednictvím adb lze změnit pouze oprávnění, jejichž ochrana zahrnuje vývoj, nebo nebezpečné. platforma odmítne zbytek, ale důvěryhodný Shizuku je, takže tyto řádky ponechávají vypnuté.</string>
+    <string name="app_permissions_note">Prostřednictvím adb lze změnit pouze oprávnění, jejichž ochrana zahrnuje vývoj, nebo nebezpečné. platforma odmítne zbytek, ale důvěryhodný Shizaki je, takže tyto řádky ponechávají vypnuté.</string>
     <string name="app_permissions_none">Tato aplikace nemá systémová oprávnění.</string>
     <string name="app_permission_locked">%1$snelze změnit prostřednictvím ADB</string>
     <string name="app_permission_granted">Oprávnění uděleno</string>
@@ -1231,7 +1231,7 @@
     <string name="app_grant_confirm_ok">Udělit</string>
     <string name="app_action_failed">Android to odmítl. Nic se nezměnilo.</string>
     <string name="app_ops_note">App ops jsou to, co platforma sama konzultuje a adb může změnit níže uvedené aplikace. Několik možností je speciální přístup v nastavení systému, než aby aplikace povolila přístup k souborům, přístup k používání, přesné budíky, změna nastavení systému a žádná aplikace je nemůže změnit.</string>
-    <string name="app_ops_needs_shizuku">Spusťte Shizuku pro čtení a změnu aplikací.</string>
+    <string name="app_ops_needs_shizuku">Spusťte Shizaki pro čtení a změnu aplikací.</string>
     <string name="app_op_background">Spustit na pozadí</string>
     <string name="app_op_background_note">Zakázat mu běh na pozadí.</string>
     <string name="app_op_any_background">Automatické spuštění při spuštění</string>
@@ -1283,7 +1283,7 @@
     <string name="app_action_restore_note">Obnoví odstraněnou systémovou aplikaci pro tohoto uživatele.</string>
     <string name="app_section_data">Data aplikace</string>
     <string name="app_data_note">Exportuje OBB a Android/data. Interní data aplikace vyžadují root a nejsou zahrnuty.</string>
-    <string name="app_data_needs_shizuku">Spustit Shizuku pro export nebo import dat aplikace.</string>
+    <string name="app_data_needs_shizuku">Spustit Shizaki pro export nebo import dat aplikace.</string>
     <string name="app_data_export">Exportovat data aplikace</string>
     <string name="app_data_export_note">Zastaví aplikaci a uloží OBB a externí data do ZIP souboru.</string>
     <string name="app_data_import">Importovat data aplikace</string>
@@ -1304,7 +1304,7 @@
     <string name="app_confirm_disable">Zakázat %1$s? Přestane běžet, dokud jej znovu nepovolíte.</string>
     <string name="app_confirm_clear_data">Odstranit všechna data pro %1$s? Tuto akci nelze vrátit zpět.</string>
     <string name="app_confirm_uninstall">Odstranit %1$s pro tohoto uživatele? Jeho data jsou uložena.</string>
-    <string name="app_battery_needs_shizuku">Spustit Shizuku pro změnu nastavení baterie.</string>
+    <string name="app_battery_needs_shizuku">Spustit Shizaki pro změnu nastavení baterie.</string>
     <string name="app_battery_bucket">Pohotovostní kbelík</string>
     <string name="app_battery_pick_title">Pohotovostní kbelík</string>
     <string name="app_bucket_active">Neomezené</string>
@@ -1324,7 +1324,7 @@
     <string name="app_battery_unrestricted">Ignorovat optimalizaci baterie</string>
     <string name="app_battery_unrestricted_note">Ponechá aktivní během hibernace, ale využije více baterie.</string>
     <string name="app_section_network">Síť</string>
-    <string name="app_network_needs_shizuku">Spusťte Shizuku pro změnu toho, čeho může aplikace dosáhnout.</string>
+    <string name="app_network_needs_shizuku">Spusťte Shizaki pro změnu toho, čeho může aplikace dosáhnout.</string>
     <string name="app_network_unsupported">Toto zařízení nenabízí firewall to potřebuje.</string>
     <string name="app_network_block">Blokovat přístup k síti</string>
     <string name="app_network_block_note">Platforma ztrácí svůj provoz.</string>
@@ -1335,8 +1335,8 @@
     <string name="firewall_mobile_only_off">Všechny sítě</string>
     <string name="firewall_mobile_only_failed">Nelze změnit pravidlo pro mobilní data</string>
     <string name="firewall_smart_title">Inteligentní popředí</string>
-    <string name="firewall_smart_summary">Dočasně povolí, aby byla vybraná aplikace aktivní, dokud je obrazovka odemčená. Pokud dojde k přerušení monitorování, poslední výjimka může zůstat v platnosti, dokud se Shizuku znovu nepřipojí.</string>
-    <string name="firewall_smart_running">Použití dynamických pravidel firewallu při běhu Shizuku</string>
+    <string name="firewall_smart_summary">Dočasně povolí, aby byla vybraná aplikace aktivní, dokud je obrazovka odemčená. Pokud dojde k přerušení monitorování, poslední výjimka může zůstat v platnosti, dokud se Shizaki znovu nepřipojí.</string>
+    <string name="firewall_smart_running">Použití dynamických pravidel firewallu při běhu Shizaki</string>
     <string name="firewall_smart_unavailable">Čekání na přístup k firewallu nebo na detekci aplikací na popředí</string>
     <string name="firewall_smart_restoring">Čekání na obnovení síťových bloků</string>
     <string name="firewall_smart_stop">Zastavit dynamická pravidla firewallu</string>
@@ -1345,7 +1345,7 @@
     <string name="firewall_mode_summary">Vyberte, jak jsou vybrané aplikace blokovány.</string>
     <string name="firewall_default_title">Výchozí</string>
     <string name="firewall_hybrid_title">Hybridní</string>
-    <string name="firewall_hybrid_summary">Pro každou vybranou aplikaci vyberte příslušné nastavení. Pokud dojde k přerušení monitorování, dočasný přístup může zůstat zachován, dokud se Shizuku znovu nepřipojí.</string>
+    <string name="firewall_hybrid_summary">Pro každou vybranou aplikaci vyberte příslušné nastavení. Pokud dojde k přerušení monitorování, dočasný přístup může zůstat zachován, dokud se Shizaki znovu nepřipojí.</string>
     <string name="firewall_app_always_block">Vždy blokovat</string>
     <string name="firewall_app_foreground_only">Pouze na popředí</string>
     <!-- The three answers every switch outside the app can give. Unknown is its own word: a
@@ -1354,7 +1354,7 @@
     <string name="lab_state_off">Vypnuto</string>
     <string name="lab_state_unavailable">Nedostupné</string>
     <!-- The switches in the shade and on the home screen that are not about one app. -->
-    <string name="lab_switch_service">Služba Shizuku</string>
+    <string name="lab_switch_service">Služba Shizaki</string>
     <string name="lab_switch_hiding">Skrytí</string>
     <string name="lab_switch_watchdog">Hlídací pes</string>
     <!-- The three platform settings themselves, and the hiding switches that are about the same
@@ -1380,7 +1380,7 @@
     <!-- The Labs screen that decides which of this app's quick settings tiles the system's tile
          picker offers. -->
     <string name="labs_quick_tiles">Rychlé dlaždice</string>
-    <string name="quick_tiles_summary">Vyberte, které dlaždice Shizuku se mají zobrazovat v panelu rychlých nastavení. Vypnutím některé z nich se tato dlaždice odstraní i ze stínu, pokud se tam již nachází.</string>
+    <string name="quick_tiles_summary">Vyberte, které dlaždice Shizaki se mají zobrazovat v panelu rychlých nastavení. Vypnutím některé z nich se tato dlaždice odstraní i ze stínu, pokud se tam již nachází.</string>
     <string name="app_info_version">Verze</string>
     <string name="app_info_uid">UID</string>
     <string name="app_info_target_sdk">Target SDK</string>
@@ -1406,16 +1406,16 @@
     <string name="accessibility_filter_off">Vypnuto</string>
     <string name="accessibility_filter_on">Zapnuto</string>
     <string name="accessibility_no_match">Žádné služby neodpovídají vašemu hledání.</string>
-    <string name="accessibility_write_failed">Nelze změnit službu. Zkontrolujte, zda je spuštěn Shizuku.</string>
+    <string name="accessibility_write_failed">Nelze změnit službu. Zkontrolujte, zda je spuštěn Shizaki.</string>
     <string name="accessibility_notification_channel">Služby v oblasti usnadnění přístupu</string>
     <string name="accessibility_notification_title">Ponechat služby přístupnosti zapnuté</string>
-    <string name="accessibility_notification_text">Shizuku-Next zapne uzamčené služby, když je Android vypne.</string>
+    <string name="accessibility_notification_text">Shizaki zapne uzamčené služby, když je Android vypne.</string>
     <string name="wifi_passwords_show">Zopbrazit heslo</string>
     <string name="wifi_passwords_hide">Skrýt heslo</string>
     <string name="wifi_passwords_copy">Kopírovat heslo</string>
     <string name="wifi_passwords_none">Žádné heslo</string>
     <string name="wifi_passwords_empty">Žádné uložené sítě.</string>
-    <string name="wifi_passwords_needs_shizuku">Shizuku není spuštěn, takže není žádná příkazová řádka ke čtení uložených sítí.</string>
+    <string name="wifi_passwords_needs_shizuku">Shizaki není spuštěn, takže není žádná příkazová řádka ke čtení uložených sítí.</string>
     <string name="wifi_passwords_failed">Wifi služba neodpovídá.</string>
     <string name="wifi_passwords_unsupported">Čtení uložených sítí vyžaduje Android 9 nebo novější, což je místo, odkud lze wifi službu získat.</string>
     <string name="wifi_passwords_search_hint">Vyhledat sítě</string>
@@ -1464,7 +1464,7 @@
     <string name="files_show_hidden">Zobrazit skryté soubory</string>
     <string name="files_hide_hidden">Skrýt skryté soubory</string>
     <string name="files_failed">%1$s nemohl být vypsán. Žádný přístup k shell nebo složka chybí.</string>
-    <string name="files_needs_shizuku">Shizuku není spuštěno, takže soubory nelze číst.</string>
+    <string name="files_needs_shizuku">Shizaki není spuštěno, takže soubory nelze číst.</string>
     <string name="files_preview_binary">Toto není textový soubor, takže jej nelze zobrazit.</string>
     <string name="files_preview_failed">Nelze načíst tento soubor.</string>
     <string name="files_preview_truncated">Zobrazen je pouze začátek souboru.</string>

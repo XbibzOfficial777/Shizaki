@@ -13,11 +13,11 @@
     <string name="home_wireless_adb_title"><![CDATA[Start via Wireless debugging]]></string>
     <string name="home_wireless_adb_starting_without_wifi">Starting with no network: the device is asked for wireless debugging over and over until it stays on. This can take up to two minutes before it starts or gives up.</string>
     <string name="home_usb_adb_needs_network">A USB start uses the classic ADB port, and reopening it needs a network. Connect to Wi-Fi once, or choose <b>Start without Wi-Fi</b> as the start method and start over wireless debugging instead.</string>
-    <string name="home_usb_adb_needs_computer">A USB start needs the classic ADB port. On this Android version, connect to a computer and start Shizuku with the ADB command in Other methods.</string>
+    <string name="home_usb_adb_needs_computer">A USB start needs the classic ADB port. On this Android version, connect to a computer and start Shizaki with the ADB command in Other methods.</string>
     <string name="home_wireless_adb_summary">Starts using wireless debugging.</string>
     <string name="home_usb_adb_title"><![CDATA[Start via USB debugging]]></string>
     <string name="home_usb_adb_summary">Starts using USB debugging.</string>
-    <string name="home_support_body">Shizuku-Next is free and has no ads. A coffee goes towards the time it takes to maintain.</string>
+    <string name="home_support_body">Shizaki is free and has no ads. A coffee goes towards the time it takes to maintain.</string>
     <string name="diagnostics_title">Diagnostics</string>
     <string name="diagnostics_copy">Copy diagnostics</string>
     <string name="diagnostics_copied">Diagnostics copied</string>
@@ -59,7 +59,7 @@
     <string name="dialog_adb_pairing_discovery">Looking for pairing service</string>
     <string name="dialog_adb_pairing_paring_code">Pairing code</string>
     <string name="paring_code_is_wrong">The pairing code is incorrect.</string>
-    <string name="cannot_connect_port">Can\'t connect to wireless debugging service.\n\nPlease ensure that Shizuku is whitelisted in all firewall, ad-block, VPN, or similar apps that can restrict network access.</string>
+    <string name="cannot_connect_port">Can\'t connect to wireless debugging service.\n\nPlease ensure that Shizaki is whitelisted in all firewall, ad-block, VPN, or similar apps that can restrict network access.</string>
     <string name="dialog_adb_pairing_message">Please start pairing by performing the following steps:\n- Navigate to \"Developer Options\"\n- Enable \"USB debugging\" and \"Wireless debugging\"\n- Tap the left side of \"Wireless debugging\"\n- Tap \"Pair device with pairing code\"\n- Input the pairing code in the notification</string>
     <!-- The in-app dialog's steps differ from the notification flow's, so they get their own key:
          a translation of dialog_adb_pairing_message would still tell the user to type the code
@@ -75,7 +75,7 @@
     <string name="dialog_adb_pairing_accessibility_navigate">Begin met koppelen door de volgende
         stappen uit te voeren:\n- Ga naar \'Ontwikkelaarsopties\'\n- Schakel \'USB-foutopsporing\'
         en \'Draadloze foutopsporing\' in\n- Klik op de linkerkant van \'Draadloze
-        foutopsporing\'\n- Klik op \'Apparaat koppelen met koppelingscode\'. Shizuku detecteert de
+        foutopsporing\'\n- Klik op \'Apparaat koppelen met koppelingscode\'. Shizaki detecteert de
         koppelingscode automatisch.</string>
     <string name="adb_pairing_requires_multi_window">Ga eerst in de gesplitste schermweergave
         (meerdere vensters).</string>
@@ -89,7 +89,7 @@
     <string name="enable">Inschakelen</string>
     <string name="development_settings">Ontwikkelaarsopties</string>
     <string name="notification_settings">Meldingsopties</string>
-    <string name="adb_pairing_tutorial_content_notification">Een melding van Shizuku zal je helpen
+    <string name="adb_pairing_tutorial_content_notification">Een melding van Shizaki zal je helpen
         om de koppeling te voltooien.</string>
     <string name="adb_pairing_tutorial_content_steps">Ga naar \'Ontwikkelaarsopties\' en schakel
         \'USB-foutopsporing\' en \'Draadloze foutopsporing\' in.</string>
@@ -97,22 +97,22 @@
         \'Draadloos debuggen\' en klik vervolgens op \'Apparaat koppelen met koppelingscode\'. Voer
         de code in de melding in om het koppelen te voltooien.</string>
     <string name="adb_pairing_tutorial_content_notification_blocked">Het koppelproces vereist dat je
-        reageert op een melding van Shizuku. Laat Shizuku alsjeblieft meldingen plaatsen.</string>
+        reageert op een melding van Shizaki. Laat Shizaki alsjeblieft meldingen plaatsen.</string>
     <string name="adb_pairing_tutorial_content_miui">MIUI-gebruikers moeten mogelijk de
         notificatiestijl wijzigen naar \"Android\" van \"Melding\" - \"Meldingenscherm\" in de
         systeeminstellingen.</string>
     <string name="adb_pairing_tutorial_content_miui_2">Anders is het mogelijk dat je de
         koppelingscode uit de melding niet kunt invoeren.</string>
-    <string name="adb_pairing_tutorial_content_finish">Ga terug naar Shizuku en start Shizuku.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku heeft toegang tot het lokale netwerk
+    <string name="adb_pairing_tutorial_content_finish">Ga terug naar Shizaki en start Shizaki.</string>
+    <string name="adb_pairing_tutorial_content_network">Shizaki heeft toegang tot het lokale netwerk
         nodig. Dit wordt beheerd door de netwerkmachtiging.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sommige systemen
         (zoals MIUI) staan apps geen toegang tot het netwerk toe wanneer ze niet zichtbaar zijn,
         zelfs niet als de app een voorgrondservice gebruikt. Schakel de batterijoptimalisatie voor
-        Shizuku op zulke systemen uit.</string>
+        Shizaki op zulke systemen uit.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Starten (voor geroote apparaten)]]></string>
-    <string name="home_root_description"><![CDATA[Als je Magisk gebruikt, kun je %1$s proberen. Voor rootgebruikers zal dit uiteindelijk Shizuku vervangen. Let op: bestaande applicaties moeten enigszins worden aangepast om %2$s te kunnen gebruiken.]]></string>
+    <string name="home_root_description"><![CDATA[Als je Magisk gebruikt, kun je %1$s proberen. Voor rootgebruikers zal dit uiteindelijk Shizaki vervangen. Let op: bestaande applicaties moeten enigszins worden aangepast om %2$s te kunnen gebruiken.]]></string>
     <string name="home_root_button_start">Starten</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -124,7 +124,7 @@
     <!-- Home - Learn more -->
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">De toestemming voor adb is beperkt</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Het is zeer goed mogelijk dat de fabrikant van je apparaat de toestemming van adb beperkt.<p>Er kan een oplossing voor jouw systeem zijn in <b><a href=\"%1$s\">dit document</a></b>.]]></string>
@@ -142,7 +142,7 @@
     <string name="terminal_tutorial_miui">Gebruikers hebben gemeld dat MIUI het Storage Access
         Framework verstoort, dat door de exportfunctie wordt gebruikt.</string>
     <string name="terminal_tutorial_miui_2">Als u MIUI gebruikt, moet u het bestand mogelijk uit de
-        map \'assets\' in de APK van Shizuku extraheren.</string>
+        map \'assets\' in de APK van Shizaki extraheren.</string>
     <string name="terminal_tutorial_1">Exporteer de bestanden naar een nieuwe map.</string>
     <string name="terminal_tutorial_1_description">Er worden twee bestanden geëxporteerd: %1$s en
         %2$s. Als de bestanden al in de geselecteerde map staan, worden ze verwijderd.</string>
@@ -157,19 +157,19 @@
     <!-- Settings -->
     <string name="settings_start_on_boot">Starten bij het opstarten</string>
     <string name="settings_watchdog">Bewaker</string>
-    <string name="settings_watchdog_summary">Shizuku automatisch opnieuw opstarten als het vastloopt</string>
+    <string name="settings_watchdog_summary">Shizaki automatisch opnieuw opstarten als het vastloopt</string>
     <string name="transport_adb">adb</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
     <string name="settings_tcp_mode">TCP-modus</string>
-    <string name="settings_tcp_mode_summary">"Staat Shizuku toe om te herstarten zonder Wi-Fi.
-        (Shizuku moet sinds het herstarten al begonnen zijn)"</string>
+    <string name="settings_tcp_mode_summary">"Staat Shizaki toe om te herstarten zonder Wi-Fi.
+        (Shizaki moet sinds het herstarten al begonnen zijn)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"De TCP-poort zal onmiddellijk gesloten
         worden. Je hebt Wi-Fi nodig om de TCP-modus opnieuw in te schakelen. Doorgaan?"</string>
     <string name="settings_restart_dialog_title">Opnieuw opstarten vereist</string>
-    <string name="settings_restart_dialog_message">Shizuku moet opnieuw worden opgestart om deze
+    <string name="settings_restart_dialog_message">Shizaki moet opnieuw worden opgestart om deze
         instelling toe te passen.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wifi is vereist. Shizuku blijft draaien en wacht op een wifi-verbinding voordat het op de achtergrond opnieuw opstart.</b>]]></string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wifi is vereist. Shizaki blijft draaien en wacht op een wifi-verbinding voordat het op de achtergrond opnieuw opstart.</b>]]></string>
     <string name="settings_tcp_port">TCP-poort</string>
     <string name="settings_language">Taal</string>
     <string name="settings_black_night_theme">Puur zwarte thema</string>
@@ -177,7 +177,7 @@
         nachtmodus is ingeschakeld</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="settings_help">Hulp</string>
     <string name="settings_report_bug">Meld een bug</string>
@@ -212,7 +212,7 @@
     <!-- Updates -->
     <!-- Toast -->
     <string name="toast_pairing_timeout">Er is een time-out opgetreden bij de
-        Shizuku-koppelingsservice.</string>
+        Shizaki-koppelingsservice.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme_off">Altijd licht</string>
     <string name="dark_theme_on">Altijd donker</string>
@@ -227,12 +227,12 @@
     <string name="notification_adb_pairing_stop_searching">Stop met zoeken</string>
     <string name="notification_adb_pairing_working_title">Pairing in uitvoering</string>
     <string name="notification_adb_pairing_succeed_title">Succesvolle combinatie</string>
-    <string name="notification_adb_pairing_succeed_text">Je kunt nu de Shizuku-service starten.</string>
+    <string name="notification_adb_pairing_succeed_text">Je kunt nu de Shizaki-service starten.</string>
     <string name="notification_adb_pairing_failed_title">Koppeling mislukte</string>
     <string name="notification_adb_pairing_retry">Opnieuw</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">toegang tot Shizuku</string>
-    <string name="permission_description">Laat de app Shizuku gebruiken.</string>
+    <string name="permission_label">toegang tot Shizaki</string>
+    <string name="permission_description">Laat de app Shizaki gebruiken.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> toestaan tot %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Altijd toestaan</string>
     <string name="grant_dialog_button_deny">"Weigeren"</string>
@@ -240,19 +240,19 @@
     <string name="start_with_root_failed">Kan de service niet starten omdat root-rechten niet worden
         verleend of dit apparaat niet geroot is.</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">Shizuku starten…</string>
+    <string name="wadb_notification_title">Shizaki starten…</string>
     <string name="wadb_notification_wifi_required">Wacht op Wi-Fi-verbinding voordat ik verder ga</string>
     <string name="wadb_notification_retry">Wachten op een nieuwe poging</string>
     <string name="wadb_error_title">Fout bij het opstarten bij het opstarten</string>
     <string name="wadb_error_notify_dev">Klik om de ontwikkelaar te informeren.</string>
     <string name="wadb_permission_error_notification_title">Toestemmingsfout</string>
-    <string name="wadb_permission_error_notification_content">Shizuku heeft WRITE_SECURE_SETTINGS
+    <string name="wadb_permission_error_notification_content">Shizaki heeft WRITE_SECURE_SETTINGS
         nodig om bij het opstarten te starten. Klik om te leren hoe je het kunt toestaan.</string>
     <!-- Shell -->
     <!-- Watchdog -->
     <string name="watchdog_running">Watchdog loopt</string>
     <string name="watchdog_turn_off">Uitschakelen</string>
-    <string name="watchdog_shizuku_crashed_title">Shizuku is onlangs neergestort</string>
+    <string name="watchdog_shizuku_crashed_title">Shizaki is onlangs neergestort</string>
     <string name="watchdog_shizuku_crashed_text">De waakhond startte de service opnieuw. Klik om te
         leren over mogelijke oplossingen om toekomstige crashes te voorkomen.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Zet meldingen uit</string>
@@ -262,14 +262,14 @@
     <string name="toast_copied_to_clipboard">Gekopieerd naar het klembord</string>
     <string name="accessibility_service_description">Biedt koppelingsondersteuning voor apparaten
         (bijv. tv\'s met Android 14+) waar meldingen of de gesplitste schermweergave niet kunnen
-        worden gebruikt.\n\nStelt Shizuku in staat om de koppelingscode uit het draadloze
+        worden gebruikt.\n\nStelt Shizaki in staat om de koppelingscode uit het draadloze
         foutopsporingskoppelingsscherm te halen. Het schakelt zichzelf uit zodra de koppelingscode
         is gevonden.</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s ondersteunt de moderne Shizuku niet</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[De oude versie van Shizuku is sinds maart 2019 buiten gebruik gesteld. Ook werkt de oude versie niet op nieuwere Android-systemen.<p>Vraag alsjeblieft aan de ontwikkelaar van <b>%1$s</b> om het te updaten.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s vraagt om de oude versie van Shizuku</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> heeft moderne Shizuku-ondersteuning, maar vraagt om de oude versie van Shizuku. Dit kan komen doordat Shizuku niet draait, check alsjeblieft in de Shizuku-app.<p>De oude versie van Shizuku is sinds maart 2019 buiten gebruik gesteld.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s ondersteunt de moderne Shizaki niet</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[De oude versie van Shizaki is sinds maart 2019 buiten gebruik gesteld. Ook werkt de oude versie niet op nieuwere Android-systemen.<p>Vraag alsjeblieft aan de ontwikkelaar van <b>%1$s</b> om het te updaten.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s vraagt om de oude versie van Shizaki</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> heeft moderne Shizaki-ondersteuning, maar vraagt om de oude versie van Shizaki. Dit kan komen doordat Shizaki niet draait, check alsjeblieft in de Shizaki-app.<p>De oude versie van Shizaki is sinds maart 2019 buiten gebruik gesteld.]]></string>
     <string name="wadb_notification_attempt_now">Opnieuw</string>
     <!-- Manage tab -->
     <string name="permissions_action_deny">Weigeren</string>

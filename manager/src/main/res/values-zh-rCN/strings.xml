@@ -14,11 +14,11 @@
     <string name="home_wireless_adb_starting_without_wifi">无网络启动：会反复请求设备开启无线调试，直到它保持开启为止。启动或放弃前最多可能需要两分钟。</string>
     <string name="home_usb_adb_needs_network">通过 USB 启动用的是经典 ADB 端口，而重新打开端口需要联网。请连接一次 Wi-Fi，或将启动方式设为<b>不使用 Wi-Fi 启动</b>，改用无线调试启动。</string>
     <string name="home_usb_adb_needs_network_no_option">USB启动使用经典的ADB端口，重新打开需要网络。只需连接一次Wi-Fi，或通过其他方法从带有ADB命令的电脑启动。</string>
-    <string name="home_usb_adb_needs_computer">USB启动需要经典的ADB端口。在此Android版本中，请连接电脑，并通过“其他方法”中的ADB命令启动Shizuku。</string>
+    <string name="home_usb_adb_needs_computer">USB启动需要经典的ADB端口。在此Android版本中，请连接电脑，并通过“其他方法”中的ADB命令启动Shizaki。</string>
     <string name="home_wireless_adb_summary">通过无线调试启动。</string>
     <string name="home_usb_adb_title"><![CDATA[通过 USB 调试启动]]></string>
     <string name="home_usb_adb_summary">通过 USB 调试启动。</string>
-    <string name="home_support_body">Shizuku-Next 免费且无广告。请作者喝杯咖啡，就是对维护工作的支持。</string>
+    <string name="home_support_body">Shizaki 免费且无广告。请作者喝杯咖啡，就是对维护工作的支持。</string>
     <string name="diagnostics_title">诊断</string>
     <string name="diagnostics_copy">复制诊断信息</string>
     <string name="diagnostics_copied">诊断信息已复制</string>
@@ -60,7 +60,7 @@
     <string name="dialog_adb_pairing_discovery">正在搜索配对服务</string>
     <string name="dialog_adb_pairing_paring_code">配对码</string>
     <string name="paring_code_is_wrong">配对码错误。</string>
-    <string name="cannot_connect_port">无法连接到无线调试服务。\n\n请确保将 Shizuku 添加到所有防火墙、广告拦截器、VPN 或类似可能限制网络访问的应用中的白名单。</string>
+    <string name="cannot_connect_port">无法连接到无线调试服务。\n\n请确保将 Shizaki 添加到所有防火墙、广告拦截器、VPN 或类似可能限制网络访问的应用中的白名单。</string>
     <string name="dialog_adb_pairing_message">请按照以下步骤开始配对：\n- 打开“开发者选项”\n- 启用“USB 调试”和“无线调试”\n- 点击“无线调试”左侧\n- 点击“使用配对码配对设备”\n- 在通知栏中输入配对码</string>
     <!-- The in-app dialog's steps differ from the notification flow's, so they get their own key:
          a translation of dialog_adb_pairing_message would still tell the user to type the code
@@ -74,36 +74,36 @@
     <!-- The TV form of dialog_adb_pairing_accessibility_permission. TV Settings has no menu in
          App info, so there is no "Allow restricted settings" to point at; ^1 is the app-ops
          command. -->
-    <string name="dialog_adb_pairing_accessibility_permission_tv">Android 会阻止在应用商店之外安装的应用使用此开关，而在电视上，应用信息中也没有“允许受限设置”选项来解除该限制。需要通过ADB将电脑连接到此电视一次：要么授予上述权限，使Shizuku 能够自行开启服务；要么使用以下命令解除开关限制：\n\n^1</string>
-    <string name="dialog_adb_pairing_accessibility_enable_watch">自动配对功能需要通过识别屏幕来获取配对码，因此Shizuku需要无障碍权限。请在下一个页面中授予权限。\n\n如果开关呈灰色或不可点击，请打开本应用的应用信息页面允许受限设置。</string>
+    <string name="dialog_adb_pairing_accessibility_permission_tv">Android 会阻止在应用商店之外安装的应用使用此开关，而在电视上，应用信息中也没有“允许受限设置”选项来解除该限制。需要通过ADB将电脑连接到此电视一次：要么授予上述权限，使Shizaki 能够自行开启服务；要么使用以下命令解除开关限制：\n\n^1</string>
+    <string name="dialog_adb_pairing_accessibility_enable_watch">自动配对功能需要通过识别屏幕来获取配对码，因此Shizaki需要无障碍权限。请在下一个页面中授予权限。\n\n如果开关呈灰色或不可点击，请打开本应用的应用信息页面允许受限设置。</string>
     <string name="dialog_adb_pairing_open_app_info">应用信息</string>
-    <string name="dialog_adb_pairing_accessibility_enable">自动配对要通过 Shizuku 的无障碍服务从系统对话框里读取配对码，所以需要开启它——而且只在需要的那一小会儿：找到配对码后或一分钟后，服务会自行关闭以省电。Shizuku 通常会自己开启它，这需要 WRITE_SECURE_SETTINGS 权限，而全新安装还没有这个权限。\n\n在下一屏开启它、在“手动”下自己输入配对码，或者授予一次权限：\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">请按照以下步骤开始配对：\n- 进入“开发者选项”\n- 启用“USB 调试”和“无线调试”\n- 点击“无线调试”左侧\n- 点击“使用配对码配对设备”。Shizuku 将自动检测配对码。</string>
+    <string name="dialog_adb_pairing_accessibility_enable">自动配对要通过 Shizaki 的无障碍服务从系统对话框里读取配对码，所以需要开启它——而且只在需要的那一小会儿：找到配对码后或一分钟后，服务会自行关闭以省电。Shizaki 通常会自己开启它，这需要 WRITE_SECURE_SETTINGS 权限，而全新安装还没有这个权限。\n\n在下一屏开启它、在“手动”下自己输入配对码，或者授予一次权限：\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">请按照以下步骤开始配对：\n- 进入“开发者选项”\n- 启用“USB 调试”和“无线调试”\n- 点击“无线调试”左侧\n- 点击“使用配对码配对设备”。Shizaki 将自动检测配对码。</string>
     <string name="adb_pairing_requires_multi_window">请先进入分屏模式。</string>
     <string name="adb_pairing_requires_multi_window_reason">系统要求配对对话框始终可见。只有使用分屏模式才能让此应用和系统对话框同时可见。</string>
     <string name="adb_error_key_store">无法生成无线调试密钥。\n这可能是因为此设备的密钥库机制已损坏。</string>
     <string name="adb_error_stop_tcp">无法通过 TCP 停止 ADB</string>
     <string name="adb_pair_required">请先进行配对步骤。</string>
     <string name="enable">启用</string>
-    <string name="auto_pair_instructions">免输码配对：\n\n1. 开发者选项 → 无线调试\n2. 使用配对码配对设备\n\nShizuku 会直接从那个对话框读取配对码和端口并自行启动。配对完成前请保持对话框打开。</string>
-    <string name="auto_pair_instructions_watch">Shizuku 会打开开发者选项与无线调试功能、读取配对码并启动服务。
+    <string name="auto_pair_instructions">免输码配对：\n\n1. 开发者选项 → 无线调试\n2. 使用配对码配对设备\n\nShizaki 会直接从那个对话框读取配对码和端口并自行启动。配对完成前请保持对话框打开。</string>
+    <string name="auto_pair_instructions_watch">Shizaki 会打开开发者选项与无线调试功能、读取配对码并启动服务。
 在此期间，保持对话框打开直到配对完成。</string>
     <string name="auto_pair_manual">手动</string>
     <string name="adb_pairing_developer_options">开发者选项</string>
     <string name="development_settings">开发者选项</string>
     <string name="notification_settings">通知设置</string>
-    <string name="adb_pairing_tutorial_content_notification">一条来自 Shizuku 的通知将帮助你完成配对。</string>
+    <string name="adb_pairing_tutorial_content_notification">一条来自 Shizaki 的通知将帮助你完成配对。</string>
     <string name="adb_pairing_tutorial_content_steps">进入“开发者选项”，然后启用“USB 调试”和“无线调试”。</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">点击“无线调试”左侧，然后点击“使用配对码配对设备”。输入通知中的代码以完成配对。</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">配对过程需要你与 Shizuku 的通知交互。请允许 Shizuku 发布通知。</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">配对过程需要你与 Shizaki 的通知交互。请允许 Shizaki 发布通知。</string>
     <string name="adb_pairing_tutorial_content_miui">MIUI 用户可能需要在系统设置中从“通知管理”-“通知显示设置”将通知样式切换为“原生样式”。</string>
     <string name="adb_pairing_tutorial_content_miui_2">否则，你可能无法在通知中输入配对码。</string>
-    <string name="adb_pairing_tutorial_content_finish">回到 Shizuku 并启动 Shizuku。</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku 需要访问本地网络。这受网络权限控制。</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">某些系统（例如 MIUI）会禁止应用在不可见时访问网络，即使该应用使用了前台服务。请在这些系统上为 Shizuku 关闭电池优化功能。</string>
+    <string name="adb_pairing_tutorial_content_finish">回到 Shizaki 并启动 Shizaki。</string>
+    <string name="adb_pairing_tutorial_content_network">Shizaki 需要访问本地网络。这受网络权限控制。</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">某些系统（例如 MIUI）会禁止应用在不可见时访问网络，即使该应用使用了前台服务。请在这些系统上为 Shizaki 关闭电池优化功能。</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[通过 root 启动]]></string>
-    <string name="home_root_description"><![CDATA[如果你正在使用 Magisk，可以尝试使用 %1$s。对于 root 用户，它最终会取代 Shizuku。请注意，现有应用需要稍作修改才能使用 %2$s。]]></string>
+    <string name="home_root_description"><![CDATA[如果你正在使用 Magisk，可以尝试使用 %1$s。对于 root 用户，它最终会取代 Shizaki。请注意，现有应用需要稍作修改才能使用 %2$s。]]></string>
     <string name="home_root_button_start">启动</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -115,12 +115,12 @@
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
     <string name="home_dialog_reboot_required_title">需要重启</string>
-    <string name="home_dialog_reboot_required_message">请重启设备，以便 Shizuku 正常运行。</string>
+    <string name="home_dialog_reboot_required_message">请重启设备，以便 Shizaki 正常运行。</string>
     <string name="home_dialog_duplicate_app_detected_title">检测到重复的应用</string>
     <string name="home_dialog_duplicate_app_detected_message">设备上安装了另一个版本的本应用。请卸载所有重复版本并重启设备以继续。</string>
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
-    <string name="home_permission_owned_by">应用通过 Shizuku 的权限来查找它，而 Android 显示 %1$s 声明了该权限——这可能是 Shizuku 的一个分身或残留。在卸载该分身并重启设备之前，这些应用会一直请求它。</string>
-    <string name="home_permission_not_registered">应用通过 Shizuku 的权限来查找它，但 Android 尚未注册该权限——重新安装后可能出现此情况，重启设备即可解决。Shizuku 本身不受影响，但其他应用可能找不到它。</string>
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
+    <string name="home_permission_owned_by">应用通过 Shizaki 的权限来查找它，而 Android 显示 %1$s 声明了该权限——这可能是 Shizaki 的一个分身或残留。在卸载该分身并重启设备之前，这些应用会一直请求它。</string>
+    <string name="home_permission_not_registered">应用通过 Shizaki 的权限来查找它，但 Android 尚未注册该权限——重新安装后可能出现此情况，重启设备即可解决。Shizaki 本身不受影响，但其他应用可能找不到它。</string>
     <string name="home_dialog_button_exit">退出</string>
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">adb 权限受限</string>
@@ -128,7 +128,7 @@
     <string name="app_management_toggle_all">切换全部</string>
     <string name="app_management_search_hint">搜索应用</string>
     <string name="app_management_sort">排序</string>
-    <string name="apps_needs_shizuku">启动 Shizuku 后才能查看应用</string>
+    <string name="apps_needs_shizuku">启动 Shizaki 后才能查看应用</string>
     <string name="apps_empty">没有要显示的应用</string>
     <string name="apps_filter_empty">没有符合筛选条件的应用</string>
     <string name="apps_filter_title">筛选应用</string>
@@ -201,7 +201,7 @@
     <string name="rotation_note">“自动”模式跟随系统自动旋转。“纵向”与“横向”会在打开该应用时保持指定方向，退出后恢复原样。</string>
     <string name="rotation_filter_configured">已配置</string>
     <string name="rotation_empty">暂无应用配置旋转模式。</string>
-    <string name="rotation_needs_shizuku">启动 Shizuku 以更改旋转设置。</string>
+    <string name="rotation_needs_shizuku">启动 Shizaki 以更改旋转设置。</string>
     <string name="rotation_mode_title">旋转模式</string>
     <string name="rotation_mode_off">关闭</string>
     <string name="rotation_mode_off_note">跟随应用方向。</string>
@@ -246,7 +246,7 @@
     <string name="ringer_lock_switch">锁屏时锁定响铃模式</string>
     <string name="ringer_lock_on_summary">​在锁屏界面所做的更改将被还原。</string>
     <string name="ringer_lock_off_summary">可在锁屏界面更改响铃模式。</string>
-    <string name="ringer_lock_requirements">使用 Shizuku shell，因此 Shizuku 必须处于运行状态。更改不会被直接拦截，而是在发生后片刻自动还原。需要 Android 15 或更高版本。</string>
+    <string name="ringer_lock_requirements">使用 Shizaki shell，因此 Shizaki 必须处于运行状态。更改不会被直接拦截，而是在发生后片刻自动还原。需要 Android 15 或更高版本。</string>
     <string name="ringer_lock_notification_channel">声音锁</string>
     <string name="ringer_lock_notification_title">声音模式已锁定</string>
     <string name="ringer_lock_notification_text">设备锁屏期间保持为 %1$s。</string>
@@ -270,7 +270,7 @@
     <string name="tab_activities">活动启动器</string>
     <string name="tab_power">电源</string>
     <string name="power_description">不按手机按键即可重启或关闭屏幕。</string>
-    <string name="power_needs_shizuku">请先启动 Shizuku 再使用这些选项。</string>
+    <string name="power_needs_shizuku">请先启动 Shizaki 再使用这些选项。</string>
     <string name="power_reboot">重启</string>
     <string name="power_reboot_summary">重启手机。</string>
     <string name="power_reboot_confirm">手机将立即重启。未保存的工作会丢失。</string>
@@ -289,15 +289,15 @@
     <string name="power_confirm">继续</string>
     <string name="power_soft_reboot">软重启</string>
     <string name="power_soft_reboot_summary">只重启 Android 系统而不重启内核。需要 root。</string>
-    <string name="power_soft_reboot_confirm">Android 将重启。所有应用和系统界面会关闭再重新打开，但手机本身不会重启。之后你可能需要重新启动 Shizuku。</string>
+    <string name="power_soft_reboot_confirm">Android 将重启。所有应用和系统界面会关闭再重新打开，但手机本身不会重启。之后你可能需要重新启动 Shizaki。</string>
     <string name="power_restart_system_ui">重启系统界面</string>
     <string name="power_restart_system_ui_summary">重启状态栏、导航栏和通知栏。需要 root。</string>
     <string name="power_needs_root">需要 root，但此设备未 root。</string>
-    <string name="power_needs_shizuku_rooted">Shizuku 未运行。仅软重启可用。</string>
+    <string name="power_needs_shizuku_rooted">Shizaki 未运行。仅软重启可用。</string>
     <string name="power_failed">无法执行 %1$s</string>
     <string name="tab_display">显示</string>
     <string name="display_description">更改屏幕分辨率、像素密度和刷新率。如果屏幕变得难以使用，点击设置旁边的重置。</string>
-    <string name="display_needs_shizuku">启动 Shizuku 后才能查看或更改这些设置。</string>
+    <string name="display_needs_shizuku">启动 Shizaki 后才能查看或更改这些设置。</string>
     <string name="display_resolution">分辨率</string>
     <string name="display_resolution_summary">屏幕尺寸（宽 × 高，单位像素）。改变的是系统绘制屏幕的方式，不是物理显示屏。</string>
     <string name="display_density">像素密度</string>
@@ -320,7 +320,7 @@
     <string name="activities_exported">已导出</string>
     <string name="activities_not_exported">未导出</string>
     <string name="activities_empty">此应用未声明任何活动。</string>
-    <string name="activities_needs_shizuku">Shizuku 未运行，而只有它才能启动应用私有的活动。</string>
+    <string name="activities_needs_shizuku">Shizaki 未运行，而只有它才能启动应用私有的活动。</string>
     <string name="activities_refused">无法启动此活动。</string>
     <string name="activities_long_press">长按一行查看整个名称。</string>
     <string name="activities_detail_package">应用包名</string>
@@ -422,7 +422,7 @@
     <string name="device_uptime">运行时间</string>
     <string name="device_memory">内存</string>
     <string name="device_storage">存储</string>
-    <string name="device_shizuku">Shizuku</string>
+    <string name="device_shizuku">Shizaki</string>
     <string name="device_server">服务器</string>
     <string name="device_start_method">启动方式</string>
     <string name="device_transport">连接方式</string>
@@ -470,7 +470,7 @@
     <string name="log_capture_waiting">正在记录。尚未记录到日志。</string>
     <string name="log_capture_empty">还没有任何记录。</string>
     <string name="log_capture_jump">最新崩溃</string>
-    <string name="log_capture_needs_shizuku">记录设备日志需要 Shizuku：读取其他应用的日志是 shell 特权，本应用借用的正是 shell。</string>
+    <string name="log_capture_needs_shizuku">记录设备日志需要 Shizaki：读取其他应用的日志是 shell 特权，本应用借用的正是 shell。</string>
     <string name="log_capture_stopped_size">日志记录已停止：已达到大小限制。</string>
     <string name="log_capture_stopped_time">日志记录已停止：已达到时间限制。</string>
     <string name="log_capture_stopped_ended">日志记录已停止：日志流已结束。</string>
@@ -486,7 +486,7 @@
     <string name="permissions_dump">读取应用退出原因</string>
     <string name="permissions_dump_summary">让隐藏功能判断应用是已关闭，还是仅在后台运行。</string>
     <string name="home_other_methods">其他启动方法</string>
-    <string name="home_hiding_active_note">打开已隐藏的应用时 Shizuku 可能会停止，因为隐藏可能会关闭调试连接。应用关闭后 Shizuku 会再次启动。</string>
+    <string name="home_hiding_active_note">打开已隐藏的应用时 Shizaki 可能会停止，因为隐藏可能会关闭调试连接。应用关闭后 Shizaki 会再次启动。</string>
     <string name="hiding_vpn_client_none">未选择：请选择 VPN 应用</string>
     <string name="hiding_notification_channel">隐藏</string>
     <string name="hiding_notification_idle_channel">正在等待列表中的应用</string>
@@ -503,9 +503,9 @@
     <string name="hiding_resume">恢复隐藏</string>
     <string name="hiding_start_again">重新开始</string>
     <string name="hiding_notification_stopped_title">隐藏已停止</string>
-    <string name="hiding_notification_stopped_text">Shizuku 未运行，隐藏功能无法检测当前打开的应用。所有已隐藏的设置均已还原。</string>
-    <string name="hiding_carries_session_wireless">未应用：Shizuku 正在使用无线调试，隐藏它会停止 Shizuku。</string>
-    <string name="hiding_carries_session_usb">未应用：Shizuku 正在使用 USB 调试，隐藏它会停止 Shizuku。</string>
+    <string name="hiding_notification_stopped_text">Shizaki 未运行，隐藏功能无法检测当前打开的应用。所有已隐藏的设置均已还原。</string>
+    <string name="hiding_carries_session_wireless">未应用：Shizaki 正在使用无线调试，隐藏它会停止 Shizaki。</string>
+    <string name="hiding_carries_session_usb">未应用：Shizaki 正在使用 USB 调试，隐藏它会停止 Shizaki。</string>
     <string name="tab_settings">设置</string>
     <string name="home_status_transport_label">连接方式</string>
     <string name="home_status_started_with">当前</string>
@@ -531,8 +531,8 @@
     <string name="status_value_none">-</string>
     <string name="status_running_short">正在运行</string>
     <string name="status_stopped_short">已停止</string>
-    <string name="home_status_service_active">Shizuku 服务已启动</string>
-    <string name="home_status_service_stopped">Shizuku 服务未运行</string>
+    <string name="home_status_service_active">Shizaki 服务已启动</string>
+    <string name="home_status_service_stopped">Shizaki 服务未运行</string>
     <string name="action_start">启动</string>
     <string name="tools_stealth">隐身模式</string>
     <string name="tools_modules">模块</string>
@@ -605,8 +605,8 @@
     <string name="modules_action_short">操作</string>
     <string name="modules_service_short">服务</string>
     <string name="modules_service_running_short">运行中</string>
-    <string name="modules_summary">使用社区模块为 Shizuku 添加功能</string>
-    <string name="modules_warning">模块本质上是别人的 shell 脚本，它通过 Shizuku 运行并拥有与 Shizuku 相同的权限。只安装你信任的模块，并仔细阅读它要运行的命令。</string>
+    <string name="modules_summary">使用社区模块为 Shizaki 添加功能</string>
+    <string name="modules_warning">模块本质上是别人的 shell 脚本，它通过 Shizaki 运行并拥有与 Shizaki 相同的权限。只安装你信任的模块，并仔细阅读它要运行的命令。</string>
     <string name="modules_none">尚未安装任何模块。</string>
     <string name="modules_search">搜索模块</string>
     <string name="modules_no_match">没有匹配的模块。</string>
@@ -625,7 +625,7 @@
     <string name="modules_delete_confirm">删除 %1$s？</string>
     <string name="modules_delete_confirm_message">该模块及其目录中的所有内容都会被删除，包括日志。</string>
     <string name="modules_review_title">运行此命令？</string>
-    <string name="modules_review_message">%1$s 请求 Shizuku 运行：</string>
+    <string name="modules_review_message">%1$s 请求 Shizaki 运行：</string>
     <string name="modules_review_approve">运行</string>
     <string name="modules_review_trust">信任 %1$s，并不再询问</string>
     <string name="modules_result_title">%1$s</string>
@@ -642,28 +642,28 @@
     <string name="intents_title">Intent</string>
     <string name="about_package">应用包名</string>
     <string name="check_for_updates_now">立即检查</string>
-    <string name="start_failed">无法启动 Shizuku</string>
-    <string name="start_failed_write_secure_settings">没有 WRITE_SECURE_SETTINGS 权限，Shizuku 无法打开无线调试。请在开发者选项 &gt; 无线调试中自行开启，或用 <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b> 授予该权限。Shizuku 运行后会自己保住这个权限，所以只需一次。</string>
+    <string name="start_failed">无法启动 Shizaki</string>
+    <string name="start_failed_write_secure_settings">没有 WRITE_SECURE_SETTINGS 权限，Shizaki 无法打开无线调试。请在开发者选项 &gt; 无线调试中自行开启，或用 <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b> 授予该权限。Shizaki 运行后会自己保住这个权限，所以只需一次。</string>
     <string name="action_open_wireless_debugging">无线调试</string>
-    <string name="start_failed_unsupported">此设备不支持在后台启动 Shizuku</string>
+    <string name="start_failed_unsupported">此设备不支持在后台启动 Shizaki</string>
     <string name="start_failed_wifi_required">请连接 Wi-Fi 网络，否则系统会关闭无线调试。也可以用下面的 ADB 命令从电脑启动。</string>
     <string name="start_failed_binder_went_away">服务启动后随即停止，现在还无法使用。当服务器随着启动所经过的那个应用一起被撤下时会发生这种情况——负载启动它之后就是这么做的。请重试启动。</string>
     <string name="start_failed_no_port">未找到无线调试端口。请确保启用无线调试并连接 Wi-Fi。</string>
-    <string name="start_failed_no_port_no_permission">未找到无线调试端口，且缺少 WRITE_SECURE_SETTINGS 权限时 Shizuku 无法开启无线调试：<b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>。您也可以通过 USB 调试启动 Shizuku，后续它会自行获取该权限。</string>
+    <string name="start_failed_no_port_no_permission">未找到无线调试端口，且缺少 WRITE_SECURE_SETTINGS 权限时 Shizaki 无法开启无线调试：<b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>。您也可以通过 USB 调试启动 Shizaki，后续它会自行获取该权限。</string>
     <string name="start_failed_no_auth">在此网络上不允许进行无线调试。再次配对设备。</string>
     <string name="action_dismiss">关闭</string>
     <string name="action_connect_wifi">连接</string>
     <string name="action_pair">配对</string>
     <string name="start_failed_pairing_required">此设备尚未完成无线调试配对。请重新配对。</string>
     <string name="start_failed_connection_lost">ADB 连接在启动时已关闭，请重试。</string>
-    <string name="start_failed_usb_no_port">没有已打开的本地 ADB 端口——Android 每次重启都会清除它，重新打开需要借用一次连接。连接 Wi-Fi 后 Shizuku 会通过无线调试重新打开；也可以在电脑上运行 <b>adb tcpip 5555</b>，或将启动方式设为 <b>无 Wi-Fi 启动</b> 改由无线调试启动。</string>
+    <string name="start_failed_usb_no_port">没有已打开的本地 ADB 端口——Android 每次重启都会清除它，重新打开需要借用一次连接。连接 Wi-Fi 后 Shizaki 会通过无线调试重新打开；也可以在电脑上运行 <b>adb tcpip 5555</b>，或将启动方式设为 <b>无 Wi-Fi 启动</b> 改由无线调试启动。</string>
     <string name="start_failed_usb_no_port_no_option">未检测到已开放的本地 ADB 端口。Android 会在每次重启后关闭该端口，重新开放需要借助网络连接。请先连接一次 Wi-Fi，或在电脑上运行 <b>adb tcpip 5555</b>。</string>
-    <string name="start_failed_root_unavailable">此设备不再有 root，Shizuku 无法通过 root 启动。请选择其他启动方式。</string>
+    <string name="start_failed_root_unavailable">此设备不再有 root，Shizaki 无法通过 root 启动。请选择其他启动方式。</string>
     <string name="start_failed_root_no_fallback">Root 不可用，且“允许 ADB 回退”已关闭。请在“设置 &gt; 启动”中开启此项，或选择其他启动方式。</string>
     <string name="start_failed_adb_root">ADB root 不可用。请在可调试版本的系统中启用 USB 调试，或选择其他启动方式。</string>
     <string name="start_failed_system_needs_app">系统启动方式必须在应用内使用。</string>
     <string name="start_failed_system_no_exploit">该设备未预装三星 FOTA 代理（com.sdet.fotaagent），而这是“系统启动”方式唯一能调用的组件，因此无法通过此途径提权。请将“系统启动”方式切换为“自定义命令”：随后应用会显示具体需要执行的命令，你可以利用设备当前已有的提权方式来运行它。</string>
-    <string name="start_failed_no_binder">服务在一分钟内没有出现。前后两段各有一份日志：启动器记在 ShizukuServiceStarter 下，交接记在 BinderSender 下。用只过滤这两个标签的 logcat 阅读器，可以看出启动器是否 fork 出了服务器、服务器是否请求过 binder。</string>
+    <string name="start_failed_no_binder">服务在一分钟内没有出现。前后两段各有一份日志：启动器记在 ShizakiServiceStarter 下，交接记在 BinderSender 下。用只过滤这两个标签的 logcat 阅读器，可以看出启动器是否 fork 出了服务器、服务器是否请求过 binder。</string>
     <string name="start_system_custom_intro">用你能做到的任何方式提权——你自己的漏洞利用、自动化工具或 root shell——运行这条命令：它会以 system uid 启动服务。应用正在等待它出现。</string>
     <string name="start_system_custom_lookup">在 shell 可以询问包管理器的环境中运行这一条。它在运行时解析可执行文件的位置，所以就算更新挪走了文件，命令也不会失效：</string>
     <string name="start_system_custom_plain">在不可以询问的环境中运行这一条，它是本应用此刻知道的绝对路径：</string>
@@ -682,11 +682,11 @@
     <string name="settings_backup_restore_summary">从备份文件替换应用设置、实验室列表和 Shell 书签。</string>
     <string name="settings_backup_exported">已保存 %1$d 项设置。</string>
     <string name="settings_backup_export_failed">无法保存备份。</string>
-    <string name="settings_backup_unreadable">该文件不是 Shizuku 备份文件。</string>
+    <string name="settings_backup_unreadable">该文件不是 Shizaki 备份文件。</string>
     <string name="settings_backup_restore_title">恢复设置？</string>
     <string name="settings_backup_restore_message">这将恢复 %1$d 项设置与列表。</string>
     <string name="settings_backup_restore_action">还原设置</string>
-    <string name="settings_backup_restored">已恢复 %1$d 项设置。重启 Shizuku 以生效。</string>
+    <string name="settings_backup_restored">已恢复 %1$d 项设置。重启 Shizaki 以生效。</string>
     <string name="settings_backup_restore_failed">无法恢复备份。</string>
     <string name="settings_section_appearance">外观</string>
     <string name="settings_section_appearance_summary">主题，颜色，语言与导航栏</string>
@@ -695,7 +695,7 @@
     <string name="settings_theme_system">跟随系统</string>
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_dark">深色</string>
-    <string name="intents_description">自动化应用可以通过这些广播控制 Shizuku。必须在 \"auth\" extra 中传入身份验证令牌。</string>
+    <string name="intents_description">自动化应用可以通过这些广播控制 Shizaki。必须在 \"auth\" extra 中传入身份验证令牌。</string>
     <string name="intents_require_token">要求身份验证令牌</string>
     <string name="intents_require_token_summary">启动和停止意图需要下面的令牌。关闭此功能以便在没有令牌的情况下发送它们。</string>
     <string name="intents_token">身份验证令牌</string>
@@ -713,7 +713,7 @@
     <string name="intents_values">供自动化应用使用</string>
     <string name="intents_package">包名</string>
     <string name="intents_action_for">%1$s 操作</string>
-    <string name="home_battery_warning">Shizuku 可能在后台被系统终止，请允许其忽略电池优化。</string>
+    <string name="home_battery_warning">Shizaki 可能在后台被系统终止，请允许其忽略电池优化。</string>
     <string name="batch_selected_count">已选择 %1$d</string>
     <string name="app_management_action_select_all">全选</string>
     <string name="app_management_action_grant">授权</string>
@@ -727,22 +727,22 @@
     <string name="action_undo">撤销</string>
     <!-- Terminal -->
     <string name="terminal_tutorial_miui">用户反映 MIUI 破坏了导出功能所使用的存储访问框架。</string>
-    <string name="terminal_tutorial_miui_2">如果你使用的是 MIUI 系统，则可能需要从 Shizuku 的 APK 的 assets 文件夹中提取该文件。</string>
+    <string name="terminal_tutorial_miui_2">如果你使用的是 MIUI 系统，则可能需要从 Shizaki 的 APK 的 assets 文件夹中提取该文件。</string>
     <string name="terminal_tutorial_1">点击将文件导出到新文件夹。</string>
     <string name="terminal_tutorial_1_description">将导出两个文件： %1$s 和 %2$s。如果所选文件夹中已存在这些文件，则会将其删除。</string>
     <string name="terminal_tutorial_2">使用终端应用将文件复制到其私有文件目录。</string>
     <string name="terminal_tutorial_2_description">提示：如果你的终端应用的主目录（~）位于私有文件目录中，将文件放在那里就可以直接运行 %1$s 而无需输入路径。\n\n否则，你可以在终端应用的 %3$s 配置文件中为 %2$s 创建一个别名。</string>
     <string name="terminal_tutorial_3">使用以下命令打开 shell：</string>
     <!-- Stealth -->
-    <string name="stealth_description">对检测到 Shizuku 安装便拒绝运行的应用隐藏 Shizuku。会导出一个使用不同包名的分身供你安装。</string>
-    <string name="stealth_warning_compatibility">一些使用 Shizuku 的应用可能在隐藏时无法工作，因为它们试图检测 Shizuku 是否已安装。</string>
-    <string name="stealth_warning_compatibility_2">你可以暂时取消隐藏 Shizuku 作为替代方案，这会以原包名安装一个占位应用。用完之后可以重新隐藏 Shizuku。</string>
-    <string name="stealth_warning_compatibility_3">点按此卡片可复制一段代码，发给应用开发者，他们的“已安装 Shizuku”检测在 Shizuku 隐藏后就能正常工作。</string>
-    <string name="stealth_warning_detection">即使隐藏 Shizuku，部分应用仍可能检测到它。</string>
-    <string name="stealth_info_reconfigure">安装隐藏版本后，你需要重新配对并重新配置 Shizuku。</string>
+    <string name="stealth_description">对检测到 Shizaki 安装便拒绝运行的应用隐藏 Shizaki。会导出一个使用不同包名的分身供你安装。</string>
+    <string name="stealth_warning_compatibility">一些使用 Shizaki 的应用可能在隐藏时无法工作，因为它们试图检测 Shizaki 是否已安装。</string>
+    <string name="stealth_warning_compatibility_2">你可以暂时取消隐藏 Shizaki 作为替代方案，这会以原包名安装一个占位应用。用完之后可以重新隐藏 Shizaki。</string>
+    <string name="stealth_warning_compatibility_3">点按此卡片可复制一段代码，发给应用开发者，他们的“已安装 Shizaki”检测在 Shizaki 隐藏后就能正常工作。</string>
+    <string name="stealth_warning_detection">即使隐藏 Shizaki，部分应用仍可能检测到它。</string>
+    <string name="stealth_info_reconfigure">安装隐藏版本后，你需要重新配对并重新配置 Shizaki。</string>
     <string name="stealth_info_rish">Rish 用户：安装隐藏版本后重新导出文件。</string>
     <string name="stealth_info_intents">Intent 用户：请用新包名更新你的 Intent。</string>
-    <string name="stealth_info_update">使用隐藏版本时，必须通过应用内更新 Shizuku。</string>
+    <string name="stealth_info_update">使用隐藏版本时，必须通过应用内更新 Shizaki。</string>
     <string name="stealth_package_name">应用包名（可选）</string>
     <string name="stealth_package_name_helper_text">如果留空，随机后缀将添加到包名中。</string>
     <string name="stealth_error_ends_with_period">包名不能以句点结尾。</string>
@@ -753,11 +753,11 @@
     <string name="stealth_display_name_helper_text">在启动器和应用列表中显示为分身的名称。留空则分身保持本应用的名称。</string>
     <string name="stealth_error_display_name_too_long">不能超过 %1$d 个字符。</string>
     <string name="stealth_uninstall_required">需要卸载</string>
-    <string name="stealth_uninstall_message">系统现在会提示你卸载 Shizuku。之后再安装分身。</string>
+    <string name="stealth_uninstall_message">系统现在会提示你卸载 Shizaki。之后再安装分身。</string>
     <string name="stealth_uninstall">卸载</string>
     <string name="stealth_hide">隐藏</string>
     <string name="stealth_unhide">取消隐藏（含占位）</string>
-    <string name="stealth_stub_note">取消隐藏时会在 Shizuku 原包名处创建一个小型占位应用，让查找它的应用仍能正常工作。占位应用会将请求转发给隐藏后的 Shizuku，它不是第二个副本。重新隐藏时会移除占位应用。</string>
+    <string name="stealth_stub_note">取消隐藏时会在 Shizaki 原包名处创建一个小型占位应用，让查找它的应用仍能正常工作。占位应用会将请求转发给隐藏后的 Shizaki，它不是第二个副本。重新隐藏时会移除占位应用。</string>
     <!-- Settings -->
     <string name="settings_start_on_boot">开机自启</string>
     <string name="settings_use_system_color">使用系统主题颜色</string>
@@ -771,11 +771,11 @@
     <string name="settings_secure_quick_tiles">保护快捷磁贴</string>
     <string name="settings_secure_quick_tiles_summary">手机锁定时阻止更改快捷磁贴。</string>
     <string name="settings_require_grant_authentication">应用授权验证</string>
-    <string name="settings_require_grant_authentication_summary">在授予应用访问 Shizuku 的权限前，要求进行生物识别或锁屏验证。</string>
+    <string name="settings_require_grant_authentication_summary">在授予应用访问 Shizaki 的权限前，要求进行生物识别或锁屏验证。</string>
     <string name="settings_watchdog">看门狗</string>
-    <string name="settings_watchdog_summary">如果 Shizuku 崩溃，则自动重启</string>
+    <string name="settings_watchdog_summary">如果 Shizaki 崩溃，则自动重启</string>
     <string name="settings_auto_disable_wireless_debugging">关闭无线调试</string>
-    <string name="settings_auto_disable_wireless_debugging_summary">Shizuku 停止时关闭无线调试。</string>
+    <string name="settings_auto_disable_wireless_debugging_summary">Shizaki 停止时关闭无线调试。</string>
     <string name="settings_auto_disable_wireless_after_start_summary">每次启动后均关闭无线调试，而不仅限于 TCP 启动。开启“无 Wi-Fi 启动”时此项不生效。</string>
     <string name="settings_start_method">默认启动方式</string>
     <string name="settings_adb_fallback">允许 ADB 回退</string>
@@ -790,51 +790,51 @@
     <string name="start_method_root_unavailable_detail">​Root 不可用：此设备未获取 Root 权限。请选择其他方式，或开启“允许 ADB 回退”。</string>
     <string name="transport_adb">adb</string>
     <string name="settings_adb_without_developer_options">关闭开发者选项</string>
-    <string name="settings_adb_without_developer_options_summary">关闭开发者选项，但保留 Shizuku 需要的 ADB 设置。Shizuku 会继续工作，这些设置在每次重启后还原。</string>
-    <string name="settings_adb_without_developer_options_after_start_summary">Shizuku 启动后再次隐藏开发者选项。</string>
+    <string name="settings_adb_without_developer_options_summary">关闭开发者选项，但保留 Shizaki 需要的 ADB 设置。Shizaki 会继续工作，这些设置在每次重启后还原。</string>
+    <string name="settings_adb_without_developer_options_after_start_summary">Shizaki 启动后再次隐藏开发者选项。</string>
     <string name="start_failed_developer_options_off">开发者选项已关闭，因为启用了无开发者选项的 ADB</string>
     <string name="action_turn_on_developer_options">打开开发者选项</string>
     <string name="toast_developer_options_required">关闭无开发者选项的 ADB</string>
     <string name="settings_adb_without_developer_options_confirm_title">关闭开发者选项？</string>
-    <string name="settings_adb_without_developer_options_confirm_message">重启后，Shizuku 会继续工作并还原其 ADB 设置。你将无法打开开发者选项来更改 USB 或无线调试设置，也无法配对新设备。要关闭开发者选项吗？</string>
+    <string name="settings_adb_without_developer_options_confirm_message">重启后，Shizaki 会继续工作并还原其 ADB 设置。你将无法打开开发者选项来更改 USB 或无线调试设置，也无法配对新设备。要关闭开发者选项吗？</string>
     <string name="settings_adb_without_developer_options_confirm">关闭</string>
-    <string name="settings_adb_without_developer_options_failed">Shizuku 无法更改设置。请先在权限页面授予 WRITE_SECURE_SETTINGS。</string>
+    <string name="settings_adb_without_developer_options_failed">Shizaki 无法更改设置。请先在权限页面授予 WRITE_SECURE_SETTINGS。</string>
     <string name="settings_wait_for_wifi">等待 Wi-Fi</string>
-    <string name="settings_wait_for_wifi_summary">Shizuku 自动重启时会等待不按流量计费的 Wi-Fi 连接。</string>
+    <string name="settings_wait_for_wifi_summary">Shizaki 自动重启时会等待不按流量计费的 Wi-Fi 连接。</string>
     <string name="settings_forced_off_override">“无 Wi-Fi 启动”通常会关闭此项。你可以更改它，但该启动方式可能会失效。</string>
     <string name="settings_forced_on_override">​“无 Wi-Fi 启动”需要在此开启此项。你可以关闭它，但该启动方式将会失效。</string>
     <string name="settings_force_wireless_debugging">不使用 Wi-Fi 启动（实验性）</string>
-    <string name="settings_force_wireless_debugging_summary">尝试在没有 Wi-Fi 或 USB 调试的情况下启动 Shizuku。在安卓 11 到 16 支持。这也会关闭 Wi-Fi 等候和自动无线调试功能。</string>
+    <string name="settings_force_wireless_debugging_summary">尝试在没有 Wi-Fi 或 USB 调试的情况下启动 Shizaki。在安卓 11 到 16 支持。这也会关闭 Wi-Fi 等候和自动无线调试功能。</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
-    <string name="settings_needs_write_secure_settings">需要 WRITE_SECURE_SETTINGS 权限。先启动一次 Shizuku，它会自行取得该权限，然后再回来。</string>
+    <string name="settings_needs_write_secure_settings">需要 WRITE_SECURE_SETTINGS 权限。先启动一次 Shizaki，它会自行取得该权限，然后再回来。</string>
     <string name="state_on">开启</string>
     <string name="state_off">关闭</string>
     <string name="settings_persist_adb_port">重启后保留 ADB 端口</string>
-    <string name="settings_persist_adb_port_summary">每次重启后保持 ADB 端口开启，让 Shizuku 无需 Wi-Fi 或热点即可启动。</string>
+    <string name="settings_persist_adb_port_summary">每次重启后保持 ADB 端口开启，让 Shizaki 无需 Wi-Fi 或热点即可启动。</string>
     <string name="settings_persist_adb_port_ok">ADB 端口将在重启后保持打开</string>
-    <string name="settings_persist_adb_port_refused">Android 拒绝了此操作。Shizuku 必须以 root 或 system 用户运行。</string>
-    <string name="settings_persist_adb_port_unavailable">首先启动 Shizuku。此设置只能通过 Shizuku 更改。</string>
+    <string name="settings_persist_adb_port_refused">Android 拒绝了此操作。Shizaki 必须以 root 或 system 用户运行。</string>
+    <string name="settings_persist_adb_port_unavailable">首先启动 Shizaki。此设置只能通过 Shizaki 更改。</string>
     <string name="settings_system_start_method">系统启动方法</string>
     <string name="settings_system_start_method_exploit">三星（FOTA agent）</string>
     <string name="settings_system_start_method_custom">自定义命令</string>
     <string name="home_system_title">通过系统 UID 启动</string>
-    <string name="home_system_summary">以 system 用户（UID 1000）而不是 adb 身份运行 Shizuku：仅限三星，经由其固件内置的 FOTA agent 实现</string>
-    <string name="home_adb_command_summary">在电脑上通过 ADB 启动 Shizuku。点按复制命令</string>
+    <string name="home_system_summary">以 system 用户（UID 1000）而不是 adb 身份运行 Shizaki：仅限三星，经由其固件内置的 FOTA agent 实现</string>
+    <string name="home_adb_command_summary">在电脑上通过 ADB 启动 Shizaki。点按复制命令</string>
     <string name="settings_tcp_mode">TCP 模式</string>
-    <string name="settings_tcp_mode_summary">"允许 Shizuku 在没有 Wi-Fi 的情况下重启。（Shizuku 必须在重启后启动过一次）"</string>
+    <string name="settings_tcp_mode_summary">"允许 Shizaki 在没有 Wi-Fi 的情况下重启。（Shizaki 必须在重启后启动过一次）"</string>
     <string name="settings_tcp_mode_dialog_close_port">"\"TCP 端口将立即关闭。你需要连接 Wi-Fi 才能重新启用 TCP 模式。是否继续？\""</string>
     <string name="settings_tcp_mode_close_wireless">未关闭：无线调试处于开启状态，关闭端口会使它停止。重启手机后端口会自动关闭。</string>
     <string name="settings_tcp_mode_close_usb_off">未关闭：USB 调试已关闭。请开启后重试。</string>
     <string name="settings_tcp_mode_close_nothing">没有已打开的 TCP 端口。</string>
     <string name="settings_restart_dialog_title">需要重启</string>
-    <string name="settings_restart_dialog_message">Shizuku 需要重启才能应用此设置。</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>需要 Wi-Fi。Shizuku 会在后台继续运行并等待 Wi-Fi 连接，连接成功后才会重启。</b>]]></string>
+    <string name="settings_restart_dialog_message">Shizaki 需要重启才能应用此设置。</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>需要 Wi-Fi。Shizaki 会在后台继续运行并等待 Wi-Fi 连接，连接成功后才会重启。</b>]]></string>
     <string name="settings_tcp_port">TCP 端口</string>
     <string name="settings_auto_disable_usb_debugging">关闭 USB 调试</string>
-    <string name="settings_auto_disable_usb_debugging_summary">停止 Shizuku 时关闭 USB 调试</string>
-    <string name="settings_after_start">​Shizuku 启动后</string>
-    <string name="settings_auto_disable_usb_after_start_summary">Shizuku 启动后关闭 USB 调试。开启“无 Wi-Fi 启动”时此项不生效。</string>
+    <string name="settings_auto_disable_usb_debugging_summary">停止 Shizaki 时关闭 USB 调试</string>
+    <string name="settings_after_start">​Shizaki 启动后</string>
+    <string name="settings_auto_disable_usb_after_start_summary">Shizaki 启动后关闭 USB 调试。开启“无 Wi-Fi 启动”时此项不生效。</string>
     <string name="settings_language">语言</string>
     <string name="settings_language_system">系统默认</string>
     <string name="settings_black_night_theme">Amoled 纯黑主题</string>
@@ -864,7 +864,7 @@
     <string name="settings_update_stable">稳定版</string>
     <string name="settings_update_beta">开发版</string>
     <string name="settings_permissions">权限</string>
-    <string name="settings_permissions_summary">查看 Shizuku 所需权限及授权状态</string>
+    <string name="settings_permissions_summary">查看 Shizaki 所需权限及授权状态</string>
     <string name="permissions_allowed">已允许</string>
     <string name="permissions_action_allow">允许</string>
     <string name="permissions_action_settings">设置</string>
@@ -874,44 +874,44 @@
     <string name="permissions_nearby">附近设备</string>
     <string name="permissions_nearby_summary">在你的网络上查找无线调试端口。</string>
     <string name="permissions_hotspot">本地热点</string>
-    <string name="permissions_hotspot_summary">允许 Shizuku 通过创建本地热点在没有 Wi-Fi 的情况下启动。</string>
+    <string name="permissions_hotspot_summary">允许 Shizaki 通过创建本地热点在没有 Wi-Fi 的情况下启动。</string>
     <string name="permissions_write_secure_settings">写入安全设置</string>
-    <string name="permissions_write_secure_settings_summary">让 Shizuku 打开无线调试。只有 ADB 可以授予此权限。</string>
+    <string name="permissions_write_secure_settings_summary">让 Shizaki 打开无线调试。只有 ADB 可以授予此权限。</string>
     <string name="permissions_accessibility">无障碍服务</string>
     <string name="permissions_accessibility_summary">自动读取配对码。</string>
-    <string name="permissions_battery_summary">防止 Android 在后台终止 Shizuku。</string>
+    <string name="permissions_battery_summary">防止 Android 在后台终止 Shizaki。</string>
     <string name="permissions_pairing_service">配对服务</string>
     <string name="permissions_pairing_service_reason">读取配对码。</string>
     <string name="permissions_pairing_service_restricted">在应用信息允许受限设置。</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="setup_step">步骤 %1$d，共 %2$d 步</string>
     <string name="setup_action_skip">跳过</string>
     <string name="setup_action_continue">继续</string>
     <string name="setup_action_done">完成</string>
-    <string name="setup_welcome_title">欢迎使用 Shizuku-Next</string>
-    <string name="setup_welcome_body">Shizuku-Next 用于启动并管理 Shizuku 服务，使应用能够使用通常需要 ADB 或 Root 才能获取的权限。此处的所有设置均可稍后在“设置”中更改。</string>
-    <string name="setup_start_title">Shizuku 应当如何启动？</string>
+    <string name="setup_welcome_title">欢迎使用 Shizaki</string>
+    <string name="setup_welcome_body">Shizaki 用于启动并管理 Shizaki 服务，使应用能够使用通常需要 ADB 或 Root 才能获取的权限。此处的所有设置均可稍后在“设置”中更改。</string>
+    <string name="setup_start_title">Shizaki 应当如何启动？</string>
     <string name="setup_start_body">这里决定服务在何处获取权限。您可以稍后在“设置”中“开始“方法中更改它。</string>
     <string name="setup_root_title">Root</string>
-    <string name="setup_root_body">一键启动，无需数据线也无需配对。需要能授予 Shizuku 权限的 Root 管理器。</string>
+    <string name="setup_root_body">一键启动，无需数据线也无需配对。需要能授予 Shizaki 权限的 Root 管理器。</string>
     <string name="setup_wireless_title">无线调试</string>
     <string name="setup_wireless_body">不需要ROOT即可使用。需要启动开发者选项并进行一次性配对，及后就可以从APP中开始。</string>
     <string name="setup_usb_title">USB 调试</string>
-    <string name="setup_usb_body">无需 Root 即可使用。需要开启传统 ADB 端口；如果未开启，请先连接一次电脑以启动 Shizuku。</string>
+    <string name="setup_usb_body">无需 Root 即可使用。需要开启传统 ADB 端口；如果未开启，请先连接一次电脑以启动 Shizaki。</string>
     <string name="setup_permissions_title">可选权限</string>
     <string name="setup_permissions_body">您可以跳过任何一项，之后再在“设置”中修改。</string>
     <string name="settings_run_setup">重新运行设置向导</string>
-    <string name="settings_run_setup_summary">欢迎步骤：Shizuku如何启动以及其所需</string>
+    <string name="settings_run_setup_summary">欢迎步骤：Shizaki如何启动以及其所需</string>
     <string name="settings_help">帮助</string>
     <string name="settings_translate">参与翻译</string>
     <string name="settings_translate_note">在 Crowdin 上翻译此应用。</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
     <string name="settings_report_bug">报告错误</string>
     <string name="settings_support_coffee">请我喝杯咖啡</string>
-    <string name="settings_support_coffee_note">支持 Shizuku-Next 的开发</string>
+    <string name="settings_support_coffee_note">支持 Shizaki 的开发</string>
     <string name="settings_contributors">贡献者</string>
     <string name="settings_contributors_hint">拖动浏览 · 双指缩放 · 点按查看详情</string>
     <!--
@@ -959,8 +959,8 @@
     <string name="update_available_version">版本 %1$s 可用</string>
     <string name="update_whats_new_title">​%1$s 更新内容</string>
     <string name="update_notification_channel">应用更新</string>
-    <string name="update_notification_title">Shizuku有可用更新</string>
-    <string name="update_notification_text">​有新版本 %1$s 可用。点按打开 Shizuku。</string>
+    <string name="update_notification_title">Shizaki有可用更新</string>
+    <string name="update_notification_text">​有新版本 %1$s 可用。点按打开 Shizaki。</string>
     <string name="snackbar_action_update">更新</string>
     <!-- Updates -->
     <string name="check_for_updates">检查更新</string>
@@ -976,7 +976,7 @@
     <string name="update_success">更新完成</string>
     <string name="update_failed">更新失败</string>
     <!-- Toast -->
-    <string name="toast_pairing_timeout">Shizuku 配对服务超时</string>
+    <string name="toast_pairing_timeout">Shizaki 配对服务超时</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">主题</string>
     <string name="dark_theme_off">浅色主题</string>
@@ -996,7 +996,7 @@
     <string name="notification_adb_pairing_stop_searching">停止搜索</string>
     <string name="notification_adb_pairing_working_title">正在进行配对</string>
     <string name="notification_adb_pairing_succeed_title">配对成功</string>
-    <string name="notification_adb_pairing_succeed_text">你现在可以启动 Shizuku 服务了。</string>
+    <string name="notification_adb_pairing_succeed_text">你现在可以启动 Shizaki 服务了。</string>
     <string name="notification_adb_pairing_failed_title">配对失败</string>
     <string name="notification_adb_pairing_retry">重试</string>
     <string name="notification_auth_missing_title">需要身份验证令牌</string>
@@ -1004,42 +1004,42 @@
     <string name="notification_auth_invalid_title">无效的身份验证令牌</string>
     <string name="notification_auth_invalid_message">请确保 Intent 中的令牌与应用内“查看 Intent”处显示的一致。</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">使用 Shizuku</string>
-    <string name="permission_description">允许应用使用 Shizuku。</string>
+    <string name="permission_label">使用 Shizaki</string>
+    <string name="permission_description">允许应用使用 Shizaki。</string>
     <string name="permission_warning_template"><![CDATA[要允许<b>%1$s</b>%2$s 吗？]]></string>
     <string name="grant_dialog_button_allow_always">始终允许</string>
     <string name="grant_dialog_button_allow_once">允许一次</string>
     <string name="grant_auth_title">确认这是你</string>
-    <string name="grant_auth_subtitle">进行身份验证以授予访问 Shizuku 的权限。</string>
+    <string name="grant_auth_subtitle">进行身份验证以授予访问 Shizaki 的权限。</string>
     <string name="grant_auth_unavailable">设置锁屏或生物识别以确认授权。</string>
     <string name="grant_dialog_button_deny">"拒绝"</string>
     <!-- Starter -->
     <string name="starter">启动程序</string>
     <string name="start_with_root_failed">未授予 root 权限或是该设备没有 root，因此无法启动服务。</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">正在启动 Shizuku……</string>
+    <string name="wadb_notification_title">正在启动 Shizaki……</string>
     <string name="wadb_notification_wifi_required">正在等待 Wi-Fi 连接，连接成功后才能继续</string>
     <string name="wadb_notification_retry">等待重试</string>
-    <string name="wadb_notification_connecting">使用无线 ADB 启动 Shizuku</string>
+    <string name="wadb_notification_connecting">使用无线 ADB 启动 Shizaki</string>
     <string name="wadb_notification_waiting_for_unlock">解锁设备以继续</string>
     <string name="wadb_notification_forcing_wireless">保持无线调试开启</string>
-    <string name="wadb_error_title">设备重启后无法启动 Shizuku</string>
+    <string name="wadb_error_title">设备重启后无法启动 Shizaki</string>
     <string name="wadb_error_notify_dev">点击向开发者报告此问题。</string>
     <string name="wadb_permission_error_notification_title">权限错误</string>
-    <string name="wadb_permission_error_notification_content">Shizuku 需要 WRITE_SECURE_SETTINGS 权限才能开启无线调试。点击了解如何授予此权限。</string>
+    <string name="wadb_permission_error_notification_content">Shizaki 需要 WRITE_SECURE_SETTINGS 权限才能开启无线调试。点击了解如何授予此权限。</string>
     <!-- Shell -->
     <string name="shell_title">终端</string>
-    <string name="shell_backend_shizuku">Shizuku</string>
+    <string name="shell_backend_shizuku">Shizaki</string>
     <string name="shell_backend_root">Root</string>
-    <string name="shell_backend_shizuku_status">Shizuku，uid %1$d</string>
+    <string name="shell_backend_shizuku_status">Shizaki，uid %1$d</string>
     <string name="shell_backend_shizuku_status_short">uid %1$d</string>
     <string name="shell_backend_root_status">Root，uid 0</string>
     <string name="shell_backend_offline">没有可用的命令执行器</string>
     <string name="shell_backend_offline_short">无运行器</string>
-    <string name="shell_needs_a_backend">启动 Shizuku，或在已 root 的设备上选择 Root：两者之一负责运行命令。Shizuku 停止时 Root 也能用。</string>
-    <string name="shell_intro">以 Shizuku 运行时的 uid 运行（adb 下是 2000，root 下是 0），所以它能触及该 uid 能触及的一切：/sdcard、/system，以及 root 下的应用数据。它打开在 /sdcard，一次执行一条命令；背后没有 tty，需要终端的程序（nano、ssh 交互提示）在这里无法运行。</string>
+    <string name="shell_needs_a_backend">启动 Shizaki，或在已 root 的设备上选择 Root：两者之一负责运行命令。Shizaki 停止时 Root 也能用。</string>
+    <string name="shell_intro">以 Shizaki 运行时的 uid 运行（adb 下是 2000，root 下是 0），所以它能触及该 uid 能触及的一切：/sdcard、/system，以及 root 下的应用数据。它打开在 /sdcard，一次执行一条命令；背后没有 tty，需要终端的程序（nano、ssh 交互提示）在这里无法运行。</string>
     <string name="shell_root_granted">Root 可用：以 uid 0 运行命令。</string>
-    <string name="shell_root_refused">Root 授权被拒绝，将改用 Shizuku 执行命令。请授予此应用 root 权限后再使用 Root。</string>
+    <string name="shell_root_refused">Root 授权被拒绝，将改用 Shizaki 执行命令。请授予此应用 root 权限后再使用 Root。</string>
     <string name="shell_search">搜索</string>
     <string name="shell_search_hint">查找</string>
     <string name="shell_search_position">%1$d / %2$d</string>
@@ -1083,10 +1083,10 @@
     <string name="shell_quick_force_stop">强行停止</string>
     <string name="shell_adb_prefix_dropped">已在设备上运行：adb shell 前缀是你在电脑上才会输入的。</string>
     <string name="shell_adb_host_devices">那列出的是连接到电脑的设备。这里就是设备本身，没有可列的：`pm list packages` 列出的才是它上面安装的应用。</string>
-    <string name="shell_adb_host_install">安装属于那条命令在电脑一侧的职责。在这里，同样的工作是 <b>pm install /path/to/app.apk</b>，像其他命令一样通过 Shizuku 运行。</string>
+    <string name="shell_adb_host_install">安装属于那条命令在电脑一侧的职责。在这里，同样的工作是 <b>pm install /path/to/app.apk</b>，像其他命令一样通过 Shizaki 运行。</string>
     <string name="shell_adb_host_transfer">那条命令需要一端是电脑。在设备上，文件用 <b>cp</b> 移动，路径就是这个 shell 能触及的路径。</string>
     <string name="shell_adb_host_generic">那是 adb 在电脑上运行的那一半，在设备内部它无事可做。请在这里直接运行设备端的命令：<b>adb shell ps</b> 和 <b>ps</b> 是一回事。</string>
-    <string name="shell_adb_host_help">这是设备自身的 shell，不是电脑上的 adb：命令以 Shizuku 的 uid 运行，一次执行一条。可以从 <b>pm list packages</b>、<b>dumpsys battery</b> 或输入框上方的命令库开始。</string>
+    <string name="shell_adb_host_help">这是设备自身的 shell，不是电脑上的 adb：命令以 Shizaki 的 uid 运行，一次执行一条。可以从 <b>pm list packages</b>、<b>dumpsys battery</b> 或输入框上方的命令库开始。</string>
     <string name="shell_paste">粘贴命令</string>
     <string name="shell_paste_empty">剪贴板上没有要粘贴的内容。</string>
     <string name="shell_jump_to_newest">跳转到最新输出</string>
@@ -1104,13 +1104,13 @@
     <!-- Watchdog -->
     <string name="watchdog_running">Watchdog 正在运行</string>
     <string name="watchdog_turn_off">关闭</string>
-    <string name="watchdog_shizuku_crashed_title">Shizuku 最近崩溃了</string>
-    <string name="watchdog_shizuku_crashed_text">看门狗已重启 Shizuku。点击查看预防崩溃的方法。</string>
+    <string name="watchdog_shizuku_crashed_title">Shizaki 最近崩溃了</string>
+    <string name="watchdog_shizuku_crashed_text">看门狗已重启 Shizaki。点击查看预防崩溃的方法。</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">关闭提醒</string>
-    <string name="watchdog_shizuku_recovered_title">Shizuku 已恢复运行</string>
-    <string name="watchdog_shizuku_recovered_text">Shizuku 自行停止后，看门狗已将其重新启动。</string>
-    <string name="watchdog_given_up_title">无法启动 Shizuku</string>
-    <string name="watchdog_given_up_text">已尝试启动 Shizuku %1$d 次，都没有成功。在问题解决之前，再次启动也无济于事。</string>
+    <string name="watchdog_shizuku_recovered_title">Shizaki 已恢复运行</string>
+    <string name="watchdog_shizuku_recovered_text">Shizaki 自行停止后，看门狗已将其重新启动。</string>
+    <string name="watchdog_given_up_title">无法启动 Shizaki</string>
+    <string name="watchdog_given_up_text">已尝试启动 Shizaki %1$d 次，都没有成功。在问题解决之前，再次启动也无济于事。</string>
     <string name="watchdog_given_up_action_start">启动</string>
     <string name="watchdog_not_running_title">看门狗未运行</string>
     <string name="watchdog_not_running_text">Android 不允许它自行启动。点按可重新启动。</string>
@@ -1120,13 +1120,13 @@
     <string name="dialog_cannot_open_browser_title">无法启动浏览器</string>
     <string name="toast_copied_to_clipboard">已复制到剪贴板</string>
     <string name="toast_press_back_again">再按一次返回键退出</string>
-    <string name="accessibility_service_description">无需输入配对码即可完成无线调试配对。\n\nShizuku 会从系统的“与设备配对”界面读取配对码和端口，完成配对并自行启动。在电视（例如 Android 14+）上，无障碍服务会自动完成整个流程，并在找到配对码后关闭。</string>
+    <string name="accessibility_service_description">无需输入配对码即可完成无线调试配对。\n\nShizaki 会从系统的“与设备配对”界面读取配对码和端口，完成配对并自行启动。在电视（例如 Android 14+）上，无障碍服务会自动完成整个流程，并在找到配对码后关闭。</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s 不支持新版 Shizuku</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[旧版 Shizuku 已于 2019 年 3 月被弃用。此外，旧版 Shizuku 无法在较新版本的 Android 系统上工作。<p>请要求 <b>%1$s</b> 的开发者进行更新。]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s 正在请求旧版 Shizuku</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> 支持新版 Shizuku，但它正在请求旧版 Shizuku。这可能是因为 Shizuku 没有运行，请在 Shizuku 应用内检查。<p>旧版 Shizuku 已于 2019 年 3 月被弃用。]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">打开 Shizuku</string>
+    <string name="dialog_legacy_not_support_title">%1$s 不支持新版 Shizaki</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[旧版 Shizaki 已于 2019 年 3 月被弃用。此外，旧版 Shizaki 无法在较新版本的 Android 系统上工作。<p>请要求 <b>%1$s</b> 的开发者进行更新。]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s 正在请求旧版 Shizaki</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> 支持新版 Shizaki，但它正在请求旧版 Shizaki。这可能是因为 Shizaki 没有运行，请在 Shizaki 应用内检查。<p>旧版 Shizaki 已于 2019 年 3 月被弃用。]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">打开 Shizaki</string>
     <string name="wadb_notification_attempt_now">重试</string>
     <!-- Manage tab -->
     <string name="tab_manage">应用操作</string>
@@ -1146,7 +1146,7 @@
     <string name="permissions_phantom">后台进程</string>
     <string name="permissions_phantom_summary">Android 12 及以上版本可能会在应用关闭后停止该应用启动的进程，开机启动的服务端也可能因此停止。此设置影响整个设备，可能需要重启才能生效。</string>
     <string name="permissions_action_deny">拒绝</string>
-    <string name="permissions_phantom_failed">无法更改。需要 Shizuku 或 WRITE_SECURE_SETTINGS 权限。</string>
+    <string name="permissions_phantom_failed">无法更改。需要 Shizaki 或 WRITE_SECURE_SETTINGS 权限。</string>
     <string name="manage_status_removed">已移除，数据保留</string>
     <string name="manage_status_disabled">已停用</string>
     <string name="manage_status_suspended">暂停</string>
@@ -1190,7 +1190,7 @@
     <string name="app_section_actions">行动</string>
     <string name="app_section_battery">电池</string>
     <string name="app_section_info">信息</string>
-    <string name="app_permissions_note">只有保护级别包含 development 的权限和危险权限可以通过 adb 更改；其余的无论 Shizuku 多受信任，平台都会拒绝，所以那些行的开关保持关闭。</string>
+    <string name="app_permissions_note">只有保护级别包含 development 的权限和危险权限可以通过 adb 更改；其余的无论 Shizaki 多受信任，平台都会拒绝，所以那些行的开关保持关闭。</string>
     <string name="app_permissions_none">此应用没有系统权限。</string>
     <string name="app_permission_locked">%1$s，无法通过 ADB 更改</string>
     <string name="app_permission_granted">已授权</string>
@@ -1200,7 +1200,7 @@
     <string name="app_grant_confirm_ok">授权</string>
     <string name="app_action_failed">Android 拒绝了此操作。没有任何更改。</string>
     <string name="app_ops_note">应用操作是系统底层实际参考的机制，adb 可以更改下面这些。少数能力属于系统设置中的特殊访问权限而非应用操作——所有文件访问、使用情况访问、精确闹钟、修改系统设置——任何应用都改不了它们。</string>
-    <string name="app_ops_needs_shizuku">启动 Shizuku 后才能读取和更改应用操作。</string>
+    <string name="app_ops_needs_shizuku">启动 Shizaki 后才能读取和更改应用操作。</string>
     <string name="app_op_background">后台运行</string>
     <string name="app_op_background_note">选择“拒绝”后，将禁止此应用在后台运行。</string>
     <string name="app_op_any_background">开机自启</string>
@@ -1252,7 +1252,7 @@
     <string name="app_action_restore_note">为此用户还原被移除的系统应用。</string>
     <string name="app_section_data">应用数据</string>
     <string name="app_data_note">导出 OBB 和 Android/data 目录。内部应用数据需要 Root 权限，因此不包含在内。</string>
-    <string name="app_data_needs_shizuku">启动 Shizuku 以导出或导入应用数据。</string>
+    <string name="app_data_needs_shizuku">启动 Shizaki 以导出或导入应用数据。</string>
     <string name="app_data_export">导出应用数据</string>
     <string name="app_data_export_note">停止该应用并将 OBB 和外部数据保存为 ZIP 文件。</string>
     <string name="app_data_import">导入应用数据</string>
@@ -1273,7 +1273,7 @@
     <string name="app_confirm_disable">停用 %1$s？它会停止运行，直到你重新启用。</string>
     <string name="app_confirm_clear_data">删除 %1$s 的所有数据？此操作无法撤销。</string>
     <string name="app_confirm_uninstall">为此用户移除 %1$s？其数据会保留。</string>
-    <string name="app_battery_needs_shizuku">启动 Shizuku 后才能更改电池设置。</string>
+    <string name="app_battery_needs_shizuku">启动 Shizaki 后才能更改电池设置。</string>
     <string name="app_battery_bucket">待机分组</string>
     <string name="app_battery_pick_title">待机分组</string>
     <string name="app_bucket_active">不受限制</string>
@@ -1293,7 +1293,7 @@
     <string name="app_battery_unrestricted">忽略电池优化</string>
     <string name="app_battery_unrestricted_note">允许此应用在 Doze 模式下保持活动，但会增加耗电。</string>
     <string name="app_section_network">网络</string>
-    <string name="app_network_needs_shizuku">启动 Shizuku 后才能更改此应用的网络访问设置。</string>
+    <string name="app_network_needs_shizuku">启动 Shizaki 后才能更改此应用的网络访问设置。</string>
     <string name="app_network_unsupported">此设备不支持此功能所需的防火墙。</string>
     <string name="app_network_block">阻止网络访问</string>
     <string name="app_network_block_note">平台会丢弃它的流量。</string>
@@ -1304,8 +1304,8 @@
     <string name="firewall_mobile_only_off">全部网络</string>
     <string name="firewall_mobile_only_failed">无法更改移动数据规则</string>
     <string name="firewall_smart_title">智能前台</string>
-    <string name="firewall_smart_summary">​屏幕解锁时，临时放行当前处于前台的已选应用。如果监控中断，上一次的放行状态可能会保留至 Shizuku 重新连接。</string>
-    <string name="firewall_smart_running">Shizuku 运行期间正在应用动态防火墙规则</string>
+    <string name="firewall_smart_summary">​屏幕解锁时，临时放行当前处于前台的已选应用。如果监控中断，上一次的放行状态可能会保留至 Shizaki 重新连接。</string>
+    <string name="firewall_smart_running">Shizaki 运行期间正在应用动态防火墙规则</string>
     <string name="firewall_smart_unavailable">​正在等待防火墙访问权限或前台应用检测</string>
     <string name="firewall_smart_restoring">​正在等待恢复网络拦截</string>
     <string name="firewall_smart_stop">停止动态防火墙规则</string>
@@ -1314,7 +1314,7 @@
     <string name="firewall_mode_summary">选择如何拦截选定的应用</string>
     <string name="firewall_default_title">默认</string>
     <string name="firewall_hybrid_title">混合</string>
-    <string name="firewall_hybrid_summary">为每个已选应用选择策略。如果监控中断，临时放行状态可能会保留至 Shizuku 重新连接。</string>
+    <string name="firewall_hybrid_summary">为每个已选应用选择策略。如果监控中断，临时放行状态可能会保留至 Shizaki 重新连接。</string>
     <string name="firewall_app_always_block">始终拦截</string>
     <string name="firewall_app_foreground_only">仅限前台</string>
     <!-- The three answers every switch outside the app can give. Unknown is its own word: a
@@ -1323,7 +1323,7 @@
     <string name="lab_state_off">关</string>
     <string name="lab_state_unavailable">不可用</string>
     <!-- The switches in the shade and on the home screen that are not about one app. -->
-    <string name="lab_switch_service">Shizuku 服务</string>
+    <string name="lab_switch_service">Shizaki 服务</string>
     <string name="lab_switch_hiding">隐藏</string>
     <string name="lab_switch_watchdog">看门狗</string>
     <!-- The three platform settings themselves, and the hiding switches that are about the same
@@ -1349,7 +1349,7 @@
     <!-- The Labs screen that decides which of this app's quick settings tiles the system's tile
          picker offers. -->
     <string name="labs_quick_tiles">快捷磁贴</string>
-    <string name="quick_tiles_summary">​选择要在快捷设置面板中显示的 Shizuku 磁贴。关闭后，若下拉栏中已有该磁贴，也会将其一并移除。</string>
+    <string name="quick_tiles_summary">​选择要在快捷设置面板中显示的 Shizaki 磁贴。关闭后，若下拉栏中已有该磁贴，也会将其一并移除。</string>
     <string name="app_info_version">版本</string>
     <string name="app_info_uid">UID</string>
     <string name="app_info_target_sdk">目标 SDK</string>
@@ -1375,16 +1375,16 @@
     <string name="accessibility_filter_off">关闭</string>
     <string name="accessibility_filter_on">开启</string>
     <string name="accessibility_no_match">没有符合你搜索条件的服务。</string>
-    <string name="accessibility_write_failed">无法更改此服务。请检查 Shizuku 是否正在运行。</string>
+    <string name="accessibility_write_failed">无法更改此服务。请检查 Shizaki 是否正在运行。</string>
     <string name="accessibility_notification_channel">无障碍服务</string>
     <string name="accessibility_notification_title">无障碍服务已保持开启</string>
-    <string name="accessibility_notification_text">当安卓系统关闭这些锁定的服务时Shizuku-Next 会重新打开它们。</string>
+    <string name="accessibility_notification_text">当安卓系统关闭这些锁定的服务时Shizaki 会重新打开它们。</string>
     <string name="wifi_passwords_show">显示密码</string>
     <string name="wifi_passwords_hide">隐藏密码</string>
     <string name="wifi_passwords_copy">复制密码</string>
     <string name="wifi_passwords_none">无密码</string>
     <string name="wifi_passwords_empty">没有已保存的网络。</string>
-    <string name="wifi_passwords_needs_shizuku">Shizuku 未运行，没有 shell 可以用来读取已保存的网络。</string>
+    <string name="wifi_passwords_needs_shizuku">Shizaki 未运行，没有 shell 可以用来读取已保存的网络。</string>
     <string name="wifi_passwords_failed">Wi-Fi 服务没有响应，详情见日志。</string>
     <string name="wifi_passwords_unsupported">读取已保存的网络需要 Android 9 及以上版本，隐藏的 Wi-Fi 服务从该版本起才能访问。</string>
     <string name="wifi_passwords_search_hint">搜索网络</string>
@@ -1433,7 +1433,7 @@
     <string name="files_show_hidden">显示隐藏文件</string>
     <string name="files_hide_hidden">不显示隐藏文件</string>
     <string name="files_failed">无法列出 %1$s 的内容：没有 shell 访问权限，或文件夹不存在。</string>
-    <string name="files_needs_shizuku">Shizuku 未运行，无法读取文件。</string>
+    <string name="files_needs_shizuku">Shizaki 未运行，无法读取文件。</string>
     <string name="files_preview_binary">这不是文本文件，无法显示。</string>
     <string name="files_preview_failed">无法读取此文件。</string>
     <string name="files_preview_truncated">仅显示文件开头的部分。</string>

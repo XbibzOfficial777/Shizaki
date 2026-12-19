@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
@@ -47,6 +48,7 @@ fun SegmentedColumn(
     Surface(
         modifier = modifier
             .fillMaxWidth()
+            .liquidGlass(MaterialTheme.shapes.large)
             .then(
                 if (outlined) {
                     Modifier.border(
@@ -59,7 +61,7 @@ fun SegmentedColumn(
                 }
             ),
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+        color = liquidGlassContainerColor()
     ) {
         val scope = SegmentedColumnScope()
         Column { scope.content() }
@@ -76,12 +78,13 @@ fun SegmentedColumn(
 @Composable
 fun SegmentedCard(
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    color: Color = liquidGlassContainerColor(),
     content: @Composable () -> Unit
 ) {
     Surface(
         modifier = modifier
             .fillMaxWidth()
+            .liquidGlass(MaterialTheme.shapes.large)
             .then(
                 if (LocalAmoledTheme.current) {
                     Modifier.border(

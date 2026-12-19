@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,6 +59,7 @@ fun ExpressiveCard(
                 }
             )
             .alpha(if (enabled) 1f else 0.45f)
+            .liquidGlass(MaterialTheme.shapes.large)
             .then(
                 if (LocalAmoledTheme.current) {
                     Modifier.border(
@@ -70,7 +72,7 @@ fun ExpressiveCard(
                 }
             ),
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+        color = liquidGlassContainerColor()
     ) {
         Row(
             modifier = Modifier.padding(18.dp),

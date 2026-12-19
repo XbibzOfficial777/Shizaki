@@ -14,11 +14,11 @@
     <string name="home_wireless_adb_starting_without_wifi">Ağ bağlantısı olmadan başlatılıyor: kablosuz hata ayıklama açık kalana kadar tekrar tekrar cihazdan istenir. Bu işlem çalışmadan veya vazgeçmeden önce iki dakikaya kadar sürebilir.</string>
     <string name="home_usb_adb_needs_network">USB ile başlatma klasik ADB portunu kullanır ve bunu yeniden açmak bir ağ bağlantısı gerektirir. Bir kez Wi-Fi\'ye bağlanın veya başlatma yöntemi olarak <b>Wi-Fi olmadan başlat</b> seçeneğini seçip bunun yerine kablosuz hata ayıklama üzerinden başlatın.</string>
     <string name="home_usb_adb_needs_network_no_option">USB başlatması klasik ADB portunu kullanır ve yeniden açmak ağ gerektirir. Bir defalığına Wi-Fi\'ye bağlanın veya Diğer yöntemlerdeki ADB komutu ile bir bilgisayardan başlatın.</string>
-    <string name="home_usb_adb_needs_computer">USB başlatması klasik ADB portunu gerektirir. Bu Android sürümünde, bir bilgisayara bağlanın ve Diğer yöntemlerdeki ADB komutu ile Shizuku\'yu başlatın.</string>
+    <string name="home_usb_adb_needs_computer">USB başlatması klasik ADB portunu gerektirir. Bu Android sürümünde, bir bilgisayara bağlanın ve Diğer yöntemlerdeki ADB komutu ile Shizaki\'yu başlatın.</string>
     <string name="home_wireless_adb_summary">Kablosuz hata ayıklama kullanılarak başlatılır.</string>
     <string name="home_usb_adb_title"><![CDATA[USB hata ayıklama ile başlat]]></string>
     <string name="home_usb_adb_summary">USB hata ayıklama ile başlatılır.</string>
-    <string name="home_support_body">Shizuku-Next ücretsizdir ve reklam içermez. Bir kahve, bakım için harcanan zamana katkı sağlar.</string>
+    <string name="home_support_body">Shizaki ücretsizdir ve reklam içermez. Bir kahve, bakım için harcanan zamana katkı sağlar.</string>
     <string name="diagnostics_title">Tanılama</string>
     <string name="diagnostics_copy">Tanılamayı kopyala</string>
     <string name="diagnostics_copied">Tanılama kopyalandı</string>
@@ -60,7 +60,7 @@
     <string name="dialog_adb_pairing_discovery">Eşleştirme servisi aranıyor</string>
     <string name="dialog_adb_pairing_paring_code">Eşleşme kodu</string>
     <string name="paring_code_is_wrong">Eşleme kodu yanlış.</string>
-    <string name="cannot_connect_port">Kablosuz hata ayıklama servisine bağlanılamıyor.\n\nLütfen Shizuku\'nun ağ erişimini kısıtlayabilecek tüm güvenlik duvarı, reklam engelleyici, VPN veya benzeri uygulamalarda beyaz listeye eklendiğinden emin olun.</string>
+    <string name="cannot_connect_port">Kablosuz hata ayıklama servisine bağlanılamıyor.\n\nLütfen Shizaki\'nun ağ erişimini kısıtlayabilecek tüm güvenlik duvarı, reklam engelleyici, VPN veya benzeri uygulamalarda beyaz listeye eklendiğinden emin olun.</string>
     <string name="dialog_adb_pairing_message">Lütfen aşağıdaki adımları uygulayarak eşleştirmeye başlayın:\n- \"Geliştirici Seçenekleri\"ne gidin.\n- \"USB hata ayıklama\" ve \"Kablosuz hata ayıklama\"yı etkinleştirin.\n- \"Kablosuz hata ayıklama\"nın sol tarafına dokunun.\n\"Cihazı eşleştirme koduyla eşleştir\"e dokunun.\n- Bildirimdeki eşleştirme kodunu girin</string>
     <!-- The in-app dialog's steps differ from the notification flow's, so they get their own key:
          a translation of dialog_adb_pairing_message would still tell the user to type the code
@@ -77,11 +77,11 @@
     <string name="dialog_adb_pairing_accessibility_permission_tv">Android, uygulama mağazası dışında yüklenen uygulamalar için bu ayarı engeller ve TV\'de Uygulama Bilgileri uygulamasında bunu engellemek için \"Kısıtlı ayarları etkinleştir\" seçeneği bulunmaz. Bu TV\'ye ADB üzerinden bağlı bir bilgisayar gereklidir</string>
     <string name="dialog_adb_pairing_accessibility_enable_watch">Otomatik eşleştirme sistem dialoğundan kodu okur, bu yüzden shizuku\'nun erişebilirlik servisi açık olmalı. Sonraki ekrandan açın\n\n eğer şalter gri renginde ve çalışmıyorsa, uygulama bilgilerini açın ve kısıtlanmış ayarlar seçeneğini aktif edin.</string>
     <string name="dialog_adb_pairing_open_app_info">Uygulama bilgileri</string>
-    <string name="dialog_adb_pairing_accessibility_enable">Otomatik eşleştirme, kodu Shizuku\'nun erişilebilirlik hizmeti aracılığıyla sistem diyalog penceresinden okur; bu nedenle etkinleştirilmesi gerekir ve yalnızca gerektiği süre boyunca çalışır: kod bulunduğunda veya güç tasarrufu için bir dakika sonra hizmet kendiliğinden kapanır. Shizuku bunu normalde kendi kendine etkinleştirir ve bu da temiz bir kurulumda henüz verilmemiş olan WRITE_SECURE_SETTINGS iznini gerektirir.\n\nSonraki ekranda etkinleştirin, Manual altında kodu kendiniz yazın veya izni bir kez verin:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="dialog_adb_pairing_accessibility_enable">Otomatik eşleştirme, kodu Shizaki\'nun erişilebilirlik hizmeti aracılığıyla sistem diyalog penceresinden okur; bu nedenle etkinleştirilmesi gerekir ve yalnızca gerektiği süre boyunca çalışır: kod bulunduğunda veya güç tasarrufu için bir dakika sonra hizmet kendiliğinden kapanır. Shizaki bunu normalde kendi kendine etkinleştirir ve bu da temiz bir kurulumda henüz verilmemiş olan WRITE_SECURE_SETTINGS iznini gerektirir.\n\nSonraki ekranda etkinleştirin, Manual altında kodu kendiniz yazın veya izni bir kez verin:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
     <string name="dialog_adb_pairing_accessibility_navigate">Lütfen aşağıdaki adımları uygulayarak
         eşleştirmeyi başlatın:\n- \"Geliştirici Seçenekleri\"ne gidin\n- \"USB hata ayıklama\" ve
         \"Kablosuz hata ayıklama\"yı etkinleştirin\n- \"Kablosuz hata ayıklama\"nın sol tarafına
-        dokunun\n- \"Cihazı eşleştirme koduyla eşleştir\"e dokunun. Shizuku eşleştirme kodunu
+        dokunun\n- \"Cihazı eşleştirme koduyla eşleştir\"e dokunun. Shizaki eşleştirme kodunu
         otomatik olarak algılayacaktır.</string>
     <string name="adb_pairing_requires_multi_window">Öncelikle bölünmüş ekran modunu açın.</string>
     <string name="adb_pairing_requires_multi_window_reason">Sistem, eşleştirme diyalogunun her zaman
@@ -92,37 +92,37 @@
     <string name="adb_error_stop_tcp">TCP üzerinden ADB durdurulamadı</string>
     <string name="adb_pair_required">Lütfen önce eşleştirme adımını uygulayın.</string>
     <string name="enable">Etkinleştir</string>
-    <string name="auto_pair_instructions">Kod yazmadan eşleştirin:\n\n1. Geliştirici seçenekleri → Kablosuz hata ayıklama\n2. Cihazı eşleme koduyla eşleştir\n\nShizuku, kodu ve portu doğrudan o pencereden okur ve kendini otomatik başlatır. Eşleşme tamamlanana kadar pencereyi açık tutun.</string>
-    <string name="auto_pair_instructions_watch">Shizuku geliştirici seçeneklerini sonrada kablosuz hata ayıklama\'yı açar, ve başlar. Lütfen sistem diyaloğunu işlem başarılı olana kadar açık tutun.</string>
+    <string name="auto_pair_instructions">Kod yazmadan eşleştirin:\n\n1. Geliştirici seçenekleri → Kablosuz hata ayıklama\n2. Cihazı eşleme koduyla eşleştir\n\nShizaki, kodu ve portu doğrudan o pencereden okur ve kendini otomatik başlatır. Eşleşme tamamlanana kadar pencereyi açık tutun.</string>
+    <string name="auto_pair_instructions_watch">Shizaki geliştirici seçeneklerini sonrada kablosuz hata ayıklama\'yı açar, ve başlar. Lütfen sistem diyaloğunu işlem başarılı olana kadar açık tutun.</string>
     <string name="auto_pair_manual">Manuel</string>
     <string name="adb_pairing_developer_options">Geliştirici seçenekleri</string>
     <string name="development_settings">Geliştirici seçenekleri</string>
     <string name="notification_settings">Bildirim seçenekleri</string>
-    <string name="adb_pairing_tutorial_content_notification">Shizuku’dan bir bildirim eşleştirmeyi
+    <string name="adb_pairing_tutorial_content_notification">Shizaki’dan bir bildirim eşleştirmeyi
         tamamlamanıza yardım edecek.</string>
     <string name="adb_pairing_tutorial_content_steps">\"Geliştirici Seçenekleri\"ne gidin, ardından
         \"USB hata ayıklama\" ve \"Kablosuz hata ayıklama\"yı etkinleştirin.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">\"Kablosuz hata ayıklama\"nın sol
         tarafına dokunun, ardından \"Cihazı eşleştirme koduyla eşleştir\" seçeneğine dokunun.
         Eşleştirmeyi tamamlamak için bildirimdeki kodu girin.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">Eşleştirme işlemi, Shizuku\'dan
-        gelen bir bildirimle etkileşim kurmanızı gerektirir. Lütfen Shizuku\'nun bildirim
+    <string name="adb_pairing_tutorial_content_notification_blocked">Eşleştirme işlemi, Shizaki\'dan
+        gelen bir bildirimle etkileşim kurmanızı gerektirir. Lütfen Shizaki\'nun bildirim
         göndermesine izin verin.</string>
     <string name="adb_pairing_tutorial_content_miui">MIUI kullanıcılarının sistem ayarlarında
         \"Bildirim\" - \"Bildirim gölgesi\"nden bildirim stilini \"Android\" olarak değiştirmeleri
         gerekebilir.</string>
     <string name="adb_pairing_tutorial_content_miui_2">Aksi takdirde, bildirimden eşleştirme kodunu
         giremeyebilirsiniz.</string>
-    <string name="adb_pairing_tutorial_content_finish">Shizuku\'ya geri dön ve Shizuku\'yu başlat.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku\'nun yerel ağa erişmesi gerekiyor.
+    <string name="adb_pairing_tutorial_content_finish">Shizaki\'ya geri dön ve Shizaki\'yu başlat.</string>
+    <string name="adb_pairing_tutorial_content_network">Shizaki\'nun yerel ağa erişmesi gerekiyor.
         Ağ izniyle kontrol edilir.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Bazı sistemler
         (örneğin MIUI), uygulamaların görünmediği durumlarda ağa erişmesini yasaklar, uygulama ön
-        plan hizmeti kullansa bile. Lütfen bu tür sistemlerde Shizuku için pil optimizasyon
+        plan hizmeti kullansa bile. Lütfen bu tür sistemlerde Shizaki için pil optimizasyon
         özelliklerini devre dışı bırakın.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Root ile başlat]]></string>
-    <string name="home_root_description"><![CDATA[Magisk kullanıyorsanız, %1$skomutunu deneyebilirsiniz. Kök kullanıcılar için, sonunda Shizuku\'nun yerini alacaktır. Mevcut uygulamaların %2$skomutunu kullanabilmesi için biraz değişiklik yapılması gerektiğini unutmayın.]]></string>
+    <string name="home_root_description"><![CDATA[Magisk kullanıyorsanız, %1$skomutunu deneyebilirsiniz. Kök kullanıcılar için, sonunda Shizaki\'nun yerini alacaktır. Mevcut uygulamaların %2$skomutunu kullanabilmesi için biraz değişiklik yapılması gerektiğini unutmayın.]]></string>
     <string name="home_root_button_start">Başlat</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -135,12 +135,12 @@
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
     <string name="home_dialog_reboot_required_title">Yeniden başlatma gerekli</string>
-    <string name="home_dialog_reboot_required_message">Shizuku\'nun düzgün çalışabilmesi için cihazın yeniden başlatılması gerekiyor. Devam etmek için lütfen cihazınızı yeniden başlatın.</string>
+    <string name="home_dialog_reboot_required_message">Shizaki\'nun düzgün çalışabilmesi için cihazın yeniden başlatılması gerekiyor. Devam etmek için lütfen cihazınızı yeniden başlatın.</string>
     <string name="home_dialog_duplicate_app_detected_title">Çift uygulama tespit edildi</string>
     <string name="home_dialog_duplicate_app_detected_message">Cihazınızda bu uygulamanın başka bir sürümü yüklü. Devam etmek için lütfen tüm çift sürümleri kaldırın ve cihazınızı yeniden başlatın.</string>
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
-    <string name="home_permission_owned_by">Uygulamalar Shizuku\'yu sahip olduğu izin üzerinden bulur, ve Android %1$s\'in (yani Shizuku\'nun bir kopyasının veya ondan geriye kalanın) bu izni beyan ettiğini söyler. Bu uygulamalar, kopya kaldırılıp cihaz yeniden başlatılana kadar o kopyayı sorgulayacaktır.</string>
-    <string name="home_permission_not_registered">Uygulamalar Shizuku\'yu sahip olduğu izin üzerinden bulur, ancak Android bunu henüz kaydetmemiştir (bu durum yeniden yüklemeden sonra cihaz yeniden başlatılana kadar devam edebilir). Shizuku\'nun kendisi bundan etkilenmez, diğer uygulamalar onu bulamayabilir.</string>
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
+    <string name="home_permission_owned_by">Uygulamalar Shizaki\'yu sahip olduğu izin üzerinden bulur, ve Android %1$s\'in (yani Shizaki\'nun bir kopyasının veya ondan geriye kalanın) bu izni beyan ettiğini söyler. Bu uygulamalar, kopya kaldırılıp cihaz yeniden başlatılana kadar o kopyayı sorgulayacaktır.</string>
+    <string name="home_permission_not_registered">Uygulamalar Shizaki\'yu sahip olduğu izin üzerinden bulur, ancak Android bunu henüz kaydetmemiştir (bu durum yeniden yüklemeden sonra cihaz yeniden başlatılana kadar devam edebilir). Shizaki\'nun kendisi bundan etkilenmez, diğer uygulamalar onu bulamayabilir.</string>
     <string name="home_dialog_button_exit">Çık</string>
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">ADB’nin izni sınırlıdır</string>
@@ -148,7 +148,7 @@
     <string name="app_management_toggle_all">Tümünü aç/kapat</string>
     <string name="app_management_search_hint">Uygulamalarda ara</string>
     <string name="app_management_sort">Sırala</string>
-    <string name="apps_needs_shizuku">Uygulamaları görmek için Shizuku\'yu başlatın</string>
+    <string name="apps_needs_shizuku">Uygulamaları görmek için Shizaki\'yu başlatın</string>
     <string name="apps_empty">Gösterilecek uygulama yok</string>
     <string name="apps_filter_empty">Bu filtreyle eşleşen uygulama bulunamadı</string>
     <string name="apps_filter_title">Uygulamaları filtrele</string>
@@ -222,7 +222,7 @@
     <string name="rotation_note">Sistem döndürmesini otomatik olarak takip eder. Dikey ve Yatay, uygulama açıkken ekranı sabit tutar ve ayrıldığınızda eski haline döner.</string>
     <string name="rotation_filter_configured">Yapılandırılan</string>
     <string name="rotation_empty">Döndürme moduna sahip uygulama yok.</string>
-    <string name="rotation_needs_shizuku">Döndürmeyi değiştirmek için Shizuku\'yu başlatın.</string>
+    <string name="rotation_needs_shizuku">Döndürmeyi değiştirmek için Shizaki\'yu başlatın.</string>
     <string name="rotation_mode_title">Döndürme modu</string>
     <string name="rotation_mode_off">Kapalı</string>
     <string name="rotation_mode_off_note">Uygulamanın kendi yönlendirmesini kullanır.</string>
@@ -267,7 +267,7 @@
     <string name="ringer_lock_switch">Kilitliyken zil sesi modunu kilitle</string>
     <string name="ringer_lock_on_summary">Kilit ekranında yapılan bir değişiklik geri alınır.</string>
     <string name="ringer_lock_off_summary">Zil sesi modu kilit ekranında değiştirilebilir.</string>
-    <string name="ringer_lock_requirements">Shizuku kabuğunu kullanır, bu yüzden Shizuku çalışır olmalıdır. Değişiklik engellenmek yerine yapıldıktan hemen sonra geri alınır. Android 15 veya üstünü gerektirir.</string>
+    <string name="ringer_lock_requirements">Shizaki kabuğunu kullanır, bu yüzden Shizaki çalışır olmalıdır. Değişiklik engellenmek yerine yapıldıktan hemen sonra geri alınır. Android 15 veya üstünü gerektirir.</string>
     <string name="ringer_lock_notification_channel">Ses kilidi</string>
     <string name="ringer_lock_notification_title">Ses modu kilitli</string>
     <string name="ringer_lock_notification_text">Cihaz kilitliyken %1$s modunda kalır.</string>
@@ -291,7 +291,7 @@
     <string name="tab_activities">Etkinlik Başlatıcı</string>
     <string name="tab_power">Güç</string>
     <string name="power_description">Telefonun tuşlarını kullanmadan ekranı yeniden başlatın veya kapatın.</string>
-    <string name="power_needs_shizuku">Bu seçenekleri kullanabilmek için öncelikle Shizuku\'yu başlatın.</string>
+    <string name="power_needs_shizuku">Bu seçenekleri kullanabilmek için öncelikle Shizaki\'yu başlatın.</string>
     <string name="power_reboot">Yeniden başlat</string>
     <string name="power_reboot_summary">Telefonu yeniden başlatır.</string>
     <string name="power_reboot_confirm">Telefon şimdi yeniden başlatılacak. Kaydedilmemiş çalışmalar kaybolacak.</string>
@@ -310,15 +310,15 @@
     <string name="power_confirm">Devam</string>
     <string name="power_soft_reboot">Yumuşak yeniden başlatma</string>
     <string name="power_soft_reboot_summary">Çekirdeği yeniden başlatmadan Android\'i yeniden başlatır. Root erişimi gerektirir.</string>
-    <string name="power_soft_reboot_confirm">Android yeniden başlatılacak. Tüm uygulamalar ve sistem arayüzü kapanacak ve yeniden açılacak, ancak telefonun kendisi yeniden başlatılmayacak. Sonrasında Shizuku\'yu tekrar başlatmanız gerekebilir.</string>
+    <string name="power_soft_reboot_confirm">Android yeniden başlatılacak. Tüm uygulamalar ve sistem arayüzü kapanacak ve yeniden açılacak, ancak telefonun kendisi yeniden başlatılmayacak. Sonrasında Shizaki\'yu tekrar başlatmanız gerekebilir.</string>
     <string name="power_restart_system_ui">Sistem Kullanıcı Arayüzünü\'nü yeniden başlat</string>
     <string name="power_restart_system_ui_summary">Durum çubuğunu, gezinme çubuğunu ve bildirim panelini yeniden başlatır. Root erişimi gereklidir.</string>
     <string name="power_needs_root">Root erişimi gereklidir ancak bu cihaz rootlu değil.</string>
-    <string name="power_needs_shizuku_rooted">Shizuku çalışmıyor. Sadece yumuşak yeniden başlatma mevcut.</string>
+    <string name="power_needs_shizuku_rooted">Shizaki çalışmıyor. Sadece yumuşak yeniden başlatma mevcut.</string>
     <string name="power_failed">%1$s çalıştırılamadı</string>
     <string name="tab_display">Ekran</string>
     <string name="display_description">Ekran çözünürlüğünü, yoğunluğunu ve yenileme hızını değiştirin. Ekran kullanımı zorlaşırsa, ayarın yanındaki Sıfırla seçeneğine dokunun.</string>
-    <string name="display_needs_shizuku">Bu ayarları görüntülemek veya değiştirmek için Shizuku\'yu başlatın.</string>
+    <string name="display_needs_shizuku">Bu ayarları görüntülemek veya değiştirmek için Shizaki\'yu başlatın.</string>
     <string name="display_resolution">Çözünürlük</string>
     <string name="display_resolution_summary">Ekran boyutu piksel cinsinden (genişlik x yükseklik). Bu sistemin ekranı ne kadar büyük çizeceğini değiştirir, fiziksel ekranı değil.</string>
     <string name="display_density">Yoğunluk</string>
@@ -341,7 +341,7 @@
     <string name="activities_exported">Dışarı aktarıldı</string>
     <string name="activities_not_exported">Dışarı aktarılmadı</string>
     <string name="activities_empty">Bu uygulamanın hiçbir etkinliği yok gibi görünüyor.</string>
-    <string name="activities_needs_shizuku">Shizuku çalışmıyor ve uygulamanın kendine özel tuttuğu bir etkinliği yalnızca Shizuku başlatabilir.</string>
+    <string name="activities_needs_shizuku">Shizaki çalışmıyor ve uygulamanın kendine özel tuttuğu bir etkinliği yalnızca Shizaki başlatabilir.</string>
     <string name="activities_refused">Etkinlik başlatılamadı.</string>
     <string name="activities_long_press">Tam adını görmek için bir satıra uzun basın.</string>
     <string name="activities_detail_package">Paket</string>
@@ -443,7 +443,7 @@
     <string name="device_uptime">Çalışma süresi</string>
     <string name="device_memory">Bellek</string>
     <string name="device_storage">Depolama</string>
-    <string name="device_shizuku">Shizuku</string>
+    <string name="device_shizuku">Shizaki</string>
     <string name="device_server">Sunucu</string>
     <string name="device_start_method">Şunla başlatıldı</string>
     <string name="device_transport">Aktarım</string>
@@ -491,7 +491,7 @@
     <string name="log_capture_waiting">Kaydediliyor. Henüz hiçbir şey günlüğe işlenmedi.</string>
     <string name="log_capture_empty">Henüz hiçbir şey kaydedilmedi.</string>
     <string name="log_capture_jump">Son çökme</string>
-    <string name="log_capture_needs_shizuku">Cihazın günlüğünü kaydetme Shizuku gerektirir: başka bir uygulamanın günlüğünü okumak kabuk yetkisi gerektirir, ve bu uygulama kabuk\'u kullanır.</string>
+    <string name="log_capture_needs_shizuku">Cihazın günlüğünü kaydetme Shizaki gerektirir: başka bir uygulamanın günlüğünü okumak kabuk yetkisi gerektirir, ve bu uygulama kabuk\'u kullanır.</string>
     <string name="log_capture_stopped_size">Kayıt durdu: boyut sınırına ulaştı.</string>
     <string name="log_capture_stopped_time">Kayıt durdu: süre sınırına ulaştı.</string>
     <string name="log_capture_stopped_ended">Kayıt durdu: günlük akışı sonlandı.</string>
@@ -503,11 +503,11 @@
     <string name="log_session_busy">%1$s hâlâ kaydediliyor.</string>
     <string name="log_session_running">kaydediliyor</string>
     <string name="permissions_usage_access">Kullanım erişimi</string>
-    <string name="permissions_usage_access_summary">Gizleme listelerinin hangi uygulamanın açık olduğunu görmesini sağlar. Shizuku tarafından veya Android\'in Kullanım erişimi ayarlarında yetkilendirilir.</string>
+    <string name="permissions_usage_access_summary">Gizleme listelerinin hangi uygulamanın açık olduğunu görmesini sağlar. Shizaki tarafından veya Android\'in Kullanım erişimi ayarlarında yetkilendirilir.</string>
     <string name="permissions_dump">Uygulama çıkış nedenlerini oku</string>
-    <string name="permissions_dump_summary">Gizleme listelerinin bir uygulamanın sadece arka planda çalışması yerine ne zaman kapatıldığını bilmesini sağlar. Shizuku tarafından yetkilendirilir.</string>
+    <string name="permissions_dump_summary">Gizleme listelerinin bir uygulamanın sadece arka planda çalışması yerine ne zaman kapatıldığını bilmesini sağlar. Shizaki tarafından yetkilendirilir.</string>
     <string name="home_other_methods">Diğer başlatma yöntemleri</string>
-    <string name="home_hiding_active_note">Gizleme, hata ayıklama bağlantısını kapatabileceği için gizlenen bir uygulama açıkken Shizuku durabilir. Uygulama kapatıldığında Shizuku tekrar başlar.</string>
+    <string name="home_hiding_active_note">Gizleme, hata ayıklama bağlantısını kapatabileceği için gizlenen bir uygulama açıkken Shizaki durabilir. Uygulama kapatıldığında Shizaki tekrar başlar.</string>
     <string name="hiding_vpn_client_none">Seçilmedi: VPN uygulamasını seçin</string>
     <string name="hiding_notification_channel">Gizleme</string>
     <string name="hiding_notification_idle_channel">Listelenen uygulamalar için bekleniyor</string>
@@ -524,9 +524,9 @@
     <string name="hiding_resume">Devam et</string>
     <string name="hiding_start_again">Tekrar başlat</string>
     <string name="hiding_notification_stopped_title">Gizleme durduruldu</string>
-    <string name="hiding_notification_stopped_text">Shizuku çalışmıyor, bu nedenle gizleme hangi uygulamanın çalıştığını algılayamaz. Tüm gizli ayarlar geri yüklendi.</string>
-    <string name="hiding_carries_session_wireless">Uygulanmadı: Shizuku kablosuz hata ayıklamayı kullanır, bu yüzden onu gizlemek Shizuku\'yu durdurur.</string>
-    <string name="hiding_carries_session_usb">Uygulanmadı: Shizuku USB hata ayıklamayı kullanır, bu yüzden onu gizlemek Shizuku\'yu durdurur.</string>
+    <string name="hiding_notification_stopped_text">Shizaki çalışmıyor, bu nedenle gizleme hangi uygulamanın çalıştığını algılayamaz. Tüm gizli ayarlar geri yüklendi.</string>
+    <string name="hiding_carries_session_wireless">Uygulanmadı: Shizaki kablosuz hata ayıklamayı kullanır, bu yüzden onu gizlemek Shizaki\'yu durdurur.</string>
+    <string name="hiding_carries_session_usb">Uygulanmadı: Shizaki USB hata ayıklamayı kullanır, bu yüzden onu gizlemek Shizaki\'yu durdurur.</string>
     <string name="tab_settings">Ayarlar</string>
     <string name="home_status_transport_label">Aktarım</string>
     <string name="home_status_started_with">Mevcut</string>
@@ -552,8 +552,8 @@
     <string name="status_value_none">-</string>
     <string name="status_running_short">Çalışıyor</string>
     <string name="status_stopped_short">Durduruldu</string>
-    <string name="home_status_service_active">Shizuku hizmeti etkin</string>
-    <string name="home_status_service_stopped">Shizuku hizmeti çalışmıyor</string>
+    <string name="home_status_service_active">Shizaki hizmeti etkin</string>
+    <string name="home_status_service_stopped">Shizaki hizmeti çalışmıyor</string>
     <string name="action_start">Başlat</string>
     <string name="tools_stealth">Gizlilik modu</string>
     <string name="tools_modules">Modüller</string>
@@ -626,8 +626,8 @@
     <string name="modules_action_short">Eylem</string>
     <string name="modules_service_short">Hizmet</string>
     <string name="modules_service_running_short">Çalışıyor</string>
-    <string name="modules_summary">Topluluk modülleri ile Shizuku\'ya özellikler ekleyin</string>
-    <string name="modules_warning">Modül, başka birinin kabuk script\'idir ve Shizuku üzerinden Shizuku ile aynı yetkilerle çalışır. Sadece güvendiğiniz modülleri yükleyin, ve çalıştırmak istedikleri komutları okuyun.</string>
+    <string name="modules_summary">Topluluk modülleri ile Shizaki\'ya özellikler ekleyin</string>
+    <string name="modules_warning">Modül, başka birinin kabuk script\'idir ve Shizaki üzerinden Shizaki ile aynı yetkilerle çalışır. Sadece güvendiğiniz modülleri yükleyin, ve çalıştırmak istedikleri komutları okuyun.</string>
     <string name="modules_none">Henüz hiçbir modül yüklenmedi.</string>
     <string name="modules_search">Modül ara</string>
     <string name="modules_no_match">Hiçbir modül bununla eşleşmiyor.</string>
@@ -646,7 +646,7 @@
     <string name="modules_delete_confirm">%1$s silinsin mi?</string>
     <string name="modules_delete_confirm_message">Modül ve dizinindeki her şey kaldırılır, günlükler dahil.</string>
     <string name="modules_review_title">Bu komut çalıştırılsın mı?</string>
-    <string name="modules_review_message">%1$s Shizuku\'nun şunu çalıştırmasını istedi:</string>
+    <string name="modules_review_message">%1$s Shizaki\'nun şunu çalıştırmasını istedi:</string>
     <string name="modules_review_approve">Çalıştır</string>
     <string name="modules_review_trust">%1$s\'e güven, ve bir daha sorma</string>
     <string name="modules_result_title">%1$s</string>
@@ -663,28 +663,28 @@
     <string name="intents_title">Intent\'ler</string>
     <string name="about_package">Paket</string>
     <string name="check_for_updates_now">Şimdi denetle</string>
-    <string name="start_failed">Shizuku başlatılamadı</string>
-    <string name="start_failed_write_secure_settings">Shizuku, WRITE_SECURE_SETTINGS izni olmadan kablosuz hata ayıklamayı açamaz. Geliştirici seçenekleri &gt; Kablosuz hata ayıklama altından kendiniz açın veya <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b> komutuyla izni verin. Shizuku çalışmaya başladığında bu izni kendisi korur, yani bu tek seferlik bir işlemdir.</string>
+    <string name="start_failed">Shizaki başlatılamadı</string>
+    <string name="start_failed_write_secure_settings">Shizaki, WRITE_SECURE_SETTINGS izni olmadan kablosuz hata ayıklamayı açamaz. Geliştirici seçenekleri &gt; Kablosuz hata ayıklama altından kendiniz açın veya <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b> komutuyla izni verin. Shizaki çalışmaya başladığında bu izni kendisi korur, yani bu tek seferlik bir işlemdir.</string>
     <string name="action_open_wireless_debugging">Kablosuz hata ayıklama</string>
     <string name="start_failed_unsupported">Bu cihaz bunu arka planda başlatamıyor</string>
     <string name="start_failed_wifi_required">Bir Wi-Fi ağına bağlanın; sistem, bir Wi-Fi ağı olmadan kablosuz hata ayıklamayı kapatır. Veya aşağıdaki ADB komutunu kullanarak bir bilgisayardan başlatın.</string>
     <string name="start_failed_binder_went_away">Servis başlatıldı ancak tekrar durduruldu, bu nedenle henüz hiçbir şey bunu kullanamıyor. Bu durum, başlatma işleminin yapıldığı uygulama kapandığında sunucunun da kapatılması nedeniyle olur; payload başlatmayı sağladıktan sonra bunu yapar. Başlatmayı tekrar deneyin.</string>
     <string name="start_failed_no_port">Kablosuz hata ayıklama portu bulunamadı. Kablosuz hata ayıklamanın açık olduğundan ve Wi-Fi\'a bağlı olduğunuzdan emin olun.</string>
-    <string name="start_failed_no_port_no_permission">Kablosuz hata ayıklama portu bulunamadı ve Shizuku, WRITE_SECURE_SETTINGS izni olmadan kablosuz hata ayıklamayı açamaz: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Veya Shizuku\'yu USB hata ayıklama üzerinden bir kez başlatın, sonrasında izni kendisi alacaktır.</string>
+    <string name="start_failed_no_port_no_permission">Kablosuz hata ayıklama portu bulunamadı ve Shizaki, WRITE_SECURE_SETTINGS izni olmadan kablosuz hata ayıklamayı açamaz: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Veya Shizaki\'yu USB hata ayıklama üzerinden bir kez başlatın, sonrasında izni kendisi alacaktır.</string>
     <string name="start_failed_no_auth">Bu ağda kablosuz hata ayıklamaya izin verilmiyor. Cihazı yeniden eşleştirin.</string>
     <string name="action_dismiss">Kapat</string>
     <string name="action_connect_wifi">Bağlan</string>
     <string name="action_pair">Eşleştir</string>
     <string name="start_failed_pairing_required">Bu cihaz kablosuz hata ayıklama için eşleştirilmemiş. Tekrar eşleştirin.</string>
     <string name="start_failed_connection_lost">Başlatılırken ADB bağlantısı kesildi. Tekrar deneyin.</string>
-    <string name="start_failed_usb_no_port">Yerel ADB portu açık değil. Android her yeniden başlatmada bunu sıfırlar ve tekrar açılması için geçici bir bağlantı kullanması gerekir. Wi-Fi\'a bağlandığınızda Shizuku bunu kablosuz hata ayıklama üzerinden tekrar açacaktır; bir bilgisayardan <b>adb tcpip 5555</b> komutunu çalıştırın veya bunun yerine kablosuz hata ayıklama üzerinden başlatmak için başlatma yöntemi olarak <b>Wi-Fi olmadan başlat</b> seçeneğini seçin.</string>
+    <string name="start_failed_usb_no_port">Yerel ADB portu açık değil. Android her yeniden başlatmada bunu sıfırlar ve tekrar açılması için geçici bir bağlantı kullanması gerekir. Wi-Fi\'a bağlandığınızda Shizaki bunu kablosuz hata ayıklama üzerinden tekrar açacaktır; bir bilgisayardan <b>adb tcpip 5555</b> komutunu çalıştırın veya bunun yerine kablosuz hata ayıklama üzerinden başlatmak için başlatma yöntemi olarak <b>Wi-Fi olmadan başlat</b> seçeneğini seçin.</string>
     <string name="start_failed_usb_no_port_no_option">Açık bir yerel ADB portu yok. Android bunu her yeniden başlatmada sıfırlar ve yeniden açmak bir ağ bağlantısı gerektirir. Bir defalığına Wi-Fi\'ye bağlanın veya bir bilgisayarda <b>adb tcpip 5555</b> komutunu çalıştırın.</string>
-    <string name="start_failed_root_unavailable">Bu cihazda artık Root erişimi mevcut değil, bu nedenle Shizuku Root üzerinden başlatılamıyor. Başka bir başlatma yöntemi seçin.</string>
+    <string name="start_failed_root_unavailable">Bu cihazda artık Root erişimi mevcut değil, bu nedenle Shizaki Root üzerinden başlatılamıyor. Başka bir başlatma yöntemi seçin.</string>
     <string name="start_failed_root_no_fallback">Root kullanılabilir değil ve ADB yedek yöntemi kapalı. Bunu Ayarlar &gt; Başlangıç\'tan açın veya başka bir başlama yöntemi seçin.</string>
     <string name="start_failed_adb_root">ADB root mevcut değil. Hata ayıklanabilir bir derlemede USB hata ayıklamayı etkinleştirin veya başka bir başlatma yöntemi seçin.</string>
     <string name="start_failed_system_needs_app">Sistem başlatma yöntemi uygulama içinden başlatılmalı.</string>
     <string name="start_failed_system_no_exploit">Bu cihazda, sistem başlatma yönteminin kullanabileceği tek bileşen olan Samsung FOTA aracı (com.sdet.fotaagent) bulunmuyor; bu nedenle burada yetki yükseltmesi yapılabilecek bir şey yok. Sistem başlatma yöntemini Özel komut olarak değiştirin: uygulama, cihazınızın sahip olduğu bir yetki yükseltmeyle ne çalıştırmanız gerektiğini gösterecek.</string>
-    <string name="start_failed_no_binder">Servis bir dakika içinde görünmedi. Her iki taraf da log tutar: ShizukuServiceStarter altındaki başlatıcı ve BinderSender altındaki devir işlemi. Bu ikisine göre filtrelenmiş bir logcat okuyucusu, başlatıcının sunucuyu fork etme aşamasına kadar ulaşıp ulaşmadığını ve sunucunun binder talep edip etmediğini gösterir.</string>
+    <string name="start_failed_no_binder">Servis bir dakika içinde görünmedi. Her iki taraf da log tutar: ShizakiServiceStarter altındaki başlatıcı ve BinderSender altındaki devir işlemi. Bu ikisine göre filtrelenmiş bir logcat okuyucusu, başlatıcının sunucuyu fork etme aşamasına kadar ulaşıp ulaşmadığını ve sunucunun binder talep edip etmediğini gösterir.</string>
     <string name="start_system_custom_intro">Kendi exploit\'iniz, bir otomasyon veya bir root shell ile yapabildiğiniz şekilde yetkilerinizi yükseltin ve bu komutu çalıştırın: servisi sistem Uid\'si olarak başlatır. Uygulama görünmesini bekliyor.</string>
     <string name="start_system_custom_lookup">Bunu, shell\'in paket yöneticisine danışabileceği bir yerde çalıştırın. Çalıştırılabilir dosyayı çalışma zamanında çözümler; böylece yerini değiştiren bir güncelleme komutu bozamaz:</string>
     <string name="start_system_custom_plain">Bunu ise shell\'in danışamayacağı durumlar için çalıştırın; bu, uygulamanın şu an bildiği mutlak yoldur:</string>
@@ -703,11 +703,11 @@
     <string name="settings_backup_restore_summary">Bir yedek dosyasından uygulama ve Deneysel Özellikler listesi ayarlarını değiştirir.</string>
     <string name="settings_backup_exported">%1$d ayar kaydedildi.</string>
     <string name="settings_backup_export_failed">Yedek kaydedilmedi.</string>
-    <string name="settings_backup_unreadable">Bu dosya Shizuku ayarlar yedeği değildir.</string>
+    <string name="settings_backup_unreadable">Bu dosya Shizaki ayarlar yedeği değildir.</string>
     <string name="settings_backup_restore_title">Ayarlar geri yüklensin mi?</string>
     <string name="settings_backup_restore_message">Bu, %1$d ayar ve listeyi değiştirir.</string>
     <string name="settings_backup_restore_action">Geri yükle</string>
-    <string name="settings_backup_restored">%1$d ayar geri yüklendi. Değişiklikleri uygulamak için Shizuku\'yu yeniden başlatın.</string>
+    <string name="settings_backup_restored">%1$d ayar geri yüklendi. Değişiklikleri uygulamak için Shizaki\'yu yeniden başlatın.</string>
     <string name="settings_backup_restore_failed">Yedek geri yüklenemedi.</string>
     <string name="settings_section_appearance">Görünüm</string>
     <string name="settings_section_appearance_summary">Tema, renkler, dil ve gezinme çubuğu</string>
@@ -716,7 +716,7 @@
     <string name="settings_theme_system">Sistemi Takip Et</string>
     <string name="settings_theme_light">Açık</string>
     <string name="settings_theme_dark">Koyu</string>
-    <string name="intents_description">Otomasyon uygulamaları bu broadcast\'ler ile Shizuku\'yu kontrol edebilir. Auth token\'ı \"auth\" extra\'sı içinde iletilmeli.</string>
+    <string name="intents_description">Otomasyon uygulamaları bu broadcast\'ler ile Shizaki\'yu kontrol edebilir. Auth token\'ı \"auth\" extra\'sı içinde iletilmeli.</string>
     <string name="intents_require_token">Auth token\'ı zorunlu kıl</string>
     <string name="intents_require_token_summary">Başlatma ve durdurma Intent\'leri aşağıdaki token\'a ihtiyaç duyar. Bunları token olmadan göndermek için bu seçeneği kapatın.</string>
     <string name="intents_token">Auth token\'i</string>
@@ -734,7 +734,7 @@
     <string name="intents_values">Otomasyon uygulamaları için</string>
     <string name="intents_package">Paket</string>
     <string name="intents_action_for">%1$s işlem</string>
-    <string name="home_battery_warning">Shizuku arka planda sonlandırılabilir. Pil optimizasyonlarını yoksaymasına izin verin.</string>
+    <string name="home_battery_warning">Shizaki arka planda sonlandırılabilir. Pil optimizasyonlarını yoksaymasına izin verin.</string>
     <string name="batch_selected_count">%1$d seçildi</string>
     <string name="app_management_action_select_all">Tümünü seç</string>
     <string name="app_management_action_grant">İzin Ver</string>
@@ -749,7 +749,7 @@
     <!-- Terminal -->
     <string name="terminal_tutorial_miui">Kullanıcılar, MIUI\'nin dışa aktarma işlevi tarafından
         kullanılan Depolama Erişim Çerçevesini bozduğunu bildirdi.</string>
-    <string name="terminal_tutorial_miui_2">Eğer MIUI kullanıyorsanız, dosyayı Shizuku\'nun
+    <string name="terminal_tutorial_miui_2">Eğer MIUI kullanıyorsanız, dosyayı Shizaki\'nun
         APK\'sındaki varlıklar klasöründen çıkarmanız gerekebilir.</string>
     <string name="terminal_tutorial_1">Dosyaları yeni bir klasöre aktarın.</string>
     <string name="terminal_tutorial_1_description">İki dosya dışa aktarılacak: %1$s ve %2$s.
@@ -762,15 +762,15 @@
         dosyasında %2$s için bir takma ad oluşturabilirsiniz.</string>
     <string name="terminal_tutorial_3">Aşağıdaki komutla bir kabuk açın:</string>
     <!-- Stealth -->
-    <string name="stealth_description">Shizuku\'yu, yüklü olduğunda çalışmayı reddeden uygulamalardan gizleyin. Yüklemeniz için farklı bir paket adına sahip bir kopya dışa aktarılır.</string>
-    <string name="stealth_warning_compatibility">Shizuku\'yu kullanan bazı uygulamalar, Shizuku\'nun yüklü olup olmadığını tespit etmeye çalıştıklarından Shizuku gizlendiğinde çalışmayabilir.</string>
-    <string name="stealth_warning_compatibility_2">Geçici bir çözüm olarak Shizuku\'nun gizlemesini kaldırabilirsiniz; bu işlem orijinal paket adına sahip bir stub yükler. İşiniz bittiğinde Shizuku\'yu tekrar gizleyebilirsiniz.</string>
-    <string name="stealth_warning_compatibility_3">Shizuku gizlendiğinde \"Shizuku yüklü\" kontrolünün çalışabilmesi için geliştiriciye gönderebileceğiniz bir kod parçacığını kopyalamak üzere bu karta dokunun.</string>
-    <string name="stealth_warning_detection">Gizlenmiş olsa bile bazı uygulamalar Shizuku\'yu hâlâ tespit edebilir.</string>
-    <string name="stealth_info_reconfigure">Gizli sürümü yükledikten sonra Shizuku\'yu yeniden eşleştirmeniz ve yeniden yapılandırmanız gerekecektir.</string>
+    <string name="stealth_description">Shizaki\'yu, yüklü olduğunda çalışmayı reddeden uygulamalardan gizleyin. Yüklemeniz için farklı bir paket adına sahip bir kopya dışa aktarılır.</string>
+    <string name="stealth_warning_compatibility">Shizaki\'yu kullanan bazı uygulamalar, Shizaki\'nun yüklü olup olmadığını tespit etmeye çalıştıklarından Shizaki gizlendiğinde çalışmayabilir.</string>
+    <string name="stealth_warning_compatibility_2">Geçici bir çözüm olarak Shizaki\'nun gizlemesini kaldırabilirsiniz; bu işlem orijinal paket adına sahip bir stub yükler. İşiniz bittiğinde Shizaki\'yu tekrar gizleyebilirsiniz.</string>
+    <string name="stealth_warning_compatibility_3">Shizaki gizlendiğinde \"Shizaki yüklü\" kontrolünün çalışabilmesi için geliştiriciye gönderebileceğiniz bir kod parçacığını kopyalamak üzere bu karta dokunun.</string>
+    <string name="stealth_warning_detection">Gizlenmiş olsa bile bazı uygulamalar Shizaki\'yu hâlâ tespit edebilir.</string>
+    <string name="stealth_info_reconfigure">Gizli sürümü yükledikten sonra Shizaki\'yu yeniden eşleştirmeniz ve yeniden yapılandırmanız gerekecektir.</string>
     <string name="stealth_info_rish">Rish kullanıcıları: Gizli sürümü yükledikten sonra dosyaları yeniden dışa aktarın.</string>
     <string name="stealth_info_intents">Intent kullanıcıları: Intent\'lerinizi yeni paket adıyla güncelleyin.</string>
-    <string name="stealth_info_update">Gizli sürümü kullanırken Shizuku\'yu uygulama içinden güncellemeniz gerekir; çünkü farklı bir imzaya sahiptir.</string>
+    <string name="stealth_info_update">Gizli sürümü kullanırken Shizaki\'yu uygulama içinden güncellemeniz gerekir; çünkü farklı bir imzaya sahiptir.</string>
     <string name="stealth_package_name">Paket adı (isteğe bağlı)</string>
     <string name="stealth_package_name_helper_text">Boş bırakılırsa, paket adına rastgele bir sonek eklenir.</string>
     <string name="stealth_error_ends_with_period">Paket adı noktayla bitemez.</string>
@@ -781,11 +781,11 @@
     <string name="stealth_display_name_helper_text">Kopyanın başlatıcıdaki ve uygulama listesindeki adı olarak gözükür. Boş bırakıldığında kopya bu uygulamanın adını korur.</string>
     <string name="stealth_error_display_name_too_long">%1$d veya daha az karakter olacak şekilde tutun.</string>
     <string name="stealth_uninstall_required">Kaldırılması gerekli</string>
-    <string name="stealth_uninstall_message">Sistem şimdi Shizuku\'yu kaldırmanızı isteyecektir. Ardından klonu yükleyin.</string>
+    <string name="stealth_uninstall_message">Sistem şimdi Shizaki\'yu kaldırmanızı isteyecektir. Ardından klonu yükleyin.</string>
     <string name="stealth_uninstall">Kaldır</string>
     <string name="stealth_hide">Gizle</string>
     <string name="stealth_unhide">Yer tutucu ile gizlemeyi kaldır</string>
-    <string name="stealth_stub_note">Gizlemeyi kaldırma işlemi, Shizuku\'nun orijinal paket adında küçük bir yer tutucu oluşturur, böylece onu arayan uygulamalar çalışmaya devam edebilir. Yer tutucu, istekleri gizli Shizuku uygulamasına yönlendirir. Bu, ikinci bir kopya değildir. Gizle seçeneği, yer tutucuyu kaldırır.</string>
+    <string name="stealth_stub_note">Gizlemeyi kaldırma işlemi, Shizaki\'nun orijinal paket adında küçük bir yer tutucu oluşturur, böylece onu arayan uygulamalar çalışmaya devam edebilir. Yer tutucu, istekleri gizli Shizaki uygulamasına yönlendirir. Bu, ikinci bir kopya değildir. Gizle seçeneği, yer tutucuyu kaldırır.</string>
     <!-- Settings -->
     <string name="settings_start_on_boot">Açılışta başlat</string>
     <string name="settings_use_system_color">Sistem teması rengini kullan</string>
@@ -799,11 +799,11 @@
     <string name="settings_secure_quick_tiles">Güvenli hızlı ayarlar kutuları</string>
     <string name="settings_secure_quick_tiles_summary">Telefon kilitlendiğinde hızlı ayarlar kutularının değiştirilmesini önle.</string>
     <string name="settings_require_grant_authentication">Uygulama izinlerini onayla</string>
-    <string name="settings_require_grant_authentication_summary">Shizuku\'ya uygulama izni vermeden önce biyometrik veya ekran kilidini sorar.</string>
+    <string name="settings_require_grant_authentication_summary">Shizaki\'ya uygulama izni vermeden önce biyometrik veya ekran kilidini sorar.</string>
     <string name="settings_watchdog">Watchdog</string>
-    <string name="settings_watchdog_summary">Çökerse Shizuku\'yu otomatik olarak yeniden başlat</string>
+    <string name="settings_watchdog_summary">Çökerse Shizaki\'yu otomatik olarak yeniden başlat</string>
     <string name="settings_auto_disable_wireless_debugging">Kablosuz hata ayıklamayı devre dışı bırak</string>
-    <string name="settings_auto_disable_wireless_debugging_summary">Shizuku durduğunda Kablosuz hata ayıklamayı kapat.</string>
+    <string name="settings_auto_disable_wireless_debugging_summary">Shizaki durduğunda Kablosuz hata ayıklamayı kapat.</string>
     <string name="settings_auto_disable_wireless_after_start_summary">Kablosuz hata ayıklamayı yalnızca TCP başlangıcından sonra değil, her başlangıç modunda kapatır. Wi-Fi olmadan başlatma açıkken uygulanmaz.</string>
     <string name="settings_start_method">Varsayılan başlatma yöntemi</string>
     <string name="settings_adb_fallback">ADB yedek yöntemine izin ver</string>
@@ -818,24 +818,24 @@
     <string name="start_method_root_unavailable_detail">Root kullanılabilir değil: bu cihazda root yok. Başka bir yöntem seçin veya ADB yedek yöntemine izin ver\'i açın.</string>
     <string name="transport_adb">adb</string>
     <string name="settings_adb_without_developer_options">Geliştirici seçeneklerini devre dışı bırak</string>
-    <string name="settings_adb_without_developer_options_summary">Geliştirici seçeneklerini kapatır ancak Shizuku\'nun ihtiyaç duyduğu ADB ayarlarını korur. Shizuku çalışmaya devam eder ve bu ayarlar her yeniden başlatmadan sonra yeniden yüklenir.</string>
-    <string name="settings_adb_without_developer_options_after_start_summary">Shizuku başladıktan sonra Geliştirici seçeneklerini tekrar gizle.</string>
+    <string name="settings_adb_without_developer_options_summary">Geliştirici seçeneklerini kapatır ancak Shizaki\'nun ihtiyaç duyduğu ADB ayarlarını korur. Shizaki çalışmaya devam eder ve bu ayarlar her yeniden başlatmadan sonra yeniden yüklenir.</string>
+    <string name="settings_adb_without_developer_options_after_start_summary">Shizaki başladıktan sonra Geliştirici seçeneklerini tekrar gizle.</string>
     <string name="start_failed_developer_options_off">Geliştirici seçenekleri kapalı çünkü Geliştirici seçenekleri olmadan ADB etkinleştirildi</string>
     <string name="action_turn_on_developer_options">Geliştirici seçeneklerini aç</string>
     <string name="toast_developer_options_required">Geliştirici seçenekleri olmadan ADB\'yi kapat</string>
     <string name="settings_adb_without_developer_options_confirm_title">Geliştirici seçenekleri kapatılsın mı?</string>
-    <string name="settings_adb_without_developer_options_confirm_message">Shizuku çalışmaya devam edecek ve yeniden başlatmanın ardından ADB ayarlarını geri yükleyecektir. USB veya kablosuz hata ayıklama ayarlarını değiştirmek ya da yeni bir cihaz eşleştirmek için Geliştirici seçeneklerini açamayacaksınız. Geliştirici seçenekleri kapatılsın mı?</string>
+    <string name="settings_adb_without_developer_options_confirm_message">Shizaki çalışmaya devam edecek ve yeniden başlatmanın ardından ADB ayarlarını geri yükleyecektir. USB veya kablosuz hata ayıklama ayarlarını değiştirmek ya da yeni bir cihaz eşleştirmek için Geliştirici seçeneklerini açamayacaksınız. Geliştirici seçenekleri kapatılsın mı?</string>
     <string name="settings_adb_without_developer_options_confirm">Kapat</string>
-    <string name="settings_adb_without_developer_options_failed">Shizuku ayarları değiştiremedi. Önce izinler sayfasından WRITE_SECURE_SETTINGS iznini verin.</string>
+    <string name="settings_adb_without_developer_options_failed">Shizaki ayarları değiştiremedi. Önce izinler sayfasından WRITE_SECURE_SETTINGS iznini verin.</string>
     <string name="settings_wait_for_wifi">Wi-Fi için bekle</string>
-    <string name="settings_wait_for_wifi_summary">Otomatik Shizuku yeniden başlatmaları için kotasız bir Wi-Fi bağlantısı beklenir.</string>
+    <string name="settings_wait_for_wifi_summary">Otomatik Shizaki yeniden başlatmaları için kotasız bir Wi-Fi bağlantısı beklenir.</string>
     <string name="settings_forced_off_override">Wi-Fi olmadan başlatma normalde bunu kapatır. Değiştirebilirsiniz, ancak bu başlatma çalışmayı durdurabilir.</string>
     <string name="settings_forced_on_override">Wi-Fi olmadan başlatma bunun açık olmasını gerektirir. Kapatabilirsiniz, ancak bu başlatma çalışmayı durduracaktır.</string>
     <string name="settings_force_wireless_debugging">Wi-Fi olmadan başlat (deneysel)</string>
-    <string name="settings_force_wireless_debugging_summary">Wi-Fi veya USB hata ayıklama kullanılmadan Shizuku başlatılmaya çalışılır. Bu işlem, Wi-Fi bekleme süresini ve otomatik kablosuz hata ayıklamayı da devre dışı bırakır.</string>
+    <string name="settings_force_wireless_debugging_summary">Wi-Fi veya USB hata ayıklama kullanılmadan Shizaki başlatılmaya çalışılır. Bu işlem, Wi-Fi bekleme süresini ve otomatik kablosuz hata ayıklamayı da devre dışı bırakır.</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
-    <string name="settings_needs_write_secure_settings">WRITE_SECURE_SETTINGS iznini gerektirir. İzni vermek için Shizuku\'yu bir defa başlatın ve geri dönün.</string>
+    <string name="settings_needs_write_secure_settings">WRITE_SECURE_SETTINGS iznini gerektirir. İzni vermek için Shizaki\'yu bir defa başlatın ve geri dönün.</string>
     <string name="state_on">Açık</string>
     <string name="state_off">Kapalı</string>
     <string name="settings_persist_adb_port">Yeniden başlatma sonrasında ADB portunu koru</string>
@@ -845,37 +845,37 @@
     <string name="adb_persist_target">Seçili TCP port\'u · %1$d</string>
     <string name="adb_persist_previous">Son doğrulanan ayar · %1$s</string>
     <string name="adb_persist_busy">ADB ayarları kontrol ediliyor…</string>
-    <string name="adb_persist_choose">Kalıcı bir port, yeniden başlatmadan sonra Shizuku\'nun çevrimdışı çalışmasını sağlayabilir. Ayarın nasıl kontrol edildiğini seçin. Herhangi bir değişikliği ayrı ayrı onaylayacaksınız.</string>
+    <string name="adb_persist_choose">Kalıcı bir port, yeniden başlatmadan sonra Shizaki\'nun çevrimdışı çalışmasını sağlayabilir. Ayarın nasıl kontrol edildiğini seçin. Herhangi bir değişikliği ayrı ayrı onaylayacaksınız.</string>
     <string name="adb_persist_root">Root ile kontrol et</string>
-    <string name="adb_persist_server">Shizuku ile kontrol et</string>
+    <string name="adb_persist_server">Shizaki ile kontrol et</string>
     <string name="adb_persist_via_root">Seçili yöntem · Root</string>
-    <string name="adb_persist_via_server">Seçili yöntem · Shizuku sunucusu</string>
+    <string name="adb_persist_via_server">Seçili yöntem · Shizaki sunucusu</string>
     <string name="adb_persist_warning">ADB her yeniden başlatmada ağ tarafından erişilebilir olabilir. Bunu geri almak yine root gerektirebilir. Kalıcılığı devre dışı bırakmak aktif bir oturum port\'unu kapatmaz.</string>
     <string name="adb_persist_overwrite">Mevcut ayar bilinmiyor. Bu, zaten var olan bir yapılandırmanın üzerine yazabilir.\n\nYeni ayar · %1$s</string>
     <string name="adb_persist_save">%1$d port\'unu kaydet</string>
-    <string name="settings_persist_adb_port_summary">Her yeniden başlatmadan sonra ADB portunu açık tutar, böylece Shizuku Wi-Fi veya kişisel erişim noktası olmadan başlatılabilir.</string>
+    <string name="settings_persist_adb_port_summary">Her yeniden başlatmadan sonra ADB portunu açık tutar, böylece Shizaki Wi-Fi veya kişisel erişim noktası olmadan başlatılabilir.</string>
     <string name="settings_persist_adb_port_ok">Yeniden başlatma sonrasında ADB portu açık kalır</string>
-    <string name="settings_persist_adb_port_refused">Android bu eylemi reddetti. Shizuku, root veya sistem kullanıcısı olarak çalışmalıdır.</string>
-    <string name="settings_persist_adb_port_unavailable">Önce Shizuku\'yu başlatın. Bu ayar yalnızca Shizuku üzerinden değiştirilebilir.</string>
+    <string name="settings_persist_adb_port_refused">Android bu eylemi reddetti. Shizaki, root veya sistem kullanıcısı olarak çalışmalıdır.</string>
+    <string name="settings_persist_adb_port_unavailable">Önce Shizaki\'yu başlatın. Bu ayar yalnızca Shizaki üzerinden değiştirilebilir.</string>
     <string name="settings_system_start_method">Sistem başlatma yöntemi</string>
     <string name="settings_system_start_method_exploit">Samsung (FOTA ajanı)</string>
     <string name="settings_system_start_method_custom">Özel komut</string>
     <string name="home_system_title">Sistem UID ile başlat</string>
-    <string name="home_system_summary">Shizuku\'yu adb yerine sistem kullanıcısı (UID 1000) olarak çalıştırın: Yalnızca Samsung, bu sürümlerle birlikte gelen FOTA aracısı üzerinden</string>
-    <string name="home_adb_command_summary">Shizuku\'yu bir bilgisayardan ADB üzerinden başlatın. Komutu kopyalamak için dokunun</string>
+    <string name="home_system_summary">Shizaki\'yu adb yerine sistem kullanıcısı (UID 1000) olarak çalıştırın: Yalnızca Samsung, bu sürümlerle birlikte gelen FOTA aracısı üzerinden</string>
+    <string name="home_adb_command_summary">Shizaki\'yu bir bilgisayardan ADB üzerinden başlatın. Komutu kopyalamak için dokunun</string>
     <string name="settings_tcp_mode">TCP modu</string>
-    <string name="settings_tcp_mode_summary">"Shizuku'nun Wi-Fi olmadan yeniden başlatılmasına izin verir. (Shizuku'nun yeniden başlatıldıktan sonra bir kez başlatılmış olması gerekir)"</string>
+    <string name="settings_tcp_mode_summary">"Shizaki'nun Wi-Fi olmadan yeniden başlatılmasına izin verir. (Shizaki'nun yeniden başlatıldıktan sonra bir kez başlatılmış olması gerekir)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu hemen kapatılacaktır. TCP modunu tekrar açmak için Wi-Fi'ye ihtiyacınız olacak. Devam edilsin mi?"</string>
     <string name="settings_tcp_mode_close_wireless">Kapatılmadı: hata ayıklama açık. Bağlantı noktasını kapatmak onu durdurur. Bağlantı noktası cihaz yeniden başlatıldığında kapanacaktır.</string>
     <string name="settings_tcp_mode_close_usb_off">Kapatılmadı: USB hata ayıklama kapalı. Onu açın ve tekrar deneyin.</string>
     <string name="settings_tcp_mode_close_nothing">Hiçbir TCP portu açık değil.</string>
     <string name="settings_restart_dialog_title">Yeniden Başlatma Gerekli</string>
-    <string name="settings_restart_dialog_message">Shizuku\'nun bu ayarı uygulayabilmesi için
+    <string name="settings_restart_dialog_message">Shizaki\'nun bu ayarı uygulayabilmesi için
         yeniden başlatması gerekiyor.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi zorunlu. Shizuku çalışmaya devam edecek ve Wi-Fi bağlantısını bekleyecek, sonra arka planda yeniden başlatacak.</b>]]></string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi zorunlu. Shizaki çalışmaya devam edecek ve Wi-Fi bağlantısını bekleyecek, sonra arka planda yeniden başlatacak.</b>]]></string>
     <string name="settings_tcp_port">TCP portu</string>
     <string name="settings_auto_disable_usb_debugging">USB hata ayıklamayı devre dışı bırak</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Shizuku durdurulduğunda USB hata ayıklamasını devre dışı bırak</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Shizaki durdurulduğunda USB hata ayıklamasını devre dışı bırak</string>
     <string name="settings_language">Dil</string>
     <string name="settings_language_system">Sistem varsayılanı</string>
     <string name="settings_black_night_theme">Siyah gece teması</string>
@@ -905,7 +905,7 @@
     <string name="settings_update_stable">Kararlı</string>
     <string name="settings_update_beta">Geliştirici</string>
     <string name="settings_permissions">İzinler</string>
-    <string name="settings_permissions_summary">Shizuku\'nun gereksinimleri ve izin verilenler</string>
+    <string name="settings_permissions_summary">Shizaki\'nun gereksinimleri ve izin verilenler</string>
     <string name="permissions_allowed">İzin verilenler</string>
     <string name="permissions_action_allow">İzin Ver</string>
     <string name="permissions_action_settings">Ayarlar</string>
@@ -915,44 +915,44 @@
     <string name="permissions_nearby">Yakınlardaki cihazlar</string>
     <string name="permissions_nearby_summary">Ağınızdaki kablosuz hata ayıklama portunu bulur.</string>
     <string name="permissions_hotspot">Yerel hotspot</string>
-    <string name="permissions_hotspot_summary">Yerel bir hotspot oluşturarak Shizuku\'nun Wi-Fi olmadan başlamasına izin verir.</string>
+    <string name="permissions_hotspot_summary">Yerel bir hotspot oluşturarak Shizaki\'nun Wi-Fi olmadan başlamasına izin verir.</string>
     <string name="permissions_write_secure_settings">Güvenli sistem ayarlarını değiştir</string>
-    <string name="permissions_write_secure_settings_summary">Shizuku\'nun kablosuz hata ayıklamayı açmasını sağlar. Bu izni yalnızca ADB verebilir.</string>
+    <string name="permissions_write_secure_settings_summary">Shizaki\'nun kablosuz hata ayıklamayı açmasını sağlar. Bu izni yalnızca ADB verebilir.</string>
     <string name="permissions_accessibility">Erişilebilirlik hizmeti</string>
     <string name="permissions_accessibility_summary">Eşleştirme kodunu otomatik olarak okur.</string>
-    <string name="permissions_battery_summary">Android\'in Shizuku\'yu arka planda sonlandırmasını engeller.</string>
+    <string name="permissions_battery_summary">Android\'in Shizaki\'yu arka planda sonlandırmasını engeller.</string>
     <string name="permissions_pairing_service">Eşleştirme hizmeti</string>
     <string name="permissions_pairing_service_reason">Eşleştirme kodunu okur.</string>
     <string name="permissions_pairing_service_restricted">Uygulama bilgilerinden kısıtlı ayarlara izin verin.</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="setup_step">Adım %1$d/%2$d</string>
     <string name="setup_action_skip">Atla</string>
     <string name="setup_action_continue">Devam</string>
     <string name="setup_action_done">Bitti</string>
-    <string name="setup_welcome_title">Shizuku-Next\'e hoş geldiniz</string>
-    <string name="setup_welcome_body">Shizuku-Next, Normalde uygulamaların adb veya root gerektiren izinlerini kullanmasını sağlayan Shizuku hizmetini başlatır ve yönetir. Buradaki her şey daha sonra Ayarlar\'dan değiştirilebilir.</string>
-    <string name="setup_start_title">Shizuku nasıl başlatılmalı?</string>
+    <string name="setup_welcome_title">Shizaki\'e hoş geldiniz</string>
+    <string name="setup_welcome_body">Shizaki, Normalde uygulamaların adb veya root gerektiren izinlerini kullanmasını sağlayan Shizaki hizmetini başlatır ve yönetir. Buradaki her şey daha sonra Ayarlar\'dan değiştirilebilir.</string>
+    <string name="setup_start_title">Shizaki nasıl başlatılmalı?</string>
     <string name="setup_start_body">Bu, hizmetin izinlerini nereden alacağını belirler. Bunu daha sonra; Başlatma yönteminin altından, Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="setup_root_title">Root</string>
-    <string name="setup_root_body">Tek dokunuş, kablo ve eşleştirme yok. Shizuku erişimine izin veren bir root yöneticisi gereklidir.</string>
+    <string name="setup_root_body">Tek dokunuş, kablo ve eşleştirme yok. Shizaki erişimine izin veren bir root yöneticisi gereklidir.</string>
     <string name="setup_wireless_title">Kablosuz hata ayıklama</string>
     <string name="setup_wireless_body">Root olmadan çalışır. Geliştirici seçenekleri ve tek seferlik eşleştirme gerektirir; sonrasında uygulama üzerinden başlatılır.</string>
     <string name="setup_usb_title">USB hata ayıklama</string>
-    <string name="setup_usb_body">Root olmadan çalışır. Klasik ADB portu gerektirir; eğer açık değilse, Shizuku\'yu başlatmak için bir bilgisayara bir kez bağlanın.</string>
+    <string name="setup_usb_body">Root olmadan çalışır. Klasik ADB portu gerektirir; eğer açık değilse, Shizaki\'yu başlatmak için bir bilgisayara bir kez bağlanın.</string>
     <string name="setup_permissions_title">İsteğe bağlı izinler</string>
     <string name="setup_permissions_body">Bunlardan herhangi birini atlayabilir ve daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="settings_run_setup">Kurulumu yeniden çalıştır</string>
-    <string name="settings_run_setup_summary">Karşılama adımları: Shizuku\'nun nasıl başlatılacağı ve neye ihtiyaç duyduğu</string>
+    <string name="settings_run_setup_summary">Karşılama adımları: Shizaki\'nun nasıl başlatılacağı ve neye ihtiyaç duyduğu</string>
     <string name="settings_help">Yardım</string>
     <string name="settings_translate">Çeviriye katkıda bulun</string>
     <string name="settings_translate_note">Crowdin\'de uygulamayı çevirin.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
     <string name="settings_report_bug">Bir hata bildirin</string>
     <string name="settings_support_coffee">Bana bir kahve ısmarlayın</string>
-    <string name="settings_support_coffee_note">Shizuku-Next geliştirmesini destekleyin</string>
+    <string name="settings_support_coffee_note">Shizaki geliştirmesini destekleyin</string>
     <string name="settings_contributors">Katkıda bulunanlar</string>
     <string name="settings_contributors_hint">Keşfetmek için sürükle · Yakınlaştırmak için sıkıştır · Detaylar için dokun</string>
     <!--
@@ -1001,8 +1001,8 @@
         optimizasyonunu devre dışı bırakın.</string>
     <string name="snackbar_action_fix">Düzeltmek</string>
     <string name="update_notification_channel">Uygulama güncellemeleri</string>
-    <string name="update_notification_title">Shizuku güncellemesi mevcut</string>
-    <string name="update_notification_text">%1$s sürümü mevcut. Shizuku\'yu açmak için dokunun.</string>
+    <string name="update_notification_title">Shizaki güncellemesi mevcut</string>
+    <string name="update_notification_text">%1$s sürümü mevcut. Shizaki\'yu açmak için dokunun.</string>
     <string name="snackbar_action_update">Güncelle</string>
     <!-- Updates -->
     <string name="check_for_updates">Güncellemeleri denetle</string>
@@ -1018,7 +1018,7 @@
     <string name="update_success">Güncelleme başarılı</string>
     <string name="update_failed">Güncelleme başarısız</string>
     <!-- Toast -->
-    <string name="toast_pairing_timeout">Shizuku eşleştirme servisi zaman doldu.</string>
+    <string name="toast_pairing_timeout">Shizaki eşleştirme servisi zaman doldu.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Her zaman hafif</string>
@@ -1038,7 +1038,7 @@
     <string name="notification_adb_pairing_stop_searching">Aramayı durdur</string>
     <string name="notification_adb_pairing_working_title">Eşleştirme devam ediyor</string>
     <string name="notification_adb_pairing_succeed_title">Eşleştirme başarılı</string>
-    <string name="notification_adb_pairing_succeed_text">Shizuku hizmetini şimdi başlatabilirsiniz.</string>
+    <string name="notification_adb_pairing_succeed_text">Shizaki hizmetini şimdi başlatabilirsiniz.</string>
     <string name="notification_adb_pairing_failed_title">Eşleştirme başarısız</string>
     <string name="notification_adb_pairing_retry">Yeniden dene</string>
     <string name="notification_auth_missing_title">Auth token\'ı gerekli</string>
@@ -1046,13 +1046,13 @@
     <string name="notification_auth_invalid_title">Auth token\'ı geçersiz</string>
     <string name="notification_auth_invalid_message">Intent\'inizdeki token\'ın, uygulamadaki \"Intent\'leri görüntüle\" altında gösterilenle eşleştiğinden emin olun.</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">Shizuku’ya erişim</string>
-    <string name="permission_description">Uygulamanın Shizuku’yu kullanmasına izin verin.</string>
+    <string name="permission_label">Shizaki’ya erişim</string>
+    <string name="permission_description">Uygulamanın Shizaki’yu kullanmasına izin verin.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> uygulamasına %2$s için izin verilsin mi\?]]></string>
     <string name="grant_dialog_button_allow_always">Her zaman izin ver</string>
     <string name="grant_dialog_button_allow_once">Bir kereliğine izin ver</string>
     <string name="grant_auth_title">Siz olduğunuzu doğrulayın</string>
-    <string name="grant_auth_subtitle">Shizuku\'ya izin vermek için kimliğinizi doğrulayın.</string>
+    <string name="grant_auth_subtitle">Shizaki\'ya izin vermek için kimliğinizi doğrulayın.</string>
     <string name="grant_auth_unavailable">İzin vermeleri doğrulamak için bir ekran kilidi veya biyometri ayarlayın.</string>
     <string name="grant_dialog_button_deny">"Reddet"</string>
     <!-- Starter -->
@@ -1060,30 +1060,30 @@
     <string name="start_with_root_failed">Root izni verilmediği veya bu aygıtın rootlu olmadığı için
         hizmet başlatılamıyor.</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">Shizuku\'ya Başlarken…</string>
+    <string name="wadb_notification_title">Shizaki\'ya Başlarken…</string>
     <string name="wadb_notification_wifi_required">Devam etmeden önce Wi-Fi bağlantısı bekleniyor</string>
     <string name="wadb_notification_retry">Yeniden denemeyi bekliyor.</string>
-    <string name="wadb_notification_connecting">Kablosuz ADB ile Shizuku başlatılıyor</string>
+    <string name="wadb_notification_connecting">Kablosuz ADB ile Shizaki başlatılıyor</string>
     <string name="wadb_notification_waiting_for_unlock">Devam etmek için cihazın kilidini açın</string>
     <string name="wadb_notification_forcing_wireless">Kablosuz hata ayıklama açık tutuluyor</string>
     <string name="wadb_error_title">Önyükleme sırasında hata oluştu</string>
     <string name="wadb_error_notify_dev">Geliştiriciyi bilgilendirmek için dokunun.</string>
     <string name="wadb_permission_error_notification_title">İzin Hatası</string>
-    <string name="wadb_permission_error_notification_content">Shizuku\'nun önyükleme sırasında
+    <string name="wadb_permission_error_notification_content">Shizaki\'nun önyükleme sırasında
         WRITE_SECURE_SETTINGS ayarına ihtiyacı var. Nasıl izin vereceğinizi öğrenmek için dokunun.</string>
     <!-- Shell -->
     <string name="shell_title">Kabuk</string>
-    <string name="shell_backend_shizuku">Shizuku</string>
+    <string name="shell_backend_shizuku">Shizaki</string>
     <string name="shell_backend_root">Root</string>
-    <string name="shell_backend_shizuku_status">Shizuku, uid %1$d</string>
+    <string name="shell_backend_shizuku_status">Shizaki, uid %1$d</string>
     <string name="shell_backend_shizuku_status_short">uid %1$d</string>
     <string name="shell_backend_root_status">Root, uid 0</string>
     <string name="shell_backend_offline">Aktif bir komut çalıştırıcı yok</string>
     <string name="shell_backend_offline_short">Çalıştırıcı yok</string>
-    <string name="shell_needs_a_backend">Shizuku\'yu başlatın veya root\'lu bir cihazda Root\'u seçin: Komutları bu ikisinden biri çalıştırır. Root, Shizuku durdurulmuş olsa bile çalışır.</string>
-    <string name="shell_intro">Shizuku\'nun çalıştığı Uid ile çalışır (Adb üzerinde 2000, root ile 0). Böylece bu Uid\'nin erişebildiği her yere ulaşabilir: /sdcard, /system ve root yetkisiyle uygulama verileri. /sdcard konumunda, her defasında tek bir komut çalışacak şekilde açılır; Tty desteği olmadığı için terminal gerektiren programlar (nano, Ssh istemi gibi) burada çalışmaz.</string>
+    <string name="shell_needs_a_backend">Shizaki\'yu başlatın veya root\'lu bir cihazda Root\'u seçin: Komutları bu ikisinden biri çalıştırır. Root, Shizaki durdurulmuş olsa bile çalışır.</string>
+    <string name="shell_intro">Shizaki\'nun çalıştığı Uid ile çalışır (Adb üzerinde 2000, root ile 0). Böylece bu Uid\'nin erişebildiği her yere ulaşabilir: /sdcard, /system ve root yetkisiyle uygulama verileri. /sdcard konumunda, her defasında tek bir komut çalışacak şekilde açılır; Tty desteği olmadığı için terminal gerektiren programlar (nano, Ssh istemi gibi) burada çalışmaz.</string>
     <string name="shell_root_granted">Root mevcut: Komutlar uid 0 olarak çalışır.</string>
-    <string name="shell_root_refused">Root erişimi reddedildi, bu nedenle komutlar Shizuku\'yu kullanacak. Root\'u kullanmak için bu uygulamaya root erişimi verin.</string>
+    <string name="shell_root_refused">Root erişimi reddedildi, bu nedenle komutlar Shizaki\'yu kullanacak. Root\'u kullanmak için bu uygulamaya root erişimi verin.</string>
     <string name="shell_search">Ara</string>
     <string name="shell_search_hint">Bul</string>
     <string name="shell_search_position">%1$d / %2$d</string>
@@ -1127,10 +1127,10 @@
     <string name="shell_quick_force_stop">Zorla durdur</string>
     <string name="shell_adb_prefix_dropped">Cihazda çalıştırıldı: adb shell ön eki, bilgisayarda yazacağınız kısımdır.</string>
     <string name="shell_adb_host_devices">Bu komut bir bilgisayara bağlı cihazları listeler. Burası cihazın kendisidir, bu nedenle listelenecek bir şey yoktur: Cihazda yüklü olanları `pm list packages` komutu gösterir.</string>
-    <string name="shell_adb_host_install">Yükleme işlemi, o komutun bilgisayar tarafına aittir. Burada aynı iş, diğer tüm komutlar gibi Shizuku üzerinden çalıştırılan <b>pm install /path/to/app.apk</b> komutudur.</string>
+    <string name="shell_adb_host_install">Yükleme işlemi, o komutun bilgisayar tarafına aittir. Burada aynı iş, diğer tüm komutlar gibi Shizaki üzerinden çalıştırılan <b>pm install /path/to/app.apk</b> komutudur.</string>
     <string name="shell_adb_host_transfer">Bu işlem için bir bilgisayar gereklidir. Cihazda dosyalar <b>cp</b> ile taşınır ve yollar bu shell\'in erişebildiği alanlardır.</string>
     <string name="shell_adb_host_generic">Bu, adb\'nin bilgisayarda çalışan kısmıdır ve cihaz içinden işlem yapabileceği bir şey yoktur. Bunun yerine doğrudan cihaz komutunu burada çalıştırın: <b>adb shell ps</b> ve <b>ps</b> aynı şeydir.</string>
-    <string name="shell_adb_host_help">​Bu, bilgisayardaki adb yerine cihazın kendi shell\'idir: Komutlar, Shizuku\'nun çalıştığı uid ile ve her seferinde tek bir komut olacak şekilde çalışır. <b>pm list packages</b>, <b>dumpsys battery</b> veya giriş alanının üzerindeki Kütüphane ile başlayın.</string>
+    <string name="shell_adb_host_help">​Bu, bilgisayardaki adb yerine cihazın kendi shell\'idir: Komutlar, Shizaki\'nun çalıştığı uid ile ve her seferinde tek bir komut olacak şekilde çalışır. <b>pm list packages</b>, <b>dumpsys battery</b> veya giriş alanının üzerindeki Kütüphane ile başlayın.</string>
     <string name="shell_paste">Bir komut yapıştırın</string>
     <string name="shell_paste_empty">Panoda yapıştırılacak bir şey yok.</string>
     <string name="shell_jump_to_newest">En yeni çıktıya atla</string>
@@ -1148,13 +1148,13 @@
     <!-- Watchdog -->
     <string name="watchdog_running">Watchdog çalışıyor</string>
     <string name="watchdog_turn_off">Kapat</string>
-    <string name="watchdog_shizuku_crashed_title">Shizuku yakın zamanda çöktü</string>
-    <string name="watchdog_shizuku_crashed_text">Watchdog, Shizuku\'yu yeniden başlattı. Çökmeleri önlemenin yollarını görmek için dokunun.</string>
+    <string name="watchdog_shizuku_crashed_title">Shizaki yakın zamanda çöktü</string>
+    <string name="watchdog_shizuku_crashed_text">Watchdog, Shizaki\'yu yeniden başlattı. Çökmeleri önlemenin yollarını görmek için dokunun.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Uyarıları Kapat</string>
-    <string name="watchdog_shizuku_recovered_title">Shizuku yeniden çalışıyor</string>
+    <string name="watchdog_shizuku_recovered_title">Shizaki yeniden çalışıyor</string>
     <string name="watchdog_shizuku_recovered_text">Watchdog, kendiliğinden durduktan sonra onu yeniden başlattı.</string>
-    <string name="watchdog_given_up_title">Shizuku başlatılamadı</string>
-    <string name="watchdog_given_up_text">Shizuku %1$d defa çalıştırıldı ancak geri gelmedi. Sebep çözülene kadar yeniden çalıştırmak işe yaramayacaktır.</string>
+    <string name="watchdog_given_up_title">Shizaki başlatılamadı</string>
+    <string name="watchdog_given_up_text">Shizaki %1$d defa çalıştırıldı ancak geri gelmedi. Sebep çözülene kadar yeniden çalıştırmak işe yaramayacaktır.</string>
     <string name="watchdog_given_up_action_start">Başlat</string>
     <string name="watchdog_not_running_title">Watchdog çalışmıyor</string>
     <string name="watchdog_not_running_text">Android bunun kendi kendine çalışmasına izin vermez. Yeniden çalıştırmak için dokunun.</string>
@@ -1166,14 +1166,14 @@
     <string name="toast_press_back_again">Çıkmak için tekrar geri tuşuna basın</string>
     <string name="accessibility_service_description">Bildirimlerin veya bölünmüş ekranın
         kullanılamadığı cihazlar (örneğin, Android 14+ çalıştıran TV\'ler) için eşleştirme desteği
-        sağlar.\n\nShizuku\'nun eşleştirme kodunu kablosuz hata ayıklama eşleştirme ekranından
+        sağlar.\n\nShizaki\'nun eşleştirme kodunu kablosuz hata ayıklama eşleştirme ekranından
         çıkarmasını sağlar. Eşleştirme kodu bulunduğunda kendini devre dışı bırakır.</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s, yeni Shizuku’yu desteklemiyor</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Eski Shizuku, Mart 2019’dan beri kullanımdan kaldırılmıştır. Ayrıca, eski Shizuku yeni Android sistemlerinde çalışmaz. <p>Lütfen<b>%1$s</b> geliştiricisinden güncelleme yapmasını isteyin.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s, mevcut Shizuku gerektiriyor</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> yeni Shizuku desteğine sahip ama eski Shizuku talep ediyor. Bu Shizuku çalışmadığı zaman meydana gelir, lütfen Shizuku uygulamasını kontrol edin.<p>Eski Shizuku uygulaması Mart 2019’da kullanımdan kaldırılmıştır.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku’yu aç</string>
+    <string name="dialog_legacy_not_support_title">%1$s, yeni Shizaki’yu desteklemiyor</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Eski Shizaki, Mart 2019’dan beri kullanımdan kaldırılmıştır. Ayrıca, eski Shizaki yeni Android sistemlerinde çalışmaz. <p>Lütfen<b>%1$s</b> geliştiricisinden güncelleme yapmasını isteyin.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s, mevcut Shizaki gerektiriyor</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> yeni Shizaki desteğine sahip ama eski Shizaki talep ediyor. Bu Shizaki çalışmadığı zaman meydana gelir, lütfen Shizaki uygulamasını kontrol edin.<p>Eski Shizaki uygulaması Mart 2019’da kullanımdan kaldırılmıştır.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Shizaki’yu aç</string>
     <string name="wadb_notification_attempt_now">Yeniden dene</string>
     <!-- Manage tab -->
     <string name="tab_manage">Uygulama eylemleri</string>
@@ -1191,7 +1191,7 @@
     <string name="permissions_phantom">Arka plan işlemleri</string>
     <string name="permissions_phantom_summary">Android 12 ve üstü bir uygulama kapandıktan sonra uygulama tarafından başlatılan işlemleri sonlandırabilir. Bu, sunucuyu açılıştan sonra durdurabilir. Bu ayar tüm cihazı etkiler ve yeniden başlatma gerektirebilir.</string>
     <string name="permissions_action_deny">Reddet</string>
-    <string name="permissions_phantom_failed">Değiştirilemedi. Shizuku veya WRITE_SECURE_SETTINGS ayarı gerekiyor.</string>
+    <string name="permissions_phantom_failed">Değiştirilemedi. Shizaki veya WRITE_SECURE_SETTINGS ayarı gerekiyor.</string>
     <string name="manage_status_removed">Kaldırıldı, veriler korundu</string>
     <string name="manage_status_disabled">Devre dışı</string>
     <string name="manage_status_suspended">Askıda</string>
@@ -1235,7 +1235,7 @@
     <string name="app_section_actions">Eylemler</string>
     <string name="app_section_battery">Pil</string>
     <string name="app_section_info">Bilgi</string>
-    <string name="app_permissions_note">Adb üzerinden yalnızca koruma düzeyi \"development\" içeren veya tehlikeli olan izinler değiştirilebilir; Shizuku ne kadar güvenilir olursa olsun platform geri kalanını reddeder, bu nedenle bu satırlardaki anahtarlar kapalı kalır.</string>
+    <string name="app_permissions_note">Adb üzerinden yalnızca koruma düzeyi \"development\" içeren veya tehlikeli olan izinler değiştirilebilir; Shizaki ne kadar güvenilir olursa olsun platform geri kalanını reddeder, bu nedenle bu satırlardaki anahtarlar kapalı kalır.</string>
     <string name="app_permissions_none">Bu uygulamanın sistem izni yok.</string>
     <string name="app_permission_locked">%1$s, ADB üzerinden değiştirilemez</string>
     <string name="app_permission_granted">İzin verildi</string>
@@ -1245,7 +1245,7 @@
     <string name="app_grant_confirm_ok">İzin Ver</string>
     <string name="app_action_failed">Android bu işlemi reddetti. Hiçbir şey değişmedi.</string>
     <string name="app_ops_note">Uygulama eylemleri, platformun bizzat danıştığı denetimlerdir ve adb aşağıdakileri değiştirebilir. Tüm dosyalara erişim, kullanım erişimi, tam alarmlar ve sistem ayarlarını değiştirme gibi bazı yetkiler ise Uygulama eylemleri yerine sistem ayarlarındaki özel erişim altındadır; bunları hiçbir uygulama değiştiremez.</string>
-    <string name="app_ops_needs_shizuku">Uygulama eylemleri değerlerini okumak ve değiştirmek için Shizuku\'yu başlatın.</string>
+    <string name="app_ops_needs_shizuku">Uygulama eylemleri değerlerini okumak ve değiştirmek için Shizaki\'yu başlatın.</string>
     <string name="app_op_background">Arka planda çalışma</string>
     <string name="app_op_background_note">Reddetmek, arka planda çalışmasını durdurur.</string>
     <string name="app_op_any_background">Başlangıçta otomatik başlat</string>
@@ -1297,7 +1297,7 @@
     <string name="app_action_restore_note">Bu kullanıcı için kaldırılan bir sistem uygulamasını geri yükler.</string>
     <string name="app_section_data">Uygulama verileri</string>
     <string name="app_data_note">OBB ve Android/data dizinlerinden dışa aktarır. Dahili uygulama verileri içermez ve bunun için root gereklidir.</string>
-    <string name="app_data_needs_shizuku">Uygulama verilerini dışa veya içe aktarmak için Shizuku\'yu başlatın.</string>
+    <string name="app_data_needs_shizuku">Uygulama verilerini dışa veya içe aktarmak için Shizaki\'yu başlatın.</string>
     <string name="app_data_export">Uygulama verilerini dışa aktar</string>
     <string name="app_data_export_note">Uygulamayı durdurur ve OBB ve harici verileri bir ZIP dosyasına kaydeder.</string>
     <string name="app_data_import">Uygulama verilerini içe aktar</string>
@@ -1318,7 +1318,7 @@
     <string name="app_confirm_disable">%1$s devre dışı bırakılsın mı? Siz tekrar etkinleştirene dek çalışmayı durdurur.</string>
     <string name="app_confirm_clear_data">%1$s için tüm veriler silinsin mi? Bu işlem geri alınamaz.</string>
     <string name="app_confirm_uninstall">​%1$s bu kullanıcı için kaldırılsın mı? Verileri korunur.</string>
-    <string name="app_battery_needs_shizuku">Pil ayarlarını değiştirmek için Shizuku\'yu başlatın.</string>
+    <string name="app_battery_needs_shizuku">Pil ayarlarını değiştirmek için Shizaki\'yu başlatın.</string>
     <string name="app_battery_bucket">Bekleme grubu</string>
     <string name="app_battery_pick_title">Bekleme grubu</string>
     <string name="app_bucket_active">Kısıtlamasız</string>
@@ -1338,7 +1338,7 @@
     <string name="app_battery_unrestricted">​Pil optimizasyonunu yoksay</string>
     <string name="app_battery_unrestricted_note">Doze modunda etkin kalmasını sağlar, ancak daha fazla pil tüketir.</string>
     <string name="app_section_network">Ağ</string>
-    <string name="app_network_needs_shizuku">Bir uygulamanın nelere erişebileceğini değiştirmek için Shizuku\'yu başlatın.</string>
+    <string name="app_network_needs_shizuku">Bir uygulamanın nelere erişebileceğini değiştirmek için Shizaki\'yu başlatın.</string>
     <string name="app_network_unsupported">Bu cihaz, bunun ihtiyaç duyduğu güvenlik duvarını desteklemiyor.</string>
     <string name="app_network_block">Ağ erişimini engelle</string>
     <string name="app_network_block_note">Platform trafiğini keser.</string>
@@ -1355,7 +1355,7 @@
     <string name="lab_state_off">Kapalı</string>
     <string name="lab_state_unavailable">Mevcut değil</string>
     <!-- The switches in the shade and on the home screen that are not about one app. -->
-    <string name="lab_switch_service">Shizuku servisi</string>
+    <string name="lab_switch_service">Shizaki servisi</string>
     <string name="lab_switch_hiding">Gizleme</string>
     <string name="lab_switch_watchdog">Watchdog</string>
     <!-- The three platform settings themselves, and the hiding switches that are about the same
@@ -1381,7 +1381,7 @@
     <!-- The Labs screen that decides which of this app's quick settings tiles the system's tile
          picker offers. -->
     <string name="labs_quick_tiles">Hızlı ayarlar kutuları</string>
-    <string name="quick_tiles_summary">Shizuku kutularının hangilerinin hızlı ayarlar panelinde görüneceğini seçin. Birini kapatmak, eğer zaten oradaysa panelden de kaldırır.</string>
+    <string name="quick_tiles_summary">Shizaki kutularının hangilerinin hızlı ayarlar panelinde görüneceğini seçin. Birini kapatmak, eğer zaten oradaysa panelden de kaldırır.</string>
     <string name="app_info_version">Sürüm</string>
     <string name="app_info_uid">UID</string>
     <string name="app_info_target_sdk">Hedef SDK</string>
@@ -1407,16 +1407,16 @@
     <string name="accessibility_filter_off">Kapalı</string>
     <string name="accessibility_filter_on">Açık</string>
     <string name="accessibility_no_match">Hiçbir hizmet aramanızla eşleşmiyor.</string>
-    <string name="accessibility_write_failed">Hizmet değiştirilemedi. Shizuku\'nun çalıştığından emin olun.</string>
+    <string name="accessibility_write_failed">Hizmet değiştirilemedi. Shizaki\'nun çalıştığından emin olun.</string>
     <string name="accessibility_notification_channel">Erişilebilirlik hizmetleri</string>
     <string name="accessibility_notification_title">Erişilebilirlik hizmeti açık bırakıldı</string>
-    <string name="accessibility_notification_text">Shizuku-Next; Android, kilitli hizmetleri kapattığında onları geri açar.</string>
+    <string name="accessibility_notification_text">Shizaki; Android, kilitli hizmetleri kapattığında onları geri açar.</string>
     <string name="wifi_passwords_show">Şifreyi göster</string>
     <string name="wifi_passwords_hide">Şifreyi gizle</string>
     <string name="wifi_passwords_copy">Şifreyi kopyala</string>
     <string name="wifi_passwords_none">Şifre yok</string>
     <string name="wifi_passwords_empty">Kayıtlı ağ yok.</string>
-    <string name="wifi_passwords_needs_shizuku">Shizuku çalışmıyor, bu yüzden kayıtlı ağları okuyacak bir kabuk yok.</string>
+    <string name="wifi_passwords_needs_shizuku">Shizaki çalışmıyor, bu yüzden kayıtlı ağları okuyacak bir kabuk yok.</string>
     <string name="wifi_passwords_failed">Wifi hizmeti yanıt vermedi. Günlükte hizmetin ne söylediğini var.</string>
     <string name="wifi_passwords_unsupported">Kayıtlı ağları okumak, gizli wifi hizmetinin ulaşılabileceği Android 9 veya üstünü gerektirir.</string>
     <string name="wifi_passwords_search_hint">Ağları ara</string>
@@ -1465,7 +1465,7 @@
     <string name="files_show_hidden">Gizli dosyaları göster</string>
     <string name="files_hide_hidden">Gizli dosyaları gizle</string>
     <string name="files_failed">%1$s listelenemedi. Kabuk erişimi yok veya klasör eksik.</string>
-    <string name="files_needs_shizuku">Shizuku çalışmıyor, bu yüzden dosyalar okunamaz.</string>
+    <string name="files_needs_shizuku">Shizaki çalışmıyor, bu yüzden dosyalar okunamaz.</string>
     <string name="files_preview_binary">Bu bir metin dosyayı değil, bu yüzden görüntülenemez.</string>
     <string name="files_preview_failed">Bu dosya okunamadı.</string>
     <string name="files_preview_truncated">Bu dosyanın sadece başlangıcı gösteriliyor.</string>

@@ -14,11 +14,11 @@
     <string name="home_wireless_adb_starting_without_wifi">Hálózat nélküli indítás: a készülék addig kéri a vezeték nélküli hibakeresést újra és újra, amíg az be nem kapcsol. Ez akár két percig is eltarthat mire elindul, vagy feladásra kerül a végrehajtása.</string>
     <string name="home_usb_adb_needs_network">Az USB-s indítás a klasszikus ADB-portot használja, és az újraindításhoz hálózati kapcsolatra van szüksége. Csatlakozzon egyszer a Wi-Fi-hez, vagy válassza az <b>Indítás Wi-Fi nélkül</b> módot, és indítsa el a vezeték nélküli hibakeresést.</string>
     <string name="home_usb_adb_needs_network_no_option">​Az USB-s indítás a klasszikus ADB-portot használja, az újranyitásához pedig hálózatra van szükség. Csatlakozz egyszer Wi-Fi-hez, vagy indítsd el számítógépről az ADB-paranccsal az Egyéb módszerek menüben.</string>
-    <string name="home_usb_adb_needs_computer">Az USB-s indításhoz klasszikus ADB-port kell. Ezen a rendszerverzión csatlakoztasd számítógéphez, és indítsd el a Shizukut ADB-paranccsal az Egyéb módszerek menüből.</string>
+    <string name="home_usb_adb_needs_computer">Az USB-s indításhoz klasszikus ADB-port kell. Ezen a rendszerverzión csatlakoztasd számítógéphez, és indítsd el a Shizakit ADB-paranccsal az Egyéb módszerek menüből.</string>
     <string name="home_wireless_adb_summary">Indítás vezeték nélküli hibakeresés használatával.</string>
     <string name="home_usb_adb_title"><![CDATA[Indítás USB hibakereséssel]]></string>
     <string name="home_usb_adb_summary">Indítás USB hibakeresés használatával.</string>
-    <string name="home_support_body">A Shizuku Next ingyenes, és nem tartalmaz hirdetéseket. Egy kávé fedezi a fenntartásához szükséges időt.</string>
+    <string name="home_support_body">A Shizaki Next ingyenes, és nem tartalmaz hirdetéseket. Egy kávé fedezi a fenntartásához szükséges időt.</string>
     <string name="diagnostics_title">Diagnosztika</string>
     <string name="diagnostics_copy">Diagnosztika másolása</string>
     <string name="diagnostics_copied">Diagnosztika másolva</string>
@@ -61,7 +61,7 @@
     <string name="dialog_adb_pairing_paring_code">Párosítási kód</string>
     <string name="paring_code_is_wrong">Hibás a párosítási kód.</string>
     <string name="cannot_connect_port">Nem lehet csatlakozni a vezeték nélküli hibakereső
-        szolgáltatáshoz.\n\nKérjük, győződjön meg arról, hogy a Shizuku szerepel az összes olyan
+        szolgáltatáshoz.\n\nKérjük, győződjön meg arról, hogy a Shizaki szerepel az összes olyan
         tűzfal-, hirdetésblokkoló-, VPN- vagy hasonló alkalmazás fehérlistáján, amely korlátozhatja
         a hálózati hozzáférést.</string>
     <string name="dialog_adb_pairing_message">Kérjük, kezdje el a párosítást a következő lépések végrehajtásával:\n- Navigáljon a \"Fejlesztői beállítások\" menüpontra\n- Engedélyezze az \"USB-hibakeresés\" és a \"Vezeték nélküli hibakeresés\" lehetőségeket\n- Koppintson a \"Vezeték nélküli hibakeresés\" bal oldalára\n- Koppintson az \"Eszköz párosítása párosító kóddal\"
@@ -78,11 +78,11 @@ lehetőségre\n- Írja be az értesítésben megjelenő párosítási kódot</st
     <!-- The TV form of dialog_adb_pairing_accessibility_permission. TV Settings has no menu in
          App info, so there is no "Allow restricted settings" to point at; ^1 is the app-ops
          command. -->
-    <string name="dialog_adb_pairing_accessibility_permission_tv">Az Android letiltja ezt a kapcsolót az alkalmazásbolton kívülről telepített appoknál, tévén pedig az Alkalmazásadatok menüben nincs „Korlátozott beállítások engedélyezése” opció a feloldásához. Egyszeri ADB-kapcsolatra van szükség egy számítógépről ehhez a tévéhez: vagy add meg a fenti engedélyt, amivel a Shizuku magától be tudja kapcsolni a szolgáltatást, vagy oldd fel a kapcsolót ezzel:\n\n^1</string>
-    <string name="dialog_adb_pairing_accessibility_enable_watch">Az automatikus párosítás a rendszer párbeszédablakából olvassa ki a kódot, ezért a Shizuku kisegítő szolgáltatásának bekapcsolva kell lennie. Kapcsold be a következő képernyőn.\n\nHa a kapcsoló ki van szürkítve, nyisd meg az Alkalmazásinfót, és engedélyezd a korlátozott beállításokat.</string>
+    <string name="dialog_adb_pairing_accessibility_permission_tv">Az Android letiltja ezt a kapcsolót az alkalmazásbolton kívülről telepített appoknál, tévén pedig az Alkalmazásadatok menüben nincs „Korlátozott beállítások engedélyezése” opció a feloldásához. Egyszeri ADB-kapcsolatra van szükség egy számítógépről ehhez a tévéhez: vagy add meg a fenti engedélyt, amivel a Shizaki magától be tudja kapcsolni a szolgáltatást, vagy oldd fel a kapcsolót ezzel:\n\n^1</string>
+    <string name="dialog_adb_pairing_accessibility_enable_watch">Az automatikus párosítás a rendszer párbeszédablakából olvassa ki a kódot, ezért a Shizaki kisegítő szolgáltatásának bekapcsolva kell lennie. Kapcsold be a következő képernyőn.\n\nHa a kapcsoló ki van szürkítve, nyisd meg az Alkalmazásinfót, és engedélyezd a korlátozott beállításokat.</string>
     <string name="dialog_adb_pairing_open_app_info">Alkalmazás infó</string>
-    <string name="dialog_adb_pairing_accessibility_enable">Az automatikus párosítás a Shizuku kisegítő szolgáltatásán keresztül olvassa ki a kódot a rendszer párbeszédablakából, ezért be kell kapcsolni — de csak a párosítás idejére: a szolgáltatás magától kikapcsol, amint megvan a kód, vagy egy perc után az energiatakarékosság miatt. A Shizuku alapból magától bekapcsolja, ehhez viszont kell a WRITE_SECURE_SETTINGS engedély, amit friss telepítésnél még nem kapott meg.\n\nKapcsold be a következő képernyőn, írd be kézzel a kódot, vagy add meg egyszer az engedélyt:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">Kérjük, kezdje el a párosítást a következő lépések végrehajtásával:\n- Navigáljon a \"Fejlesztői beállítások\" menüpontra\n-Engedélyezze az \"USB hibakeresés\"-t és a \"Vezeték nélküli hibakeresés\"-t\n- Koppintson a \"Vezeték nélküli hibakeresés\" bal oldalára\n- Koppintson az \"Eszköz párosítása párosító kóddal\" lehetőségre. A Shizuku automatikusan felismeri a párosító kódot.</string>
+    <string name="dialog_adb_pairing_accessibility_enable">Az automatikus párosítás a Shizaki kisegítő szolgáltatásán keresztül olvassa ki a kódot a rendszer párbeszédablakából, ezért be kell kapcsolni — de csak a párosítás idejére: a szolgáltatás magától kikapcsol, amint megvan a kód, vagy egy perc után az energiatakarékosság miatt. A Shizaki alapból magától bekapcsolja, ehhez viszont kell a WRITE_SECURE_SETTINGS engedély, amit friss telepítésnél még nem kapott meg.\n\nKapcsold be a következő képernyőn, írd be kézzel a kódot, vagy add meg egyszer az engedélyt:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">Kérjük, kezdje el a párosítást a következő lépések végrehajtásával:\n- Navigáljon a \"Fejlesztői beállítások\" menüpontra\n-Engedélyezze az \"USB hibakeresés\"-t és a \"Vezeték nélküli hibakeresés\"-t\n- Koppintson a \"Vezeték nélküli hibakeresés\" bal oldalára\n- Koppintson az \"Eszköz párosítása párosító kóddal\" lehetőségre. A Shizaki automatikusan felismeri a párosító kódot.</string>
     <string name="adb_pairing_requires_multi_window">Kérjük, először lépjen osztott képernyős módba.</string>
     <string name="adb_pairing_requires_multi_window_reason">A rendszer megköveteli, hogy a párosítási párbeszédpanel mindig látható legyen. Az osztott képernyős mód használata az egyetlen módja annak, hogy ez az alkalmazás és a rendszerpárbeszédpanel egyszerre látható legyen.</string>
     <string name="adb_error_key_store">Nem sikerült kulcsot generálni a vezeték nélküli hibakereséshez.\nEnnek oka az lehet, hogy az eszköz KeyStore mechanizmusa hibás.</string>
@@ -90,24 +90,24 @@ lehetőségre\n- Írja be az értesítésben megjelenő párosítási kódot</st
     <string name="adb_pair_required">Kérjük először végezze el a párosítási lépést.</string>
     <string name="enable">Engedélyezés</string>
     <string name="auto_pair_instructions">Párosítás kód beírása nélkül:\n\n1. Fejlesztői beállítások → Vezeték nélküli hibakeresés\n2. Eszköz párosítása párosítási kóddal\n\n
-A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot, és elindítja magát. Nyitva tartja a párbeszédpanelt, amíg a párosítás be nem fejeződik.</string>
-    <string name="auto_pair_instructions_watch">A Shizuku megnyitja a Fejlesztői beállításokat és a Vezeték nélküli hibakeresést, beolvassa a párosító kódot, és elindul. Tartsd nyitva a rendszer párbeszédablakát a párosítás befejezéséig.</string>
+A Shizaki közvetlenül a párbeszédpanelből olvassa be a kódot és a portot, és elindítja magát. Nyitva tartja a párbeszédpanelt, amíg a párosítás be nem fejeződik.</string>
+    <string name="auto_pair_instructions_watch">A Shizaki megnyitja a Fejlesztői beállításokat és a Vezeték nélküli hibakeresést, beolvassa a párosító kódot, és elindul. Tartsd nyitva a rendszer párbeszédablakát a párosítás befejezéséig.</string>
     <string name="auto_pair_manual">Manuális</string>
     <string name="adb_pairing_developer_options">Fejlesztői beállítások</string>
     <string name="development_settings">Automatikus</string>
     <string name="notification_settings">Értesítési beállítások</string>
-    <string name="adb_pairing_tutorial_content_notification">A Shizuku értesítése segít a párosítás befejezésében.</string>
+    <string name="adb_pairing_tutorial_content_notification">A Shizaki értesítése segít a párosítás befejezésében.</string>
     <string name="adb_pairing_tutorial_content_steps">Lépjen a \"Fejlesztői beállítások\" menüpontra, majd engedélyezze az \"USB hibakeresés\" és a \"Vezeték nélküli hibakeresés\" opciókat.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Koppints a „Vezeték nélküli hibakeresés” bal oldalára, majd koppints az „Eszköz párosítása párosító kóddal” lehetőségre. A párosítás befejezéséhez írd be a kódot az értesítésbe.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">A párosítási folyamat során reagálnia kell a Shizuku által küldött értesítésre. Kérjük, engedélyezze a Shizuku számára az értesítések küldését.</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">A párosítási folyamat során reagálnia kell a Shizaki által küldött értesítésre. Kérjük, engedélyezze a Shizaki számára az értesítések küldését.</string>
     <string name="adb_pairing_tutorial_content_miui">MIUI/HyperOS-felhasználóknak előfordulhat, hogy a rendszerbeállításokban az „Értesítések” – „Értesítési sáv” menüpontban „Android” értesítési stílusra kell váltaniuk.</string>
     <string name="adb_pairing_tutorial_content_miui_2">Ellenkező esetben előfordulhat, hogy nem tudja megadni az értesítésben szereplő párosítási kódot.</string>
-    <string name="adb_pairing_tutorial_content_finish">Menjen vissza Shizukuba és indítsa el azt.</string>
-    <string name="adb_pairing_tutorial_content_network">A Shizukunak hozzá kell férnie a helyi hálózathoz. Ezt a hálózati engedély szabályozza.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Néhány rendszer (például az MIUI) nem engedélyezi az alkalmazásoknak a hálózathoz való hozzáférést, amikor azok nem láthatók, még akkor sem, ha az alkalmazás előtérben lévő szolgáltatást használ. Kérjük, tiltsa le a Shizuku akkumulátoroptimalizálási funkcióit az ilyen rendszereken.</string>
+    <string name="adb_pairing_tutorial_content_finish">Menjen vissza Shizakiba és indítsa el azt.</string>
+    <string name="adb_pairing_tutorial_content_network">A Shizakinak hozzá kell férnie a helyi hálózathoz. Ezt a hálózati engedély szabályozza.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Néhány rendszer (például az MIUI) nem engedélyezi az alkalmazásoknak a hálózathoz való hozzáférést, amikor azok nem láthatók, még akkor sem, ha az alkalmazás előtérben lévő szolgáltatást használ. Kérjük, tiltsa le a Shizaki akkumulátoroptimalizálási funkcióit az ilyen rendszereken.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Indítás rootolt eszközről]]></string>
-    <string name="home_root_description"><![CDATA[Ha Magisk-et használ, próbálja ki a(z) %1$s-t. Root felhasználók számára ez végül felváltja a Shizuku-t. Fontos megjegyezni, hogy a meglévő alkalmazásokat kissé módosítani kell a(z) %2$s használatához.]]></string>
+    <string name="home_root_description"><![CDATA[Ha Magisk-et használ, próbálja ki a(z) %1$s-t. Root felhasználók számára ez végül felváltja a Shizaki-t. Fontos megjegyezni, hogy a meglévő alkalmazásokat kissé módosítani kell a(z) %2$s használatához.]]></string>
     <string name="home_root_button_start">Indítás</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -120,12 +120,12 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
     <string name="home_dialog_reboot_required_title">Újraindítás szükséges</string>
-    <string name="home_dialog_reboot_required_message">A Shizuku megfelelő működéséhez az eszköz újraindítása szükséges. A folytatáshoz indítsa újra az eszközt.</string>
+    <string name="home_dialog_reboot_required_message">A Shizaki megfelelő működéséhez az eszköz újraindítása szükséges. A folytatáshoz indítsa újra az eszközt.</string>
     <string name="home_dialog_duplicate_app_detected_title">Duplikált alkalmazás észlelve</string>
     <string name="home_dialog_duplicate_app_detected_message">Az alkalmazás egy másik verziója telepítve van az eszközére. A folytatáshoz távolítsa el az összes duplikált verziót, és indítsa újra az eszközt.</string>
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
-    <string name="home_permission_owned_by">Az alkalmazások egy egyedi jogosultság alapján keresik meg a Shizukut. Az Android azt jelzi, hogy a(z) %1$s (amely a Shizuku egy másolata, vagy ami belőle megmaradt) rendelkezik ezzel a jogosultsággal. Azok az alkalmazások addig ezt a másolatot fogják lekérdezni, amíg el nem távolítják azt, és az eszközt újra nem indítják.</string>
-    <string name="home_permission_not_registered">Az alkalmazások egy egyedi jogosultsága alapján keresik meg a Shizukut, de az Android még nem regisztrálta ezt a jogosultságot. Ezt a jelenséget egy frissítés, vagy újratelepítés okozhatja, és fennáll amíg az eszközt újra nem indítják. Magát a Shizukut ez nem érinti, viszont előfordulhat, hogy a többi alkalmazás nem találja meg.</string>
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
+    <string name="home_permission_owned_by">Az alkalmazások egy egyedi jogosultság alapján keresik meg a Shizakit. Az Android azt jelzi, hogy a(z) %1$s (amely a Shizaki egy másolata, vagy ami belőle megmaradt) rendelkezik ezzel a jogosultsággal. Azok az alkalmazások addig ezt a másolatot fogják lekérdezni, amíg el nem távolítják azt, és az eszközt újra nem indítják.</string>
+    <string name="home_permission_not_registered">Az alkalmazások egy egyedi jogosultsága alapján keresik meg a Shizakit, de az Android még nem regisztrálta ezt a jogosultságot. Ezt a jelenséget egy frissítés, vagy újratelepítés okozhatja, és fennáll amíg az eszközt újra nem indítják. Magát a Shizakit ez nem érinti, viszont előfordulhat, hogy a többi alkalmazás nem találja meg.</string>
     <string name="home_dialog_button_exit">Kilépés</string>
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Az adb engedélye korlátozott</string>
@@ -133,7 +133,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="app_management_toggle_all">Összes átapcsolása</string>
     <string name="app_management_search_hint">Alkalmazások keresése</string>
     <string name="app_management_sort">Rendezés</string>
-    <string name="apps_needs_shizuku">Az alkalmazások megtekintéséhez indítsa el a Shizukut</string>
+    <string name="apps_needs_shizuku">Az alkalmazások megtekintéséhez indítsa el a Shizakit</string>
     <string name="apps_empty">Nincs megjeleníthető alkalmazás</string>
     <string name="apps_filter_empty">Nincsenek alkalmazások ezzel a szűréssel</string>
     <string name="apps_filter_title">Alkalmazások szűrése</string>
@@ -207,7 +207,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="rotation_note">Az Automatikus követi a rendszer tájolását. Az Álló és a Fekvő mód zárolja a kijelzőt az alkalmazás megnyitásakor, és visszaállítja, amikor kilépsz belőle.</string>
     <string name="rotation_filter_configured">Beállítva</string>
     <string name="rotation_empty">Egyetlen alkalmazásnak sincs beállítva tájolási mód.</string>
-    <string name="rotation_needs_shizuku">Indítsd el a Shizukut a tájolás módosításához.</string>
+    <string name="rotation_needs_shizuku">Indítsd el a Shizakit a tájolás módosításához.</string>
     <string name="rotation_mode_title">Tájolási mód</string>
     <string name="rotation_mode_off">Ki</string>
     <string name="rotation_mode_off_note">Az alkalmazás saját tájolásának használata.</string>
@@ -252,7 +252,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="ringer_lock_switch">​Csengés zárolása lezáráskor</string>
     <string name="ringer_lock_on_summary">​A lezárási képernyőn végzett módosítás visszaállítva.</string>
     <string name="ringer_lock_off_summary">​A csengési mód a lezárási képernyőn is módosítható.</string>
-    <string name="ringer_lock_requirements">Shizuku shellt használ, ezért a Shizukunak futnia kell. A módosítást nem blokkolja, hanem egy pillanattal később visszaállítja. Legalább Android 15 szükséges hozzá.</string>
+    <string name="ringer_lock_requirements">Shizaki shellt használ, ezért a Shizakinak futnia kell. A módosítást nem blokkolja, hanem egy pillanattal később visszaállítja. Legalább Android 15 szükséges hozzá.</string>
     <string name="ringer_lock_notification_channel">Hangzárolás</string>
     <string name="ringer_lock_notification_title">Hangmód zárolva</string>
     <string name="ringer_lock_notification_text">​A készülék lezárása alatt a %1$s módban marad.</string>
@@ -276,7 +276,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="tab_activities">Tevékenységek indítója</string>
     <string name="tab_power">Energia</string>
     <string name="power_description">Indítsd újra a készüléket, vagy kapcsold ki a képernyőt a telefon gombjainak használata nélkül.</string>
-    <string name="power_needs_shizuku">Először indítsd el a Shizukut ezen opciók használatához.</string>
+    <string name="power_needs_shizuku">Először indítsd el a Shizakit ezen opciók használatához.</string>
     <string name="power_reboot">Újraindítás</string>
     <string name="power_reboot_summary">Indítsd újra a telefont.</string>
     <string name="power_reboot_confirm">A telefon most újraindul. A nem mentett munka elvész.</string>
@@ -295,15 +295,15 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="power_confirm">Folytatás</string>
     <string name="power_soft_reboot">Gyors újraindítás</string>
     <string name="power_soft_reboot_summary">Indítsd újra az Androidot a kernel újraindítása nélkül. Root-hozzáférés szükséges.</string>
-    <string name="power_soft_reboot_confirm">Az Android újraindul. Minden alkalmazás és a rendszerfelület bezárul, majd újraindul, de maga a telefon nem indul újra. Lehet, hogy utána újra kell indítanod a Shizukut.</string>
+    <string name="power_soft_reboot_confirm">Az Android újraindul. Minden alkalmazás és a rendszerfelület bezárul, majd újraindul, de maga a telefon nem indul újra. Lehet, hogy utána újra kell indítanod a Shizakit.</string>
     <string name="power_restart_system_ui">Rendszerfelület újraindítása</string>
     <string name="power_restart_system_ui_summary">Indítsd újra az állapotsort, a navigációs sávot és az értesítési sávot. Root-hozzáférés szükséges.</string>
     <string name="power_needs_root">Root-hozzáférés szükséges, de ez az eszköz nincs rootolva.</string>
-    <string name="power_needs_shizuku_rooted">A Shizuku nem fut. Csak a gyors újraindítás érhető el.</string>
+    <string name="power_needs_shizuku_rooted">A Shizaki nem fut. Csak a gyors újraindítás érhető el.</string>
     <string name="power_failed">Nem sikerült futtatni a következőt: %1$s</string>
     <string name="tab_display">Kijelző</string>
     <string name="display_description">Módosítsd a képernyőfelbontást, a képpontsűrűséget és a képfrissítési gyakoriságot. Ha a képernyő nehezen használhatóvá válik, koppints a beállítás melletti Visszaállítás gombra.</string>
-    <string name="display_needs_shizuku">Indítsd el a Shizukut a beállítások megtekintéséhez vagy módosításához.</string>
+    <string name="display_needs_shizuku">Indítsd el a Shizakit a beállítások megtekintéséhez vagy módosításához.</string>
     <string name="display_resolution">Felbontás</string>
     <string name="display_resolution_summary">Képernyőméret képpontban (szélesség × magasság). Ez azt módosítja, hogy a rendszer mekkora méretben rajzolja ki a képernyőt, nem pedig a fizikai kijelzőt.</string>
     <string name="display_density">Sűrűség</string>
@@ -326,7 +326,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="activities_exported">Exportálva</string>
     <string name="activities_not_exported">Nincs exportálva</string>
     <string name="activities_empty">Ez az alkalmazás nem deklarál tevékenységeket.</string>
-    <string name="activities_needs_shizuku">A Shizuku nem fut, és csak ez indíthat el egy olyan tevékenységet, amelyet az alkalmazás magának tart fenn.</string>
+    <string name="activities_needs_shizuku">A Shizaki nem fut, és csak ez indíthat el egy olyan tevékenységet, amelyet az alkalmazás magának tart fenn.</string>
     <string name="activities_refused">A tevékenység nem indítható el.</string>
     <string name="activities_long_press">Hosszan érintsen meg egy sort a teljes név megtekintéséhez.</string>
     <string name="activities_detail_package">Csomag</string>
@@ -428,7 +428,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="device_uptime">Futási idő</string>
     <string name="device_memory">Memória</string>
     <string name="device_storage">Tárhely</string>
-    <string name="device_shizuku">Shizuku</string>
+    <string name="device_shizuku">Shizaki</string>
     <string name="device_server">Szerver</string>
     <string name="device_start_method">Indítás</string>
     <string name="device_transport">Átvitel</string>
@@ -476,7 +476,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="log_capture_waiting">Rögzítés folyamatban. Még nem történt naplózás.</string>
     <string name="log_capture_empty">Még nem történt rögzítés.</string>
     <string name="log_capture_jump">Legutóbbi összeomlás</string>
-    <string name="log_capture_needs_shizuku">Az eszköz naplójának rögzítéséhez Shizuku szükséges: más app naplójának olvasása shell-jogosultság, és ez az app a shellt veszi igénybe.</string>
+    <string name="log_capture_needs_shizuku">Az eszköz naplójának rögzítéséhez Shizaki szükséges: más app naplójának olvasása shell-jogosultság, és ez az app a shellt veszi igénybe.</string>
     <string name="log_capture_stopped_size">A rögzítés leállt: elérte a méretkorlátot.</string>
     <string name="log_capture_stopped_time">A rögzítés leállt: elérte az időkorlátot.</string>
     <string name="log_capture_stopped_ended">A rögzítés leállt: a naplófolyam véget ért.</string>
@@ -488,11 +488,11 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="log_session_busy">%1$s még rögzítés alatt áll.</string>
     <string name="log_session_running">rögzítés</string>
     <string name="permissions_usage_access">Használati hozzáférés</string>
-    <string name="permissions_usage_access_summary">Tegyük lehetővé a listák elrejtését, hogy lássuk, melyik alkalmazás van megnyitva. Ezt a Shizuku alkalmazáson keresztül vagy az Android Használati hozzáférés beállításaiban lehet engedélyezni.</string>
+    <string name="permissions_usage_access_summary">Tegyük lehetővé a listák elrejtését, hogy lássuk, melyik alkalmazás van megnyitva. Ezt a Shizaki alkalmazáson keresztül vagy az Android Használati hozzáférés beállításaiban lehet engedélyezni.</string>
     <string name="permissions_dump">Az alkalmazásbezárás okainak megtekintése</string>
-    <string name="permissions_dump_summary">A „Lets hiding lists” funkció jelzi, ha egy alkalmazás bezáródik, ahelyett, hogy a háttérben futna. A Shizuku szolgáltatja.</string>
+    <string name="permissions_dump_summary">A „Lets hiding lists” funkció jelzi, ha egy alkalmazás bezáródik, ahelyett, hogy a háttérben futna. A Shizaki szolgáltatja.</string>
     <string name="home_other_methods">Egyéb indítási módszerek</string>
-    <string name="home_hiding_active_note">A Shizuku leállhat egy rejtett alkalmazás megnyitásakor, mert az elrejtés megszüntetheti a hibakeresési kapcsolatot. A Shizuku újraindul az alkalmazás bezárásakor.</string>
+    <string name="home_hiding_active_note">A Shizaki leállhat egy rejtett alkalmazás megnyitásakor, mert az elrejtés megszüntetheti a hibakeresési kapcsolatot. A Shizaki újraindul az alkalmazás bezárásakor.</string>
     <string name="hiding_vpn_client_none">Nincs kiválasztva: válassz VPN-appot</string>
     <string name="hiding_notification_channel">Elrejtés</string>
     <string name="hiding_notification_idle_channel">Várakozás az ​​alkalmazások listájára</string>
@@ -509,9 +509,9 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="hiding_resume">Folytatás</string>
     <string name="hiding_start_again">Indítás újra</string>
     <string name="hiding_notification_stopped_title">Elrejtés leállítva</string>
-    <string name="hiding_notification_stopped_text">A Shizuku nem fut, ezért az elrejtés funkció nem tudja felismerni, melyik alkalmazás van megnyitva. Az összes elrejtett beállítás visszaállt.</string>
-    <string name="hiding_carries_session_wireless">Nem alkalmazható: A Shizuku vezeték nélküli hibakeresést használ, ezért annak elrejtése a Shizuku működését leállítaná.</string>
-    <string name="hiding_carries_session_usb">Nem alkalmazható: A Shizuku USB hibakeresést használ, ezért annak elrejtése a Shizuku működését leállítaná.</string>
+    <string name="hiding_notification_stopped_text">A Shizaki nem fut, ezért az elrejtés funkció nem tudja felismerni, melyik alkalmazás van megnyitva. Az összes elrejtett beállítás visszaállt.</string>
+    <string name="hiding_carries_session_wireless">Nem alkalmazható: A Shizaki vezeték nélküli hibakeresést használ, ezért annak elrejtése a Shizaki működését leállítaná.</string>
+    <string name="hiding_carries_session_usb">Nem alkalmazható: A Shizaki USB hibakeresést használ, ezért annak elrejtése a Shizaki működését leállítaná.</string>
     <string name="tab_settings">Beállítások</string>
     <string name="home_status_transport_label">Átvitel</string>
     <string name="home_status_started_with">Jelenleg</string>
@@ -537,8 +537,8 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="status_value_none">-</string>
     <string name="status_running_short">Fut</string>
     <string name="status_stopped_short">Leállítva</string>
-    <string name="home_status_service_active">A Shizuku szolgáltatás aktív</string>
-    <string name="home_status_service_stopped">A Shizuku szolgáltatás nem fut</string>
+    <string name="home_status_service_active">A Shizaki szolgáltatás aktív</string>
+    <string name="home_status_service_stopped">A Shizaki szolgáltatás nem fut</string>
     <string name="action_start">Indítás</string>
     <string name="tools_stealth">Rejtett üzemmód</string>
     <string name="tools_modules">Modulok</string>
@@ -611,8 +611,8 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="modules_action_short">Művelet</string>
     <string name="modules_service_short">Szolgáltatás</string>
     <string name="modules_service_running_short">Fut</string>
-    <string name="modules_summary">Bővítsd a Shizukut a közösség moduljaival</string>
-    <string name="modules_warning">A modul másvalaki shell-parancsfájlja, és a Shizukun keresztül ugyanazzal a hozzáféréssel fut le, amivel a Shizuku is rendelkezik. Csak olyat telepíts, amiben megbízol, és olvasd el a parancsokat, amelyek futtatását kéri.</string>
+    <string name="modules_summary">Bővítsd a Shizakit a közösség moduljaival</string>
+    <string name="modules_warning">A modul másvalaki shell-parancsfájlja, és a Shizakin keresztül ugyanazzal a hozzáféréssel fut le, amivel a Shizaki is rendelkezik. Csak olyat telepíts, amiben megbízol, és olvasd el a parancsokat, amelyek futtatását kéri.</string>
     <string name="modules_none">Még nincsenek telepített modulok.</string>
     <string name="modules_search">Modulok keresése</string>
     <string name="modules_no_match">Egyetlen modul sem felel meg ennek.</string>
@@ -631,7 +631,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="modules_delete_confirm">Törlöd az %1$s elemet?</string>
     <string name="modules_delete_confirm_message">A modul és minden ami a mappájában volt, eltávolítva, beleértve a naplókat is.</string>
     <string name="modules_review_title">Futtatod ezt a parancsot?</string>
-    <string name="modules_review_message">%1$s parancs futtatását kérte a Shizukutól:</string>
+    <string name="modules_review_message">%1$s parancs futtatását kérte a Shizakitól:</string>
     <string name="modules_review_approve">Futtatás</string>
     <string name="modules_review_trust">%1$s megbízható, ne kérdezz többet</string>
     <string name="modules_result_title">%1$s</string>
@@ -648,28 +648,28 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="intents_title">Intent-ek</string>
     <string name="about_package">Csomag</string>
     <string name="check_for_updates_now">Ellenőrzés most</string>
-    <string name="start_failed">Nem sikerült elindítani a Shizukut</string>
-    <string name="start_failed_write_secure_settings">A Shizuku nem tudja bekapcsolni a vezeték nélküli hibakeresést a WRITE_SECURE_SETTINGS engedély nélkül. Kapcsold be te a Fejlesztői beállítások &gt; Vezeték nélküli hibakeresés alatt, vagy add meg az engedélyt ezzel a paranccsal: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Ha a Shizuku már fut, megtartja ezt az engedélyt, így ez csak egyszeri lépés.</string>
+    <string name="start_failed">Nem sikerült elindítani a Shizakit</string>
+    <string name="start_failed_write_secure_settings">A Shizaki nem tudja bekapcsolni a vezeték nélküli hibakeresést a WRITE_SECURE_SETTINGS engedély nélkül. Kapcsold be te a Fejlesztői beállítások &gt; Vezeték nélküli hibakeresés alatt, vagy add meg az engedélyt ezzel a paranccsal: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Ha a Shizaki már fut, megtartja ezt az engedélyt, így ez csak egyszeri lépés.</string>
     <string name="action_open_wireless_debugging">Vezeték nélküli hibakeresés</string>
     <string name="start_failed_unsupported">Ez az eszköz nem tudja elindítani a háttérben</string>
     <string name="start_failed_wifi_required">Csatlakozzon egy Wi-Fi hálózathoz, mert anélkül a rendszer kikapcsolja a vezeték nélküli hibakeresést. Vagy indítsa el a folyamatot egy számítógépről az alábbi ADB-parancs segítségével.</string>
     <string name="start_failed_binder_went_away">A szolgáltatás elindult, majd újra leállt, így még semmi sem tudja azt használni. Ez akkor fordul elő, amikor a szerver leáll az alkalmazással együtt, amelyen keresztül az indítás megtörtént – pontosan ezt teszi a payload az indítás után. Próbálja meg újra elindítani.</string>
     <string name="start_failed_no_port">Nem található vezeték nélküli hibakeresési port. Győződjön meg arról, hogy a vezeték nélküli hibakeresés engedélyezve van, és csatlakozik a Wi-Fi-hez.</string>
-    <string name="start_failed_no_port_no_permission">Nem található vezeték nélküli hibakeresési port, és a Shizuku nem tudja bekapcsolni a vezeték nélküli hibakeresést a WRITE_SECURE_SETTINGS engedély nélkül: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Vagy indítsd el a Shizukut USB-hibakeresésen keresztül, és utána már magának adja meg az engedélyt.</string>
+    <string name="start_failed_no_port_no_permission">Nem található vezeték nélküli hibakeresési port, és a Shizaki nem tudja bekapcsolni a vezeték nélküli hibakeresést a WRITE_SECURE_SETTINGS engedély nélkül: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Vagy indítsd el a Shizakit USB-hibakeresésen keresztül, és utána már magának adja meg az engedélyt.</string>
     <string name="start_failed_no_auth">A vezeték nélküli hibakeresés nem engedélyezett ezen a hálózaton. Párosítsa újra a készüléket.</string>
     <string name="action_dismiss">Elvetés</string>
     <string name="action_connect_wifi">Csatlakozás</string>
     <string name="action_pair">Párosítás</string>
     <string name="start_failed_pairing_required">Ez az eszköz nincs párosítva vezeték nélküli hibakereséshez. Párosítsa újra.</string>
     <string name="start_failed_connection_lost">Az ADB kapcsolat megszakadt indítás közben. Próbálja újra.</string>
-    <string name="start_failed_usb_no_port">Nincs nyitva helyi ADB-port: az Android minden újraindításkor bezárja a portot, és az újbóli megnyitáshoz kapcsolatra van szükség. Csatlakozzon egy Wi-Fi-hez, és a Shizuku vezeték nélküli hibakeresésen keresztül újra megnyitja a portot; futtassa a számítógépről az <b>adb tcpip 5555</b> parancsot, vagy válassza az <b>Indítás Wi-Fi nélkül</b> indítási módot, hogy a vezeték nélküli hibakeresésen keresztül induljon el a rendszer.</string>
+    <string name="start_failed_usb_no_port">Nincs nyitva helyi ADB-port: az Android minden újraindításkor bezárja a portot, és az újbóli megnyitáshoz kapcsolatra van szükség. Csatlakozzon egy Wi-Fi-hez, és a Shizaki vezeték nélküli hibakeresésen keresztül újra megnyitja a portot; futtassa a számítógépről az <b>adb tcpip 5555</b> parancsot, vagy válassza az <b>Indítás Wi-Fi nélkül</b> indítási módot, hogy a vezeték nélküli hibakeresésen keresztül induljon el a rendszer.</string>
     <string name="start_failed_usb_no_port_no_option">Nincs nyitott helyi ADB-port. Az Android minden újraindításkor törli, az újranyitásához pedig hálózati kapcsolatra van szükség. Csatlakozz egyszer Wi-Fi-re, vagy futtasd számítógépről a <b>adb tcpip 5555</b> parancsot.</string>
-    <string name="start_failed_root_unavailable">A root hozzáférés ezen az eszközön már nem elérhető, ezért Shizuku nem tud root jogokkal újraindulni. Válasszon egy másik indítási módot.</string>
+    <string name="start_failed_root_unavailable">A root hozzáférés ezen az eszközön már nem elérhető, ezért Shizaki nem tud root jogokkal újraindulni. Válasszon egy másik indítási módot.</string>
     <string name="start_failed_root_no_fallback">A root nem érhető el, és az ADB-tartalék ki van kapcsolva. Kapcsold be a Beállítások &gt; Indítás menüpontban, vagy válassz másik indítási módot.</string>
     <string name="start_failed_adb_root">Az ADB root nem érhető el. Engedélyezd az USB-hibakeresést hibakereshető builden, vagy válassz másik indítási módot.</string>
     <string name="start_failed_system_needs_app">A rendszerindítási módszert az alkalmazásból kell elindítani.</string>
     <string name="start_failed_system_no_exploit">Ez az eszköz nem tartalmaz Samsung FOTA komponenst (com.sdet.fotaagent), amely az egyetlen olyan elem, amit a rendszerindítási módszer (system start method) használhatna, így itt nincs lehetőség a jogosultságok kiterjesztésére. Váltsa át a rendszerindítási módszert az \"Egyedi parancs\" lehetőségre: az alkalmazás meg fogja mutatni, mit kell futtatnia egy olyan jogosultság-kiterjesztéssel, amellyel az Ön eszköze valójában rendelkezik.</string>
-    <string name="start_failed_no_binder">A szolgáltatás egy percen belül nem jelent meg. Mindkét fél naplót vezet: az indító a ShizukuServiceStarter alatt, az átadás pedig a BinderSender alatt. Az ezekre szűrt logcat-olvasó megmutatja, hogy az indító eljutott-e a szerver elágaztatásáig, és hogy a szerver kért-e valaha bindert.</string>
+    <string name="start_failed_no_binder">A szolgáltatás egy percen belül nem jelent meg. Mindkét fél naplót vezet: az indító a ShizakiServiceStarter alatt, az átadás pedig a BinderSender alatt. Az ezekre szűrt logcat-olvasó megmutatja, hogy az indító eljutott-e a szerver elágaztatásáig, és hogy a szerver kért-e valaha bindert.</string>
     <string name="start_system_custom_intro">Emelj jogosultságot, ahogy tudsz – saját exploittal, automatizálással vagy root shellen –, és futtasd ezt a parancsot: ez system Uid-ként indítja el a szolgáltatást. Az alkalmazás várja, hogy megjelenjen.</string>
     <string name="start_system_custom_lookup">Ezt futtasd ott, ahol a shell lekérdezheti a csomagkezelőt. Futásidőben feloldja a futtatható fájlt, így egy áthelyezéssel járó frissítés nem töri el a parancsot:</string>
     <string name="start_system_custom_plain">És ezt ott, ahol nem tudja: ez egy abszolút elérési út, ahogy az alkalmazás most ismeri:</string>
@@ -688,11 +688,11 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="settings_backup_restore_summary">Cseréld le az alkalmazásbeállításokat, a Labs-listákat és a shell-könyvjelzőket egy biztonsági mentési fájlból.</string>
     <string name="settings_backup_exported">%1$d beállítás mentve.</string>
     <string name="settings_backup_export_failed">Nem sikerült elmenteni a biztonsági mentést.</string>
-    <string name="settings_backup_unreadable">Ez a fájl nem Shizuku-beállítási biztonsági mentés.</string>
+    <string name="settings_backup_unreadable">Ez a fájl nem Shizaki-beállítási biztonsági mentés.</string>
     <string name="settings_backup_restore_title">Beállítások visszaállítása?</string>
     <string name="settings_backup_restore_message">Ez %1$d beállítást és listát cserél le.</string>
     <string name="settings_backup_restore_action">Visszaállítás</string>
-    <string name="settings_backup_restored">%1$d beállítás visszaállítva. Indítsd újra a Shizukut az indítási módosítások alkalmazásához.</string>
+    <string name="settings_backup_restored">%1$d beállítás visszaállítva. Indítsd újra a Shizakit az indítási módosítások alkalmazásához.</string>
     <string name="settings_backup_restore_failed">Nem sikerült visszaállítani a biztonsági mentést.</string>
     <string name="settings_section_appearance">Megjelenés</string>
     <string name="settings_section_appearance_summary">Téma, színek, nyelv és navigációs sáv</string>
@@ -701,7 +701,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="settings_theme_system">Kövesse a rendszert</string>
     <string name="settings_theme_light">Világos</string>
     <string name="settings_theme_dark">Sötét</string>
-    <string name="intents_description">Az automatizálási alkalmazások ezekkel a broadcast-üzenetekkel vezérelhetik a Shizukut. Az azonosító tokent az \"auth\" extra paraméterben kell megadni.</string>
+    <string name="intents_description">Az automatizálási alkalmazások ezekkel a broadcast-üzenetekkel vezérelhetik a Shizakit. Az azonosító tokent az \"auth\" extra paraméterben kell megadni.</string>
     <string name="intents_require_token">A hitelesítő token megkövetelése</string>
     <string name="intents_require_token_summary">Az indítási és leállítási intent-eknek az alábbi tokenre van szükségük. Kapcsolja ki ezt, ha token nélkül szeretné elküldeni őket.</string>
     <string name="intents_token">Hitelesítő token</string>
@@ -719,7 +719,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="intents_values">Automatizáló alkalmazásokhoz</string>
     <string name="intents_package">Csomag</string>
     <string name="intents_action_for">%1$s művelet</string>
-    <string name="home_battery_warning">Előfordulhat, hogy Shizuku a háttérben leáll. Engedélyezze az akkumulátor-optimalizálás figyelmen kívül hagyását.</string>
+    <string name="home_battery_warning">Előfordulhat, hogy Shizaki a háttérben leáll. Engedélyezze az akkumulátor-optimalizálás figyelmen kívül hagyását.</string>
     <string name="batch_selected_count">%1$d kijelölve</string>
     <string name="app_management_action_select_all">Összes kijelölése</string>
     <string name="app_management_action_grant">Megadás</string>
@@ -735,7 +735,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="terminal_tutorial_miui">A felhasználók arról számoltak be, hogy az MIUI sérti a
         Storage Access Frameworköt, amelyet az exportálási funkció használ.</string>
     <string name="terminal_tutorial_miui_2">Ha MIUI-t használsz, lehet, hogy ki kell csomagolnod a
-        fájlt a Shizuku APK-jának „eszközök” mappájából.</string>
+        fájlt a Shizaki APK-jának „eszközök” mappájából.</string>
     <string name="terminal_tutorial_1">Exportálja a fájlokat egy új mappába.</string>
     <string name="terminal_tutorial_1_description">Két fájl kerül exportálásra: %1$s és %2$s. Ha a
         fájlok már léteznek a kiválasztott mappában, akkor törlődnek.</string>
@@ -744,15 +744,15 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="terminal_tutorial_2_description">Tipp: Ha a terminálalkalmazásod kezdőkönyvtára (~) a privát fájlok könyvtárában található, akkor a fájlok oda helyezése lehetővé teszi a %1$s futtatását az elérési út megadása nélkül.\n\nEgyébként létrehozhat egy aliast a %2$s számára a terminálalkalmazás %3$s konfigurációs fájljában.</string>
     <string name="terminal_tutorial_3">Nyisson meg egy shell-t a következő paranccsal:</string>
     <!-- Stealth -->
-    <string name="stealth_description">A Shizuku elrejtése azon alkalmazások elől, amelyek a Shizuku telepítése után nem futnak. A program létrehoz egy más csomagnévvel rendelkező klónt a telepítéshez.</string>
-    <string name="stealth_warning_compatibility">Előfordulhat, hogy egyes Shizuku-t használó alkalmazások nem működnek, ha a Shizuku el van rejtve, mivel ezek megpróbálják felismerni, hogy a Shizuku telepítve van-e.</string>
-    <string name="stealth_warning_compatibility_2">Megkerülő megoldásként ideiglenesen felfedheti a Shizukut, amely egy kis programrészt telepít az eredeti csomagnévvel. Ha végzett, újra elrejtheti Shizukut.</string>
-    <string name="stealth_warning_compatibility_3">Koppintson erre a kártyára egy kódrészlet másolásához, amelyet elküldhet a fejlesztőnek, így a \"Shizuku telepítve\" ellenőrzés működni fog, amikor Shizuku el van rejtve.</string>
-    <string name="stealth_warning_detection">Egyes alkalmazások még rejtett állapotban is képesek felismerni a Shizukut.</string>
-    <string name="stealth_info_reconfigure">A rejtett verzió telepítése után újra kell párosítania és újra kell konfigurálnia a Shizukut.</string>
+    <string name="stealth_description">A Shizaki elrejtése azon alkalmazások elől, amelyek a Shizaki telepítése után nem futnak. A program létrehoz egy más csomagnévvel rendelkező klónt a telepítéshez.</string>
+    <string name="stealth_warning_compatibility">Előfordulhat, hogy egyes Shizaki-t használó alkalmazások nem működnek, ha a Shizaki el van rejtve, mivel ezek megpróbálják felismerni, hogy a Shizaki telepítve van-e.</string>
+    <string name="stealth_warning_compatibility_2">Megkerülő megoldásként ideiglenesen felfedheti a Shizakit, amely egy kis programrészt telepít az eredeti csomagnévvel. Ha végzett, újra elrejtheti Shizakit.</string>
+    <string name="stealth_warning_compatibility_3">Koppintson erre a kártyára egy kódrészlet másolásához, amelyet elküldhet a fejlesztőnek, így a \"Shizaki telepítve\" ellenőrzés működni fog, amikor Shizaki el van rejtve.</string>
+    <string name="stealth_warning_detection">Egyes alkalmazások még rejtett állapotban is képesek felismerni a Shizakit.</string>
+    <string name="stealth_info_reconfigure">A rejtett verzió telepítése után újra kell párosítania és újra kell konfigurálnia a Shizakit.</string>
     <string name="stealth_info_rish">Rish-felhasználók: a rejtett verzió telepítése után exportálja újra a fájlokat.</string>
     <string name="stealth_info_intents">Intent-felhasználók: frissítse az intenteket az új csomagnévvel.</string>
-    <string name="stealth_info_update">A rejtett verzió használatakor frissítenie kell a Shizukut az alkalmazáson keresztül, mert annak más aláírása van.</string>
+    <string name="stealth_info_update">A rejtett verzió használatakor frissítenie kell a Shizakit az alkalmazáson keresztül, mert annak más aláírása van.</string>
     <string name="stealth_package_name">Csomagnév (nem kötelező)</string>
     <string name="stealth_package_name_helper_text">Ha üresen hagyjuk, egy véletlenszerű utótag kerül hozzáadásra a csomag nevéhez.</string>
     <string name="stealth_error_ends_with_period">A csomagnév nem végződhet ponttal.</string>
@@ -763,11 +763,11 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="stealth_display_name_helper_text">Ez jelenik meg a másolat neveként az indítóban és az alkalmazáslistában. Ha üresen hagyod, a másolat megtartja ennek az alkalmazásnak a nevét.</string>
     <string name="stealth_error_display_name_too_long">Legfeljebb %1$d karakter hosszú legyen.</string>
     <string name="stealth_uninstall_required">Eltávolítás szükséges</string>
-    <string name="stealth_uninstall_message">A rendszer most felszólítja a Shizuku eltávolítására. Ezután telepítse a klónt.</string>
+    <string name="stealth_uninstall_message">A rendszer most felszólítja a Shizaki eltávolítására. Ezután telepítse a klónt.</string>
     <string name="stealth_uninstall">Eltávolítás</string>
     <string name="stealth_hide">Elrejtés</string>
     <string name="stealth_unhide">Felfedés csonkkal</string>
-    <string name="stealth_stub_note">A felfedés egy kis csonkot hoz létre a Shizuku eredeti csomagnevén, így a rá hivatkozó alkalmazások továbbra is működhetnek. A csonk továbbítja a kéréseket a rejtett Shizuku alkalmazásnak. Nem jelent második másolatot. Az elrejtés eltávolítja a csonkot.</string>
+    <string name="stealth_stub_note">A felfedés egy kis csonkot hoz létre a Shizaki eredeti csomagnevén, így a rá hivatkozó alkalmazások továbbra is működhetnek. A csonk továbbítja a kéréseket a rejtett Shizaki alkalmazásnak. Nem jelent második másolatot. Az elrejtés eltávolítja a csonkot.</string>
     <!-- Settings -->
     <string name="settings_start_on_boot">Indítás rendszerindításkor</string>
     <string name="settings_use_system_color">Használja a rendszertéma színét</string>
@@ -781,11 +781,11 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="settings_secure_quick_tiles">Biztonságos gyorsbeállítás-csempék</string>
     <string name="settings_secure_quick_tiles_summary">Letiltja a gyorsbeállítás-csempék módosítását, amíg a telefon zárolva van.</string>
     <string name="settings_require_grant_authentication">Alkalmazásengedélyek megerősítése</string>
-    <string name="settings_require_grant_authentication_summary">Biometrikus azonosítást vagy képernyőzárat kér, mielőtt hozzáférést ad egy alkalmazásnak a Shizukuhoz.</string>
+    <string name="settings_require_grant_authentication_summary">Biometrikus azonosítást vagy képernyőzárat kér, mielőtt hozzáférést ad egy alkalmazásnak a Shizakihoz.</string>
     <string name="settings_watchdog">Önvédelem</string>
-    <string name="settings_watchdog_summary">A Shizuku automatikus újraindítása összeomlás esetén</string>
+    <string name="settings_watchdog_summary">A Shizaki automatikus újraindítása összeomlás esetén</string>
     <string name="settings_auto_disable_wireless_debugging">A vezeték nélküli hibakeresés letiltása</string>
-    <string name="settings_auto_disable_wireless_debugging_summary">Tiltsa le a vezeték nélküli hibakeresést, amikor a Shizuku leáll.</string>
+    <string name="settings_auto_disable_wireless_debugging_summary">Tiltsa le a vezeték nélküli hibakeresést, amikor a Shizaki leáll.</string>
     <string name="settings_auto_disable_wireless_after_start_summary">Minden indítás után kapcsold ki a vezeték nélküli hibakeresést, ne csak a TCP-s indítás után. Nem érvényes, ha az Indítás Wi-Fi nélkül be van kapcsolva.</string>
     <string name="settings_start_method">Alapértelmezett indítási mód</string>
     <string name="settings_adb_fallback">ADB-tartalék engedélyezése</string>
@@ -800,52 +800,52 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="start_method_root_unavailable_detail">Nincs root: ezen a készüléken nincs root hozzáférés. Válassz másik módszert, vagy engedélyezd az ADB-tartalékot.</string>
     <string name="transport_adb">adb</string>
     <string name="settings_adb_without_developer_options">Fejlesztői beállítások letiltása</string>
-    <string name="settings_adb_without_developer_options_summary">Letiltja a fejlesztői beállításokat, de megtartja a Shizuku számára szükséges ADB-beállításokat. A Shizuku továbbra is működni fog, és ezek a beállítások minden újraindítás után visszaállnak.</string>
-    <string name="settings_adb_without_developer_options_after_start_summary">​Fejlesztői beállítások elrejtése a Shizuku indítása után.</string>
+    <string name="settings_adb_without_developer_options_summary">Letiltja a fejlesztői beállításokat, de megtartja a Shizaki számára szükséges ADB-beállításokat. A Shizaki továbbra is működni fog, és ezek a beállítások minden újraindítás után visszaállnak.</string>
+    <string name="settings_adb_without_developer_options_after_start_summary">​Fejlesztői beállítások elrejtése a Shizaki indítása után.</string>
     <string name="start_failed_developer_options_off">A fejlesztői beállítások ki vannak kapcsolva, mert az ADB a fejlesztői beállítások nélkül is engedélyezve van</string>
     <string name="action_turn_on_developer_options">Fejlesztői beállítások engedélyezése</string>
     <string name="toast_developer_options_required">Az ADB kikapcsolása a fejlesztői beállítások nélkül</string>
     <string name="settings_adb_without_developer_options_confirm_title">Letiltja a fejlesztői beállításokat?</string>
-    <string name="settings_adb_without_developer_options_confirm_message">A Shizuku továbbra is működni fog, és az újraindítás után visszaállítja az ADB-beállításait. Nem fogja tudni megnyitni a fejlesztői beállításokat, hogy módosítsa az USB- vagy a vezeték nélküli hibakeresési beállításokat, illetve hogy új eszközt párosítson. Kikapcsolja a fejlesztői beállításokat?</string>
+    <string name="settings_adb_without_developer_options_confirm_message">A Shizaki továbbra is működni fog, és az újraindítás után visszaállítja az ADB-beállításait. Nem fogja tudni megnyitni a fejlesztői beállításokat, hogy módosítsa az USB- vagy a vezeték nélküli hibakeresési beállításokat, illetve hogy új eszközt párosítson. Kikapcsolja a fejlesztői beállításokat?</string>
     <string name="settings_adb_without_developer_options_confirm">Kikapcsolás</string>
-    <string name="settings_adb_without_developer_options_failed">Shizuku nem tudta módosítani a beállításokat. Először engedélyezze a WRITE_SECURE_SETTINGS jogosultságot a jogosultsági oldalon.</string>
+    <string name="settings_adb_without_developer_options_failed">Shizaki nem tudta módosítani a beállításokat. Először engedélyezze a WRITE_SECURE_SETTINGS jogosultságot a jogosultsági oldalon.</string>
     <string name="settings_wait_for_wifi">Várakozás a Wi-Fi-re</string>
-    <string name="settings_wait_for_wifi_summary">A Shizuku mindaddig vár az automatikus újraindulással, míg rendelkezésre nem áll korlátozás nélküli Wi-Fi-kapcsolat.</string>
+    <string name="settings_wait_for_wifi_summary">A Shizaki mindaddig vár az automatikus újraindulással, míg rendelkezésre nem áll korlátozás nélküli Wi-Fi-kapcsolat.</string>
     <string name="settings_forced_off_override">Az Indítás Wi-Fi nélkül általában kikapcsolja ezt. Módosíthatod, de az adott indítási mód leállhat.</string>
     <string name="settings_forced_on_override">Az Indítás Wi-Fi nélkül itt bekapcsolva igényli ezt. Kikapcsolhatod, de az adott indítási mód le fog állni.</string>
     <string name="settings_force_wireless_debugging">Indítás Wi-Fi nélkül (kísérleti)</string>
-    <string name="settings_force_wireless_debugging_summary">Megpróbálja elindítani a Shizukut Wi-Fi vagy USB hibakeresés nélkül. Ezzel letiltja a Wi-Fi várakozást és az automatikus vezeték nélküli hibakeresést is.</string>
+    <string name="settings_force_wireless_debugging_summary">Megpróbálja elindítani a Shizakit Wi-Fi vagy USB hibakeresés nélkül. Ezzel letiltja a Wi-Fi várakozást és az automatikus vezeték nélküli hibakeresést is.</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
-    <string name="settings_needs_write_secure_settings">WRITE_SECURE_SETTINGS engedély szükséges. Indítsa el egyszer a Shizukut, hogy biztosítva legyen, aztán térjen vissza.</string>
+    <string name="settings_needs_write_secure_settings">WRITE_SECURE_SETTINGS engedély szükséges. Indítsa el egyszer a Shizakit, hogy biztosítva legyen, aztán térjen vissza.</string>
     <string name="state_on">Be</string>
     <string name="state_off">Ki</string>
     <string name="settings_persist_adb_port">Tartsa meg az ADB portot újraindítás után</string>
-    <string name="settings_persist_adb_port_summary">Minden újraindítás után nyitva tartja az ADB portot, így a Shizuku Wi-Fi vagy hotspot nélkül is elindulhat.</string>
+    <string name="settings_persist_adb_port_summary">Minden újraindítás után nyitva tartja az ADB portot, így a Shizaki Wi-Fi vagy hotspot nélkül is elindulhat.</string>
     <string name="settings_persist_adb_port_ok">Az ADB port az újraindítás után nyitva marad</string>
-    <string name="settings_persist_adb_port_refused">Az Android ezt elutasította. A Shizukunak rootként vagy rendszerfelhasználóként kell futnia.</string>
-    <string name="settings_persist_adb_port_unavailable">Először indítsa el a Shizukut. Ez a beállítás csak a Shizuku-n keresztül módosítható.</string>
+    <string name="settings_persist_adb_port_refused">Az Android ezt elutasította. A Shizakinak rootként vagy rendszerfelhasználóként kell futnia.</string>
+    <string name="settings_persist_adb_port_unavailable">Először indítsa el a Shizakit. Ez a beállítás csak a Shizaki-n keresztül módosítható.</string>
     <string name="settings_system_start_method">Rendszerindítási módszer</string>
     <string name="settings_system_start_method_exploit">Samsung (FOTA ügynök)</string>
     <string name="settings_system_start_method_custom">Egyéni parancs</string>
     <string name="home_system_title">Indítás a rendszer UID-n keresztül</string>
-    <string name="home_system_summary">Futtassa a Shizukut a rendszerfelhasználóként (UID 1000) az adb helyett: kizárólag Samsung készülékekhez, mely verziói a FOTA-ügynökökre épülnek</string>
-    <string name="home_adb_command_summary">Indítsa a Shizuku programot egy számítógépről ADB-n keresztül. Érintse meg a parancs másolásához</string>
+    <string name="home_system_summary">Futtassa a Shizakit a rendszerfelhasználóként (UID 1000) az adb helyett: kizárólag Samsung készülékekhez, mely verziói a FOTA-ügynökökre épülnek</string>
+    <string name="home_adb_command_summary">Indítsa a Shizaki programot egy számítógépről ADB-n keresztül. Érintse meg a parancs másolásához</string>
     <string name="settings_tcp_mode">TCP mód</string>
-    <string name="settings_tcp_mode_summary">"Lehetővé teszi a Shizuku újraindítását Wi-Fi nélkül. (Shizuku már egyszer elindult az újraindítás óta)"</string>
+    <string name="settings_tcp_mode_summary">"Lehetővé teszi a Shizaki újraindítását Wi-Fi nélkül. (Shizaki már egyszer elindult az újraindítás óta)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"A TCP port azonnal befog zárulni. A TCP mód újbóli bekapcsolásához Wi-Fi-re lesz szüksége. Folytatja?"</string>
     <string name="settings_tcp_mode_close_wireless">Nem zárható be: a vezeték nélküli hibakeresés be van kapcsolva, ami a port bezárásával leállna. A port a telefon újraindításakor bezárul.</string>
     <string name="settings_tcp_mode_close_usb_off">Nem zárható be: Az USB hibakeresés ki van kapcsolva. Kapcsolja be, és próbálja újra.</string>
     <string name="settings_tcp_mode_close_nothing">Nem volt nyitott TCP port.</string>
     <string name="settings_restart_dialog_title">Újraindítás szükséges</string>
     <string name="settings_restart_dialog_message">A beállítás alkalmazásához újra kell indítani a
-        Shizuku-t.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi szükséges. A Shizuku továbbra is fut, és Wi-Fi kapcsolatra vár, mielőtt újraindulna a háttérben.</b>]]></string>
+        Shizaki-t.</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi szükséges. A Shizaki továbbra is fut, és Wi-Fi kapcsolatra vár, mielőtt újraindulna a háttérben.</b>]]></string>
     <string name="settings_tcp_port">TCP-port</string>
     <string name="settings_auto_disable_usb_debugging">Az USB-hibakeresés letiltása</string>
-    <string name="settings_auto_disable_usb_debugging_summary">A Shizuku leállításakor tiltsa le az USB-hibakeresést</string>
-    <string name="settings_after_start">​A Shizuku indítása után</string>
-    <string name="settings_auto_disable_usb_after_start_summary">​USB-hibakeresés kikapcsolása a Shizuku indítása után. Nem érvényes, ha az Indítás Wi-Fi nélkül be van kapcsolva.</string>
+    <string name="settings_auto_disable_usb_debugging_summary">A Shizaki leállításakor tiltsa le az USB-hibakeresést</string>
+    <string name="settings_after_start">​A Shizaki indítása után</string>
+    <string name="settings_auto_disable_usb_after_start_summary">​USB-hibakeresés kikapcsolása a Shizaki indítása után. Nem érvényes, ha az Indítás Wi-Fi nélkül be van kapcsolva.</string>
     <string name="settings_language">Nyelv</string>
     <string name="settings_language_system">Rendszer alapértelmezett</string>
     <string name="settings_black_night_theme">Amoled fekete</string>
@@ -875,7 +875,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="settings_update_stable">Stabil</string>
     <string name="settings_update_beta">Fejlesztői</string>
     <string name="settings_permissions">Engedélyek</string>
-    <string name="settings_permissions_summary">Mire van szüksége Shizukunak és mi engedélyezett neki</string>
+    <string name="settings_permissions_summary">Mire van szüksége Shizakinak és mi engedélyezett neki</string>
     <string name="permissions_allowed">Engedélyezve</string>
     <string name="permissions_action_allow">Engedélyezés</string>
     <string name="permissions_action_settings">Beállítások</string>
@@ -885,44 +885,44 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="permissions_nearby">Közeli eszközök</string>
     <string name="permissions_nearby_summary">Megkeresi a vezeték nélküli hibakeresési portot a hálózaton.</string>
     <string name="permissions_hotspot">Helyi hotspot</string>
-    <string name="permissions_hotspot_summary">Lehetővé teszi a Shizuku indítását Wi-Fi nélkül helyi hotspot létrehozásával.</string>
+    <string name="permissions_hotspot_summary">Lehetővé teszi a Shizaki indítását Wi-Fi nélkül helyi hotspot létrehozásával.</string>
     <string name="permissions_write_secure_settings">Biztonsági beállítások írása</string>
-    <string name="permissions_write_secure_settings_summary">Engedjük meg a Shizukunak, hogy bekapcsolja a vezeték nélküli hibakeresést. Csak az ADB-n keresztöl adható meg ez az engedély.</string>
+    <string name="permissions_write_secure_settings_summary">Engedjük meg a Shizakinak, hogy bekapcsolja a vezeték nélküli hibakeresést. Csak az ADB-n keresztöl adható meg ez az engedély.</string>
     <string name="permissions_accessibility">Kisegítő lehetőségek szolgáltatás</string>
     <string name="permissions_accessibility_summary">Automatikusan beolvassa a párosítási kódot.</string>
-    <string name="permissions_battery_summary">Megakadályozza, hogy az Android leállítsa a Shizuku háttérbeli futását.</string>
+    <string name="permissions_battery_summary">Megakadályozza, hogy az Android leállítsa a Shizaki háttérbeli futását.</string>
     <string name="permissions_pairing_service">Párosítási szolgáltatás</string>
     <string name="permissions_pairing_service_reason">Beolvassa a párosító kódot.</string>
     <string name="permissions_pairing_service_restricted">Korlátozott beállítások engedélyezése az Alkalmazásinfóban.</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="setup_step">%1$d/%2$d. lépés</string>
     <string name="setup_action_skip">Kihagyás</string>
     <string name="setup_action_continue">Folytatás</string>
     <string name="setup_action_done">Kész</string>
-    <string name="setup_welcome_title">Üdvözöl a Shizuku-Next</string>
-    <string name="setup_welcome_body">A Shizuku-Next elindítja és kezeli a Shizuku szolgáltatást, amellyel az appok olyan jogosultságokat használhatnak, amelyekhez általában adb vagy root szükséges. Itt minden később módosítható a Beállításokban.</string>
-    <string name="setup_start_title">Hogyan induljon a Shizuku?</string>
+    <string name="setup_welcome_title">Üdvözöl a Shizaki</string>
+    <string name="setup_welcome_body">A Shizaki elindítja és kezeli a Shizaki szolgáltatást, amellyel az appok olyan jogosultságokat használhatnak, amelyekhez általában adb vagy root szükséges. Itt minden később módosítható a Beállításokban.</string>
+    <string name="setup_start_title">Hogyan induljon a Shizaki?</string>
     <string name="setup_start_body">Ez határozza meg, honnan kapja a szolgáltatás a jogosultságait. Később módosíthatod a Beállításokban, az Indítási mód alatt.</string>
     <string name="setup_root_title">Root</string>
-    <string name="setup_root_body">Egy koppintás, kábel és párosítás nélkül. Kell hozzá egy rootkezelő, amely megadja a Shizuku hozzáférését.</string>
+    <string name="setup_root_body">Egy koppintás, kábel és párosítás nélkül. Kell hozzá egy rootkezelő, amely megadja a Shizaki hozzáférését.</string>
     <string name="setup_wireless_title">Vezeték nélküli hibakeresés</string>
     <string name="setup_wireless_body">Root nélkül működik. Kell hozzá a Fejlesztői beállítások és egy egyszeri párosítás; utána az alkalmazásból indul.</string>
     <string name="setup_usb_title">USB hibakeresés</string>
-    <string name="setup_usb_body">Root nélkül működik. Kell hozzá a klasszikus ADB-port; ha nincs nyitva, csatlakozz egyszer számítógéphez a Shizuku elindításához.</string>
+    <string name="setup_usb_body">Root nélkül működik. Kell hozzá a klasszikus ADB-port; ha nincs nyitva, csatlakozz egyszer számítógéphez a Shizaki elindításához.</string>
     <string name="setup_permissions_title">Opcionális engedélyek</string>
     <string name="setup_permissions_body">Bármelyiket kihagyhatod, és később módosíthatod a Beállításokban.</string>
     <string name="settings_run_setup">Beállítás futtatása újra</string>
-    <string name="settings_run_setup_summary">Az üdvözlő lépések: hogyan indul a Shizuku, és mire van szüksége</string>
+    <string name="settings_run_setup_summary">Az üdvözlő lépések: hogyan indul a Shizaki, és mire van szüksége</string>
     <string name="settings_help">Segítség</string>
     <string name="settings_translate">Közreműködés a fordításban</string>
     <string name="settings_translate_note">Fordítsd le az alkalmazást a Crowdinon.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
     <string name="settings_report_bug">Hiba jelentése</string>
     <string name="settings_support_coffee">Vegyen nekem egy kávét</string>
-    <string name="settings_support_coffee_note">Támogassa a Shizuku Next fejlesztését</string>
+    <string name="settings_support_coffee_note">Támogassa a Shizaki Next fejlesztését</string>
     <string name="settings_contributors">Közreműködők</string>
     <string name="settings_contributors_hint">Húzással felfedezheti · Két ujjal nagyíthat · Érintéssel megtekintheti a részleteket</string>
     <!--
@@ -972,8 +972,8 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="update_available_version">A(z) %1$s verzió elérhető</string>
     <string name="update_whats_new_title">Újdonságok a %1$s verzióban</string>
     <string name="update_notification_channel">Alkalmazásfrissítések</string>
-    <string name="update_notification_title">Shizuku-frissítés érhető el</string>
-    <string name="update_notification_text">Elérhető az %1$s verzió. Koppints a Shizuku megnyitásához.</string>
+    <string name="update_notification_title">Shizaki-frissítés érhető el</string>
+    <string name="update_notification_text">Elérhető az %1$s verzió. Koppints a Shizaki megnyitásához.</string>
     <string name="snackbar_action_update">Frissítés</string>
     <!-- Updates -->
     <string name="check_for_updates">Frissítések keresése</string>
@@ -989,7 +989,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="update_success">A frissítés befejeződött</string>
     <string name="update_failed">A frissítés nem sikerült</string>
     <!-- Toast -->
-    <string name="toast_pairing_timeout">A Shizuku párosítási szolgáltatás időtúllépést okozott.</string>
+    <string name="toast_pairing_timeout">A Shizaki párosítási szolgáltatás időtúllépést okozott.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Téma</string>
     <string name="dark_theme_off">Mindig világos</string>
@@ -1009,7 +1009,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="notification_adb_pairing_stop_searching">A keresés leállítása</string>
     <string name="notification_adb_pairing_working_title">A párosítás folyamatban</string>
     <string name="notification_adb_pairing_succeed_title">A párosítás sikeres</string>
-    <string name="notification_adb_pairing_succeed_text">Most elindíthatja a Shizuku szolgáltatást.</string>
+    <string name="notification_adb_pairing_succeed_text">Most elindíthatja a Shizaki szolgáltatást.</string>
     <string name="notification_adb_pairing_failed_title">A párosítás nem sikerült</string>
     <string name="notification_adb_pairing_retry">Újra</string>
     <string name="notification_auth_missing_title">Hitelesítő token szükséges</string>
@@ -1017,44 +1017,44 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="notification_auth_invalid_title">Érvénytelen auth token</string>
     <string name="notification_auth_invalid_message">Győződj meg arról, hogy az intentben lévő token megegyezik az alkalmazásban a „View intents” alatt látható értékkel.</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">Shizuku hozzáférés</string>
-    <string name="permission_description">Engedélyezze az app számára a Shizuku használatát.</string>
+    <string name="permission_label">Shizaki hozzáférés</string>
+    <string name="permission_description">Engedélyezze az app számára a Shizaki használatát.</string>
     <string name="permission_warning_template"><![CDATA[Engedélyezi <b>%1$s</b> ide, %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Mindig engedje meg</string>
     <string name="grant_dialog_button_allow_once">Egyszeri engedélyezés</string>
     <string name="grant_auth_title">Erősítsd meg, hogy te vagy az</string>
-    <string name="grant_auth_subtitle">Hitelesíts a Shizuku hozzáférésének megadásához.</string>
+    <string name="grant_auth_subtitle">Hitelesíts a Shizaki hozzáférésének megadásához.</string>
     <string name="grant_auth_unavailable">Állíts be képernyőzárat vagy biometrikus azonosítást a jogosultságok megerősítéséhez.</string>
     <string name="grant_dialog_button_deny">"Tiltás"</string>
     <!-- Starter -->
     <string name="starter">Indító</string>
     <string name="start_with_root_failed">Nem sikerült elindítani, mert a root hozzáférés nem érhető el.</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">Shizuku indítása…</string>
+    <string name="wadb_notification_title">Shizaki indítása…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi kapcsolatra vár a folytatás előtt</string>
     <string name="wadb_notification_retry">Várakozás az újrapróbálkozásra</string>
-    <string name="wadb_notification_connecting">Shizuku indítása vezeték nélküli ADB-vel</string>
+    <string name="wadb_notification_connecting">Shizaki indítása vezeték nélküli ADB-vel</string>
     <string name="wadb_notification_waiting_for_unlock">Oldd fel az eszközt a folytatáshoz</string>
     <string name="wadb_notification_forcing_wireless">A vezeték nélküli hibakeresés bekapcsolva tartása</string>
     <string name="wadb_error_title">Hiba a rendszerindításkor</string>
     <string name="wadb_error_notify_dev">Koppintson a fejlesztő értesítéséhez.</string>
     <string name="wadb_permission_error_notification_title">Engedélyezési hiba</string>
-    <string name="wadb_permission_error_notification_content">A Shizuku rendszerindításkor
+    <string name="wadb_permission_error_notification_content">A Shizaki rendszerindításkor
         WRITE_SECURE_SETTINGS jogosultságra szorul. Koppintson ide, ha szeretné megtudni, hogyan
         engedélyezheti ezt.</string>
     <!-- Shell -->
     <string name="shell_title">Shell</string>
-    <string name="shell_backend_shizuku">Shizuku</string>
+    <string name="shell_backend_shizuku">Shizaki</string>
     <string name="shell_backend_root">Root</string>
-    <string name="shell_backend_shizuku_status">Shizuku, uid %1$d</string>
+    <string name="shell_backend_shizuku_status">Shizaki, uid %1$d</string>
     <string name="shell_backend_shizuku_status_short">uid %1$d</string>
     <string name="shell_backend_root_status">Root, uid 0</string>
     <string name="shell_backend_offline">Nincs aktív parancsfuttató</string>
     <string name="shell_backend_offline_short">Nincs futtató</string>
-    <string name="shell_needs_a_backend">Indítsa el a Shizukut, vagy rootolt eszközön válassza a Root lehetőséget: a két lehetőség közül az egyik végrehajtja a parancsokat. A Root funkció akkor is működik, ha a Shizuku le van állítva.</string>
-    <string name="shell_intro">Azzal a uid-del fut, amivel a Shizuku (Adb felett 2000, root mellett 0), így eléri mindazt, amit az adott uid képes: az /sdcard könyvtárat, a /system könyvtárat, root mellett pedig az alkalmazásadatokat is. Az /sdcard könyvtárban nyílik meg, egyszerre egy parancsot futtat; mivel nincs mögötte tty, a terminált igénylő programok (például a nano vagy egy ssh prompt) itt nem fognak futni.</string>
+    <string name="shell_needs_a_backend">Indítsa el a Shizakit, vagy rootolt eszközön válassza a Root lehetőséget: a két lehetőség közül az egyik végrehajtja a parancsokat. A Root funkció akkor is működik, ha a Shizaki le van állítva.</string>
+    <string name="shell_intro">Azzal a uid-del fut, amivel a Shizaki (Adb felett 2000, root mellett 0), így eléri mindazt, amit az adott uid képes: az /sdcard könyvtárat, a /system könyvtárat, root mellett pedig az alkalmazásadatokat is. Az /sdcard könyvtárban nyílik meg, egyszerre egy parancsot futtat; mivel nincs mögötte tty, a terminált igénylő programok (például a nano vagy egy ssh prompt) itt nem fognak futni.</string>
     <string name="shell_root_granted">Root elérhető: a parancsok uid 0 jogosultsággal futnak.</string>
-    <string name="shell_root_refused">A root hozzáférés megtagadásra került, ezért a parancsok a Shizuku alkalmazást fogják használni. Engedélyezze ennek az alkalmazásnak a root hozzáférést a Root használatához.</string>
+    <string name="shell_root_refused">A root hozzáférés megtagadásra került, ezért a parancsok a Shizaki alkalmazást fogják használni. Engedélyezze ennek az alkalmazásnak a root hozzáférést a Root használatához.</string>
     <string name="shell_search">Keresés</string>
     <string name="shell_search_hint">Keresés</string>
     <string name="shell_search_position">%1$d / %2$d</string>
@@ -1098,10 +1098,10 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="shell_quick_force_stop">Kényszerített leállítás</string>
     <string name="shell_adb_prefix_dropped">Az eszközön fut: az adb shell előtagot számítógépen kellene beírni.</string>
     <string name="shell_adb_host_devices">Az a számítógéphez csatlakoztatott eszközöket listázza. Ez maga az eszköz, így nincs mit kilistázni: a pm list packages mutatja meg, mi van telepítve rajta.</string>
-    <string name="shell_adb_host_install">A telepítés a parancs számítógépes oldalához tartozik. Itt ugyanez a feladat a <b>pm install /path/to/app.apk</b>, a Shizukun keresztül futtatva, mint bármely más parancs.</string>
+    <string name="shell_adb_host_install">A telepítés a parancs számítógépes oldalához tartozik. Itt ugyanez a feladat a <b>pm install /path/to/app.apk</b>, a Shizakin keresztül futtatva, mint bármely más parancs.</string>
     <string name="shell_adb_host_transfer">Ehhez az egyik oldalon számítógép kell. Az eszközön a fájlok áthelyezése a <b>cp</b> paranccsal történik, az útvonalak pedig azok, amelyeket ez a shell el tud érni.</string>
     <string name="shell_adb_host_generic">Ez az adb azon fele, amely számítógépen fut, és az eszköz belsejéből nincs min műveletet végrehajtania. Itt helyette magát az eszközi parancsot futtasd: az <b>adb shell ps</b> és a <b>ps</b> ugyanaz.</string>
-    <string name="shell_adb_host_help">Ez maga az eszköz shellje, nem pedig a számítógépen futó adb: a parancsok azon uid alatt futnak, amelyen a Shizuku fut, egyesével. Kezdheted a <b>pm list packages</b>, a <b>dumpsys battery</b> paranccsal vagy a bevitel fölötti Könyvtárral.</string>
+    <string name="shell_adb_host_help">Ez maga az eszköz shellje, nem pedig a számítógépen futó adb: a parancsok azon uid alatt futnak, amelyen a Shizaki fut, egyesével. Kezdheted a <b>pm list packages</b>, a <b>dumpsys battery</b> paranccsal vagy a bevitel fölötti Könyvtárral.</string>
     <string name="shell_paste">Parancs beillesztése</string>
     <string name="shell_paste_empty">Nincs mit beilleszteni a vágólapon.</string>
     <string name="shell_jump_to_newest">Nincs mit beilleszteni a vágólapon</string>
@@ -1119,13 +1119,13 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <!-- Watchdog -->
     <string name="watchdog_running">Az önvédelmi mód fut</string>
     <string name="watchdog_turn_off">Kikapcsolás</string>
-    <string name="watchdog_shizuku_crashed_title">Shizuku nemrég lezuhant</string>
-    <string name="watchdog_shizuku_crashed_text">Az Önvédelem újraindította a Shizuku-t. Koppintson ide, hogy megismerje az összeomlások megelőzésének módjait.</string>
+    <string name="watchdog_shizuku_crashed_title">Shizaki nemrég lezuhant</string>
+    <string name="watchdog_shizuku_crashed_text">Az Önvédelem újraindította a Shizaki-t. Koppintson ide, hogy megismerje az összeomlások megelőzésének módjait.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Kapcsolja ki a riasztásokat</string>
-    <string name="watchdog_shizuku_recovered_title">A Shizuku újra fut</string>
+    <string name="watchdog_shizuku_recovered_title">A Shizaki újra fut</string>
     <string name="watchdog_shizuku_recovered_text">Az Önvédelem újra elindította, miután magától leállt.</string>
-    <string name="watchdog_given_up_title">A Shizuku elindítása nem sikerült</string>
-    <string name="watchdog_given_up_text">A Shizuku %1$d indítási kísérlet után sem indult újra. Az újraindítás tehát nem segít, amíg az ok meg nem szünik.</string>
+    <string name="watchdog_given_up_title">A Shizaki elindítása nem sikerült</string>
+    <string name="watchdog_given_up_text">A Shizaki %1$d indítási kísérlet után sem indult újra. Az újraindítás tehát nem segít, amíg az ok meg nem szünik.</string>
     <string name="watchdog_given_up_action_start">Indítás</string>
     <string name="watchdog_not_running_title">Az Önvédelmi mód nem fut</string>
     <string name="watchdog_not_running_text">Az Android nem engedte, hogy magától elinduljon. Koppintson az újraindításhoz.</string>
@@ -1137,15 +1137,15 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="toast_press_back_again">Kilépéshez érintsd meg újra a vissza gombot</string>
     <string name="accessibility_service_description">Párosítási támogatást nyújt olyan eszközökhöz
         (pl. Android 14+ rendszert futtató tévék), amelyeken nem használhatók az értesítések vagy az
-        osztott képernyő.\n\nLehetővé teszi a Shizuku számára a párosítási kód kinyerését a vezeték
+        osztott képernyő.\n\nLehetővé teszi a Shizaki számára a párosítási kód kinyerését a vezeték
         nélküli hibakeresési párosítási képernyőről. Amint megtalálja a párosítási kódot, a rendszer
         letiltja magát.</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s nem támogatja a modern Shizukut</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[A hagyományos Shizuku 2019. márciusa óta elavult. Továbbá a régi Shizuku nem működik újabb Android-rendszereken.<p>Kérdezze meg a(z) <b>%1$s</b> fejlesztőjét a frissítésről.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s az örökölt Shizukut kéri</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> modern Shizuku támogatással rendelkezik, de az örökölt Shizukut kéri. Ez azért lehet, mert a Shizuku nem fut, ellenőrizze a Shizuku alkalmazást.<p>Az örökölt Shizuku 2019 márciusa óta elavult.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Nyissa meg a Shizukut</string>
+    <string name="dialog_legacy_not_support_title">%1$s nem támogatja a modern Shizakit</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[A hagyományos Shizaki 2019. márciusa óta elavult. Továbbá a régi Shizaki nem működik újabb Android-rendszereken.<p>Kérdezze meg a(z) <b>%1$s</b> fejlesztőjét a frissítésről.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s az örökölt Shizakit kéri</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> modern Shizaki támogatással rendelkezik, de az örökölt Shizakit kéri. Ez azért lehet, mert a Shizaki nem fut, ellenőrizze a Shizaki alkalmazást.<p>Az örökölt Shizaki 2019 márciusa óta elavult.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Nyissa meg a Shizakit</string>
     <string name="wadb_notification_attempt_now">Újra</string>
     <!-- Manage tab -->
     <string name="tab_manage">Alkalmazásműveletek</string>
@@ -1165,7 +1165,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="permissions_phantom">Háttérfolyamatok</string>
     <string name="permissions_phantom_summary">Az Android 12 és újabb verziói leállíthatják az alkalmazás által elindított folyamatokat az alkalmazás bezárása után. Ez a rendszerindítás után a szerver leállását okozhatja. Ez a beállítás az egész eszközre vonatkozik, és az eszköz újraindítását teheti szükségessé.</string>
     <string name="permissions_action_deny">Tiltás</string>
-    <string name="permissions_phantom_failed">Nem sikerült módosítani. Ehhez Shizuku-ra vagy a WRITE_SECURE_SETTINGS jogosultságra van szükség.</string>
+    <string name="permissions_phantom_failed">Nem sikerült módosítani. Ehhez Shizaki-ra vagy a WRITE_SECURE_SETTINGS jogosultságra van szükség.</string>
     <string name="manage_status_removed">Eltávolítva, adatok megőrizve</string>
     <string name="manage_status_disabled">Letiltva</string>
     <string name="manage_status_suspended">Felfüggesztve</string>
@@ -1209,7 +1209,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="app_section_actions">Műveletek</string>
     <string name="app_section_battery">Akkumulátor</string>
     <string name="app_section_info">Infó</string>
-    <string name="app_permissions_note">Csak a fejlesztői vagy a veszélyes védelmi szintű engedélyek módosíthatók adb-n keresztül. A platform a többit elutasítja, függetlenül attól, hogy a Shizuku mennyire megbízható, így ezeknél a soroknál a kapcsoló kikapcsolva marad.</string>
+    <string name="app_permissions_note">Csak a fejlesztői vagy a veszélyes védelmi szintű engedélyek módosíthatók adb-n keresztül. A platform a többit elutasítja, függetlenül attól, hogy a Shizaki mennyire megbízható, így ezeknél a soroknál a kapcsoló kikapcsolva marad.</string>
     <string name="app_permissions_none">Ennek az alkalmazásnak nincsenek rendszerengedélyei.</string>
     <string name="app_permission_locked">%1$s, ADB-n keresztül nem módosítható</string>
     <string name="app_permission_granted">Engedély megadva</string>
@@ -1219,7 +1219,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="app_grant_confirm_ok">Megadás</string>
     <string name="app_action_failed">Az Android ezt elutasította. Semmi sem változott.</string>
     <string name="app_ops_note">Az app opokat maga a rendszer vizsgálja, az alábbiakat pedig az adb módosíthatja. Néhány képesség nem app op, hanem speciális hozzáférés a rendszerbeállításokban – ilyen a teljes fájlhozzáférés, a használati hozzáférés, a pontos ébresztések és a rendszerbeállítások módosítása –, ezeket egyetlen alkalmazás sem tudja módosítani.</string>
-    <string name="app_ops_needs_shizuku">Indítsd el a Shizukut az app opok olvasásához és módosításához.</string>
+    <string name="app_ops_needs_shizuku">Indítsd el a Shizakit az app opok olvasásához és módosításához.</string>
     <string name="app_op_background">Futtatás a háttérben</string>
     <string name="app_op_background_note">A Tiltás megakadályozza a háttérben való futását.</string>
     <string name="app_op_any_background">Automatikus indítás rendszerindításkor</string>
@@ -1271,7 +1271,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="app_action_restore_note">Visszaállít egy eltávolított rendszeralkalmazást ennél a felhasználónál.</string>
     <string name="app_section_data">Alkalmazásadatok</string>
     <string name="app_data_note">Exportálja az OBB-t és az Android/data tartalmát. A belső appadatokhoz root kell, ezek nem kerülnek bele.</string>
-    <string name="app_data_needs_shizuku">Indítsd el a Shizukut az appadatok exportálásához vagy importálásához.</string>
+    <string name="app_data_needs_shizuku">Indítsd el a Shizakit az appadatok exportálásához vagy importálásához.</string>
     <string name="app_data_export">Alkalmazásadatok exportálása</string>
     <string name="app_data_export_note">Leállítja az appot, és ZIP-fájlba menti az OBB-t és a külső adatokat.</string>
     <string name="app_data_import">Alkalmazásadatok importálása</string>
@@ -1292,7 +1292,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="app_confirm_disable">Letiltod az %1$s elemet? Addig nem fog futni, amíg újra engedélyezed.</string>
     <string name="app_confirm_clear_data">Törlöd az %1$s összes adatát? Ez nem visszavonható.</string>
     <string name="app_confirm_uninstall">Törlöd az %1$s összes adatát? Ez nem visszavonható.</string>
-    <string name="app_battery_needs_shizuku">Indítsd el a Shizukut az akkumulátorbeállítások módosításához.</string>
+    <string name="app_battery_needs_shizuku">Indítsd el a Shizakit az akkumulátorbeállítások módosításához.</string>
     <string name="app_battery_bucket">Készenléti csoport</string>
     <string name="app_battery_pick_title">Készenléti csoport</string>
     <string name="app_bucket_active">Korlátozás nélküli</string>
@@ -1312,7 +1312,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="app_battery_unrestricted">Akkumulátor-optimalizálás mellőzése</string>
     <string name="app_battery_unrestricted_note">Engedi, hogy aktív maradjon Doze módban, de több akkumulátort fogyaszt.</string>
     <string name="app_section_network">Hálózat</string>
-    <string name="app_network_needs_shizuku">Indítsd el a Shizukut, hogy módosítsd, mihez férhet hozzá egy app.</string>
+    <string name="app_network_needs_shizuku">Indítsd el a Shizakit, hogy módosítsd, mihez férhet hozzá egy app.</string>
     <string name="app_network_unsupported">Ez az eszköz nem támogatja az ehhez szükséges tűzfalat.</string>
     <string name="app_network_block">Hálózati hozzáférés tiltása</string>
     <string name="app_network_block_note">A rendszer eldobja a forgalmát.</string>
@@ -1323,8 +1323,8 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="firewall_mobile_only_off">Összes hálózat</string>
     <string name="firewall_mobile_only_failed">Nem sikerült módosítani a mobiladatra vonatkozó szabályt</string>
     <string name="firewall_smart_title">Intelligens előtér</string>
-    <string name="firewall_smart_summary">Feloldott képernyő mellett ideiglenesen engedélyezi a fókuszban lévő kiválasztott appot. Ha a figyelés megszakad, az utolsó kivétel megmaradhat, amíg a Shizuku újra nem kapcsolódik.</string>
-    <string name="firewall_smart_running">Dinamikus tűzfalszabályok alkalmazása a Shizuku futása közben</string>
+    <string name="firewall_smart_summary">Feloldott képernyő mellett ideiglenesen engedélyezi a fókuszban lévő kiválasztott appot. Ha a figyelés megszakad, az utolsó kivétel megmaradhat, amíg a Shizaki újra nem kapcsolódik.</string>
+    <string name="firewall_smart_running">Dinamikus tűzfalszabályok alkalmazása a Shizaki futása közben</string>
     <string name="firewall_smart_unavailable">​Várakozás a tűzfelhozzáférésre vagy az előtérben lévő app érzékelésére</string>
     <string name="firewall_smart_restoring">Várakozás a hálózati tiltások visszaállítására</string>
     <string name="firewall_smart_stop">Dinamikus tűzfalszabályok leállítása</string>
@@ -1333,7 +1333,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="firewall_mode_summary">Állítsd be, hogyan blokkolja a kijelölt appokat.</string>
     <string name="firewall_default_title">Alapértelmezett</string>
     <string name="firewall_hybrid_title">Hibrid</string>
-    <string name="firewall_hybrid_summary">Állítsd be külön-külön a kiválasztott appok szabályát. Ha a figyelés megszakad, az ideiglenes elérés megmaradhat a Shizuku újracsatlakozásáig.</string>
+    <string name="firewall_hybrid_summary">Állítsd be külön-külön a kiválasztott appok szabályát. Ha a figyelés megszakad, az ideiglenes elérés megmaradhat a Shizaki újracsatlakozásáig.</string>
     <string name="firewall_app_always_block">Mindig tiltsa</string>
     <string name="firewall_app_foreground_only">Csak előtérben</string>
     <!-- The three answers every switch outside the app can give. Unknown is its own word: a
@@ -1342,7 +1342,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="lab_state_off">Ki</string>
     <string name="lab_state_unavailable">Nem elérhető</string>
     <!-- The switches in the shade and on the home screen that are not about one app. -->
-    <string name="lab_switch_service">Shizuku szolgáltatás</string>
+    <string name="lab_switch_service">Shizaki szolgáltatás</string>
     <string name="lab_switch_hiding">Elrejtés</string>
     <string name="lab_switch_watchdog">Önvédelem</string>
     <!-- The three platform settings themselves, and the hiding switches that are about the same
@@ -1368,7 +1368,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <!-- The Labs screen that decides which of this app's quick settings tiles the system's tile
          picker offers. -->
     <string name="labs_quick_tiles">Gyorsbeállítások csempék</string>
-    <string name="quick_tiles_summary">Válaszd ki, mely Shizuku-csempék jelenjenek meg a gyorsbeállítások panelen. Ha kikapcsolsz egyet, a panelről is eltávolítja, ha már ott van.</string>
+    <string name="quick_tiles_summary">Válaszd ki, mely Shizaki-csempék jelenjenek meg a gyorsbeállítások panelen. Ha kikapcsolsz egyet, a panelről is eltávolítja, ha már ott van.</string>
     <string name="app_info_version">Verzió</string>
     <string name="app_info_uid">UID</string>
     <string name="app_info_target_sdk">Cél SDK</string>
@@ -1394,16 +1394,16 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="accessibility_filter_off">Ki</string>
     <string name="accessibility_filter_on">Be</string>
     <string name="accessibility_no_match">Nincs a keresésnek megfelelő szolgáltatás.</string>
-    <string name="accessibility_write_failed">Nem sikerült módosítani a szolgáltatást. Ellenőrizd, hogy fut-e a Shizuku.</string>
+    <string name="accessibility_write_failed">Nem sikerült módosítani a szolgáltatást. Ellenőrizd, hogy fut-e a Shizaki.</string>
     <string name="accessibility_notification_channel">Kisegítő lehetőségek szolgáltatás</string>
     <string name="accessibility_notification_title">Kisegítő szolgáltatások bekapcsolva tartva</string>
-    <string name="accessibility_notification_text">A Shizuku-Next visszakapcsolja a zárolt szolgáltatásokat, ha az Android kikapcsolja őket.</string>
+    <string name="accessibility_notification_text">A Shizaki visszakapcsolja a zárolt szolgáltatásokat, ha az Android kikapcsolja őket.</string>
     <string name="wifi_passwords_show">Jelszó megjelenítése</string>
     <string name="wifi_passwords_hide">Jelszó elrejtése</string>
     <string name="wifi_passwords_copy">Jelszó másolása</string>
     <string name="wifi_passwords_none">Nincs jelszó</string>
     <string name="wifi_passwords_empty">Nincsenek mentett hálózatok.</string>
-    <string name="wifi_passwords_needs_shizuku">A Shizuku nem fut, ezért nincs shell, amivel beolvashatók lennének a mentett hálózatok.</string>
+    <string name="wifi_passwords_needs_shizuku">A Shizaki nem fut, ezért nincs shell, amivel beolvashatók lennének a mentett hálózatok.</string>
     <string name="wifi_passwords_failed">A wifi-szolgáltatás nem válaszolt. A naplóban megtalálod, mit írt.</string>
     <string name="wifi_passwords_unsupported">A mentett hálózatok beolvasásához legalább Android 9 szükséges, innen érhető el a rejtett wifi-szolgáltatás.</string>
     <string name="wifi_passwords_search_hint">Hálózatkeresés</string>
@@ -1452,7 +1452,7 @@ A Shizuku közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="files_show_hidden">Rejtett fájlok megjelenítése</string>
     <string name="files_hide_hidden">Rejtett fájlok elrejtése</string>
     <string name="files_failed">%1$s nem listázható. Nincs shell-hozzáférés, vagy hiányzik a mappa.</string>
-    <string name="files_needs_shizuku">A Shizuku nem fut, ezért a fájlok nem olvashatók.</string>
+    <string name="files_needs_shizuku">A Shizaki nem fut, ezért a fájlok nem olvashatók.</string>
     <string name="files_preview_binary">Ez nem szövegfájl, ezért nem jeleníthető meg.</string>
     <string name="files_preview_failed">Nem sikerült beolvasni ezt a fájlt.</string>
     <string name="files_preview_truncated">Csak a fájl eleje látható.</string>

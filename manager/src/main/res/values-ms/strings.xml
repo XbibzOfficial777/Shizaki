@@ -23,7 +23,7 @@
     <string name="dialog_adb_pairing_paring_code">Kod berpasangan</string>
     <string name="paring_code_is_wrong">Memadankan kod adalah salah.</string>
     <string name="cannot_connect_port">Tidak boleh menyambung ke perkhidmatan penyahpepijatan
-        wayarles.\n\nSila pastikan Shizuku disenaraikan putih dalam semua firewall, blok iklan, VPN
+        wayarles.\n\nSila pastikan Shizaki disenaraikan putih dalam semua firewall, blok iklan, VPN
         atau apl serupa yang boleh menyekat akses rangkaian.</string>
     <string name="dialog_adb_pairing_message">Sila mulakan berpasangan dengan melakukan
         langkah-langkah berikut:\n- Navigasi ke \"Pilihan Pemaju\"\n- Dayakan \"Penyahpepijatan
@@ -43,7 +43,7 @@
     <string name="dialog_adb_pairing_accessibility_navigate">Sila mulakan berpasangan dengan
         melakukan langkah berikut:\n- Navigasi ke \"Pilihan Pembangun\"\n- Dayakan \"penyahpepijatan
         USB\" dan \"Penyahpepijatan wayarles\"\n- Ketik sebelah kiri \"Penyahpepijatan wayarles\"\n-
-        Ketik \"Gandingkan peranti dengan peranti.\" Shizuku akan mengesan kod pasangan secara
+        Ketik \"Gandingkan peranti dengan peranti.\" Shizaki akan mengesan kod pasangan secara
         automatik.</string>
     <string name="adb_pairing_requires_multi_window">Sila masukkan mod skrin belah (berbilang
         tetingkap) dahulu.</string>
@@ -57,7 +57,7 @@
     <string name="enable">Dayakan</string>
     <string name="development_settings">Pilihan pemaju</string>
     <string name="notification_settings">Pilihan pemberitahuan</string>
-    <string name="adb_pairing_tutorial_content_notification">Pemberitahuan daripada Shizuku akan
+    <string name="adb_pairing_tutorial_content_notification">Pemberitahuan daripada Shizaki akan
         membantu anda melengkapkan gandingan.</string>
     <string name="adb_pairing_tutorial_content_steps">Navigasi ke \"Pilihan Pembangun\", kemudian
         dayakan \"penyahpepijatan USB\" dan \"Penyahpepijatan wayarles\".</string>
@@ -65,23 +65,23 @@
         \"Penyahpepijatan wayarles\", kemudian ketik \"Gandingkan peranti dengan kod berpasangan.\"
         Masukkan kod dalam pemberitahuan untuk melengkapkan gandingan.</string>
     <string name="adb_pairing_tutorial_content_notification_blocked">Proses berpasangan memerlukan
-        anda berinteraksi dengan pemberitahuan daripada Shizuku. Sila benarkan Shizuku menyiarkan
+        anda berinteraksi dengan pemberitahuan daripada Shizaki. Sila benarkan Shizaki menyiarkan
         pemberitahuan.</string>
     <string name="adb_pairing_tutorial_content_miui">Pengguna MIUI mungkin perlu menukar gaya
         pemberitahuan kepada \"Android\" daripada \"Pemberitahuan\" - \"Teduhan pemberitahuan\"
         dalam tetapan sistem.</string>
     <string name="adb_pairing_tutorial_content_miui_2">Jika tidak, anda mungkin tidak dapat
         memasukkan kod berpasangan daripada pemberitahuan.</string>
-    <string name="adb_pairing_tutorial_content_finish">Kembali ke Shizuku dan mulakan Shizuku.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku perlu mengakses rangkaian tempatan.
+    <string name="adb_pairing_tutorial_content_finish">Kembali ke Shizaki dan mulakan Shizaki.</string>
+    <string name="adb_pairing_tutorial_content_network">Shizaki perlu mengakses rangkaian tempatan.
         Ia dikawal oleh kebenaran rangkaian.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sesetengah sistem
         (seperti MIUI) tidak membenarkan apl mengakses rangkaian apabila ia tidak kelihatan,
         walaupun apl menggunakan perkhidmatan latar depan. Sila lumpuhkan ciri pengoptimuman bateri
-        untuk Shizuku pada sistem sedemikian.</string>
+        untuk Shizaki pada sistem sedemikian.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Mula (untuk peranti berakar)]]></string>
-    <string name="home_root_description"><![CDATA[Jika anda menggunakan Magisk, anda boleh mencuba %1$s. Bagi pengguna root, ia akhirnya akan menggantikan Shizuku. Perhatikan, aplikasi sedia ada perlu berubah sedikit untuk menggunakan %2$s.]]></string>
+    <string name="home_root_description"><![CDATA[Jika anda menggunakan Magisk, anda boleh mencuba %1$s. Bagi pengguna root, ia akhirnya akan menggantikan Shizaki. Perhatikan, aplikasi sedia ada perlu berubah sedikit untuk menggunakan %2$s.]]></string>
     <string name="home_root_button_start">Mulakan</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -92,7 +92,7 @@
     <!-- Home - Learn more -->
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Kebenaran adb adalah terhad</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Kemungkinan besar pengeluar peranti anda mengehadkan kebenaran adb.<p>Mungkin terdapat penyelesaian untuk sistem anda dalam <b><a href=\"%1$s\">dokumen ini</a></b>.]]></string>
@@ -109,7 +109,7 @@
     <string name="terminal_tutorial_miui">Pengguna telah melaporkan bahawa MIUI memecahkan Rangka
         Kerja Akses Storan, yang digunakan oleh fungsi eksport.</string>
     <string name="terminal_tutorial_miui_2">Jika anda menggunakan MIUI, anda mungkin perlu
-        mengekstrak fail daripada folder aset dalam APK Shizuku.</string>
+        mengekstrak fail daripada folder aset dalam APK Shizaki.</string>
     <string name="terminal_tutorial_1">Eksport fail ke folder baharu.</string>
     <string name="terminal_tutorial_1_description">Dua fail akan dieksport: %1$s dan %2$s. Jika fail
         sudah wujud dalam folder yang dipilih, ia akan dipadamkan.</string>
@@ -124,18 +124,18 @@
     <!-- Settings -->
     <string name="settings_start_on_boot">Mulakan semasa but</string>
     <string name="settings_watchdog">Pengawas</string>
-    <string name="settings_watchdog_summary">Mulakan semula Shizuku secara automatik jika ia ranap</string>
+    <string name="settings_watchdog_summary">Mulakan semula Shizaki secara automatik jika ia ranap</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
     <string name="settings_tcp_mode">mod TCP</string>
-    <string name="settings_tcp_mode_summary">"Membenarkan Shizuku memulakan semula tanpa Wi-Fi.
-        (Shizuku mesti bermula sekali sejak but semula)"</string>
+    <string name="settings_tcp_mode_summary">"Membenarkan Shizaki memulakan semula tanpa Wi-Fi.
+        (Shizaki mesti bermula sekali sejak but semula)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP akan ditutup serta-merta. Anda
         memerlukan Wi-Fi untuk menghidupkan mod TCP sekali lagi. Teruskan?"</string>
     <string name="settings_restart_dialog_title">Mulakan semula Diperlukan</string>
-    <string name="settings_restart_dialog_message">Shizuku perlu memulakan semula untuk menggunakan
+    <string name="settings_restart_dialog_message">Shizaki perlu memulakan semula untuk menggunakan
         tetapan ini.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi diperlukan. Shizuku akan terus berjalan dan menunggu sambungan Wi-Fi sebelum dimulakan semula di latar belakang.</b>]]></string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi diperlukan. Shizaki akan terus berjalan dan menunggu sambungan Wi-Fi sebelum dimulakan semula di latar belakang.</b>]]></string>
     <string name="settings_tcp_port">port TCP</string>
     <string name="settings_language">Bahasa</string>
     <string name="settings_black_night_theme">Tema malam hitam</string>
@@ -143,7 +143,7 @@
         didayakan</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="settings_help">Tolong</string>
     <string name="settings_report_bug">Laporkan pepijat</string>
@@ -176,7 +176,7 @@
     <string name="snackbar_action_fix">Betulkan</string>
     <!-- Updates -->
     <!-- Toast -->
-    <string name="toast_pairing_timeout">Perkhidmatan gandingan Shizuku tamat masa.</string>
+    <string name="toast_pairing_timeout">Perkhidmatan gandingan Shizaki tamat masa.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme_off">Sentiasa ringan</string>
     <string name="dark_theme_on">Sentiasa gelap</string>
@@ -191,13 +191,13 @@
     <string name="notification_adb_pairing_stop_searching">Berhenti mencari</string>
     <string name="notification_adb_pairing_working_title">Berpasangan sedang berjalan</string>
     <string name="notification_adb_pairing_succeed_title">Berganding berjaya</string>
-    <string name="notification_adb_pairing_succeed_text">Anda boleh memulakan perkhidmatan Shizuku
+    <string name="notification_adb_pairing_succeed_text">Anda boleh memulakan perkhidmatan Shizaki
         sekarang.</string>
     <string name="notification_adb_pairing_failed_title">Gagal bergandingan</string>
     <string name="notification_adb_pairing_retry">Cuba semula</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">akses Shizuku</string>
-    <string name="permission_description">Benarkan apl menggunakan Shizuku.</string>
+    <string name="permission_label">akses Shizaki</string>
+    <string name="permission_description">Benarkan apl menggunakan Shizaki.</string>
     <string name="permission_warning_template"><![CDATA[Benarkan <b>%1$s</b> ke %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Benarkan sepanjang masa</string>
     <string name="grant_dialog_button_deny">"Nafikan"</string>
@@ -206,19 +206,19 @@
     <string name="start_with_root_failed">Tidak dapat memulakan perkhidmatan kerana kebenaran root
         tidak diberikan atau peranti ini tidak berakar.</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">Memulakan Shizuku…</string>
+    <string name="wadb_notification_title">Memulakan Shizaki…</string>
     <string name="wadb_notification_wifi_required">Menunggu sambungan Wi-Fi sebelum meneruskan</string>
     <string name="wadb_notification_retry">Menunggu untuk mencuba semula</string>
     <string name="wadb_error_title">Ralat semasa memulakan but</string>
     <string name="wadb_error_notify_dev">Ketik untuk memberitahu pembangun.</string>
     <string name="wadb_permission_error_notification_title">Ralat Kebenaran</string>
-    <string name="wadb_permission_error_notification_content">Shizuku memerlukan
+    <string name="wadb_permission_error_notification_content">Shizaki memerlukan
         WRITE_SECURE_SETTINGS untuk bermula semasa but. Ketik untuk mengetahui cara memberikannya.</string>
     <!-- Shell -->
     <!-- Watchdog -->
     <string name="watchdog_running">Anjing pengawas sedang berjalan</string>
     <string name="watchdog_turn_off">Mati</string>
-    <string name="watchdog_shizuku_crashed_title">Shizuku terhempas baru-baru ini</string>
+    <string name="watchdog_shizuku_crashed_title">Shizaki terhempas baru-baru ini</string>
     <string name="watchdog_shizuku_crashed_text">Pengawas memulakan semula perkhidmatan. Ketik untuk
         mengetahui tentang kemungkinan pembetulan untuk mengelakkan ranap masa hadapan.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Matikan Makluman</string>
@@ -228,14 +228,14 @@
     <string name="toast_copied_to_clipboard">Disalin ke papan keratan</string>
     <string name="accessibility_service_description">Menyediakan sokongan berpasangan untuk peranti
         (cth, TV yang menjalankan Android 14+) yang pemberitahuan atau skrin pisah tidak boleh
-        digunakan.\n\nMendayakan Shizuku untuk mengekstrak kod gandingan daripada skrin pasangan
+        digunakan.\n\nMendayakan Shizaki untuk mengekstrak kod gandingan daripada skrin pasangan
         nyahpepijat wayarles. Ia akan melumpuhkan dirinya apabila kod berpasangan ditemui.</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s tidak menyokong Shizuku moden</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Shizuku warisan telah ditamatkan sejak Mac 2019. Selain itu, Shizuku warisan tidak berfungsi pada sistem Android yang lebih baharu.<p>Sila minta pembangun <b>%1$s</b> untuk mengemas kini.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s sedang meminta Shizuku warisan</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> mempunyai sokongan Shizuku moden, tetapi ia meminta Shizuku warisan. Ini mungkin kerana Shizuku tidak berjalan, sila semak dalam aplikasi Shizuku.<p>Legasi Shizuku telah ditamatkan sejak Mac 2019.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Buka Shizuku</string>
+    <string name="dialog_legacy_not_support_title">%1$s tidak menyokong Shizaki moden</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Shizaki warisan telah ditamatkan sejak Mac 2019. Selain itu, Shizaki warisan tidak berfungsi pada sistem Android yang lebih baharu.<p>Sila minta pembangun <b>%1$s</b> untuk mengemas kini.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s sedang meminta Shizaki warisan</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> mempunyai sokongan Shizaki moden, tetapi ia meminta Shizaki warisan. Ini mungkin kerana Shizaki tidak berjalan, sila semak dalam aplikasi Shizaki.<p>Legasi Shizaki telah ditamatkan sejak Mac 2019.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Buka Shizaki</string>
     <string name="wadb_notification_attempt_now">Cuba semula</string>
     <!-- Manage tab -->
     <string name="permissions_action_deny">Nafikan</string>

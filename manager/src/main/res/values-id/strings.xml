@@ -14,11 +14,11 @@
     <string name="home_wireless_adb_starting_without_wifi">Memulai tanpa jaringan: perangkat diminta mengaktifkan debugging nirkabel berulang kali hingga fitur tersebut menyala stabil. Proses ini bisa memakan waktu hingga dua menit sebelum dimulai atau berhenti mencoba.</string>
     <string name="home_usb_adb_needs_network">Menjalankan lewat USB menggunakan port ADB klasik, dan membukanya kembali membutuhkan jaringan. Hubungkan ke WLAN sekali, atau pilih <b>Mulai tanpa Wi-Fi</b> sebagai metode mulai lalu jalankan lewat debugging nirkabel.</string>
     <string name="home_usb_adb_needs_network_no_option">Menjalankan lewat USB menggunakan port ADB klasik, dan membukanya kembali membutuhkan jaringan. Hubungkan ke Wi-Fi sekali, atau mulai dari komputer dengan Perintah ADB di Metode lain.</string>
-    <string name="home_usb_adb_needs_computer">Menjalankan lewat USB membutuhkan port ADB klasik. Di versi Android ini, hubungkan ke komputer dan mulai Shizuku dengan perintah ADB di Metode lain.</string>
+    <string name="home_usb_adb_needs_computer">Menjalankan lewat USB membutuhkan port ADB klasik. Di versi Android ini, hubungkan ke komputer dan mulai Shizaki dengan perintah ADB di Metode lain.</string>
     <string name="home_wireless_adb_summary">Mulai menggunakan debugging nirkabel.</string>
     <string name="home_usb_adb_title"><![CDATA[Mulai lewat debugging USB]]></string>
     <string name="home_usb_adb_summary">Mulai menggunakan debugging USB.</string>
-    <string name="home_support_body">Shizuku-Next ini gratis dan tanpa iklan. Secangkir kopi dihitung sebagai bagian dari waktu yang dibutuhkan untuk perawatan.</string>
+    <string name="home_support_body">Shizaki ini gratis dan tanpa iklan. Secangkir kopi dihitung sebagai bagian dari waktu yang dibutuhkan untuk perawatan.</string>
     <string name="diagnostics_title">Diagnosis</string>
     <string name="diagnostics_copy">Salin diagnosis</string>
     <string name="diagnostics_copied">Diagnosis disalin</string>
@@ -60,7 +60,7 @@
     <string name="dialog_adb_pairing_discovery">Mencari layanan penyambung</string>
     <string name="dialog_adb_pairing_paring_code">Kode penghubung</string>
     <string name="paring_code_is_wrong">Kode penghubung tidak sesuai.</string>
-    <string name="cannot_connect_port">Tidak dapat terhubung ke layanan debugging nirkabel.\n\nPastikan Shizuku masuk daftar putih di semua firewall, pemblokir iklan, VPN, atau aplikasi serupa yang dapat membatasi akses jaringan.</string>
+    <string name="cannot_connect_port">Tidak dapat terhubung ke layanan debugging nirkabel.\n\nPastikan Shizaki masuk daftar putih di semua firewall, pemblokir iklan, VPN, atau aplikasi serupa yang dapat membatasi akses jaringan.</string>
     <string name="dialog_adb_pairing_message">Silakan mulai memasangkan dengan melakukan langkah-langkah berikut:\n- Arahkan ke \"Opsi Pengembang\"\n- Aktifkan \"Debugging USB\" dan \"Debugging Nirkabel\"\n- Ketuk sisi kiri \"Debugging Nirkabel\"\n- Ketuk \"Pasangkan perangkat dengan kode pemasangan\"\n- Masukkan kode pemasangan di notifikasi</string>
     <!-- The in-app dialog's steps differ from the notification flow's, so they get their own key:
          a translation of dialog_adb_pairing_message would still tell the user to type the code
@@ -74,11 +74,11 @@
     <!-- The TV form of dialog_adb_pairing_accessibility_permission. TV Settings has no menu in
          App info, so there is no "Allow restricted settings" to point at; ^1 is the app-ops
          command. -->
-    <string name="dialog_adb_pairing_accessibility_permission_tv">Android memblokir sakelar ini untuk aplikasi yang diinstal di luar toko aplikasi, dan TV, Info aplikasi tidak punya opsi \"Izinkan pengaturan terbatas\" untuk membuka blokirannya. Diperlukan komputer yang terhubung ke TV ini lewat ADB satu kali: baik memberikan izin di atas, yang membuat Shizuku menyalakan layanannya dengan sendirinya, atau membuka blokiran sakelar dengan:\n\n^1</string>
-    <string name="dialog_adb_pairing_accessibility_enable_watch">Penyandingan otomatis membaca kode dari dialog sistem, jadi layanan aksesibilitas Shizuku harus diaktifkan. Aktifkan di layar berikutnya.\n\nJika sakelar berwarna abu-abu, buka Info Aplikasi dan izinkan pembatasan.</string>
+    <string name="dialog_adb_pairing_accessibility_permission_tv">Android memblokir sakelar ini untuk aplikasi yang diinstal di luar toko aplikasi, dan TV, Info aplikasi tidak punya opsi \"Izinkan pengaturan terbatas\" untuk membuka blokirannya. Diperlukan komputer yang terhubung ke TV ini lewat ADB satu kali: baik memberikan izin di atas, yang membuat Shizaki menyalakan layanannya dengan sendirinya, atau membuka blokiran sakelar dengan:\n\n^1</string>
+    <string name="dialog_adb_pairing_accessibility_enable_watch">Penyandingan otomatis membaca kode dari dialog sistem, jadi layanan aksesibilitas Shizaki harus diaktifkan. Aktifkan di layar berikutnya.\n\nJika sakelar berwarna abu-abu, buka Info Aplikasi dan izinkan pembatasan.</string>
     <string name="dialog_adb_pairing_open_app_info">Info aplikasi</string>
-    <string name="dialog_adb_pairing_accessibility_enable">Pemasangan otomatis membaca kode dari dialog sistem lewat layanan aksesibilitas Shizuku, jadi ini perlu diaktifkan, dan hanya saat: layanan mati sendiri saat kode ditemukan, atau setelah semenit untuk menghemat daya. Normalnya Shizuku menyalakannya dengan sendirinya, dan diperlukan izin WRITE_SECURE_SETTINGS, yang dimana aplikasi yang baru diinstal tidak mendapatkannya.\n\nAktifkan di layar berikutnya, ketik kodenya sendiri di bawah Petunjuk, atau dapatkan sekali izin:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">Silakan mulai pemasangan dengan melakukan langkah-langkah berikut:\n- Buka \"Opsi Pengembang\"\n- Aktifkan \"Debugging USB\" dan \"Debugging Nirkabel\"\n- Ketuk sisi kiri \"Debugging Nirkabel\"\n- Ketuk \"Pasangkan perangkat dengan kode pemasangan.\" Shizuku akan secara otomatis mendeteksi kode pemasangan.</string>
+    <string name="dialog_adb_pairing_accessibility_enable">Pemasangan otomatis membaca kode dari dialog sistem lewat layanan aksesibilitas Shizaki, jadi ini perlu diaktifkan, dan hanya saat: layanan mati sendiri saat kode ditemukan, atau setelah semenit untuk menghemat daya. Normalnya Shizaki menyalakannya dengan sendirinya, dan diperlukan izin WRITE_SECURE_SETTINGS, yang dimana aplikasi yang baru diinstal tidak mendapatkannya.\n\nAktifkan di layar berikutnya, ketik kodenya sendiri di bawah Petunjuk, atau dapatkan sekali izin:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">Silakan mulai pemasangan dengan melakukan langkah-langkah berikut:\n- Buka \"Opsi Pengembang\"\n- Aktifkan \"Debugging USB\" dan \"Debugging Nirkabel\"\n- Ketuk sisi kiri \"Debugging Nirkabel\"\n- Ketuk \"Pasangkan perangkat dengan kode pemasangan.\" Shizaki akan secara otomatis mendeteksi kode pemasangan.</string>
     <string name="adb_pairing_requires_multi_window">Harap pindah ke mode layar pisah (split-screen)
         terlebih dahulu.</string>
     <string name="adb_pairing_requires_multi_window_reason">Sistem mengharuskan dialog pemasangan
@@ -89,13 +89,13 @@
     <string name="adb_error_stop_tcp">Gagal menghentikan ADB melalui TCP</string>
     <string name="adb_pair_required">Harap lakukan penyambungan terlebih dahulu.</string>
     <string name="enable">Memungkinkan</string>
-    <string name="auto_pair_instructions">Pair without typing a code:\n\n1. Developer options → Wireless debugging\n2. Pair device with pairing code\n\nShizuku reads the code and port straight from that dialog and starts itself. Keep the dialog open until pairing finishes.</string>
-    <string name="auto_pair_instructions_watch">Shizuku membuka Opsi Pengembang dan Debuging Nirkabel, membaca kode pemasangan, dan memulai. Biarkan dialog sistem tetap terbuka hingga pemasangan selesai.</string>
+    <string name="auto_pair_instructions">Pair without typing a code:\n\n1. Developer options → Wireless debugging\n2. Pair device with pairing code\n\nShizaki reads the code and port straight from that dialog and starts itself. Keep the dialog open until pairing finishes.</string>
+    <string name="auto_pair_instructions_watch">Shizaki membuka Opsi Pengembang dan Debuging Nirkabel, membaca kode pemasangan, dan memulai. Biarkan dialog sistem tetap terbuka hingga pemasangan selesai.</string>
     <string name="auto_pair_manual">Manual</string>
     <string name="adb_pairing_developer_options">Opsi pengembang</string>
     <string name="development_settings">Pilihan pengembang</string>
     <string name="notification_settings">Pengaturan notifikasi</string>
-    <string name="adb_pairing_tutorial_content_notification">Notifikasi dari Shizuku akan membantu
+    <string name="adb_pairing_tutorial_content_notification">Notifikasi dari Shizaki akan membantu
         Anda untuk menyelesaikan pemasangan.</string>
     <string name="adb_pairing_tutorial_content_steps">Arahkan ke \"Opsi Pengembang\", lalu aktifkan
         \"Debugging USB\" dan \"Debugging Nirkabel\".</string>
@@ -103,20 +103,20 @@
         Nirkabel\", lalu ketuk \"Pasangkan perangkat dengan kode pemasangan\". Masukkan kode
         tersebut ke notifikasi untuk menyelesaikan pemasangan.</string>
     <string name="adb_pairing_tutorial_content_notification_blocked">Proses penyambungan membutuhkan
-        Anda untuk berinteraksi dengan notifikasi dari Shizuku. Mohon izinkan Shizuku untuk mengirim
+        Anda untuk berinteraksi dengan notifikasi dari Shizaki. Mohon izinkan Shizaki untuk mengirim
         pemberitahuan.</string>
     <string name="adb_pairing_tutorial_content_miui">Pengguna MIUI mungkin perlu mengubah gaya
         pemberitahuan ke \"Android\" dari \"Pemberitahuan\" - \"Bayangan pemberitahuan\" di
         pengaturan sistem.</string>
     <string name="adb_pairing_tutorial_content_miui_2">Jika tidak, Anda mungkin tidak dapat
         memasukkan kode pemasangan dari notifikasi.</string>
-    <string name="adb_pairing_tutorial_content_finish">Kembali ke Shizuku dan mulai Shizuku.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku perlu mengakses jaringan lokal.
+    <string name="adb_pairing_tutorial_content_finish">Kembali ke Shizaki dan mulai Shizaki.</string>
+    <string name="adb_pairing_tutorial_content_network">Shizaki perlu mengakses jaringan lokal.
         Jaringan ini dikontrol oleh izin jaringan.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Beberapa sistem (seperti MIUI) melarang aplikasi mengakses jaringan saat tidak terlihat, meskipun aplikasi tersebut menggunakan layanan latar depan. Harap nonaktifkan fitur pengoptimalan baterai untuk Shizuku pada sistem tersebut.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Beberapa sistem (seperti MIUI) melarang aplikasi mengakses jaringan saat tidak terlihat, meskipun aplikasi tersebut menggunakan layanan latar depan. Harap nonaktifkan fitur pengoptimalan baterai untuk Shizaki pada sistem tersebut.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Mulai dengan root]]></string>
-    <string name="home_root_description"><![CDATA[Jika Anda menggunakan Magisk, Anda bisa mencoba %1$s. Bagi pengguna root, Magisk nantinya akan menggantikan Shizuku. Perlu diketahui, aplikasi yang sudah ada perlu sedikit diubah agar dapat menggunakan %2$s.]]></string>
+    <string name="home_root_description"><![CDATA[Jika Anda menggunakan Magisk, Anda bisa mencoba %1$s. Bagi pengguna root, Magisk nantinya akan menggantikan Shizaki. Perlu diketahui, aplikasi yang sudah ada perlu sedikit diubah agar dapat menggunakan %2$s.]]></string>
     <string name="home_root_button_start">Mulai</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -128,12 +128,12 @@
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
     <string name="home_dialog_reboot_required_title">Reboot diperlukan</string>
-    <string name="home_dialog_reboot_required_message">Mulai ulang perangkat diperlukan agar Shizuku bekerja dengan baik. Untuk melanjutkan, silakan mulai ulang perangkat Anda.</string>
+    <string name="home_dialog_reboot_required_message">Mulai ulang perangkat diperlukan agar Shizaki bekerja dengan baik. Untuk melanjutkan, silakan mulai ulang perangkat Anda.</string>
     <string name="home_dialog_duplicate_app_detected_title">Aplikasi duplikat terdeteksi</string>
     <string name="home_dialog_duplicate_app_detected_message">Versi lain aplikasi ini terinstal di perangkat Anda. Untuk melanjutkan, silakan uninstal semua versi duplikat dan mulai ulang perangkat.</string>
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
-    <string name="home_permission_owned_by">Apps look Shizuku up by its permission, and Android says %1$s declares it - a copy of Shizuku, or what is left of one. Those apps will ask that one until it is uninstalled and the device is rebooted.</string>
-    <string name="home_permission_not_registered">Apps look Shizuku up by its permission, and Android has not registered it yet, which a reinstall can leave behind until the device is rebooted. Shizuku itself is unaffected; other apps may not find it.</string>
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
+    <string name="home_permission_owned_by">Apps look Shizaki up by its permission, and Android says %1$s declares it - a copy of Shizaki, or what is left of one. Those apps will ask that one until it is uninstalled and the device is rebooted.</string>
+    <string name="home_permission_not_registered">Apps look Shizaki up by its permission, and Android has not registered it yet, which a reinstall can leave behind until the device is rebooted. Shizaki itself is unaffected; other apps may not find it.</string>
     <string name="home_dialog_button_exit">Exit</string>
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Izin adb terbatas</string>
@@ -141,7 +141,7 @@
     <string name="app_management_toggle_all">Beralih semua</string>
     <string name="app_management_search_hint">Search apps</string>
     <string name="app_management_sort">Sort</string>
-    <string name="apps_needs_shizuku">Start Shizuku to see apps</string>
+    <string name="apps_needs_shizuku">Start Shizaki to see apps</string>
     <string name="apps_empty">No apps to show</string>
     <string name="apps_filter_empty">No apps in this filter</string>
     <string name="apps_filter_title">Filter aplikasi</string>
@@ -214,7 +214,7 @@
     <string name="rotation_note">Mode Otomatis mengikuti rotasi sistem. Mode Potret dan Lanskap mempertahankan tampilan saat aplikasi terbuka dan mengembalikannya ke posisi semula saat Anda menutupnya.</string>
     <string name="rotation_filter_configured">Terkonfigurasi</string>
     <string name="rotation_empty">Tidak ada aplikasi yang memiliki mode rotasi.</string>
-    <string name="rotation_needs_shizuku">Mulai Shizuku untuk mengubah rotasi.</string>
+    <string name="rotation_needs_shizuku">Mulai Shizaki untuk mengubah rotasi.</string>
     <string name="rotation_mode_title">Mode rotasi</string>
     <string name="rotation_mode_off">Matikan</string>
     <string name="rotation_mode_off_note">Gunakan orientasi aplikasi itu sendiri.</string>
@@ -256,7 +256,7 @@
     <string name="ringer_lock_switch">Kunci dering saat terkunci</string>
     <string name="ringer_lock_on_summary">Perubahan yang dilakukan di layar kunci akan dikembalikan semula.</string>
     <string name="ringer_lock_off_summary">Mode dering dapat diubah di layar kunci.</string>
-    <string name="ringer_lock_requirements">Menggunakan shell Shizuku, jadi Shizuku harus berjalan. Perubahan akan dikembalikan sesaat setelah dilakukan, bukan diblokir. Membutuhkan Android 15 atau yang lebih baru.</string>
+    <string name="ringer_lock_requirements">Menggunakan shell Shizaki, jadi Shizaki harus berjalan. Perubahan akan dikembalikan sesaat setelah dilakukan, bukan diblokir. Membutuhkan Android 15 atau yang lebih baru.</string>
     <string name="ringer_lock_notification_channel">Kunci suara</string>
     <string name="ringer_lock_notification_title">Mode suara terkunci</string>
     <string name="ringer_lock_notification_text">Tetap dalam %1$s saat perangkat terkunci.</string>
@@ -280,7 +280,7 @@
     <string name="tab_activities">Peluncur aktifitas</string>
     <string name="tab_power">Daya</string>
     <string name="power_description">Mulai ulang atau matikan layar tanpa menggunakan tombol ponsel.</string>
-    <string name="power_needs_shizuku">Jalankan Shizuku terlebih dahulu untuk menggunakan opsi ini.</string>
+    <string name="power_needs_shizuku">Jalankan Shizaki terlebih dahulu untuk menggunakan opsi ini.</string>
     <string name="power_reboot">Menyalakan ulang</string>
     <string name="power_reboot_summary">Mulai ulang telepon.</string>
     <string name="power_reboot_confirm">Telepon akan dinyalakan ulang sekarang. Pekerjaan yang tidak disimpan akan hilang.</string>
@@ -299,15 +299,15 @@
     <string name="power_confirm">Lanjutkan</string>
     <string name="power_soft_reboot">Reboot lunak</string>
     <string name="power_soft_reboot_summary">Mulai ulang Android tanpa memulai ulang kernel. Memerlukan akses root.</string>
-    <string name="power_soft_reboot_confirm">Android akan memulai ulang. Semua aplikasi dan antarmuka sistem akan ditutup lalu dibuka kembali, namun ponsel itu sendiri tidak akan memulai ulang. Anda mungkin perlu menjalankan Shizuku kembali setelahnya.</string>
+    <string name="power_soft_reboot_confirm">Android akan memulai ulang. Semua aplikasi dan antarmuka sistem akan ditutup lalu dibuka kembali, namun ponsel itu sendiri tidak akan memulai ulang. Anda mungkin perlu menjalankan Shizaki kembali setelahnya.</string>
     <string name="power_restart_system_ui">Mulai ulang UI sistem</string>
     <string name="power_restart_system_ui_summary">Mulai ulang bilah status, bilah navigasi, dan panel notifikasi. Memerlukan akses root.</string>
     <string name="power_needs_root">Akses root diperlukan, tetapi perangkat ini belum di-root.</string>
-    <string name="power_needs_shizuku_rooted">Shizuku tidak berjalan. Hanya tersedia opsi mulai ulang lunak.</string>
+    <string name="power_needs_shizuku_rooted">Shizaki tidak berjalan. Hanya tersedia opsi mulai ulang lunak.</string>
     <string name="power_failed">Tidak bisa menjalankan %1$s</string>
     <string name="tab_display">Tampilan</string>
     <string name="display_description">Ubah resolusi, kerapatan, dan kecepatan penyegaran layar. Jika layar menjadi sulit digunakan, ketuk Atur ulang di samping pengaturan tersebut.</string>
-    <string name="display_needs_shizuku">Jalankan Shizuku untuk melihat atau mengubah pengaturan ini.</string>
+    <string name="display_needs_shizuku">Jalankan Shizaki untuk melihat atau mengubah pengaturan ini.</string>
     <string name="display_resolution">Resolusi</string>
     <string name="display_resolution_summary">Ukuran layar dalam piksel (lebar x tinggi). Pengaturan ini mengubah seberapa besar sistem menggambar tampilan layar, bukan ukuran fisik layarnya.</string>
     <string name="display_density">Kerapatan</string>
@@ -330,7 +330,7 @@
     <string name="activities_exported">Diekspor</string>
     <string name="activities_not_exported">Tidak diekspor</string>
     <string name="activities_empty">Aplikasi ini menyatakan tidak ada aktivitas.</string>
-    <string name="activities_needs_shizuku">Shizuku tidak berjalan, dan hanya Shizuku yang dapat memulai aktivitas yang disembunyikan oleh aplikasi tersebut.</string>
+    <string name="activities_needs_shizuku">Shizaki tidak berjalan, dan hanya Shizaki yang dapat memulai aktivitas yang disembunyikan oleh aplikasi tersebut.</string>
     <string name="activities_refused">Aktivitas tidak dapat dimulai.</string>
     <string name="activities_long_press">Tekan lama pada suatu baris untuk melihat keseluruhan nama.</string>
     <string name="activities_detail_package">Paket</string>
@@ -432,7 +432,7 @@
     <string name="device_uptime">Waktu aktif</string>
     <string name="device_memory">Memori</string>
     <string name="device_storage">Penyimpanan</string>
-    <string name="device_shizuku">Shizuku</string>
+    <string name="device_shizuku">Shizaki</string>
     <string name="device_server">Server</string>
     <string name="device_start_method">Dimulai dengan</string>
     <string name="device_transport">Transport</string>
@@ -477,7 +477,7 @@
     <string name="log_capture_waiting">Merekam. Tidak ada catatan sama sekali.</string>
     <string name="log_capture_empty">Belum ada yang direkam.</string>
     <string name="log_capture_jump">Kerusakan terkini</string>
-    <string name="log_capture_needs_shizuku">Merekam log perangkat memerlukan Shizuku: membaca log aplikasi lain merupakan hak akses *shell*, dan aplikasi ini meminjam akses *shell* tersebut.</string>
+    <string name="log_capture_needs_shizuku">Merekam log perangkat memerlukan Shizaki: membaca log aplikasi lain merupakan hak akses *shell*, dan aplikasi ini meminjam akses *shell* tersebut.</string>
     <string name="log_capture_stopped_size">Rekaman dihentikan: batas ukuran telah tercapai.</string>
     <string name="log_capture_stopped_time">Rekaman dihentikan: batas waktu telah tercapai.</string>
     <string name="log_capture_stopped_ended">Perekaman dihentikan: aliran log berakhir</string>
@@ -489,11 +489,11 @@
     <string name="log_session_busy">%1$s masih direkam.</string>
     <string name="log_session_running">merekam</string>
     <string name="permissions_usage_access">Akses penggunaan</string>
-    <string name="permissions_usage_access_summary">Membiarkan daftar tersembunyi melihat aplikasi yang terbuka. Diperoleh dari Shizuku atau di pengaturan Akses penggunaan Android.</string>
+    <string name="permissions_usage_access_summary">Membiarkan daftar tersembunyi melihat aplikasi yang terbuka. Diperoleh dari Shizaki atau di pengaturan Akses penggunaan Android.</string>
     <string name="permissions_dump">Baca alasan keluar aplikasi</string>
-    <string name="permissions_dump_summary">Membiarkan daftar tersembunyi memberitahu aplikasi yang tertutup dan bukan hanya yang berjalan di latar belakang. Diperoleh dari Shizuku.</string>
+    <string name="permissions_dump_summary">Membiarkan daftar tersembunyi memberitahu aplikasi yang tertutup dan bukan hanya yang berjalan di latar belakang. Diperoleh dari Shizaki.</string>
     <string name="home_other_methods">Metode memulai lainnya</string>
-    <string name="home_hiding_active_note">Shizuku mungkin berhenti selama aplikasi tersembunyi terbuka karena menyembunyikan aplikasi memungkinkan memutus koneksi debug. Shizuku akan dimulai lagi saat aplikasi tersebut ditutup.</string>
+    <string name="home_hiding_active_note">Shizaki mungkin berhenti selama aplikasi tersembunyi terbuka karena menyembunyikan aplikasi memungkinkan memutus koneksi debug. Shizaki akan dimulai lagi saat aplikasi tersebut ditutup.</string>
     <string name="hiding_vpn_client_none">Tidak terpilih: pilih aplikasi VPN</string>
     <string name="hiding_notification_channel">Menyembunyikan</string>
     <string name="hiding_notification_title">Pengaturan disembunyikan</string>
@@ -509,9 +509,9 @@
     <string name="hiding_resume">Lanjutkan</string>
     <string name="hiding_start_again">Mulai lagi</string>
     <string name="hiding_notification_stopped_title">Menyembunyikan berhenti</string>
-    <string name="hiding_notification_stopped_text">Shizuku tidak berjalan, jadi menyembunyikan tidak bisa mendeteksi aplikasi yang terbuka. Semua pengaturan tersembunyi telah dipulihkan.</string>
-    <string name="hiding_carries_session_wireless">Tidak berlaku: Shizuku menggunakan debugging nirkabel, sehingga menyembunyikannya mungkin menghentikan Shizuku.</string>
-    <string name="hiding_carries_session_usb">Tidak berlaku: Shizuku menggunakan debugging USB, sehingga menyembunyikannya mungkin menghentikan Shizuku.</string>
+    <string name="hiding_notification_stopped_text">Shizaki tidak berjalan, jadi menyembunyikan tidak bisa mendeteksi aplikasi yang terbuka. Semua pengaturan tersembunyi telah dipulihkan.</string>
+    <string name="hiding_carries_session_wireless">Tidak berlaku: Shizaki menggunakan debugging nirkabel, sehingga menyembunyikannya mungkin menghentikan Shizaki.</string>
+    <string name="hiding_carries_session_usb">Tidak berlaku: Shizaki menggunakan debugging USB, sehingga menyembunyikannya mungkin menghentikan Shizaki.</string>
     <string name="tab_settings">Pengaturan</string>
     <string name="home_status_transport_label">Transport</string>
     <string name="home_status_started_with">Saat ini</string>
@@ -537,7 +537,7 @@
     <string name="status_value_none">-</string>
     <string name="status_running_short">Berjalan</string>
     <string name="status_stopped_short">Berhenti</string>
-    <string name="home_status_service_active">Layanan Shizuku aktif</string>
+    <string name="home_status_service_active">Layanan Shizaki aktif</string>
     <string name="home_status_service_stopped">Layanan shizuku tidak berjalan</string>
     <string name="action_start">Mulai</string>
     <string name="tools_stealth">Mode samaran</string>
@@ -611,8 +611,8 @@
     <string name="modules_action_short">Tindakan</string>
     <string name="modules_service_short">Layanan</string>
     <string name="modules_service_running_short">Menjalankan</string>
-    <string name="modules_summary">Tambahkan fitur ke Shizuku dengan modul dari komunitas</string>
-    <string name="modules_warning">Modul adalah skrip shell milik orang lain, dan berjalan melalui Shizuku dengan akses yang sama dengan Shizuku itu sendiri. Hanya instal modul yang Anda percaya, dan baca perintah yang akan dijalankan.</string>
+    <string name="modules_summary">Tambahkan fitur ke Shizaki dengan modul dari komunitas</string>
+    <string name="modules_warning">Modul adalah skrip shell milik orang lain, dan berjalan melalui Shizaki dengan akses yang sama dengan Shizaki itu sendiri. Hanya instal modul yang Anda percaya, dan baca perintah yang akan dijalankan.</string>
     <string name="modules_none">Tidak ada modul yang terinstal.</string>
     <string name="modules_search">Cari modul</string>
     <string name="modules_no_match">Tidak ada modul yang cocok.</string>
@@ -631,7 +631,7 @@
     <string name="modules_delete_confirm">Hapus %1$s?</string>
     <string name="modules_delete_confirm_message">Modul dan apapun di direktorinya dihapus, termasuk log catatannya.</string>
     <string name="modules_review_title">Jalankan perintah ini?</string>
-    <string name="modules_review_message">%1$s meminta Shizuku untuk berjalan:</string>
+    <string name="modules_review_message">%1$s meminta Shizaki untuk berjalan:</string>
     <string name="modules_review_approve">Jalankan</string>
     <string name="modules_review_trust">Percayakan %1$s, dan berhenti bertanya</string>
     <string name="modules_result_title">%1$s</string>
@@ -648,28 +648,28 @@
     <string name="intents_title">Tujuan</string>
     <string name="about_package">Paket</string>
     <string name="check_for_updates_now">Periksa sekarang</string>
-    <string name="start_failed">Tidak dapat memulai Shizuku</string>
-    <string name="start_failed_write_secure_settings">Shizuku tidak dapat menyalakan debugging nirkabel tanpa izin WRITE_SECURE_SETTINGS. Nyalakan sendiri di Opsi pengembang &gt; Debugging nirkabel, atau dapatkan izin dengan <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Setelah Shizuku berjalan, izin tersebut akan tetap berlaku, jadi ini hanya terjadi sekali saja.</string>
+    <string name="start_failed">Tidak dapat memulai Shizaki</string>
+    <string name="start_failed_write_secure_settings">Shizaki tidak dapat menyalakan debugging nirkabel tanpa izin WRITE_SECURE_SETTINGS. Nyalakan sendiri di Opsi pengembang &gt; Debugging nirkabel, atau dapatkan izin dengan <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Setelah Shizaki berjalan, izin tersebut akan tetap berlaku, jadi ini hanya terjadi sekali saja.</string>
     <string name="action_open_wireless_debugging">Debugging nirkabel</string>
     <string name="start_failed_unsupported">Perangkat ini tidak dapat memulai di latar belakang</string>
     <string name="start_failed_wifi_required">Jika tidak terhubung ke jaringan Wi-Fi, sistem akan menonaktifkan debugging nirkabel. Atau mulai dari komputer menggunakan perintah ADB di bawah ini.</string>
     <string name="start_failed_binder_went_away">Layanan dimulai lalu berhenti lagi, jadi belum ada yang bisa menggunakannya. Ini terjadi bila server ditutup dengan aplikasi yang memulainya, yang di mana dilakukan oleh payload setelah memulainya. Coba mulai lagi.</string>
     <string name="start_failed_no_port">Tidak ditemukan port debugging nirkabel. Pastikan debugging nirkabel aktif dan Wi-Fi terhubung.</string>
-    <string name="start_failed_no_port_no_permission">Tidak ditemukan port debugging nirkabel, dan Shizuku tidak bisa menyalakannya tanpa WRITE_SECURE_SETTINGS: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Atau jalankan Shizuku melalui debugging USB setelah proses tersebut berjalan dengan sendirinya.</string>
+    <string name="start_failed_no_port_no_permission">Tidak ditemukan port debugging nirkabel, dan Shizaki tidak bisa menyalakannya tanpa WRITE_SECURE_SETTINGS: <b>adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</b>. Atau jalankan Shizaki melalui debugging USB setelah proses tersebut berjalan dengan sendirinya.</string>
     <string name="start_failed_no_auth">Debugging nirkabel tidak diperbolehkan di jaringan ini. Pasangkan lagi.</string>
     <string name="action_dismiss">Abaikan</string>
     <string name="action_connect_wifi">Hubungkan</string>
     <string name="action_pair">Pasangkan</string>
     <string name="start_failed_pairing_required">Perangkat ini tidak dipasangkan untuk proses debug nirkabel. Pasangkan kembali.</string>
     <string name="start_failed_connection_lost">Koneksi ADB terputus saat memulai. Coba lagi.</string>
-    <string name="start_failed_usb_no_port">Tidak ada port ADB lokal yang terbuka Android menghapusnya setiap kali perangkat dimulai ulang, dan untuk membukanya kembali diperlukan koneksi. Sambungkan ke Wi-Fi agar Shizuku membukanya kembali melalui debugging nirkabel, jalankan <b>adb tcpip 5555</b> dari komputer, atau pilih <b>Mulai tanpa Wi-Fi</b> sebagai metode awal untuk memulai melalui debugging nirkabel.</string>
+    <string name="start_failed_usb_no_port">Tidak ada port ADB lokal yang terbuka Android menghapusnya setiap kali perangkat dimulai ulang, dan untuk membukanya kembali diperlukan koneksi. Sambungkan ke Wi-Fi agar Shizaki membukanya kembali melalui debugging nirkabel, jalankan <b>adb tcpip 5555</b> dari komputer, atau pilih <b>Mulai tanpa Wi-Fi</b> sebagai metode awal untuk memulai melalui debugging nirkabel.</string>
     <string name="start_failed_usb_no_port_no_option">Tidak ada port ADB lokal yang terbuka. Android menghapusnya setiap kali perangkat dimulai ulang, dan untuk membukanya kembali diperlukan koneksi jaringan. Sambungkan ke Wi-Fi sekali, atau jalankan <b>adb tcpip 5555</b> dari komputer.</string>
-    <string name="start_failed_root_unavailable">Root tidak lagi tersedia di perangkat ini, jadi Shizuku tidak dapat dimulai melalui root. Pilih metode mulai yang lain.</string>
+    <string name="start_failed_root_unavailable">Root tidak lagi tersedia di perangkat ini, jadi Shizaki tidak dapat dimulai melalui root. Pilih metode mulai yang lain.</string>
     <string name="start_failed_root_no_fallback">Akses root tidak tersedia, dan Izinkan fallback ADB dimatikan. Aktifkan di Pengaturan &gt; Startup, atau pilih metode startup lain.</string>
     <string name="start_failed_adb_root">Root ADB tidak tersedia. Aktifkan debugging USB pada build yang dapat di-debug, atau pilih metode mulai lainnya.</string>
     <string name="start_failed_system_needs_app">Metode memulai sistem harus dijalankan dari aplikasi.</string>
     <string name="start_failed_system_no_exploit">Perangkat ini tidak menyertakan agen FOTA Samsung (com.sdet.fotaagent), satu-satunya komponen yang dapat digunakan oleh metode mulai sistem, jadi tidak ada yang dapat ditingkatkan di sini. Ganti metode mulai sistem ke Perintah khusus: aplikasi akan menunjukkan perintah yang harus dijalankan menggunakan metode peningkatan hak akses yang tersedia di perangkat Anda.</string>
-    <string name="start_failed_no_binder">Layanan tidak muncul dalam satu menit. Kedua bagian menyimpan log: bagian pemula di bawah ShizukuServiceStarter dan bagian serah terima di bawah BinderSender. Pembaca logcat yang difilter untuk keduanya menunjukkan apakah bagian pemula berhasil memulai proses server dan apakah server pernah meminta binder.</string>
+    <string name="start_failed_no_binder">Layanan tidak muncul dalam satu menit. Kedua bagian menyimpan log: bagian pemula di bawah ShizakiServiceStarter dan bagian serah terima di bawah BinderSender. Pembaca logcat yang difilter untuk keduanya menunjukkan apakah bagian pemula berhasil memulai proses server dan apakah server pernah meminta binder.</string>
     <string name="start_system_custom_intro">Lakukan eskalasi dengan cara apa pun yang Anda bisa, menggunakan exploit Anda sendiri, otomatisasi, atau shell root, dan jalankan perintah ini: perintah ini meluncurkan layanan sebagai uid sistem. Aplikasi sedang menunggu hingga layanan tersebut muncul.</string>
     <string name="start_system_custom_lookup">Jalankan perintah ini di tempat shell mungkin meminta pengelola paket. Perintah ini menyelesaikan pengeksekusian pada saat dijalankan, sehingga pembaruan yang memindahkannya tidak dapat merusak perintah:</string>
     <string name="start_system_custom_plain">Dan yang satu ini mungkin tidak ada, berupa jalur absolut yang diketahui aplikasi saat ini:</string>
@@ -688,11 +688,11 @@
     <string name="settings_backup_restore_summary">Pulihkan pengaturan aplikasi, daftar Labs, dan bookmark shell dari berkas cadangan.</string>
     <string name="settings_backup_exported">Menyimpan %1$d pengaturan.</string>
     <string name="settings_backup_export_failed">Tidak dapat menyimpan cadangan.</string>
-    <string name="settings_backup_unreadable">Berkas bukan cadangan pengaturan Shizuku.</string>
+    <string name="settings_backup_unreadable">Berkas bukan cadangan pengaturan Shizaki.</string>
     <string name="settings_backup_restore_title">Pulihkan pengaturan?</string>
     <string name="settings_backup_restore_message">Ini menggantikan %1$d pengaturan dan daftar.</string>
     <string name="settings_backup_restore_action">Pulihkan</string>
-    <string name="settings_backup_restored">Memulihkan %1$d pengaturan. Muat ulang Shizuku untuk menerapkan perubahan.</string>
+    <string name="settings_backup_restored">Memulihkan %1$d pengaturan. Muat ulang Shizaki untuk menerapkan perubahan.</string>
     <string name="settings_backup_restore_failed">Tidak dapat memulihkan cadangan.</string>
     <string name="settings_section_appearance">Tampilan</string>
     <string name="settings_section_appearance_summary">Tema, warna, bahasa dan bilah navigasi</string>
@@ -701,7 +701,7 @@
     <string name="settings_theme_system">Ikuti sistem</string>
     <string name="settings_theme_light">Terang</string>
     <string name="settings_theme_dark">Gelap</string>
-    <string name="intents_description">Aplikasi otomatisasi dapat mengontrol Shizuku menggunakan siaran ini. Token autentikasi harus disertakan dalam ekstra \"auth\".</string>
+    <string name="intents_description">Aplikasi otomatisasi dapat mengontrol Shizaki menggunakan siaran ini. Token autentikasi harus disertakan dalam ekstra \"auth\".</string>
     <string name="intents_require_token">Memerlukan token autentikasi</string>
     <string name="intents_require_token_summary">Perintah mulai dan hentikan memerlukan token di bawah ini. Matikan opsi ini untuk mengirimkannya tanpa token.</string>
     <string name="intents_token">Token autentikasi</string>
@@ -718,7 +718,7 @@
     <string name="intents_values">Untuk aplikasi otomatisasi</string>
     <string name="intents_package">Paket</string>
     <string name="intents_action_for">%1$s tindakan</string>
-    <string name="home_battery_warning">Shizuku mungkin dimatikan di latar belakang. Izinkan untuk mengabaikan pengoptimalan baterai.</string>
+    <string name="home_battery_warning">Shizaki mungkin dimatikan di latar belakang. Izinkan untuk mengabaikan pengoptimalan baterai.</string>
     <string name="batch_selected_count">%1$d dipilih</string>
     <string name="app_management_action_select_all">Pilih semua</string>
     <string name="app_management_action_grant">Izinkan</string>
@@ -731,7 +731,7 @@
     <string name="action_undo">Urungkan</string>
     <!-- Terminal -->
     <string name="terminal_tutorial_miui">Pengguna telah melaporkan bahwa MIUI merusak Storage Access Framework yang digunakan oleh fungsi ekspor.</string>
-    <string name="terminal_tutorial_miui_2">Jika Anda menggunakan MIUI, Anda mungkin harus mengekstrak file dari folder aset di APK Shizuku.</string>
+    <string name="terminal_tutorial_miui_2">Jika Anda menggunakan MIUI, Anda mungkin harus mengekstrak file dari folder aset di APK Shizaki.</string>
     <string name="terminal_tutorial_1">Ekspor file ke folder baru.</string>
     <string name="terminal_tutorial_1_description">Dua berkas akan diekspor: %1$s dan %2$s. Jika berkas tersebut sudah ada di folder yang dipilih, berkas tersebut akan dihapus.</string>
     <string name="terminal_tutorial_2">Gunakan aplikasi terminal Anda untuk menyalin file ke direktori file privatnya.</string>
@@ -748,7 +748,7 @@
     <string name="settings_start_on_boot">Mulai saat boot</string>
     <string name="settings_always_show_navigation_bar">Selalu tampilkan bar navigasi</string>
     <string name="settings_watchdog">Penjaga</string>
-    <string name="settings_watchdog_summary">Mulai ulang Shizuku secara otomatis jika macet</string>
+    <string name="settings_watchdog_summary">Mulai ulang Shizaki secara otomatis jika macet</string>
     <string name="settings_auto_disable_wireless_after_start_summary">Juga matikan debugging nirkabel setelah setiap kali memulai, bukan hanya saat memulai TCP. Tidak berlaku jika opsi \"Mulai tanpa Wi-Fi\" diaktifkan.</string>
     <string name="settings_adb_fallback">Izinkan perubahan ADB</string>
     <string name="settings_adb_fallback_summary">Jika akses akar tidak tersedia, mulai melalui koneksi tanpa kabel atau debug USB. Opsi mati akan menyebabkan proses dimulai gagal dan pengaturan ADB akan dibiarkan apa adanya.</string>
@@ -760,45 +760,45 @@
     <string name="start_method_root_unavailable_detail">Root tidak tersedia: perangkat ini tidak memiliki akses root. Pilih metode lain, atau aktifkan pengalihan Izinkan ADB.</string>
     <string name="transport_adb">adb</string>
     <string name="settings_adb_without_developer_options">Nonaktifkan opsi pengembang</string>
-    <string name="settings_adb_without_developer_options_summary">Mematikan opsi pengembang tetapi mempertahankan pengaturan ADB yang dibutuhkan Shizuku. Shizuku akan tetap berfungsi, dan pengaturan ini akan dipulihkan setiap kali mulai ulang.</string>
-    <string name="settings_adb_without_developer_options_after_start_summary">Sembunyikan kembali opsi pengembang setelah Shizuku dimulai.</string>
+    <string name="settings_adb_without_developer_options_summary">Mematikan opsi pengembang tetapi mempertahankan pengaturan ADB yang dibutuhkan Shizaki. Shizaki akan tetap berfungsi, dan pengaturan ini akan dipulihkan setiap kali mulai ulang.</string>
+    <string name="settings_adb_without_developer_options_after_start_summary">Sembunyikan kembali opsi pengembang setelah Shizaki dimulai.</string>
     <string name="start_failed_developer_options_off">Opsi pengembang mati karena ADB tanpa opsi pengembang aktif</string>
     <string name="action_turn_on_developer_options">Nyalakan opsi pengembang</string>
     <string name="toast_developer_options_required">Matikan ADB tanpa opsi pengembang</string>
     <string name="settings_adb_without_developer_options_confirm_title">Matikan opsi pengembang?</string>
-    <string name="settings_adb_without_developer_options_confirm_message">Shizuku akan tetap berfungsi dan memulihkan pengaturan ADB-nya setelah mulai ulang. Anda tidak akan dapat membuka opsi pengembang untuk mengubah pengaturan debugging USB atau nirkabel atau memasangkan perangkat baru. Matikan opsi pengembang?</string>
+    <string name="settings_adb_without_developer_options_confirm_message">Shizaki akan tetap berfungsi dan memulihkan pengaturan ADB-nya setelah mulai ulang. Anda tidak akan dapat membuka opsi pengembang untuk mengubah pengaturan debugging USB atau nirkabel atau memasangkan perangkat baru. Matikan opsi pengembang?</string>
     <string name="settings_adb_without_developer_options_confirm">Matikan</string>
-    <string name="settings_adb_without_developer_options_failed">Shizuku tidak dapat mengubah pengaturan. Izinkan WRITE_SECURE_SETTINGS terlebih dahulu di halaman perizinan.</string>
+    <string name="settings_adb_without_developer_options_failed">Shizaki tidak dapat mengubah pengaturan. Izinkan WRITE_SECURE_SETTINGS terlebih dahulu di halaman perizinan.</string>
     <string name="settings_wait_for_wifi">Tunggu WiFi</string>
-    <string name="settings_wait_for_wifi_summary">Muat ulang Shizuku otomatis menunggu koneksi Wi-Fi tidak terukur.</string>
+    <string name="settings_wait_for_wifi_summary">Muat ulang Shizaki otomatis menunggu koneksi Wi-Fi tidak terukur.</string>
     <string name="settings_forced_off_override">Mulai tanpa Wi-Fi biasanya akan mematikan ini. Anda dapat mengubahnya, tetapi proses mulai tersebut mungkin akan berhenti berfungsi.</string>
     <string name="settings_forced_on_override">Mulai tanpa Wi-Fi membutuhkan ini. Anda dapat mematikannya, tetapi proses mulai tersebut akan berhenti berfungsi.</string>
     <string name="settings_force_wireless_debugging">Mulai tanpa Wi-Fi (uji coba)</string>
-    <string name="settings_force_wireless_debugging_summary">Mencoba memulai Shizuku tanpa Wi-Fi atau debugging USB. Didukung pada Android 11 hingga 16. Ini akan mematikan tunggu Wi-Fi dan debugging nirkabel otomatis sekali; Anda dapat menyalakannya kembali.</string>
+    <string name="settings_force_wireless_debugging_summary">Mencoba memulai Shizaki tanpa Wi-Fi atau debugging USB. Didukung pada Android 11 hingga 16. Ini akan mematikan tunggu Wi-Fi dan debugging nirkabel otomatis sekali; Anda dapat menyalakannya kembali.</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
-    <string name="settings_needs_write_secure_settings">Membutuhkan izin WRITE_SECURE_SETTINGS. Mulai Shizuku sekali untuk mengizinkan, lalu kembali lagi.</string>
+    <string name="settings_needs_write_secure_settings">Membutuhkan izin WRITE_SECURE_SETTINGS. Mulai Shizaki sekali untuk mengizinkan, lalu kembali lagi.</string>
     <string name="state_on">Nyala</string>
     <string name="state_off">Mati</string>
     <string name="settings_persist_adb_port">Pertahankan port ADB setelah mulai ulang</string>
-    <string name="settings_persist_adb_port_summary">Pertahankan port ADB tetap terbuka setiap kali mulai ulang, sehingga Shizuku dapat dimulai tanpa Wi-Fi atau hotspot.</string>
+    <string name="settings_persist_adb_port_summary">Pertahankan port ADB tetap terbuka setiap kali mulai ulang, sehingga Shizaki dapat dimulai tanpa Wi-Fi atau hotspot.</string>
     <string name="settings_persist_adb_port_ok">Port ADB akan tetap terbuka setelah mulai ulang</string>
-    <string name="settings_persist_adb_port_refused">Android menolak ini. Shizuku harus dijalankan sebagai root atau pengguna sistem.</string>
-    <string name="settings_persist_adb_port_unavailable">Mulai Shizuku terlebih dahulu. Pengaturan ini hanya dapat diubah melalui Shizuku.</string>
+    <string name="settings_persist_adb_port_refused">Android menolak ini. Shizaki harus dijalankan sebagai root atau pengguna sistem.</string>
+    <string name="settings_persist_adb_port_unavailable">Mulai Shizaki terlebih dahulu. Pengaturan ini hanya dapat diubah melalui Shizaki.</string>
     <string name="settings_system_start_method">Metode memulai sistem</string>
     <string name="settings_system_start_method_exploit">Samsung (Agen FOTA)</string>
     <string name="settings_system_start_method_custom">Perintah khusus</string>
     <string name="home_system_title">Mulai melalui UID Sistem</string>
-    <string name="home_system_summary">Jalankan Shizuku sebagai pengguna sistem (UID 1000) dan bukan sebagai adb: Hanya Samsung, melalui agen FOTA yang mengirimkan build tersebut</string>
-    <string name="home_adb_command_summary">Mulai Shizuku dari komputer melalui ADB. Ketuk untuk menyalin perintah</string>
+    <string name="home_system_summary">Jalankan Shizaki sebagai pengguna sistem (UID 1000) dan bukan sebagai adb: Hanya Samsung, melalui agen FOTA yang mengirimkan build tersebut</string>
+    <string name="home_adb_command_summary">Mulai Shizaki dari komputer melalui ADB. Ketuk untuk menyalin perintah</string>
     <string name="settings_tcp_mode">modus TCP</string>
-    <string name="settings_tcp_mode_summary">"Memungkinkan Shizuku untuk memulai ulang tanpa Wi-Fi. (Shizuku harus sudah memulai sekali sejak di-reboot)"</string>
+    <string name="settings_tcp_mode_summary">"Memungkinkan Shizaki untuk memulai ulang tanpa Wi-Fi. (Shizaki harus sudah memulai sekali sejak di-reboot)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP akan segera ditutup. Anda memerlukan Wi-Fi untuk mengaktifkan kembali mode TCP. Lanjutkan?"</string>
     <string name="settings_restart_dialog_title">Diperlukan Restart</string>
-    <string name="settings_restart_dialog_message">Shizuku perlu memulai ulang untuk menerapkan pengaturan ini.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi diperlukan. Shizuku akan terus berjalan dan menunggu koneksi Wi-Fi sebelum memulai ulang di latar belakang.</b>]]></string>
+    <string name="settings_restart_dialog_message">Shizaki perlu memulai ulang untuk menerapkan pengaturan ini.</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi diperlukan. Shizaki akan terus berjalan dan menunggu koneksi Wi-Fi sebelum memulai ulang di latar belakang.</b>]]></string>
     <string name="settings_tcp_port">Port TCP</string>
-    <string name="settings_after_start">Setelah Shizuku dimulai</string>
+    <string name="settings_after_start">Setelah Shizaki dimulai</string>
     <string name="settings_language">Bahasa</string>
     <string name="settings_language_system">Bawaan sistem</string>
     <string name="settings_black_night_theme">Tema hitam gelap</string>
@@ -825,13 +825,13 @@
     <string name="permissions_write_secure_settings">Tulis setelan aman</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="setup_action_skip">Lewati</string>
     <string name="setup_action_continue">Lanjutkan</string>
     <string name="setup_action_done">Selesai</string>
-    <string name="setup_welcome_title">Selamat datang ke Shizuku-Lanjutan</string>
-    <string name="setup_start_title">Bagaimana cara menjalankan Shizuku?</string>
+    <string name="setup_welcome_title">Selamat datang ke Shizaki-Lanjutan</string>
+    <string name="setup_start_title">Bagaimana cara menjalankan Shizaki?</string>
     <string name="setup_root_title">Akar</string>
     <string name="setup_wireless_title">Debugging nirkabel</string>
     <string name="setup_usb_title">Debugging USB</string>
@@ -867,7 +867,7 @@
     <string name="update_available_version">Versi %1$s tersedia</string>
     <string name="update_whats_new_title">Apa yang baru di %1$s</string>
     <string name="update_notification_channel">Pembaruan aplikasi</string>
-    <string name="update_notification_title">Pembaruan Shizuku tersedia</string>
+    <string name="update_notification_title">Pembaruan Shizaki tersedia</string>
     <string name="snackbar_action_update">Pembaruan</string>
     <!-- Updates -->
     <string name="check_for_updates">Cek pembaruan</string>
@@ -876,7 +876,7 @@
     <string name="update_success">Pembaruan berhasil</string>
     <string name="update_failed">Pembaruan gagal</string>
     <!-- Toast -->
-    <string name="toast_pairing_timeout">Layanan pemasangan Shizuku telah habis waktunya</string>
+    <string name="toast_pairing_timeout">Layanan pemasangan Shizaki telah habis waktunya</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Selalu terang</string>
@@ -895,12 +895,12 @@
     <string name="notification_adb_pairing_stop_searching">Berhenti mencari</string>
     <string name="notification_adb_pairing_working_title">Pemasangan dalam proses</string>
     <string name="notification_adb_pairing_succeed_title">Pemasangan berhasil</string>
-    <string name="notification_adb_pairing_succeed_text">Anda dapat memulai layanan Shizuku sekarang.</string>
+    <string name="notification_adb_pairing_succeed_text">Anda dapat memulai layanan Shizaki sekarang.</string>
     <string name="notification_adb_pairing_failed_title">Pemasangan gagal</string>
     <string name="notification_adb_pairing_retry">Ulangi</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">mengakses Shizuku</string>
-    <string name="permission_description">Izinkan aplikasi menggunakan Shizuku.</string>
+    <string name="permission_label">mengakses Shizaki</string>
+    <string name="permission_description">Izinkan aplikasi menggunakan Shizaki.</string>
     <string name="permission_warning_template"><![CDATA[Izinkan <b>%1$s</b> untuk %2$s\?]]></string>
     <string name="grant_dialog_button_allow_always">Selalu izinkan</string>
     <string name="grant_dialog_button_allow_once">Izinkan sekali</string>
@@ -910,13 +910,13 @@
     <string name="starter">Pemulaian</string>
     <string name="start_with_root_failed">Layanan tidak bisa dimulai karena aplikasi tidak mendapat izin root atau perangkat tidak memiliki akses root.</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">Memulai Shizuku…</string>
+    <string name="wadb_notification_title">Memulai Shizaki…</string>
     <string name="wadb_notification_wifi_required">Menunggu koneksi Wi-Fi sebelum melanjutkan</string>
     <string name="wadb_notification_retry">Menunggu untuk mencoba lagi</string>
     <string name="wadb_error_title">Kesalahan saat memulai saat boot</string>
     <string name="wadb_error_notify_dev">Ketuk untuk memberi tahu pengembang.</string>
     <string name="wadb_permission_error_notification_title">Kesalahan Izin</string>
-    <string name="wadb_permission_error_notification_content">Shizuku membutuhkan WRITE_SECURE_SETTINGS untuk memulai saat boot. Ketuk untuk mempelajari cara memberikannya.</string>
+    <string name="wadb_permission_error_notification_content">Shizaki membutuhkan WRITE_SECURE_SETTINGS untuk memulai saat boot. Ketuk untuk mempelajari cara memberikannya.</string>
     <!-- Shell -->
     <string name="shell_title">Shell</string>
     <string name="shell_backend_root">Akar</string>
@@ -944,7 +944,7 @@
     <!-- Watchdog -->
     <string name="watchdog_running">Watchdog sedang berjalan</string>
     <string name="watchdog_turn_off">Mematikan</string>
-    <string name="watchdog_shizuku_crashed_title">Shizuku baru saja jatuh</string>
+    <string name="watchdog_shizuku_crashed_title">Shizaki baru saja jatuh</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog telah memulai kembali layanan. Ketuk untuk mempelajari kemungkinan perbaikan guna mencegah kerusakan di masa mendatang.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Matikan Peringatan</string>
     <string name="watchdog_given_up_action_start">Mulai</string>
@@ -952,13 +952,13 @@
     <string name="off">Mati</string>
     <string name="dialog_cannot_open_browser_title">Tidak bisa membuka browser</string>
     <string name="toast_copied_to_clipboard">Disalin ke papan klip</string>
-    <string name="accessibility_service_description">Menyediakan dukungan pemasangan untuk perangkat (misalnya, TV yang menjalankan Android 14+) yang tidak dapat menggunakan notifikasi atau layar terpisah.\n\nMemungkinkan Shizuku untuk mengekstrak kode pemasangan dari layar pemasangan debugging nirkabel. Perangkat akan menonaktifkan dirinya sendiri setelah kode pemasangan ditemukan.</string>
+    <string name="accessibility_service_description">Menyediakan dukungan pemasangan untuk perangkat (misalnya, TV yang menjalankan Android 14+) yang tidak dapat menggunakan notifikasi atau layar terpisah.\n\nMemungkinkan Shizaki untuk mengekstrak kode pemasangan dari layar pemasangan debugging nirkabel. Perangkat akan menonaktifkan dirinya sendiri setelah kode pemasangan ditemukan.</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s tidak mendukung Shizuku modern</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Shizuku Kuno sudah dihentikan sejak Maret 2019. Selain itu, Shizuku kuno tidak bisa bekerja pada sistem Android yang lebih baru.<p>Coba minta kepada pengembang dari <b>%1$s</b> untuk memperbarui aplikasinya.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s meminta akses Shizuku kuno</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> memiliki dukungan Shizuku modern, namun meminta akses Shizuku kuno. Hal ini bisa terjadi karena Shizuku tidak aktif, harap periksa di aplikasi Shizuku. <p>Shizuku Kuno sudah dihentikan sejak Maret 2019.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Buka Shizuku</string>
+    <string name="dialog_legacy_not_support_title">%1$s tidak mendukung Shizaki modern</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Shizaki Kuno sudah dihentikan sejak Maret 2019. Selain itu, Shizaki kuno tidak bisa bekerja pada sistem Android yang lebih baru.<p>Coba minta kepada pengembang dari <b>%1$s</b> untuk memperbarui aplikasinya.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s meminta akses Shizaki kuno</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> memiliki dukungan Shizaki modern, namun meminta akses Shizaki kuno. Hal ini bisa terjadi karena Shizaki tidak aktif, harap periksa di aplikasi Shizaki. <p>Shizaki Kuno sudah dihentikan sejak Maret 2019.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Buka Shizaki</string>
     <string name="wadb_notification_attempt_now">Ulangi</string>
     <!-- Manage tab -->
     <string name="manage_search_hint">Cari aplikasi</string>

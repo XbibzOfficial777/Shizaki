@@ -21,7 +21,7 @@
     <string name="dialog_adb_pairing_paring_code">Koda za seznanitev</string>
     <string name="paring_code_is_wrong">Koda za seznanitev je napačna.</string>
     <string name="cannot_connect_port">Ne morem se povezati na brezžično storitev za odpravljanje
-        napak.\n\nProsimo, poskrbite, da je Shizuku na beli listi v vseh požarnih zidovnih zidovih,
+        napak.\n\nProsimo, poskrbite, da je Shizaki na beli listi v vseh požarnih zidovnih zidovih,
         blokatorjih, VPN-jih ali podobnih aplikacijah, ki lahko omejujejo dostop do omrežja.</string>
     <string name="dialog_adb_pairing_message">Začnite z združevanjem tako, da izvedete naslednje
         korake:\n- Pomaknite se do »Možnosti za razvijalce«\n- Omogočite »Odpravljanje napak USB« in
@@ -42,7 +42,7 @@
         izvedete naslednje korake:\n- Pomaknite se do »Možnosti za razvijalce«\n- Omogočite
         »Odpravljanje napak USB« in »Odpravljanje napak brezžično«\n- Dotaknite se leve strani
         »Odpravljanje napak brezžično«\n- Dotaknite se »Združi napravo s kodo za združevanje«.
-        Shizuku bo samodejno zaznal kodo za združevanje.</string>
+        Shizaki bo samodejno zaznal kodo za združevanje.</string>
     <string name="adb_pairing_requires_multi_window">Najprej vklopite način deljenega zaslona (več
         oken).</string>
     <string name="adb_pairing_requires_multi_window_reason">Sistem zahteva, da je dialog za
@@ -55,7 +55,7 @@
     <string name="enable">Omogoči</string>
     <string name="development_settings">Možnosti za razvijalce</string>
     <string name="notification_settings">Možnosti obveščanja</string>
-    <string name="adb_pairing_tutorial_content_notification">Obvestilo Shizukuja vam bo pomagalo
+    <string name="adb_pairing_tutorial_content_notification">Obvestilo Shizakija vam bo pomagalo
         dokončati seznanjanje.</string>
     <string name="adb_pairing_tutorial_content_steps">Pojdite na »Možnosti za razvijalce« in nato
         omogočite »Odpravljanje napak USB« in »Odpravljanje napak brezžično«.</string>
@@ -63,21 +63,21 @@
         »Brezžično odpravljanje napak« in nato »Seznani napravo s kodo za seznanjanje«. Vnesite kodo
         iz obvestila, da dokončate seznanjanje.</string>
     <string name="adb_pairing_tutorial_content_notification_blocked">Postopek seznanjanja zahteva
-        interakcijo z obvestilom Shizuku. Dovolite Shizuku objavljanje obvestil.</string>
+        interakcijo z obvestilom Shizaki. Dovolite Shizaki objavljanje obvestil.</string>
     <string name="adb_pairing_tutorial_content_miui">Uporabniki MIUI bodo morda morali v sistemskih
         nastavitvah preklopiti način obveščanja iz »Obvestilo« – »Obvestilna senca« na »Android«.</string>
     <string name="adb_pairing_tutorial_content_miui_2">V nasprotnem primeru morda ne boste mogli
         vnesti kode za povezovanje iz obvestila.</string>
-    <string name="adb_pairing_tutorial_content_finish">Vrni se k Shizuku in začni Shizuku.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku mora dostopati do lokalnega omrežja.
+    <string name="adb_pairing_tutorial_content_finish">Vrni se k Shizaki in začni Shizaki.</string>
+    <string name="adb_pairing_tutorial_content_network">Shizaki mora dostopati do lokalnega omrežja.
         Nadzoruje ga omrežno dovoljenje.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Nekateri sistemi
         (kot je MIUI) ne dovoljujejo aplikacijam dostopa do omrežja, kadar niso vidne, tudi če
         aplikacija uporablja storitev v ospredju. Prosimo, onemogočite funkcije optimizacije
-        baterije za Shizuku na takšnih sistemih.</string>
+        baterije za Shizaki na takšnih sistemih.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Začni (za naprave s korenskim dostopom)]]></string>
-    <string name="home_root_description"><![CDATA[Če uporabljate Magisk, lahko poskusite %1$s. Za uporabnike root bo sčasoma nadomestil Shizuku. Upoštevajte, da se morajo obstoječe aplikacije nekoliko spremeniti, da bodo lahko uporabljale %2$s.]]></string>
+    <string name="home_root_description"><![CDATA[Če uporabljate Magisk, lahko poskusite %1$s. Za uporabnike root bo sčasoma nadomestil Shizaki. Upoštevajte, da se morajo obstoječe aplikacije nekoliko spremeniti, da bodo lahko uporabljale %2$s.]]></string>
     <string name="home_root_button_start">Začni</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -91,7 +91,7 @@
     <!-- Home - Learn more -->
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Dovoljenje adb je omejeno</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Zelo možno je, da proizvajalec vaše naprave omejuje dovoljenja adb.<p>Rešitev za vaš sistem je morda v <b><a href=\"%1$s\">tem dokumentu</a></b>.]]></string>
@@ -108,7 +108,7 @@
     <string name="terminal_tutorial_miui">Uporabniki so poročali, da MIUI krši ogrodje za dostop do
         shrambe, ki ga uporablja funkcija izvoza.</string>
     <string name="terminal_tutorial_miui_2">Če uporabljate MIUI, boste morda morali datoteko izvleči
-        iz mape z sredstvi v Shizukujevem APK-ju.</string>
+        iz mape z sredstvi v Shizakijevem APK-ju.</string>
     <string name="terminal_tutorial_1">Izvozite datoteke v novo mapo.</string>
     <string name="terminal_tutorial_1_description">Izvoženi bosta dve datoteki: %1$s in %2$s. Če
         datoteke že obstajajo v izbrani mapi, bodo izbrisane.</string>
@@ -123,18 +123,18 @@
     <!-- Settings -->
     <string name="settings_start_on_boot">Zaženi ob zagonu</string>
     <string name="settings_watchdog">Nadzorni pes</string>
-    <string name="settings_watchdog_summary">Samodejni ponovni zagon Shizukuja, če se sesuje</string>
+    <string name="settings_watchdog_summary">Samodejni ponovni zagon Shizakija, če se sesuje</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
     <string name="settings_tcp_mode">Način TCP</string>
-    <string name="settings_tcp_mode_summary">"Omogoča Shizuku, da se ponovno zažene brez Wi-Fi-ja.
-        (Shizuku je morala enkrat začeti od ponovnega zagona)"</string>
+    <string name="settings_tcp_mode_summary">"Omogoča Shizaki, da se ponovno zažene brez Wi-Fi-ja.
+        (Shizaki je morala enkrat začeti od ponovnega zagona)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Vrata TCP bodo takoj zaprta. Za ponovni
         vklop načina TCP boste potrebovali Wi-Fi. Želite nadaljevati?"</string>
     <string name="settings_restart_dialog_title">Potreben je ponovni zagon</string>
-    <string name="settings_restart_dialog_message">Shizuku mora začeti znova, da lahko uporabi to
+    <string name="settings_restart_dialog_message">Shizaki mora začeti znova, da lahko uporabi to
         nastavitev.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi je obvezen. Shizuku bo še naprej delovala in počakala na Wi-Fi povezavo, preden se bo v ozadju ponovno zagnala.</b>]]></string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi je obvezen. Shizaki bo še naprej delovala in počakala na Wi-Fi povezavo, preden se bo v ozadju ponovno zagnala.</b>]]></string>
     <string name="settings_tcp_port">TCP priključek</string>
     <string name="settings_language">Jezik</string>
     <string name="settings_black_night_theme">Tema črne noči</string>
@@ -142,7 +142,7 @@
         črno temo</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="settings_help">Pomoč</string>
     <string name="settings_report_bug">Prijavite napako</string>
@@ -175,7 +175,7 @@
     <string name="snackbar_action_fix">Popraviti</string>
     <!-- Updates -->
     <!-- Toast -->
-    <string name="toast_pairing_timeout">Storitev za parjenje Shizuku je potekla.</string>
+    <string name="toast_pairing_timeout">Storitev za parjenje Shizaki je potekla.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme_off">Vedno svetloba</string>
     <string name="dark_theme_on">Vedno temno</string>
@@ -190,12 +190,12 @@
     <string name="notification_adb_pairing_stop_searching">Ustavi iskanje</string>
     <string name="notification_adb_pairing_working_title">Seznanitev v teku</string>
     <string name="notification_adb_pairing_succeed_title">Seznanitev uspešna</string>
-    <string name="notification_adb_pairing_succeed_text">Storitev Shizuku lahko začnete zdaj.</string>
+    <string name="notification_adb_pairing_succeed_text">Storitev Shizaki lahko začnete zdaj.</string>
     <string name="notification_adb_pairing_failed_title">Seznanjanje ni uspelo</string>
     <string name="notification_adb_pairing_retry">Poskusi znova</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">dostop do Shizuku</string>
-    <string name="permission_description">Dovoli aplikaciji uporabo Shizukuja.</string>
+    <string name="permission_label">dostop do Shizaki</string>
+    <string name="permission_description">Dovoli aplikaciji uporabo Shizakija.</string>
     <string name="permission_warning_template"><![CDATA[Dovoli <b>%1$s</b> do %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Dovoli ves čas</string>
     <string name="grant_dialog_button_deny">"Zavrni"</string>
@@ -210,13 +210,13 @@
     <string name="wadb_error_title">Napaka ob zagonu zagona</string>
     <string name="wadb_error_notify_dev">Tapnite, da obvestite razvijalca.</string>
     <string name="wadb_permission_error_notification_title">Napaka pri dovoljenju</string>
-    <string name="wadb_permission_error_notification_content">Shizuku potrebuje
+    <string name="wadb_permission_error_notification_content">Shizaki potrebuje
         WRITE_SECURE_SETTINGS, da začne na začetku. Tapnite, da izveste, kako ga odobriti.</string>
     <!-- Shell -->
     <!-- Watchdog -->
     <string name="watchdog_running">Watchdog teče</string>
     <string name="watchdog_turn_off">Izklop</string>
-    <string name="watchdog_shizuku_crashed_title">Shizuku je pred kratkim doživela nesrečo</string>
+    <string name="watchdog_shizuku_crashed_title">Shizaki je pred kratkim doživela nesrečo</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog je ponovno zagnal storitev. Tapnite, da
         izveste o možnih popravkih za preprečevanje prihodnjih zrušitev.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Izklopite opozorila</string>
@@ -226,14 +226,14 @@
     <string name="toast_copied_to_clipboard">Kopirano v odložišče</string>
     <string name="accessibility_service_description">Zagotavlja podporo za seznanjanje naprav (npr.
         televizorjev s sistemom Android 14+), kjer ni mogoče uporabljati obvestil ali deljenega
-        zaslona.\n\nOmogoča Shizuku, da izvleče kodo za seznanjanje z zaslona za brezžično
+        zaslona.\n\nOmogoča Shizaki, da izvleče kodo za seznanjanje z zaslona za brezžično
         odpravljanje napak. Ko najde kodo za seznanjanje, se samodejno onemogoči.</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s ne podpira sodobnega jezika Shizuku</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Podedovana različica Shizukuja je od marca 2019 opuščena. Prav tako podedovana različica Shizukuja ne deluje na novejših sistemih Android.<p>Za posodobitev prosite razvijalca <b>%1$s</b> .]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s zahteva starejšo različico Shizukuja</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> ima podporo za sodoben Shizuku, vendar zahteva starejši Shizuku. To je morda zato, ker Shizuku ne deluje, preverite v aplikaciji Shizuku.<p>Starejši Shizuku je od marca 2019 zastarel.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Odpri Shizuku</string>
+    <string name="dialog_legacy_not_support_title">%1$s ne podpira sodobnega jezika Shizaki</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Podedovana različica Shizakija je od marca 2019 opuščena. Prav tako podedovana različica Shizakija ne deluje na novejših sistemih Android.<p>Za posodobitev prosite razvijalca <b>%1$s</b> .]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s zahteva starejšo različico Shizakija</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> ima podporo za sodoben Shizaki, vendar zahteva starejši Shizaki. To je morda zato, ker Shizaki ne deluje, preverite v aplikaciji Shizaki.<p>Starejši Shizaki je od marca 2019 zastarel.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Odpri Shizaki</string>
     <string name="wadb_notification_attempt_now">Poskusi znova</string>
     <!-- Manage tab -->
     <string name="permissions_action_deny">Zavrni</string>

@@ -5,15 +5,16 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -91,8 +92,8 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -105,11 +106,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -667,7 +670,6 @@ private fun MainTabs(
     } else {
         null
     }
-    val backdrop = if (showPhoneBar) rememberNavigationBarBackdrop() else null
 
     // The bar's height as a constant, rather than as something it reports back. Measuring it
     // and feeding that measurement into every page as bottom padding made the pages re-lay out
@@ -683,9 +685,31 @@ private fun MainTabs(
             navigationBottom
     }
 
+    val ambientTop = MaterialTheme.colorScheme.primary
+    val ambientBottom = MaterialTheme.colorScheme.tertiary
+    val pageBackground = MaterialTheme.colorScheme.background
     Box(
         modifier = Modifier
             .fillMaxSize()
+            // Static ambient orbs, drawn once in drawWithCache: gives the glass surfaces
+            // colour to sit over without any realtime backdrop sampling/blur.
+            .drawWithCache {
+                val orbTop = Brush.radialGradient(
+                    listOf(ambientTop.copy(alpha = 0.20f), Color.Transparent),
+                    center = Offset(size.width * 0.85f, size.height * 0.05f),
+                    radius = size.width * 0.75f
+                )
+                val orbBottom = Brush.radialGradient(
+                    listOf(ambientBottom.copy(alpha = 0.14f), Color.Transparent),
+                    center = Offset(size.width * 0.08f, size.height * 0.92f),
+                    radius = size.width * 0.8f
+                )
+                onDrawBehind {
+                    drawRect(pageBackground)
+                    drawRect(orbTop)
+                    drawRect(orbBottom)
+                }
+            }
             .then(
                 if (compactScroll != null) Modifier.nestedScroll(compactScroll)
                 else Modifier
@@ -717,14 +741,14 @@ private fun MainTabs(
             HorizontalPager(
                 state = pagerState,
                 userScrollEnabled = !(pagerState.currentPage == 2 && modulesFullscreen),
-                modifier = Modifier.fillMaxSize().then(backdrop?.source() ?: Modifier),
+                modifier = Modifier.fillMaxSize(),
                 // Every page stays composed. The pager otherwise builds a page only as it is
                 // dragged in, which is what the app lists were reading on; keeping them all
                 // alive is what lets the warm-up below reach them before anyone opens them,
                 // and it is also what keeps a tab's contents across a visit - the android
                 // tab bar's own pages are cheap to hold, and only the rows on screen are
                 // ever built.
-                beyondViewportPageCount = tabs.size
+                beyondViewportPageCount = 1
             ) { page ->
                 // Each page is told whether it is the one on screen, because the pager
                 // composes the page being dragged in as well. The two that read every
@@ -804,13 +828,21 @@ private fun MainTabs(
                     compact = compactScroll?.compact == true,
                     pillPosition = pillPosition,
                     grantedCount = grantedCount,
-                    backdrop = backdrop,
                     onSelect = { index ->
                         // The pager composes what it scrolls past. Animating a jump from
                         // Settings to Home used to start loading the Manage tab's six hundred
                         // apps on the way. A direct jump avoids that while swiping still animates.
                         if (index != pagerState.currentPage) {
-                            scope.launch { pagerState.scrollToPage(index) }
+                            scope.launch {
+                                if (kotlin.math.abs(index - pagerState.currentPage) == 1) {
+                                    pagerState.animateScrollToPage(
+                                        index,
+                                        animationSpec = tween(380, easing = FastOutSlowInEasing)
+                                    )
+                                } else {
+                                    pagerState.scrollToPage(index)
+                                }
+                            }
                         }
                     }
                 )
@@ -871,147 +903,205 @@ private fun PhoneTabBar(
     compact: Boolean,
     pillPosition: Animatable<Float, AnimationVector1D>,
     grantedCount: Int,
-    backdrop: NavigationBarBackdrop?,
     onSelect: (Int) -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
+    val amoled = LocalAmoledTheme.current
     val expandedHeight = FloatingToolbarDefaults.ContainerSize
     val height by animateDpAsState(
         targetValue = if (compact) 52.dp else expandedHeight,
-        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        animationSpec = spring(dampingRatio = 0.9f, stiffness = 420f),
         label = "tabBarHeight"
     )
-    val horizontalPadding by animateDpAsState(
-        targetValue = if (compact) 4.dp else 8.dp,
-        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
-        label = "tabBarPadding"
-    )
-    val tabSpacing by animateDpAsState(
-        targetValue = if (compact) 0.dp else 4.dp,
-        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
-        label = "tabBarSpacing"
-    )
+    // Fixed spacing/padding: animating them relaid out the whole bar every frame and
+    // restarted the drag pointerInput, which read as stiffness on mid-range GPUs.
+    val horizontalPadding = 8.dp
+    val tabSpacing = 4.dp
     val tabSize = 48.dp
     val width = tabSize * tabs.size + tabSpacing * (tabs.size - 1) + horizontalPadding * 2
-    val tint = Brush.verticalGradient(
-        0f to lerp(colors.surfaceContainerHigh, colors.primary, 0.08f)
-            .copy(alpha = if (backdrop != null) 0.68f else 0.84f),
-        1f to colors.surfaceContainer.copy(alpha = if (backdrop != null) 0.78f else 0.92f)
-    )
-    val rim = Brush.verticalGradient(
-        0f to lerp(colors.surfaceBright, Color.White, 0.6f).copy(alpha = 0.72f),
-        // AMOLED loses the tonal elevation that separates the glass from the background, so keep
-        // the rim stronger there instead of letting the bar dissolve into black.
-        1f to colors.outlineVariant.copy(alpha = if (LocalAmoledTheme.current) 0.9f else 0.66f)
-    )
+    val density = LocalDensity.current
+    val slotPx = with(density) { (tabSize + tabSpacing).toPx() }
+    val paddingPx = with(density) { horizontalPadding.toPx() }
 
-    LaunchedEffect(selectedTab) {
-        pillPosition.animateTo(
-            targetValue = selectedTab.toFloat(),
-            animationSpec = spring(
-                dampingRatio = Spring.DampingRatioLowBouncy,
-                stiffness = Spring.StiffnessLow
+    // Cheap liquid glass: layered translucent gradient + specular rim, all remembered.
+    // No backdrop sampling, no RenderEffect blur, no AGSL: the previous version recorded
+    // the entire pager into a GraphicsLayer and blurred/refracted it every frame, which
+    // is what made scrolling and dragging heavy on a Redmi Note 13.
+    val tint = remember(colors) {
+        Brush.verticalGradient(
+            0f to Color.White.copy(alpha = 0.30f),
+            0.35f to lerp(colors.surfaceContainerHigh, colors.primary, 0.10f).copy(alpha = 0.78f),
+            1f to colors.surfaceContainer.copy(alpha = 0.90f)
+        )
+    }
+    val rim = remember(colors, amoled) {
+        Brush.verticalGradient(
+            0f to Color.White.copy(alpha = 0.85f),
+            0.5f to colors.outlineVariant.copy(alpha = 0.35f),
+            1f to colors.outlineVariant.copy(alpha = if (amoled) 0.9f else 0.6f)
+        )
+    }
+    val bubbleBrush = remember(colors) {
+        Brush.verticalGradient(
+            0f to Color.White.copy(alpha = 0.72f),
+            0.38f to Color.White.copy(alpha = 0.28f),
+            0.72f to colors.primaryContainer.copy(alpha = 0.42f),
+            1f to lerp(colors.primaryContainer, colors.primary, 0.30f).copy(alpha = 0.58f)
+        )
+    }
+    // Chromatic edge refraction, faked with layered stroke gradients (cyan/magenta fringes
+    // like Kyant0 AndroidLiquidGlass) instead of a per-frame AGSL shader.
+    val chromaticRim = remember {
+        Brush.horizontalGradient(
+            listOf(
+                Color(0xFF7DE8FF).copy(alpha = 0.85f),
+                Color.White.copy(alpha = 0.95f),
+                Color(0xFFFF9DE2).copy(alpha = 0.85f),
+                Color(0xFFFFE29D).copy(alpha = 0.70f),
+                Color(0xFF9DFFC4).copy(alpha = 0.70f)
             )
         )
     }
-    LaunchedEffect(Unit) {
-        // The bar leaves composition while the keyboard is open. The pager can still move, so
-        // seed a returning bar from the page that is selected now instead of animating from the
-        // position it had before it disappeared. Even when both round to the same tab, the old
-        // value may be between slots because the bar disappeared in the middle of a pill move.
-        pillPosition.snapTo(selectedTab.toFloat())
-    }
 
-    val pillBrush = Brush.verticalGradient(
-        0f to colors.secondaryContainer,
-        1f to lerp(colors.secondaryContainer, colors.secondary, 0.12f)
-    )
-    Row(
+    var dragging by remember { mutableStateOf(false) }
+    // Stretch state read only inside graphicsLayer (draw phase): no recomposition per move.
+    val stretch = remember { Animatable(1f) }
+    val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
+    val pillScope = rememberCoroutineScope()
+    var snapJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+
+    LaunchedEffect(selectedTab) {
+        if (dragging) return@LaunchedEffect
+        pillPosition.animateTo(
+            targetValue = selectedTab.toFloat(),
+            animationSpec = spring(dampingRatio = 0.72f, stiffness = 380f)
+        )
+    }
+    LaunchedEffect(Unit) { pillPosition.snapTo(selectedTab.toFloat()) }
+
+    Box(
         modifier = Modifier
             .width(width)
             .height(height)
-            .shadow(4.dp, CircleShape, clip = false)
             .clip(CircleShape)
-            .then(backdrop?.sample(colors.background) ?: Modifier)
             .background(tint)
             .border(1.dp, rim, CircleShape)
-            .padding(horizontal = horizontalPadding)
-            // Draw inside the horizontal padding so the pill shares the tabs' content bounds
-            // as their spacing changes or their order is mirrored.
-            .drawWithContent {
-                val gap = tabSpacing.roundToPx().toFloat()
-                val pillWidth = (size.width - gap * tabs.lastIndex) / tabs.size
-                val pillHeight = tabSize.roundToPx().toFloat().coerceAtMost(size.height)
-                val position = pillPosition.value.coerceIn(0f, tabs.lastIndex.toFloat())
-                val left = (pillWidth + gap) *
-                    if (layoutDirection == LayoutDirection.Ltr) position else tabs.lastIndex - position
-                if (pillWidth > 0f && pillHeight > 0f) {
-                    drawRoundRect(
-                        brush = pillBrush,
-                        topLeft = Offset(left, (size.height - pillHeight) / 2f),
-                        size = Size(pillWidth, pillHeight),
-                        cornerRadius = CornerRadius(pillHeight / 2f)
-                    )
-                }
-                drawContent()
-            },
-        horizontalArrangement = Arrangement.spacedBy(tabSpacing),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        val visualSelected = pillPosition.value.roundToInt().coerceIn(0, tabs.lastIndex)
-        tabs.forEachIndexed { index, tab ->
-            val selected = selectedTab == index
-            val iconSelected = visualSelected == index
-            val label = stringResource(tab.label)
-            // The pill is still travelling when the checked state flips. Following the pill's
-            // current nearest slot keeps its icon legible until the pill actually arrives.
-            val iconColor by animateColorAsState(
-                targetValue = if (iconSelected) colors.onSecondaryContainer else colors.onSurfaceVariant,
-                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>(),
-                label = "tabIconColor"
-            )
-            ToggleButton(
-                checked = selected,
-                onCheckedChange = { onSelect(index) },
-                modifier = Modifier
-                    .weight(1f)
-                    .height(tabSize)
-                    // Keep the spoken name. A visible label on the selected tab would resize
-                    // the bar and move the page beneath it.
-                    .semantics { contentDescription = label },
-                contentPadding = PaddingValues(0.dp),
-                shapes = ToggleButtonShapes(
-                    shape = CircleShape,
-                    pressedShape = CircleShape,
-                    checkedShape = CircleShape
-                ),
-                // The bar draws one pill for the whole move. A checked fill here would draw
-                // a second highlight before that pill arrives.
-                colors = ToggleButtonDefaults.toggleButtonColors(
-                    containerColor = Color.Transparent,
-                    contentColor = iconColor,
-                    checkedContainerColor = Color.Transparent,
-                    checkedContentColor = iconColor
-                )
-            ) {
-                // Overlay the count so its number of digits cannot change the bar's width.
-                // The accent container keeps this informational count out of the error palette.
-                BadgedBox(
-                    badge = {
-                        if (index == 1 && grantedCount > 0) {
-                            Badge(containerColor = colors.primaryContainer) {
-                                Text(grantedCount.toString())
-                            }
+            .pointerInput(Unit) {
+                var velocityTabsPerSec = 0f
+                var lastTime = 0L
+                detectHorizontalDragGestures(
+                    onDragStart = {
+                        dragging = true
+                        velocityTabsPerSec = 0f
+                        lastTime = SystemClock.uptimeMillis()
+                        pillScope.launch {
+                            stretch.animateTo(1.18f, spring(dampingRatio = 0.65f, stiffness = 500f))
+                        }
+                    },
+                    onDragEnd = {
+                        dragging = false
+                        // Fling: project by velocity so a flick carries to the next tab.
+                        val projected = pillPosition.value + velocityTabsPerSec * 0.14f
+                        val target = projected.roundToInt().coerceIn(0, tabs.lastIndex)
+                        pillScope.launch {
+                            stretch.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 320f))
+                        }
+                        pillScope.launch {
+                            pillPosition.animateTo(
+                                target.toFloat(),
+                                spring(dampingRatio = 0.68f, stiffness = 340f)
+                            )
+                        }
+                        onSelect(target)
+                    },
+                    onDragCancel = {
+                        dragging = false
+                        pillScope.launch {
+                            stretch.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = 380f))
+                            pillPosition.animateTo(
+                                selectedTab.toFloat(),
+                                spring(dampingRatio = 0.72f, stiffness = 380f)
+                            )
                         }
                     }
+                ) { change, dragAmount ->
+                    change.consume()
+                    val now = SystemClock.uptimeMillis()
+                    val dt = (now - lastTime).coerceAtLeast(1L) / 1000f
+                    lastTime = now
+                    val dir = if (isLtr) 1f else -1f
+                    val deltaTabs = dir * dragAmount / slotPx
+                    // Smoothed velocity drives both fling and bubble elongation.
+                    velocityTabsPerSec = velocityTabsPerSec * 0.65f + (deltaTabs / dt) * 0.35f
+                    val next = (pillPosition.value + deltaTabs)
+                        .coerceIn(0f, tabs.lastIndex.toFloat())
+                    // 1:1 finger tracking: cancel any pending snap so events never queue.
+                    snapJob?.cancel()
+                    snapJob = pillScope.launch { pillPosition.snapTo(next) }
+                    val targetStretch = (1.12f + abs(velocityTabsPerSec) * 0.10f).coerceAtMost(1.45f)
+                    pillScope.launch { stretch.snapTo(targetStretch) }
+                }
+            }
+    ) {
+        // The clear glass bubble. Position/scale are applied in graphicsLayer only, so a
+        // drag invalidates draw, never composition or layout.
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .size(tabSize)
+                .graphicsLayer {
+                    val pos = pillPosition.value.coerceIn(0f, tabs.lastIndex.toFloat())
+                    val dir = if (isLtr) 1f else -1f
+                    translationX = dir * (paddingPx + pos * slotPx)
+                    scaleX = stretch.value
+                    scaleY = 2f - stretch.value.coerceAtMost(1.3f) * 0.72f - 0.28f
+                    alpha = if (dragging) 0.96f else 0.88f
+                }
+                .clip(CircleShape)
+                .background(bubbleBrush)
+                .border(1.5.dp, chromaticRim, CircleShape)
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = horizontalPadding),
+            horizontalArrangement = Arrangement.spacedBy(tabSpacing),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            tabs.forEachIndexed { index, tab ->
+                val selected = selectedTab == index
+                val label = stringResource(tab.label)
+                ToggleButton(
+                    checked = selected,
+                    onCheckedChange = { onSelect(index) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(tabSize)
+                        .semantics { contentDescription = label },
+                    contentPadding = PaddingValues(0.dp),
+                    shapes = ToggleButtonShapes(
+                        shape = CircleShape,
+                        pressedShape = CircleShape,
+                        checkedShape = CircleShape
+                    ),
+                    colors = ToggleButtonDefaults.toggleButtonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = colors.onSurfaceVariant,
+                        checkedContainerColor = Color.Transparent,
+                        checkedContentColor = colors.onPrimaryContainer
+                    )
                 ) {
-                    Crossfade(
-                        targetState = iconSelected,
-                        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>(),
-                        label = "tabIcon"
-                    ) { isSelected ->
+                    BadgedBox(
+                        badge = {
+                            if (index == 1 && grantedCount > 0) {
+                                Badge(containerColor = colors.primaryContainer) {
+                                    Text(grantedCount.toString())
+                                }
+                            }
+                        }
+                    ) {
                         Icon(
-                            if (isSelected) tab.selectedIcon else tab.unselectedIcon,
+                            if (selected) tab.selectedIcon else tab.unselectedIcon,
                             contentDescription = null
                         )
                     }

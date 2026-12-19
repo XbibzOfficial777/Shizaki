@@ -16,7 +16,7 @@
     <string name="home_wireless_adb_summary">Aloittaa langattoman käytön.</string>
     <string name="home_usb_adb_title"><![CDATA[Aloita USB kautta]]></string>
     <string name="home_usb_adb_summary">Aloittaa USB käytön.</string>
-    <string name="home_support_body">Shizuku-Next on ilmainen eikä sisällä on mainoksia. Kahvikupillinen auttaa kattamaan Shizuku-Next ylläpitoon kuluvan ajan.</string>
+    <string name="home_support_body">Shizaki on ilmainen eikä sisällä on mainoksia. Kahvikupillinen auttaa kattamaan Shizaki ylläpitoon kuluvan ajan.</string>
     <string name="diagnostics_title">Diagnostia</string>
     <string name="diagnostics_copy">Kopioi Diagnostii tiedot</string>
     <string name="diagnostics_copied">Kopioi diagnostiikka-tiedot</string>
@@ -59,7 +59,7 @@
     <string name="dialog_adb_pairing_paring_code">Parituskoodi</string>
     <string name="paring_code_is_wrong">Paritus-koodi on väärä.</string>
     <string name="cannot_connect_port">Langattomaan virheenkorjauspalveluun ei saada
-        yhteyttä.\n\nVarmista, että Shizuku on sallittu kaikissa palomuuri-, mainostenesto-, VPN-
+        yhteyttä.\n\nVarmista, että Shizaki on sallittu kaikissa palomuuri-, mainostenesto-, VPN-
         tai vastaavissa sovelluksissa, jotka voivat rajoittaa verkkoyhteyttä.</string>
     <string name="dialog_adb_pairing_message">Aloita pariliitos suorittamalla seuraavat vaiheet:\n-
         Siirry kohtaan \"Kehittäjäasetukset\"\n- Ota käyttöön \"USB-virheenkorjaus\" ja \"Langaton
@@ -80,7 +80,7 @@
     <string name="dialog_adb_pairing_accessibility_navigate">Aloita pariliitos suorittamalla
         seuraavat vaiheet:\n- Siirry kohtaan \"Kehittäjäasetukset\"\n- Ota käyttöön
         \"USB-virheenkorjaus\" ja \"Langaton virheenkorjaus\"\n- Napauta \"Langaton virheenkorjaus\"
-        -kohdan vasenta puolta\n- Napauta \"Yhdistä laite pariliitoskoodilla\". Shizuku tunnistaa
+        -kohdan vasenta puolta\n- Napauta \"Yhdistä laite pariliitoskoodilla\". Shizaki tunnistaa
         pariliitoskoodin automaattisesti.</string>
     <string name="adb_pairing_requires_multi_window">Siirry ensin jaetun ruudun (moniikkuna) tilaan.</string>
     <string name="adb_pairing_requires_multi_window_reason">Järjestelmä vaatii, että
@@ -91,12 +91,12 @@
     <string name="adb_error_stop_tcp">ADB:n pysäyttäminen TCP:n kautta epäonnistui</string>
     <string name="adb_pair_required">Käy ensin läpi paritusvaihe.</string>
     <string name="enable">Ottaa käyttöön</string>
-    <string name="auto_pair_instructions">Pari kirjoittamatta koodia:\n\n1. Kehittäjän asetukset → Langaton virheenkorjaus\n2. Pari laite yhdistämiskoodilla\n\nShizuku lukee koodin ja portin suoraan tästä ikkunasta ja käynnistyy itse. Pidä ikkuna auki kunnes paritus valmistuu.</string>
+    <string name="auto_pair_instructions">Pari kirjoittamatta koodia:\n\n1. Kehittäjän asetukset → Langaton virheenkorjaus\n2. Pari laite yhdistämiskoodilla\n\nShizaki lukee koodin ja portin suoraan tästä ikkunasta ja käynnistyy itse. Pidä ikkuna auki kunnes paritus valmistuu.</string>
     <string name="auto_pair_manual">Manuaalinen</string>
     <string name="adb_pairing_developer_options">Kehittäjän asetukset</string>
     <string name="development_settings">Kehittäjävaihtoehdot</string>
     <string name="notification_settings">Ilmoitusvaihtoehdot</string>
-    <string name="adb_pairing_tutorial_content_notification">Shizukun ilmoitus auttaa sinua
+    <string name="adb_pairing_tutorial_content_notification">Shizakin ilmoitus auttaa sinua
         täydentämään parituksen.</string>
     <string name="adb_pairing_tutorial_content_steps">Siirry kohtaan \"Kehittäjäasetukset\" ja ota
         sitten käyttöön \"USB-virheenkorjaus\" ja \"Langaton virheenkorjaus\".</string>
@@ -104,23 +104,23 @@
         virheenkorjaus\" -kohdan vasenta puolta ja napauta sitten \"Yhdistä laite
         pariliitoskoodilla\". Syötä ilmoituksessa oleva koodi pariliitoksen viimeistelemiseksi.</string>
     <string name="adb_pairing_tutorial_content_notification_blocked">Paritusprosessi vaatii, että
-        olet vuorovaikutuksessa Shizukun ilmoituksen kanssa. Sallithan Shizukun lähettää
+        olet vuorovaikutuksessa Shizakin ilmoituksen kanssa. Sallithan Shizakin lähettää
         ilmoituksia.</string>
     <string name="adb_pairing_tutorial_content_miui">MIUI:n käyttäjät saattavat joutua vaihtamaan
         ilmoitustyylin \"Android\"-muotoon \"Notification\" - \"Notification shade\" -asetuksista
         järjestelmäasetuksista.</string>
     <string name="adb_pairing_tutorial_content_miui_2">Muussa tapauksessa et ehkä pysty syöttämään
         ilmoituksessa näkyvää pariliitoskoodia.</string>
-    <string name="adb_pairing_tutorial_content_finish">Mene takaisin Shizukuun ja aloita Shizuku.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizukun on käytettävä paikallisverkkoa.
+    <string name="adb_pairing_tutorial_content_finish">Mene takaisin Shizakiun ja aloita Shizaki.</string>
+    <string name="adb_pairing_tutorial_content_network">Shizakin on käytettävä paikallisverkkoa.
         Sitä hallitsee verkkokäyttöoikeus.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Jotkin järjestelmät
         (kuten MIUI) estävät sovelluksia käyttämästä verkkoa, kun ne eivät ole näkyvissä, vaikka
-        sovellus käyttäisi etualalla olevaa palvelua. Poista Shizukun akun optimointiominaisuudet
+        sovellus käyttäisi etualalla olevaa palvelua. Poista Shizakin akun optimointiominaisuudet
         käytöstä tällaisissa järjestelmissä.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Start (rootatuille laitteille)]]></string>
-    <string name="home_root_description"><![CDATA[Jos käytät Magiskia, voit kokeilla %1$s. Pääkäyttäjille se korvaa lopulta Shizukun. Huomaa, että olemassa olevia sovelluksia on muutettava hieman, jotta ne voivat käyttää %2$s.]]></string>
+    <string name="home_root_description"><![CDATA[Jos käytät Magiskia, voit kokeilla %1$s. Pääkäyttäjille se korvaa lopulta Shizakin. Huomaa, että olemassa olevia sovelluksia on muutettava hieman, jotta ne voivat käyttää %2$s.]]></string>
     <string name="home_root_button_start">Aloittaa</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -133,10 +133,10 @@
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
     <string name="home_dialog_reboot_required_title">Uudelleenkäynnistys vaaditaan</string>
-    <string name="home_dialog_reboot_required_message">Shizukun uudelleenkäynnistys on tarpeen, jotta Shizuku toimisi oikein. Käynnistä laite uudelleen.</string>
+    <string name="home_dialog_reboot_required_message">Shizakin uudelleenkäynnistys on tarpeen, jotta Shizaki toimisi oikein. Käynnistä laite uudelleen.</string>
     <string name="home_dialog_duplicate_app_detected_title">Sovelluksen kaksoiskappale havaittu</string>
     <string name="home_dialog_duplicate_app_detected_message">Toinen versio tästä sovelluksesta on asennettu laitteellesi. Jatkaaksesi, poista kaikki kaksoisversiot ja käynnistä laite uudelleen.</string>
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
     <string name="home_dialog_button_exit">Poistu</string>
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">adb:n lupa on rajoitettu</string>
@@ -144,7 +144,7 @@
     <string name="app_management_toggle_all">Kytke kaikki päälle</string>
     <string name="app_management_search_hint">Hae sovelluksia</string>
     <string name="app_management_sort">Järjestä</string>
-    <string name="apps_needs_shizuku">Aloita Shizuku nähdäksesi sovelluksia</string>
+    <string name="apps_needs_shizuku">Aloita Shizaki nähdäksesi sovelluksia</string>
     <string name="apps_empty">Ei näytettäviä sovelluksia</string>
     <string name="apps_filter_empty">Ei sovelluksia tässä suodattimessa</string>
     <string name="apps_filter_all">Kaikki</string>
@@ -215,7 +215,7 @@
     <string name="activities_exported">Viety</string>
     <string name="activities_not_exported">Ei viety</string>
     <string name="activities_empty">Tämä sovellus ei ilmoita mitään toimintoja.</string>
-    <string name="activities_needs_shizuku">Shizuku ei ole käynnissä, ja vain se voi aloittaa itse pitämän toiminnon.</string>
+    <string name="activities_needs_shizuku">Shizaki ei ole käynnissä, ja vain se voi aloittaa itse pitämän toiminnon.</string>
     <string name="activities_refused">Toimintoa ei voitu aloittaa.</string>
     <string name="activities_long_press">Paina riviä pitkään nähdäksesi koko nimen.</string>
     <string name="activities_detail_package">Paketti</string>
@@ -313,7 +313,7 @@
     <string name="device_uptime">Käyttöaika</string>
     <string name="device_memory">Muisti</string>
     <string name="device_storage">Tallennustila</string>
-    <string name="device_shizuku">Shizuku</string>
+    <string name="device_shizuku">Shizaki</string>
     <string name="device_server">Palvelin</string>
     <string name="device_start_method">Aloittaja</string>
     <string name="device_transport">Kuljetus</string>
@@ -353,7 +353,7 @@
     <string name="log_capture_waiting">Tallennetaan. Mitään ei ole vielä kirjautunut sisään.</string>
     <string name="log_capture_empty">Mitään ei ole vielä tallennettu.</string>
     <string name="log_capture_jump">Viimeisin kaatuminen</string>
-    <string name="log_capture_needs_shizuku">Laitteen lokin tallennus vaatii Shizukua: toisen sovelluksen lokin lukeminen on komentotulkin käyttöoikeus, ja tämä sovellus lainaa komentotulkin.</string>
+    <string name="log_capture_needs_shizuku">Laitteen lokin tallennus vaatii Shizakia: toisen sovelluksen lokin lukeminen on komentotulkin käyttöoikeus, ja tämä sovellus lainaa komentotulkin.</string>
     <string name="log_capture_stopped_size">Tallennus pysäytetty: se saavutti kokorajoituksen.</string>
     <string name="log_capture_stopped_time">Tallennus pysähtyi: se saavutti aikarajan.</string>
     <string name="log_capture_stopped_ended">Tallennus pysäytetty: lokivirta päättyi.</string>
@@ -365,11 +365,11 @@
     <string name="log_session_busy">%1$s on yhä tallennettu.</string>
     <string name="log_session_running">nauhoitus</string>
     <string name="permissions_usage_access">Käyttö pääsy</string>
-    <string name="permissions_usage_access_summary">Sallii piilottaa listat nähdä, mitkä sovellukset ovat auki. Myöntänyt Shizuku tai Androidin käyttöoikeusasetukset.</string>
+    <string name="permissions_usage_access_summary">Sallii piilottaa listat nähdä, mitkä sovellukset ovat auki. Myöntänyt Shizaki tai Androidin käyttöoikeusasetukset.</string>
     <string name="permissions_dump">Lue sovelluksen poistumisen syyt</string>
-    <string name="permissions_dump_summary">Antaa piilolistat kertovat, milloin sovellus on suljettu sen sijaan, että se olisi vain käynnissä taustalla. Myönnetty Shizukulla.</string>
+    <string name="permissions_dump_summary">Antaa piilolistat kertovat, milloin sovellus on suljettu sen sijaan, että se olisi vain käynnissä taustalla. Myönnetty Shizakilla.</string>
     <string name="home_other_methods">Muut aloitusmenetelmät</string>
-    <string name="home_hiding_active_note">Shizuku voi pysähtyä kun piilotettu sovellus on avattu, koska piilottaminen saattaa poistaa vianetsintäyhteyden. Shizuku alkaa uudelleen, kun sovellus on suljettu.</string>
+    <string name="home_hiding_active_note">Shizaki voi pysähtyä kun piilotettu sovellus on avattu, koska piilottaminen saattaa poistaa vianetsintäyhteyden. Shizaki alkaa uudelleen, kun sovellus on suljettu.</string>
     <string name="hiding_vpn_client_none">Ei valittu: valitse VPN-sovellus</string>
     <string name="hiding_notification_channel">Piilotus</string>
     <string name="hiding_notification_title">Asetukset on piilotettu</string>
@@ -381,9 +381,9 @@
     <string name="hiding_resume">Jatka</string>
     <string name="hiding_start_again">Aloita uudelleen</string>
     <string name="hiding_notification_stopped_title">Piilottaminen pysäytetty</string>
-    <string name="hiding_notification_stopped_text">Shizuku ei ole käynnissä, joten piilotus ei voi havaita mikä sovellus on auki. Kaikki piilotetut asetukset on palautettu.</string>
-    <string name="hiding_carries_session_wireless">Ei käytössä: Shizuku käyttää langatonta vianetsintää, joten sen piilottaminen estäisi Shizukun.</string>
-    <string name="hiding_carries_session_usb">Ei käytössä: Shizuku käyttää USB-vianetsintää, joten sen piilottaminen estäisi Shizukun.</string>
+    <string name="hiding_notification_stopped_text">Shizaki ei ole käynnissä, joten piilotus ei voi havaita mikä sovellus on auki. Kaikki piilotetut asetukset on palautettu.</string>
+    <string name="hiding_carries_session_wireless">Ei käytössä: Shizaki käyttää langatonta vianetsintää, joten sen piilottaminen estäisi Shizakin.</string>
+    <string name="hiding_carries_session_usb">Ei käytössä: Shizaki käyttää USB-vianetsintää, joten sen piilottaminen estäisi Shizakin.</string>
     <string name="tab_settings">Asetukset</string>
     <string name="home_status_transport_label">Kuljetus</string>
     <string name="home_status_started_with">Nykyinen</string>
@@ -429,7 +429,7 @@
     <string name="intents_title">Intentit</string>
     <string name="about_package">Paketti</string>
     <string name="check_for_updates_now">Tarkista nyt</string>
-    <string name="start_failed">Shizukun käynnistäminen epäonnistui</string>
+    <string name="start_failed">Shizakin käynnistäminen epäonnistui</string>
     <string name="action_open_wireless_debugging">Langaton virheenkorjaus</string>
     <string name="start_failed_unsupported">Tämä laite ei voi käynnistää sitä taustalla</string>
     <string name="start_failed_wifi_required">Yhdistä Wi-Fi-verkkoon järjestelmä sammuttaa langattoman virheenkorjauksen ilman sitä. Tai aloita tietokoneesta käyttämällä alla olevaa ADB-komentoa.</string>
@@ -441,11 +441,11 @@
     <string name="action_pair">Pari</string>
     <string name="start_failed_pairing_required">Tämä laite ei ole liitetty langattomaan vianetsintään. Pari uudelleen.</string>
     <string name="start_failed_connection_lost">ADB-yhteys suljettiin käynnistettäessä. Yritä uudelleen.</string>
-    <string name="start_failed_usb_no_port">Mikään paikallinen ADB-portti ei ole avoin Androidille, se tyhjenee jokaisessa uudelleenkäynnistyksessä, ja sen uudelleenavaaminen vaatii yhteyden lainaamiseen. Yhdistä Wi-Fi-verkkoon ja Shizuku avaa sen uudelleen langattoman vianjäljityksen päälle, suorita <b>adb tcpip 5555</b> tietokoneelta, tai valitse <b>Käynnistä ilman Wi-Fi</b> -yhteyttä käynnistääksesi sen sijaan langattoman virheenjäljityksen.</string>
-    <string name="start_failed_root_unavailable">Root ei ole enää käytettävissä tällä laitteella, joten Shizuku ei voi aloittaa roottien päällä. Valitse toinen aloitusmenetelmä.</string>
+    <string name="start_failed_usb_no_port">Mikään paikallinen ADB-portti ei ole avoin Androidille, se tyhjenee jokaisessa uudelleenkäynnistyksessä, ja sen uudelleenavaaminen vaatii yhteyden lainaamiseen. Yhdistä Wi-Fi-verkkoon ja Shizaki avaa sen uudelleen langattoman vianjäljityksen päälle, suorita <b>adb tcpip 5555</b> tietokoneelta, tai valitse <b>Käynnistä ilman Wi-Fi</b> -yhteyttä käynnistääksesi sen sijaan langattoman virheenjäljityksen.</string>
+    <string name="start_failed_root_unavailable">Root ei ole enää käytettävissä tällä laitteella, joten Shizaki ei voi aloittaa roottien päällä. Valitse toinen aloitusmenetelmä.</string>
     <string name="start_failed_system_needs_app">Järjestelmän käynnistysmenetelmä on otettava käyttöön sovelluksesta.</string>
     <string name="start_failed_system_no_exploit">Tämä laite ei toimita Samsung FOTA agenttia (com.sdet. otaagentti), joka on ainoa komponentti, jota järjestelmä voi käyttää, joten tässä ei ole mitään eskaloitua. Vaihda järjestelmän käynnistysmetodia Mukautettuun komentoon: sovellus näyttää sinulle mitä sinun täytyy suorittaa eskalautumalla laitteellasi on.</string>
-    <string name="start_failed_no_binder">Palvelu ei ilmestynyt muutamassa minuutissa. Molemmat puolikkaat pitävät lokia: ShizukuServiceStarterin käynnistäjä ja luovutus BinderSenderin alla. Logcat lukija suodatettu näille kahdelle näyttää onko käynnistin pääsi niin pitkälle kuin forking palvelimen, ja onko palvelin koskaan pyytänyt sideainetta.</string>
+    <string name="start_failed_no_binder">Palvelu ei ilmestynyt muutamassa minuutissa. Molemmat puolikkaat pitävät lokia: ShizakiServiceStarterin käynnistäjä ja luovutus BinderSenderin alla. Logcat lukija suodatettu näille kahdelle näyttää onko käynnistin pääsi niin pitkälle kuin forking palvelimen, ja onko palvelin koskaan pyytänyt sideainetta.</string>
     <string name="start_system_custom_intro">Estää kuitenkin voit oman hyödyntää, automatisointi tai root kuori, ja ajaa tämä komento: se käynnistää palvelun järjestelmän uid. Sovellus odottaa että se tulee näkyviin.</string>
     <string name="start_system_custom_lookup">Suorita tämä, jos komentotulkki voi kysyä pakettihallintaa. Se ratkaisee suoritettavan ajoissa, joten päivitys, joka siirtää sen ei voi rikkoa komentoa:</string>
     <string name="start_system_custom_plain">Ja tämä, jos se ei ole, joka on ehdoton polku, koska tämä sovellus tietää sen juuri nyt:</string>
@@ -461,7 +461,7 @@
     <string name="settings_theme_system">Seuraa Järjestelmää</string>
     <string name="settings_theme_light">Vaalea</string>
     <string name="settings_theme_dark">Tumma</string>
-    <string name="intents_description">Automaatiosovellukset voivat hallita Shizukua näillä lähetyksillä. Auth token on läpäistävä \"auth\" extra.</string>
+    <string name="intents_description">Automaatiosovellukset voivat hallita Shizakia näillä lähetyksillä. Auth token on läpäistävä \"auth\" extra.</string>
     <string name="intents_require_token">Vaadi auth token</string>
     <string name="intents_require_token_summary">Käynnistä ja lopeta aikomukset tarvitsevat alla olevan tunnuksen. Poista tämä käytöstä lähettääksesi ne ilman tunnusta.</string>
     <string name="intents_token">Auth tunnus</string>
@@ -474,7 +474,7 @@
     <string name="intents_watchdog_toggle">Watchdog vaihda</string>
     <string name="intents_adb_command">Aloita tietokoneen kautta</string>
     <string name="intents_package">Paketti</string>
-    <string name="home_battery_warning">Shizuku voidaan tappaa taustalla. Anna sen ohittaa akun optimointi.</string>
+    <string name="home_battery_warning">Shizaki voidaan tappaa taustalla. Anna sen ohittaa akun optimointi.</string>
     <string name="batch_selected_count">%1$d valittu</string>
     <string name="app_management_action_select_all">Valitse kaikki</string>
     <string name="app_management_action_grant">Myönnä</string>
@@ -490,7 +490,7 @@
     <string name="terminal_tutorial_miui">Käyttäjät ovat raportoineet, että MIUI rikkoo
         vientitoiminnon käyttämän Storage Access Frameworkin.</string>
     <string name="terminal_tutorial_miui_2">Jos käytät MIUI-käyttöjärjestelmää, sinun on ehkä
-        purettava tiedosto Shizukun APK:n resurssikansiosta.</string>
+        purettava tiedosto Shizakin APK:n resurssikansiosta.</string>
     <string name="terminal_tutorial_1">Vie tiedostot uuteen kansioon.</string>
     <string name="terminal_tutorial_1_description">Kaksi tiedostoa viedään: %1$s ja %2$s. Jos
         tiedostot ovat jo valitussa kansiossa, ne poistetaan.</string>
@@ -502,15 +502,15 @@
         %2$s -komennolle päätesovelluksesi %3$s -määritystiedostossa.</string>
     <string name="terminal_tutorial_3">Avaa komentotulkki seuraavalla komennolla:</string>
     <!-- Stealth -->
-    <string name="stealth_description">Piilota Shizuku sovelluksista, jotka kieltäytyvät suorittamasta kun se on asennettu. Klooni, jolla on eri pakettinimi, viedään sinun asentaaksesi.</string>
-    <string name="stealth_warning_compatibility">Jotkut Shizukua käyttävät sovellukset eivät välttämättä toimi, kun Shizuku on piilotettu, koska ne yrittävät havaita Shizuku asennettuna.</string>
-    <string name="stealth_warning_compatibility_2">Workaround-ominaisuutena voit väliaikaisesti poistaa Shizuku, joka asentaa pinnan alkuperäisellä nimellä. Kun olet valmis, voit piilottaa Shizukun uudelleen.</string>
-    <string name="stealth_warning_compatibility_3">Napauta tätä korttia kopioidaksesi koodiketjun, jonka voit lähettää kehittäjälle, jotta heidän \"Shizuku asennettuna\" -tarkistus toimii kun Shizuku on piilotettu.</string>
-    <string name="stealth_warning_detection">Jotkut sovellukset saattavat silti pystyä havaitsemaan Shizukua, vaikka ne olisivat piilossa.</string>
-    <string name="stealth_info_reconfigure">Sinun täytyy uudelleen pari ja määrittää Shizuku asennuksen jälkeen piilotettu versio.</string>
+    <string name="stealth_description">Piilota Shizaki sovelluksista, jotka kieltäytyvät suorittamasta kun se on asennettu. Klooni, jolla on eri pakettinimi, viedään sinun asentaaksesi.</string>
+    <string name="stealth_warning_compatibility">Jotkut Shizakia käyttävät sovellukset eivät välttämättä toimi, kun Shizaki on piilotettu, koska ne yrittävät havaita Shizaki asennettuna.</string>
+    <string name="stealth_warning_compatibility_2">Workaround-ominaisuutena voit väliaikaisesti poistaa Shizaki, joka asentaa pinnan alkuperäisellä nimellä. Kun olet valmis, voit piilottaa Shizakin uudelleen.</string>
+    <string name="stealth_warning_compatibility_3">Napauta tätä korttia kopioidaksesi koodiketjun, jonka voit lähettää kehittäjälle, jotta heidän \"Shizaki asennettuna\" -tarkistus toimii kun Shizaki on piilotettu.</string>
+    <string name="stealth_warning_detection">Jotkut sovellukset saattavat silti pystyä havaitsemaan Shizakia, vaikka ne olisivat piilossa.</string>
+    <string name="stealth_info_reconfigure">Sinun täytyy uudelleen pari ja määrittää Shizaki asennuksen jälkeen piilotettu versio.</string>
     <string name="stealth_info_rish">Rish käyttäjät: vie tiedostot uudelleen asennuksen jälkeen piilotettu versio.</string>
     <string name="stealth_info_intents">Intent users: päivitä aikomuksesi uuden paketin nimellä.</string>
-    <string name="stealth_info_update">Sinun täytyy päivittää Shizuku sovelluksen kautta, kun käytät piilotettua versiota, koska sillä on eri allekirjoitus.</string>
+    <string name="stealth_info_update">Sinun täytyy päivittää Shizaki sovelluksen kautta, kun käytät piilotettua versiota, koska sillä on eri allekirjoitus.</string>
     <string name="stealth_package_name">Paketin nimi (valinnainen)</string>
     <string name="stealth_package_name_helper_text">Jos se jää tyhjäksi, paketin nimeen lisätään satunnainen jälkiliite.</string>
     <string name="stealth_error_ends_with_period">Paketin nimi ei voi päättyä kaudelle.</string>
@@ -518,7 +518,7 @@
     <string name="stealth_error_needs_two_segments">Paketin nimessä on oltava vähintään kaksi segmenttiä.</string>
     <string name="stealth_error_segment_starts_with_number">Segmentit eivät voi alkaa numerolla.</string>
     <string name="stealth_uninstall_required">Poistaminen vaaditaan</string>
-    <string name="stealth_uninstall_message">Järjestelmä kehottaa sinua nyt poistamaan Shizukua. Asenna klooni.</string>
+    <string name="stealth_uninstall_message">Järjestelmä kehottaa sinua nyt poistamaan Shizakia. Asenna klooni.</string>
     <string name="stealth_uninstall">Poista</string>
     <string name="stealth_hide">Piilota</string>
     <!-- Settings -->
@@ -526,10 +526,10 @@
     <string name="settings_use_system_color">Käytä järjestelmän teeman väriä</string>
     <string name="settings_use_system_color_summary">Noudata järjestelmän palettia.</string>
     <string name="settings_watchdog">Vahtikoira</string>
-    <string name="settings_watchdog_summary">Käynnistä Shizuku automaattisesti uudelleen, jos se
+    <string name="settings_watchdog_summary">Käynnistä Shizaki automaattisesti uudelleen, jos se
         kaatuu</string>
     <string name="settings_auto_disable_wireless_debugging">Poista langaton vianetsintä käytöstä</string>
-    <string name="settings_auto_disable_wireless_debugging_summary">Sammuta langaton virheenkorjaus kun Shizuku pysähtyy.</string>
+    <string name="settings_auto_disable_wireless_debugging_summary">Sammuta langaton virheenkorjaus kun Shizaki pysähtyy.</string>
     <string name="settings_start_method">Oletus aloitusmenetelmä</string>
     <string name="settings_start_method_root_unavailable">Tässä laitteessa ei ole juuria, joten alkaa palata langattomaan vianetsintään.</string>
     <string name="start_method_wireless_no_network">Ilman Wi-Fi-yhteyttä</string>
@@ -539,45 +539,45 @@
     <string name="start_method_root">Juuri</string>
     <string name="transport_adb">abd</string>
     <string name="settings_adb_without_developer_options">Poista kehittäjän asetukset käytöstä</string>
-    <string name="settings_adb_without_developer_options_summary">Poistaa kehittäjän asetukset käytöstä, mutta pitää ADB-asetukset Shizukun tarpeet. Shizuku jatkaa työskentelyään, ja asetukset palautetaan jokaisen uudelleenkäynnistyksen jälkeen.</string>
+    <string name="settings_adb_without_developer_options_summary">Poistaa kehittäjän asetukset käytöstä, mutta pitää ADB-asetukset Shizakin tarpeet. Shizaki jatkaa työskentelyään, ja asetukset palautetaan jokaisen uudelleenkäynnistyksen jälkeen.</string>
     <string name="start_failed_developer_options_off">Kehittäjän asetukset ovat pois käytöstä, koska ADB ilman kehittäjän asetuksia on käytössä</string>
     <string name="action_turn_on_developer_options">Ota kehittäjän asetukset käyttöön</string>
     <string name="toast_developer_options_required">Poista ADB käytöstä ilman kehittäjän asetuksia</string>
     <string name="settings_adb_without_developer_options_confirm_title">Poista kehittäjän asetukset käytöstä?</string>
-    <string name="settings_adb_without_developer_options_confirm_message">Shizuku jatkaa toimintaansa ja palauttaa ADB-asetukset uudelleenkäynnistyksen jälkeen. Et voi avata kehittäjän asetuksia vaihtaaksesi USB-tai langattomia vianetsintäasetuksia tai parittaaksesi uuden laitteen. Poista kehittäjän asetukset?</string>
+    <string name="settings_adb_without_developer_options_confirm_message">Shizaki jatkaa toimintaansa ja palauttaa ADB-asetukset uudelleenkäynnistyksen jälkeen. Et voi avata kehittäjän asetuksia vaihtaaksesi USB-tai langattomia vianetsintäasetuksia tai parittaaksesi uuden laitteen. Poista kehittäjän asetukset?</string>
     <string name="settings_adb_without_developer_options_confirm">Poista käytöstä</string>
-    <string name="settings_adb_without_developer_options_failed">Shizuku ei voinut muuttaa asetuksia. Myönnä WRITE_SECURE_SETTINGS käyttöoikeussivulla ensin.</string>
+    <string name="settings_adb_without_developer_options_failed">Shizaki ei voinut muuttaa asetuksia. Myönnä WRITE_SECURE_SETTINGS käyttöoikeussivulla ensin.</string>
     <string name="settings_wait_for_wifi">Odota Wi-Fi-yhteyttä</string>
-    <string name="settings_wait_for_wifi_summary">Automaattinen Shizuku käynnistää uudelleen odottamaan mittaamatonta Wi-Fi-yhteyttä.</string>
+    <string name="settings_wait_for_wifi_summary">Automaattinen Shizaki käynnistää uudelleen odottamaan mittaamatonta Wi-Fi-yhteyttä.</string>
     <string name="settings_force_wireless_debugging">Käynnistä ilman Wi-Fi-yhteyttä (kokeellinen)</string>
-    <string name="settings_force_wireless_debugging_summary">Yrittää käynnistää Shizukun ilman Wi-Fi- tai USB-vianetsintää. Tämä poistaa myös Wi-Fi-yhteyden odottamisen ja automaattisen langattoman vianjäljityksen.</string>
+    <string name="settings_force_wireless_debugging_summary">Yrittää käynnistää Shizakin ilman Wi-Fi- tai USB-vianetsintää. Tämä poistaa myös Wi-Fi-yhteyden odottamisen ja automaattisen langattoman vianjäljityksen.</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
     <string name="state_on">Päällä</string>
     <string name="state_off">Pois</string>
     <string name="settings_persist_adb_port">Pidä ADB-portti uudelleenkäynnistyksen jälkeen</string>
-    <string name="settings_persist_adb_port_summary">Pitää ADB-portin auki jokaisen uudelleenkäynnistyksen jälkeen, joten Shizuku voi aloittaa ilman Wi-Fi-yhteyttä tai hotspotia.</string>
+    <string name="settings_persist_adb_port_summary">Pitää ADB-portin auki jokaisen uudelleenkäynnistyksen jälkeen, joten Shizaki voi aloittaa ilman Wi-Fi-yhteyttä tai hotspotia.</string>
     <string name="settings_persist_adb_port_ok">ADB-portti pysyy auki uudelleenkäynnistyksen jälkeen</string>
-    <string name="settings_persist_adb_port_refused">Android kieltäytyi tästä. Shizukun täytyy olla käynnissä root tai järjestelmän käyttäjänä.</string>
-    <string name="settings_persist_adb_port_unavailable">Aloita Shizuku ensin. Tätä asetusta voi muuttaa vain Shizukun kautta.</string>
+    <string name="settings_persist_adb_port_refused">Android kieltäytyi tästä. Shizakin täytyy olla käynnissä root tai järjestelmän käyttäjänä.</string>
+    <string name="settings_persist_adb_port_unavailable">Aloita Shizaki ensin. Tätä asetusta voi muuttaa vain Shizakin kautta.</string>
     <string name="settings_system_start_method">Järjestelmän käynnistysmenetelmä</string>
     <string name="settings_system_start_method_exploit">Samsung (FOTA-agentti)</string>
     <string name="settings_system_start_method_custom">Mukautettu komento</string>
     <string name="home_system_title">Käynnistä järjestelmän UID kautta</string>
-    <string name="home_system_summary">Suorita Shizuku järjestelmän käyttäjänä (UID 1000) eikä adb: Samsung vain, kautta FOTA agentti nämä rakentaa aluksen</string>
-    <string name="home_adb_command_summary">Käynnistä Shizuku ADB:n päällä. Paina kopioidaksesi komennon</string>
+    <string name="home_system_summary">Suorita Shizaki järjestelmän käyttäjänä (UID 1000) eikä adb: Samsung vain, kautta FOTA agentti nämä rakentaa aluksen</string>
+    <string name="home_adb_command_summary">Käynnistä Shizaki ADB:n päällä. Paina kopioidaksesi komennon</string>
     <string name="settings_tcp_mode">TCP-tila</string>
-    <string name="settings_tcp_mode_summary">"Sallii Shizukun aloittaa uudelleen ilman Wi-Fiä.
-        (Shizuku on varmaan aloittanut kerran uudelleenkäynnistyksen jälkeen)"</string>
+    <string name="settings_tcp_mode_summary">"Sallii Shizakin aloittaa uudelleen ilman Wi-Fiä.
+        (Shizaki on varmaan aloittanut kerran uudelleenkäynnistyksen jälkeen)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan välittömästi. Tarvitset
         Wi-Fi-yhteyden ottaaksesi TCP-tilan uudelleen käyttöön. Jatketaanko?"</string>
     <string name="settings_restart_dialog_title">Uudelleenkäynnistys vaaditaan</string>
-    <string name="settings_restart_dialog_message">Shizuku on käynnistettävä uudelleen, jotta tämä
+    <string name="settings_restart_dialog_message">Shizaki on käynnistettävä uudelleen, jotta tämä
         asetus otetaan käyttöön.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi-yhteys vaaditaan. Shizuku jatkaa toimintaansa ja odottaa Wi-Fi-yhteyttä ennen uudelleenkäynnistystä taustalla.</b>]]></string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi-yhteys vaaditaan. Shizaki jatkaa toimintaansa ja odottaa Wi-Fi-yhteyttä ennen uudelleenkäynnistystä taustalla.</b>]]></string>
     <string name="settings_tcp_port">TCP-portti</string>
     <string name="settings_auto_disable_usb_debugging">Poista USB-vianetsintä käytöstä</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Poista USB-vianetsintä käytöstä Shizukun pysäyttäminen</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Poista USB-vianetsintä käytöstä Shizakin pysäyttäminen</string>
     <string name="settings_language">Kieli</string>
     <string name="settings_language_system">Järjestelmän oletus</string>
     <string name="settings_black_night_theme">Mustan yön teema</string>
@@ -586,7 +586,7 @@
     <string name="settings_update_stable">Vakaa</string>
     <string name="settings_update_beta">Kehitys</string>
     <string name="settings_permissions">Käyttöoikeudet</string>
-    <string name="settings_permissions_summary">Mitä Shizuku tarvitsee ja mitä on sallittu</string>
+    <string name="settings_permissions_summary">Mitä Shizaki tarvitsee ja mitä on sallittu</string>
     <string name="permissions_allowed">Sallittu</string>
     <string name="permissions_action_allow">Salli</string>
     <string name="permissions_action_settings">Asetukset</string>
@@ -596,13 +596,13 @@
     <string name="permissions_nearby">Lähellä olevat laitteet</string>
     <string name="permissions_nearby_summary">Löytää verkon langattoman virheenmääritysportin.</string>
     <string name="permissions_write_secure_settings">Kirjoita turvalliset asetukset</string>
-    <string name="permissions_write_secure_settings_summary">Ota Shizuku käyttöön langattoman vianjäljityksen. Vain ADB voi myöntää tämän luvan.</string>
+    <string name="permissions_write_secure_settings_summary">Ota Shizaki käyttöön langattoman vianjäljityksen. Vain ADB voi myöntää tämän luvan.</string>
     <string name="permissions_accessibility">Esteettömyyspalvelu</string>
     <string name="permissions_accessibility_summary">Lukee yhdistämiskoodin automaattisesti.</string>
-    <string name="permissions_battery_summary">Pysäyttää Android tappamasta Shizukua taustalla.</string>
+    <string name="permissions_battery_summary">Pysäyttää Android tappamasta Shizakia taustalla.</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="setup_root_title">Juuri</string>
     <string name="setup_wireless_title">Langaton virheenkorjaus</string>
@@ -653,7 +653,7 @@
     <string name="update_success">Päivitys valmis</string>
     <string name="update_failed">Päivitys epäonnistui</string>
     <!-- Toast -->
-    <string name="toast_pairing_timeout">Shizukun pariliitospalvelu aikakatkaistiin.</string>
+    <string name="toast_pairing_timeout">Shizakin pariliitospalvelu aikakatkaistiin.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Teema</string>
     <string name="dark_theme_off">Aina kevyt</string>
@@ -673,7 +673,7 @@
     <string name="notification_adb_pairing_stop_searching">Lopeta etsintä</string>
     <string name="notification_adb_pairing_working_title">Parittaminen käynnissä</string>
     <string name="notification_adb_pairing_succeed_title">Paritus onnistui</string>
-    <string name="notification_adb_pairing_succeed_text">Voit aloittaa Shizuku-palvelun nyt.</string>
+    <string name="notification_adb_pairing_succeed_text">Voit aloittaa Shizaki-palvelun nyt.</string>
     <string name="notification_adb_pairing_failed_title">Paritus epäonnistui</string>
     <string name="notification_adb_pairing_retry">Yritä</string>
     <string name="notification_auth_missing_title">Tunnus vaaditaan</string>
@@ -681,8 +681,8 @@
     <string name="notification_auth_invalid_title">Virheellinen auth-tunnus</string>
     <string name="notification_auth_invalid_message">Varmista, että aikeesi merkki vastaa sovelluksessa näkyvää tunnusta ”Näytä tarkoitukset”.</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">pääsy Shizukuun</string>
-    <string name="permission_description">Salli sovelluksen käyttää Shizukua.</string>
+    <string name="permission_label">pääsy Shizakiun</string>
+    <string name="permission_description">Salli sovelluksen käyttää Shizakia.</string>
     <string name="permission_warning_template"><![CDATA[Sallia <b>%1$s</b> jotta %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Anna koko ajan</string>
     <string name="grant_dialog_button_deny">"Kieltää"</string>
@@ -691,28 +691,28 @@
     <string name="start_with_root_failed">Palvelua ei voi käynnistää, koska root-oikeutta ei
         myönnetä tai laite ei ole rootattu.</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">Shizukun aloittaminen…</string>
+    <string name="wadb_notification_title">Shizakin aloittaminen…</string>
     <string name="wadb_notification_wifi_required">Odotan Wi-Fi-yhteyttä ennen kuin jatkan</string>
     <string name="wadb_notification_retry">Odotetaan uudelleenyritystä</string>
-    <string name="wadb_notification_connecting">Shizukun käynnistäminen langattomalla ADB:llä</string>
+    <string name="wadb_notification_connecting">Shizakin käynnistäminen langattomalla ADB:llä</string>
     <string name="wadb_notification_waiting_for_unlock">Avaa laite jatkaaksesi</string>
     <string name="wadb_notification_forcing_wireless">Langattoman virheenjäljityksen pitäminen</string>
     <string name="wadb_error_title">Virhe käynnistyksen yhteydessä</string>
     <string name="wadb_error_notify_dev">Napauta ilmoittaaksesi kehittäjälle.</string>
     <string name="wadb_permission_error_notification_title">Lupavirhe</string>
-    <string name="wadb_permission_error_notification_content">Shizukun täytyy WRITE_SECURE_SETTINGS
+    <string name="wadb_permission_error_notification_content">Shizakin täytyy WRITE_SECURE_SETTINGS
         käynnistyäkseen. Napauta oppiaksesi, miten se myönnetään.</string>
     <!-- Shell -->
     <string name="shell_title">Kuori</string>
-    <string name="shell_backend_shizuku">Shizuku</string>
+    <string name="shell_backend_shizuku">Shizaki</string>
     <string name="shell_backend_root">Juuri</string>
-    <string name="shell_backend_shizuku_status">Shizuku, uid %1$d</string>
+    <string name="shell_backend_shizuku_status">Shizaki, uid %1$d</string>
     <string name="shell_backend_root_status">Juuri, uid 0</string>
     <string name="shell_backend_offline">Mikään komentojuoksija ei ole aktiivinen</string>
-    <string name="shell_needs_a_backend">Käynnistä Shizuku, tai valitse rootattu laite: toinen näistä komennoista käyttää komentoja. Root toimii Shizuku pysähtynyt.</string>
-    <string name="shell_intro">Toimii kuten uid Shizuku toimii (2000 adb, 0 juuri), joten se saavuttaa mitä uid voi: /sdcard, /system, ja sovelluksen tiedot root. Se avautuu /sdcard, yksi komento kerrallaan. ilman kitti takana, ohjelmat, jotka tarvitsevat terminaalin (nano, ssh prompt) ei juosta täällä.</string>
+    <string name="shell_needs_a_backend">Käynnistä Shizaki, tai valitse rootattu laite: toinen näistä komennoista käyttää komentoja. Root toimii Shizaki pysähtynyt.</string>
+    <string name="shell_intro">Toimii kuten uid Shizaki toimii (2000 adb, 0 juuri), joten se saavuttaa mitä uid voi: /sdcard, /system, ja sovelluksen tiedot root. Se avautuu /sdcard, yksi komento kerrallaan. ilman kitti takana, ohjelmat, jotka tarvitsevat terminaalin (nano, ssh prompt) ei juosta täällä.</string>
     <string name="shell_root_granted">Root on saatavilla: komennot toimivat uid 0.</string>
-    <string name="shell_root_refused">Juurioikeudet kiellettiin, joten komennot käyttävät Shizukua. Myönnä tämä pääkäyttäjän oikeudet root-sovelluksen käyttöön.</string>
+    <string name="shell_root_refused">Juurioikeudet kiellettiin, joten komennot käyttävät Shizakia. Myönnä tämä pääkäyttäjän oikeudet root-sovelluksen käyttöön.</string>
     <string name="shell_search">Etsi</string>
     <string name="shell_search_hint">Etsi</string>
     <string name="shell_search_position">%1$d / %2$d</string>
@@ -756,10 +756,10 @@
     <string name="shell_quick_force_stop">Pakota lopetus</string>
     <string name="shell_adb_prefix_dropped">Ran laitteella: adb shell etuliite on mitä voit kirjoittaa tietokoneelle.</string>
     <string name="shell_adb_host_devices">Siinä luetellaan tietokoneeseen liitetyt laitteet. Tämä on laite, joten ei ole mitään listattavaa: `pm list packages` on mitä on asennettu siihen.</string>
-    <string name="shell_adb_host_install">Asentaminen kuuluu komennon tietokoneelle. Tässä sama tehtävä on <b>pm asentaa /path/to/app. pk</b>, suorita Shizuku kuten mikä tahansa muu komento.</string>
+    <string name="shell_adb_host_install">Asentaminen kuuluu komennon tietokoneelle. Tässä sama tehtävä on <b>pm asentaa /path/to/app. pk</b>, suorita Shizaki kuten mikä tahansa muu komento.</string>
     <string name="shell_adb_host_transfer">Se yksi tarvitsee tietokoneen yhdessä päässä. Laitteessa tiedostoja siirretään <b>cp</b>, ja polut ovat ne, joihin tämä tulkki voi päästä.</string>
     <string name="shell_adb_host_generic">Se on puolet adbista, joka toimii tietokoneella, eikä sillä ole mitään toimintaa laitteen sisältä. Suorita laitteen komento täällä sen sijaan: <b>adb shell ps</b> ja <b>ps</b> ovat sama asia.</string>
-    <string name="shell_adb_host_help">Tämä on laitteen varsinainen tulkki eikä adb tietokoneessa: komennot toimivat kun uid Shizuku toimii, yksi kerrallaan. Aloita <b>pm -listan paketeilla</b>, <b>dumpsys</b> tai Kirjasto syötön yläpuolella.</string>
+    <string name="shell_adb_host_help">Tämä on laitteen varsinainen tulkki eikä adb tietokoneessa: komennot toimivat kun uid Shizaki toimii, yksi kerrallaan. Aloita <b>pm -listan paketeilla</b>, <b>dumpsys</b> tai Kirjasto syötön yläpuolella.</string>
     <string name="shell_paste">Liitä komento</string>
     <string name="shell_paste_empty">Leikepöydällä ei ole mitään liitettävää.</string>
     <string name="shell_jump_to_newest">Siirry uusimpaan tulostukseen</string>
@@ -775,11 +775,11 @@
     <!-- Watchdog -->
     <string name="watchdog_running">Vahtikoira on juoksemassa</string>
     <string name="watchdog_turn_off">Sammuta</string>
-    <string name="watchdog_shizuku_crashed_title">Shizuku kaatui äskettäin</string>
+    <string name="watchdog_shizuku_crashed_title">Shizaki kaatui äskettäin</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog käynnisti palvelun uudelleen. Napauta
         oppiaksesi mahdollisista korjauksista tulevien kaatumisten estämiseksi.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Sammuta hälytykset</string>
-    <string name="watchdog_shizuku_recovered_title">Shizuku on käynnissä uudelleen</string>
+    <string name="watchdog_shizuku_recovered_title">Shizaki on käynnissä uudelleen</string>
     <string name="watchdog_shizuku_recovered_text">Watchdog aloitti sen jälleen sen jälkeen, kun se pysähtyi itse.</string>
     <string name="watchdog_given_up_action_start">Aloittaa</string>
     <!-- Misc -->
@@ -789,14 +789,14 @@
     <string name="toast_copied_to_clipboard">Kopioitu leikepöydälle</string>
     <string name="accessibility_service_description">Tarjoaa paritustuen laitteille (esim. Android
         14+ -televisioille), joissa ilmoituksia tai jaettua näyttöä ei voi käyttää.\n\nMahdollistaa
-        Shizukun poimia parituskoodin langattoman debuggauksen paritusnäytöltä. Se poistuu käytöstä,
+        Shizakin poimia parituskoodin langattoman debuggauksen paritusnäytöltä. Se poistuu käytöstä,
         kun parituskoodi löytyy.</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s ei tue nykyaikaista Shizukua</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Legacy Shizuku on ollut vanhentunut maaliskuusta 2019 lähtien. Lisäksi vanha Shizuku ei toimi uudemmissa Android-järjestelmissä.<p>Kysy kehittäjältä <b>%1$s</b> Päivitys.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s pyytää perintöä Shizukua</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> Siinä on moderni Shizuku-tuki, mutta se pyytää perinteistä Shizukua. Tämä voi johtua siitä, että Shizuku ei ole käynnissä, tarkista Shizuku-sovelluksesta.<p>Legacy Shizuku on ollut vanhentunut maaliskuusta 2019 lähtien.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Avaa Shizuku</string>
+    <string name="dialog_legacy_not_support_title">%1$s ei tue nykyaikaista Shizakia</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Legacy Shizaki on ollut vanhentunut maaliskuusta 2019 lähtien. Lisäksi vanha Shizaki ei toimi uudemmissa Android-järjestelmissä.<p>Kysy kehittäjältä <b>%1$s</b> Päivitys.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s pyytää perintöä Shizakia</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> Siinä on moderni Shizaki-tuki, mutta se pyytää perinteistä Shizakia. Tämä voi johtua siitä, että Shizaki ei ole käynnissä, tarkista Shizaki-sovelluksesta.<p>Legacy Shizaki on ollut vanhentunut maaliskuusta 2019 lähtien.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Avaa Shizaki</string>
     <string name="wadb_notification_attempt_now">Yritä</string>
     <!-- Manage tab -->
     <string name="tab_manage">Sovellusten ops</string>
@@ -825,7 +825,7 @@
     <string name="app_section_actions">Toiminnot</string>
     <string name="app_section_battery">Akku</string>
     <string name="app_section_info">Tiedot</string>
-    <string name="app_permissions_note">Vain käyttöoikeudet, joiden suojaus sisältää kehityksen tai vaaralliset oikeudet, voidaan muuttaa adbin avulla; alusta kieltäytyy muista riippumatta siitä, kuinka luotettu Shizuku on, joten nuo rivit pitävät niiden sammuttamisen päällä.</string>
+    <string name="app_permissions_note">Vain käyttöoikeudet, joiden suojaus sisältää kehityksen tai vaaralliset oikeudet, voidaan muuttaa adbin avulla; alusta kieltäytyy muista riippumatta siitä, kuinka luotettu Shizaki on, joten nuo rivit pitävät niiden sammuttamisen päällä.</string>
     <string name="app_permissions_none">Tällä sovelluksella ei ole käyttöoikeuksia.</string>
     <string name="app_permission_locked">%1$s, ei voi muuttaa ADB</string>
     <string name="app_permission_granted">Lupa myönnetty</string>
@@ -835,7 +835,7 @@
     <string name="app_grant_confirm_ok">Myönnä</string>
     <string name="app_action_failed">Android hylkäsi tämän. Mikään ei muuttunut.</string>
     <string name="app_ops_note">App ops ovat mitä alustan itse konsultoi, ja adb voi muuttaa alla olevat. Muutamat ominaisuudet ovat erityisiä käyttöoikeuksia järjestelmän asetuksissa sen sijaan että sovellukset poistaisivat kaikkien tiedostojen käytön, käyttöoikeudet, tarkat hälytykset, järjestelmäasetusten muokkaaminen ja mikään sovellus ei voi muuttaa niitä.</string>
-    <string name="app_ops_needs_shizuku">Aloita Shizuku lukeaksesi ja vaihtaaksesi sovelluksen ops.</string>
+    <string name="app_ops_needs_shizuku">Aloita Shizaki lukeaksesi ja vaihtaaksesi sovelluksen ops.</string>
     <string name="app_op_background">Suorita taustalla</string>
     <string name="app_op_background_note">Estä estää sen käynnissä taustalla.</string>
     <string name="app_op_any_background">Automaattinen käynnistys käynnistyksen yhteydessä</string>
@@ -889,7 +889,7 @@
     <string name="app_confirm_disable">Poista %1$skäytöstä? Se pysähtyy kunnes otat sen käyttöön uudestaan.</string>
     <string name="app_confirm_clear_data">Poista kaikki tiedot %1$s? Tätä ei voi peruuttaa.</string>
     <string name="app_confirm_uninstall">Poistetaanko %1$s tälle käyttäjälle? Sen tiedot säilytetään.</string>
-    <string name="app_battery_needs_shizuku">Aloita Shizuku vaihtaaksesi akun asetuksia.</string>
+    <string name="app_battery_needs_shizuku">Aloita Shizaki vaihtaaksesi akun asetuksia.</string>
     <string name="app_battery_bucket">Valmiustilan kauha</string>
     <string name="app_battery_pick_title">Valmiustilan kauha</string>
     <string name="app_bucket_active">Rajoittamaton</string>
@@ -909,7 +909,7 @@
     <string name="app_battery_unrestricted">Ohita akun optimointi</string>
     <string name="app_battery_unrestricted_note">Lets se pysyy aktiivisena Doze, mutta käyttää enemmän akkua.</string>
     <string name="app_section_network">Verkko</string>
-    <string name="app_network_needs_shizuku">Aloita Shizuku muuttaaksesi sitä, mihin sovellus voi päästä.</string>
+    <string name="app_network_needs_shizuku">Aloita Shizaki muuttaaksesi sitä, mihin sovellus voi päästä.</string>
     <string name="app_network_unsupported">Tämä laite ei tarjoa palomuuria tätä tarvetta.</string>
     <string name="app_network_block">Estä verkkoyhteys</string>
     <string name="app_network_block_note">Laite laskee liikennettään.</string>

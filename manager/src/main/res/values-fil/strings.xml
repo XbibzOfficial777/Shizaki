@@ -18,7 +18,7 @@
     <string name="home_wireless_adb_summary">Paganahin gamit ang Awángkáwad na pagdepurá.</string>
     <string name="home_usb_adb_title"><![CDATA[Simulán biya Pang-USB na pagdepurá]]></string>
     <string name="home_usb_adb_summary">Paganahin gamit ang Pang-USB na pagdepurá.</string>
-    <string name="home_support_body">Ang Shizuku-Next ay libre at walâng patalastás. Sa \'yong pakapé, direkta kang makatutulong sa pagpápanatíli nitó.</string>
+    <string name="home_support_body">Ang Shizaki ay libre at walâng patalastás. Sa \'yong pakapé, direkta kang makatutulong sa pagpápanatíli nitó.</string>
     <string name="diagnostics_title">Surìng-aralín</string>
     <string name="diagnostics_copy">Kopyahín ang surìng-áral</string>
     <string name="diagnostics_copied">Kinopya ang surìng-áral</string>
@@ -60,7 +60,7 @@
     <string name="dialog_adb_pairing_discovery">Humahanap ng serbisyong pampares</string>
     <string name="dialog_adb_pairing_paring_code">Kódigóng pampares</string>
     <string name="paring_code_is_wrong">Dî-wastô ang kódigóng pampares.</string>
-    <string name="cannot_connect_port">Hindî makakonék biya Awángkáwad na pagdepurá.\n\nTiyakíng inilistáng-putî ang Shizuku sa anumáng kontrapuwego, adblokero, VPN, o kagayang mga aplikasyóng naghihigpít ng akses sa kabalagán.</string>
+    <string name="cannot_connect_port">Hindî makakonék biya Awángkáwad na pagdepurá.\n\nTiyakíng inilistáng-putî ang Shizaki sa anumáng kontrapuwego, adblokero, VPN, o kagayang mga aplikasyóng naghihigpít ng akses sa kabalagán.</string>
     <string name="dialog_adb_pairing_message">Simulán ang pagpapares sa gitan ng sumusunód na mga hakbang:\n– Pumuntá sa \"Ópsiyóng pandevélopér\" (\"Developer options\").\n– Tugután ang \"Pang-USB na pagdepurá\" (\"USB debugging\") at \"Awángkáwad na pagdepurá\" (\"Wireless debugging\").\n– Pindutín ang mismong \"Awángkáwad na pagdepurá.\"\n– Pindutín ang \"Magpares ng gamit gamit ang kódigóng pampares\" (\"Pair device with pairing code\")\n– Inpután ng kódigóng pampares ang notipikasyón.</string>
     <!-- The in-app dialog's steps differ from the notification flow's, so they get their own key:
          a translation of dialog_adb_pairing_message would still tell the user to type the code
@@ -73,7 +73,7 @@
          App info, so there is no "Allow restricted settings" to point at; ^1 is the app-ops
          command. -->
     <string name="dialog_adb_pairing_open_app_info">Impormasyón sa aplikasyón</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">Simulan ang pagpapares sa pamamagitan ng pagsunod sa mga sumusunod na hakbang:\n- Magpunta sa \"Mga opsyon ng developer\"\n- I-tap ang \"Pag-debug ng USB\" at \"Wireless na pag-debug\"\n- I-tap ang kaliwang bahagi ng \"Wireless na pag-debug\"\n- I-tap ang \"Ipares ang device sa pagpapares ng code.\" Awtomatikong makikita ng Shizuku ang code ng pagpapares.</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">Simulan ang pagpapares sa pamamagitan ng pagsunod sa mga sumusunod na hakbang:\n- Magpunta sa \"Mga opsyon ng developer\"\n- I-tap ang \"Pag-debug ng USB\" at \"Wireless na pag-debug\"\n- I-tap ang kaliwang bahagi ng \"Wireless na pag-debug\"\n- I-tap ang \"Ipares ang device sa pagpapares ng code.\" Awtomatikong makikita ng Shizaki ang code ng pagpapares.</string>
     <string name="adb_pairing_requires_multi_window">Pumunta muna sa split-screen (multi-window)
         mode.</string>
     <string name="adb_pairing_requires_multi_window_reason">Kinakailangan ng system na laging
@@ -84,23 +84,23 @@
     <string name="adb_error_stop_tcp">Nabigo na pigilan ang ADB sa TCP</string>
     <string name="adb_pair_required">Sundin muna ang mga hakbang sa pagpapares.</string>
     <string name="enable">Paganahin</string>
-    <string name="auto_pair_instructions">Magpares nang Hindi nagta-type ng code:\n\n1. I-tap ang \'Mga opsyo ng developer\" sa ibaba\n\nAwtomatikong bubukasn ng Shizuku ang \"Wireless na pag-debug\" at ang dialog ng pagpares, pagbasa ng code at port at simulan ito. Panatilihing bukas ang dialog hanggang matapos ang pagpares.</string>
+    <string name="auto_pair_instructions">Magpares nang Hindi nagta-type ng code:\n\n1. I-tap ang \'Mga opsyo ng developer\" sa ibaba\n\nAwtomatikong bubukasn ng Shizaki ang \"Wireless na pag-debug\" at ang dialog ng pagpares, pagbasa ng code at port at simulan ito. Panatilihing bukas ang dialog hanggang matapos ang pagpares.</string>
     <string name="auto_pair_manual">Máno-máno</string>
     <string name="adb_pairing_developer_options">Ópsiyóng pandevélopér</string>
     <string name="development_settings">Awtomátikó</string>
     <string name="notification_settings">Mga seting ukol sa notipikasyón</string>
-    <string name="adb_pairing_tutorial_content_notification">Tutulungan ka ng isang notipikasyon mula sa Shizuku na tapusin ang pagpapares.</string>
+    <string name="adb_pairing_tutorial_content_notification">Tutulungan ka ng isang notipikasyon mula sa Shizaki na tapusin ang pagpapares.</string>
     <string name="adb_pairing_tutorial_content_steps">Magpunta sa \"Mga opsyon ng developer\", pagkatapos ay paganahin ang \"Pag-debug ng USB\" at \"Wireless na pag-debug\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">I-tap ang kaliwang bahagi ng \"Wireless na pag-debug\", pagkatapos ay i-tap ang \"Ipares ang device sa pagpapares ng code\". Ilagay ang code sa notification para makumpleto ang pagpapares.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">Kailangan mong mag-interact sa notification mula sa Shizuku para makumpleto ang proseso sa pagpapares. Mangyaring payagan ang Shizuku na magpadala ng mga notipikasyon.</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Kailangan mong mag-interact sa notification mula sa Shizaki para makumpleto ang proseso sa pagpapares. Mangyaring payagan ang Shizaki na magpadala ng mga notipikasyon.</string>
     <string name="adb_pairing_tutorial_content_miui">Maaaring kailangan ng mga gumagamit ng MIUI na gawing \"Android\" ang notification style sa \"Notification\" - \"Notification shade\" sa system settings.</string>
     <string name="adb_pairing_tutorial_content_miui_2">Kung hindi, maaaring hindi mo mailalagay ang code ng pagpapares mula sa notification.</string>
-    <string name="adb_pairing_tutorial_content_finish">Bumalik sa Shizuku at simulan ang Shizuku.</string>
-    <string name="adb_pairing_tutorial_content_network">Kailangang ma-access ng Shizuku ang lokal na network. Ito ay kinokontrol ng pahintulot ng network.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Hindi pinapayagan ng ilang system (gaya ng MIUI) ang mga app na i-access ang network kapag hindi nakikita ang mga ito, kahit na gumagamit ang app ng foreground services. Mangyaring i-turn off ang \"Battery optimization\" para sa Shizuku sa mga naturang system.</string>
+    <string name="adb_pairing_tutorial_content_finish">Bumalik sa Shizaki at simulan ang Shizaki.</string>
+    <string name="adb_pairing_tutorial_content_network">Kailangang ma-access ng Shizaki ang lokal na network. Ito ay kinokontrol ng pahintulot ng network.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Hindi pinapayagan ng ilang system (gaya ng MIUI) ang mga app na i-access ang network kapag hindi nakikita ang mga ito, kahit na gumagamit ang app ng foreground services. Mangyaring i-turn off ang \"Battery optimization\" para sa Shizaki sa mga naturang system.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Simulán biya Ugát]]></string>
-    <string name="home_root_description"><![CDATA[Kung gumagamit ka ng Magisk, maaari mong subukan %1$s. Para sa mga gumagamit ng root, ay papalitan nito ang Shizuku. Tandaan, kailangang magbago ng kaunti ang mga app upang magamit ang %2$s.]]></string>
+    <string name="home_root_description"><![CDATA[Kung gumagamit ka ng Magisk, maaari mong subukan %1$s. Para sa mga gumagamit ng root, ay papalitan nito ang Shizaki. Tandaan, kailangang magbago ng kaunti ang mga app upang magamit ang %2$s.]]></string>
     <string name="home_root_button_start">Simulán</string>
     <!-- Home - Application management -->
     <plurals name="home_app_management_authorized_apps_count">
@@ -113,12 +113,12 @@
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
     <string name="home_dialog_reboot_required_title">Kailangang ireistárt</string>
-    <string name="home_dialog_reboot_required_message">Kailangang ireistárt para gumana nang maayos ang Shizuku. Para magpatuloy, ireistárt ang iyóng gamit.</string>
+    <string name="home_dialog_reboot_required_message">Kailangang ireistárt para gumana nang maayos ang Shizaki. Para magpatuloy, ireistárt ang iyóng gamit.</string>
     <string name="home_dialog_duplicate_app_detected_title">May nainóng katulad na aplikasyón</string>
     <string name="home_dialog_duplicate_app_detected_message">Ibáng bersiyón ng aplikasyón ang nainóng nakainstól sa \'yong gamit. Para magpatuloy, tanggalín sa pagkainstól lahát ng katulad na aplikasyón at ireistárt ang iyóng gamit.</string>
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
-    <string name="home_permission_owned_by">Natutukoy ng mga aplikasyón ang Shizuku sa pamamagitan ng permiso nitó, na ayon sa Android ay isinasaysáy o isinaysáy ng %1$s—isáng kopya o labíng kopya ng Shizuku. Patuloy ng mga \'tong matutukoy ang kopya hanggá\'t hindî \'to tinatanggál sa pagkainstól at/o hindî nirereistárt ang iyóng gamit.</string>
-    <string name="home_permission_not_registered">Natutukoy ng mga aplikasyón ang Shizuku sa pamamagitan ng permiso nitó, na siyáng hindî pa natatalâ ng Android pagkatapos mareinstól. Bagamán gumagana ang Shizuku, hindî \'to matutukoy ng ibáng mga aplikasyón hanggá\'t hindî nirereistárt ang iyóng gamit.</string>
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
+    <string name="home_permission_owned_by">Natutukoy ng mga aplikasyón ang Shizaki sa pamamagitan ng permiso nitó, na ayon sa Android ay isinasaysáy o isinaysáy ng %1$s—isáng kopya o labíng kopya ng Shizaki. Patuloy ng mga \'tong matutukoy ang kopya hanggá\'t hindî \'to tinatanggál sa pagkainstól at/o hindî nirereistárt ang iyóng gamit.</string>
+    <string name="home_permission_not_registered">Natutukoy ng mga aplikasyón ang Shizaki sa pamamagitan ng permiso nitó, na siyáng hindî pa natatalâ ng Android pagkatapos mareinstól. Bagamán gumagana ang Shizaki, hindî \'to matutukoy ng ibáng mga aplikasyón hanggá\'t hindî nirereistárt ang iyóng gamit.</string>
     <string name="home_dialog_button_exit">Labás</string>
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Limitado ang permisong ADB</string>
@@ -126,7 +126,7 @@
     <string name="app_management_toggle_all">Tugután lahát</string>
     <string name="app_management_search_hint">Maghánap ng aplikasyón</string>
     <string name="app_management_sort">Uriin</string>
-    <string name="apps_needs_shizuku">Simulan ang Shizuku para makita ang mga app</string>
+    <string name="apps_needs_shizuku">Simulan ang Shizaki para makita ang mga app</string>
     <string name="apps_empty">Walang mga app na maipapakita</string>
     <string name="apps_filter_empty">Walang mga app sa filter na ito</string>
     <string name="apps_filter_all">Lahát</string>
@@ -204,8 +204,8 @@
     <string name="seccomp_filter">Naka-filter</string>
     <string name="status_running_short">Gumagana</string>
     <string name="status_stopped_short">Nakatigil</string>
-    <string name="home_status_service_active">Ang serbisyo ng Shizuku ay gumagana</string>
-    <string name="home_status_service_stopped">Ang serbisyo ng Shizuku ay nakatigil</string>
+    <string name="home_status_service_active">Ang serbisyo ng Shizaki ay gumagana</string>
+    <string name="home_status_service_stopped">Ang serbisyo ng Shizaki ay nakatigil</string>
     <string name="action_start">Simulan</string>
     <string name="tools_modules">Mga modyul</string>
     <string name="tab_modules">Mga modyul</string>
@@ -235,13 +235,13 @@
     <string name="modules_action_stop">Itigil</string>
     <string name="modules_service_short">Serbisyo</string>
     <string name="modules_service_running_short">Gumagana</string>
-    <string name="modules_summary">Magdagdag ng mga features sa Shizuku gamit ang mga modyul mula sa komunidad</string>
+    <string name="modules_summary">Magdagdag ng mga features sa Shizaki gamit ang mga modyul mula sa komunidad</string>
     <string name="modules_none">Wala pang mga modyul.</string>
     <string name="modules_install">Mag-install ng modyul</string>
     <string name="modules_service_start">Simulan ang serbisyo</string>
     <string name="modules_service_stop">Ihinto ang serbisyo</string>
     <string name="modules_error_install_failed">Hindi ma-install ang modyul.</string>
-    <string name="start_failed">Hindi masimulan ang Shizuku</string>
+    <string name="start_failed">Hindi masimulan ang Shizaki</string>
     <string name="action_connect_wifi">Kumonék</string>
     <string name="action_pair">Magpares</string>
     <string name="settings_section_wireless">Awángkáwad na pagdepurá</string>
@@ -256,7 +256,7 @@
     <string name="terminal_tutorial_miui">Iniulat ng mga user na sinira ng MIUI ang Storage Access
         Framework, na ginagamit ng export function.</string>
     <string name="terminal_tutorial_miui_2">Kung gumagamit ka ng MIUI, maaaring kailanganin mong
-        i-extract ang file mula sa folder ng mga asset sa APK ng Shizuku.</string>
+        i-extract ang file mula sa folder ng mga asset sa APK ng Shizaki.</string>
     <string name="terminal_tutorial_1">I-export ang mga file sa isang bagong folder.</string>
     <string name="terminal_tutorial_1_description">Dalawang file ang ie-export: %1$s at %2$s. Kung
         umiiral na ang mga file sa napiling folder, tatanggalin ang mga ito.</string>
@@ -272,18 +272,18 @@
     <!-- Settings -->
     <string name="settings_start_on_boot">Magsimula sa boot</string>
     <string name="settings_watchdog">Tagapagbantay</string>
-    <string name="settings_watchdog_summary">Awtomatikong i-restart ang Shizuku kung nag-crash ito</string>
+    <string name="settings_watchdog_summary">Awtomatikong i-restart ang Shizaki kung nag-crash ito</string>
     <string name="transport_adb">ADB</string>
     <!-- One wording for every switch that is nothing but a settings write, so they all say the
          same thing about the permission the write needs. -->
-    <string name="settings_tcp_mode_summary">"Pinapayagan ang Shizuku na mag-restart nang walang
-        Wi-Fi. (Siguro minsan nang nagsimula si Shizuku mula nang mag-reboot)"</string>
+    <string name="settings_tcp_mode_summary">"Pinapayagan ang Shizaki na mag-restart nang walang
+        Wi-Fi. (Siguro minsan nang nagsimula si Shizaki mula nang mag-reboot)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Agad na isasara ang TCP port. Kakailanganin
         mo ng Wi-Fi para muling ma-on ang TCP mode. Magpatuloy?"</string>
     <string name="settings_restart_dialog_title">I-restart ang Kinakailangan</string>
-    <string name="settings_restart_dialog_message">Kailangang mag-restart ng Shizuku para mailapat
+    <string name="settings_restart_dialog_message">Kailangang mag-restart ng Shizaki para mailapat
         ang setting na ito.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Kinakailangan ang Wi-Fi. Magpapatuloy sa pagtakbo ang Shizuku at maghihintay ng koneksyon sa Wi-Fi bago mag-restart sa background.</b>]]></string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Kinakailangan ang Wi-Fi. Magpapatuloy sa pagtakbo ang Shizaki at maghihintay ng koneksyon sa Wi-Fi bago mag-restart sa background.</b>]]></string>
     <string name="settings_language">Wika</string>
     <string name="settings_black_night_theme">Itim na panggabing tema</string>
     <string name="settings_black_night_theme_summary">Gamitin ang purong itim na tema kung nakabukas
@@ -291,7 +291,7 @@
     <string name="permissions_action_settings">Mga setting</string>
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="setup_wireless_title">Awángkáwad na pagdepurá</string>
     <string name="setup_usb_title">Pang-USB na pagdepurá</string>
@@ -337,7 +337,7 @@
     <string name="snackbar_action_fix">Ayusin</string>
     <!-- Updates -->
     <!-- Toast -->
-    <string name="toast_pairing_timeout">Nag-time out ang serbisyo ng pagpapares ng Shizuku.</string>
+    <string name="toast_pairing_timeout">Nag-time out ang serbisyo ng pagpapares ng Shizaki.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Laging maliwanag</string>
@@ -356,12 +356,12 @@
     <string name="notification_adb_pairing_working_title">Kasalukuyang nagpapares</string>
     <string name="notification_adb_pairing_succeed_title">Matagumpay na nakapagpares</string>
     <string name="notification_adb_pairing_succeed_text">Masisimulan mo na ngayon ang serbisyo ng
-        Shizuku.</string>
+        Shizaki.</string>
     <string name="notification_adb_pairing_failed_title">Nagkaproblema sa pagpapares</string>
     <string name="notification_adb_pairing_retry">Subukan ulit</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">ma-access ang Shizuku</string>
-    <string name="permission_description">Payagan ang app na gamitin ang Shizuku.</string>
+    <string name="permission_label">ma-access ang Shizaki</string>
+    <string name="permission_description">Payagan ang app na gamitin ang Shizaki.</string>
     <string name="permission_warning_template"><![CDATA[Payagan ang <b>%1$s</b> na %2$s\?]]></string>
     <string name="grant_dialog_button_allow_always">Laging payagan</string>
     <string name="grant_dialog_button_deny">"Tanggihan"</string>
@@ -370,13 +370,13 @@
     <string name="start_with_root_failed">Hindi masimulan ang serbisyo sapagkat walang pahintulot sa
         root o hindi na-root ang device na ito.</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">Pagsisimula ng Shizuku…</string>
+    <string name="wadb_notification_title">Pagsisimula ng Shizaki…</string>
     <string name="wadb_notification_wifi_required">Maghintay ng koneksyon sa Wi-Fi bago magpatuloy</string>
     <string name="wadb_notification_retry">Naghihintay na subukan muli</string>
     <string name="wadb_error_title">Error habang nagsisimula sa boot</string>
     <string name="wadb_error_notify_dev">I-tap upang ipaalam sa developer.</string>
     <string name="wadb_permission_error_notification_title">Error sa Pahintulot</string>
-    <string name="wadb_permission_error_notification_content">Kailangan ni Shizuku ng
+    <string name="wadb_permission_error_notification_content">Kailangan ni Shizaki ng
         WRITE_SECURE_SETTINGS para makapagsimula sa boot. Mag-tap upang malaman kung paano ito
         ibigay.</string>
     <!-- Shell -->
@@ -390,7 +390,7 @@
     <!-- Watchdog -->
     <string name="watchdog_running">Tumatakbo ang Watchdog</string>
     <string name="watchdog_turn_off">I-off</string>
-    <string name="watchdog_shizuku_crashed_title">Nag-crash kamakailan si Shizuku</string>
+    <string name="watchdog_shizuku_crashed_title">Nag-crash kamakailan si Shizaki</string>
     <string name="watchdog_shizuku_crashed_text">Muling sinimulan ng Watchdog ang serbisyo. I-tap
         upang malaman ang tungkol sa mga potensyal na pag-aayos upang maiwasan ang mga pag-crash sa
         hinaharap.</string>
@@ -402,16 +402,16 @@
     <string name="toast_press_back_again">Pindutin muli ang back upang umalis</string>
     <string name="accessibility_service_description">Nagbibigay ng suporta sa pagpapares para sa mga
         aparato (hal., Mga TV na nagpapatakbo ng Android 14+) kung saan hindi magagamit ang mga
-        abiso o split screen.\n\nPinapayagan ang Shizuku na kunin ang code ng pagpapares mula sa
+        abiso o split screen.\n\nPinapayagan ang Shizaki na kunin ang code ng pagpapares mula sa
         wireless debugging pairing screen. Hindi ito paganahin kapag natagpuan na ang code ng
         pagpapares.</string>
     <!-- Messages for legacy -->
     <string name="dialog_legacy_not_support_title">Hindi sinusuportahan ng %1$s ang makabagong
-        Shizuku (API v11+)</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Inihinto na ang suporta sa makalumang Shizuku (API v10-). Hindi na rin gagana ang makalumang Shizuku sa mga mas bagong bersyon ng Android.<p>Mangyaring ipaalam sa may-akda ng <b>%1$s</b> na kailangan na nitong mag-update.]]></string>
-    <string name="dialog_requesting_legacy_title">Humihiling ng makalumang Shizuku ang %1$s</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[Suportado ng <b>%1$s</b> ang makabagong Shizuku, pero humihiling ito nang makalumang Shizuku. Pakitingnan sa Shizuku app kung tumatakbo ba nang maayos ang Shizuku dahil baka ito ay dahil nagkakaproblema ang Shizuku.<p>Hindi na suportado ang makalumang Shizuku simula Marso 2019.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Buksan ang Shizuku</string>
+        Shizaki (API v11+)</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Inihinto na ang suporta sa makalumang Shizaki (API v10-). Hindi na rin gagana ang makalumang Shizaki sa mga mas bagong bersyon ng Android.<p>Mangyaring ipaalam sa may-akda ng <b>%1$s</b> na kailangan na nitong mag-update.]]></string>
+    <string name="dialog_requesting_legacy_title">Humihiling ng makalumang Shizaki ang %1$s</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[Suportado ng <b>%1$s</b> ang makabagong Shizaki, pero humihiling ito nang makalumang Shizaki. Pakitingnan sa Shizaki app kung tumatakbo ba nang maayos ang Shizaki dahil baka ito ay dahil nagkakaproblema ang Shizaki.<p>Hindi na suportado ang makalumang Shizaki simula Marso 2019.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Buksan ang Shizaki</string>
     <string name="wadb_notification_attempt_now">Subukan ulit</string>
     <!-- Manage tab -->
     <string name="manage_search_hint">Maghánap ng aplikasyón</string>

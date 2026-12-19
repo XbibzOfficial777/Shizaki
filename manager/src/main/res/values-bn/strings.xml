@@ -75,7 +75,7 @@
     <!-- Home - Learn more -->
     <!-- Home - Adb permissions limited -->
     <!-- Home - Dialogs -->
-    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizuku works either way; what is affected is what other apps find when they look Shizuku up. -->
+    <!-- The same two states, said on the Home screen instead of in a dialog that only exits. Shizaki works either way; what is affected is what other apps find when they look Shizaki up. -->
     <!-- Application management -->
     <string name="apps_empty">দেখানোর মতো কোনো অ্যাপ নেই</string>
     <string name="apps_filter_empty">এই ফিল্টারে কোনো অ্যাপ নেই</string>
@@ -110,7 +110,7 @@
          same thing about the permission the write needs. -->
     <!--
       The guided first run. Each page is one decision, and the sentences say what happens rather
-      than what the app is worth: the app is Shizuku-Next, the service it manages is Shizuku.
+      than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <!--
       A plural, not a plain string: most of the people on this wall are here for a single commit,
