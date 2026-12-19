@@ -30,7 +30,7 @@ on:
 
 jobs:
   upload:
-    if: github.event_name == 'push' || inputs.seed_translations
+    if: vars.CROWDIN_ENABLED == 'true' && (github.event_name == 'push' || inputs.seed_translations)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -54,7 +54,7 @@ jobs:
   download:
     # Not on a seeding run: that run exists to push a language up, and pulling straight back
     # down in the same breath would only race the import it just asked for.
-    if: github.event_name != 'push' && !inputs.seed_translations
+    if: vars.CROWDIN_ENABLED == 'true' && github.event_name != 'push' && !inputs.seed_translations
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -94,7 +94,7 @@ jobs:
     # GITHUB_TOKEN, so a pull request opened by the step above can never trigger one. It sat
     # open forever while a separate workflow waited for an event that was never coming.
     needs: download
-    if: github.event_name != 'push' && !inputs.seed_translations
+    if: vars.CROWDIN_ENABLED == 'true' && github.event_name != 'push' && !inputs.seed_translations
     runs-on: ubuntu-latest
     permissions:
       contents: write

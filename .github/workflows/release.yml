@@ -36,6 +36,19 @@ jobs:
       - name: Accept Android licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
+      - name: Create debug keystore (no release keystore configured)
+        # signing.gradle falls back to the debug signing config, whose keystore
+        # Android creates on a dev machine but a fresh CI runner does not have.
+        # Without this, :manager:validateSigningRelease fails the release build.
+        run: |
+          mkdir -p "$HOME/.config/.android"
+          if [ ! -f "$HOME/.config/.android/debug.keystore" ]; then
+            keytool -genkeypair -v -keystore "$HOME/.config/.android/debug.keystore" \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
       - name: Build release APK (R8 + shrink resources)
         run: ./gradlew --console=plain :manager:assembleRelease
 
