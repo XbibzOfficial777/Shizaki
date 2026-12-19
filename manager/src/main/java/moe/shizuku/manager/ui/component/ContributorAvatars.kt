@@ -34,10 +34,10 @@ internal object ContributorAvatars {
     private const val DISK_DIR = "contributor-avatars"
 
     /** Enough for a screenful at the wall's closest zoom, and no more. */
-    private const val MEMORY_BYTES = 16 * 1024 * 1024
+    private const val MEMORY_BYTES = 8 * 1024 * 1024
 
     /** Loading a wall is many small requests; this is what keeps it from being a flood. */
-    private const val MAX_PARALLEL_FETCHES = 6
+    private const val MAX_PARALLEL_FETCHES = 4
 
     private const val CONNECT_TIMEOUT_MS = 10_000
     private const val READ_TIMEOUT_MS = 10_000
@@ -136,9 +136,7 @@ internal object ContributorAvatars {
         if (!url.contains("avatars.githubusercontent.com")) return url
         val size = when {
             targetPx <= 64 -> 64
-            targetPx <= 128 -> 128
-            targetPx <= 256 -> 256
-            else -> 460
+            else -> 128
         }
         val base = url.substringBefore("?")
         val params = url.substringAfter("?", "")

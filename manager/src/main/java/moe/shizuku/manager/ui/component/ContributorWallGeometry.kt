@@ -1,15 +1,7 @@
 package moe.shizuku.manager.ui.component
 
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.max
@@ -146,30 +138,3 @@ internal fun wallBubbleTransform(position: Offset, viewport: Size): WallBubbleTr
     val scale = 0.35f + 0.65f * (1f - curve * curve)
     return WallBubbleTransform(position * (compressedDistance / distance), scale)
 }
-
-/**
- * Feathered border, so the wall fades out rather than ending in a row of half faces.
- *
- * Wider than the band this is ported from: faces scale with the zoom, so at the wall's opening
- * zoom a band sized for thumbnail faces leaves the ones at the border looking sliced.
- */
-internal fun Modifier.wallEdgeFade(): Modifier =
-    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-        .drawWithCache {
-            val fade = 56.dp.toPx().coerceAtMost(size.minDimension / 3)
-            fun stops(fraction: Float) = arrayOf(
-                0f to Color.Transparent,
-                fraction * 0.4f to Color.Black.copy(alpha = 0.35f),
-                fraction to Color.Black,
-                1f - fraction to Color.Black,
-                1f - fraction * 0.4f to Color.Black.copy(alpha = 0.35f),
-                1f to Color.Transparent
-            )
-            val horizontal = Brush.horizontalGradient(*stops(fade / size.width))
-            val vertical = Brush.verticalGradient(*stops(fade / size.height))
-            onDrawWithContent {
-                drawContent()
-                drawRect(horizontal, blendMode = BlendMode.DstIn)
-                drawRect(vertical, blendMode = BlendMode.DstIn)
-            }
-        }

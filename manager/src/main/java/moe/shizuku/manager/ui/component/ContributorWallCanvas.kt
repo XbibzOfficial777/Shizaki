@@ -1,10 +1,8 @@
 package moe.shizuku.manager.ui.component
 
 import androidx.compose.animation.rememberSplineBasedDecay
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -94,7 +92,7 @@ private val AvatarSize = 56.dp
 private val AvatarGap = 6.dp
 
 /** How often the wall works out which faces are on screen. See the loop below for why. */
-private const val VISIBILITY_POLL_MS = 150L
+private const val VISIBILITY_POLL_MS = 250L
 
 private val WallOffsetSaver = listSaver<Offset, Float>(
     save = { listOf(it.x, it.y) },
@@ -162,20 +160,29 @@ internal fun ContributorWall(
                     viewport = viewport,
                     scale = scale,
                     offset = offset,
-                    reach = with(density) { AvatarSize.toPx() } * scale * 2.5f
+                    reach = with(density) { AvatarSize.toPx() } * scale * 0.8f
                 )
             )
         }
 
         LaunchedEffect(geometry, viewport) {
+            var lastOffset: Offset? = null
+            var lastZoom = -1f
             while (true) {
+                // Idle wall: skip the 155-face visibility scan entirely.
+                if (offset == lastOffset && zoom() == lastZoom) {
+                    delay(VISIBILITY_POLL_MS)
+                    continue
+                }
+                lastOffset = offset
+                lastZoom = zoom()
                 val scale = fitScale * zoom()
                 val onScreen = onScreenFaces(
                     geometry = geometry,
                     viewport = viewport,
                     scale = scale,
                     offset = offset,
-                    reach = with(density) { AvatarSize.toPx() } * scale * 2.5f
+                    reach = with(density) { AvatarSize.toPx() } * scale * 0.8f
                 )
                 if (onScreen != visible) visible = onScreen
 
@@ -198,8 +205,10 @@ internal fun ContributorWall(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(canvasHeight)
+                // No offscreen edge-fade: compositing the whole wall into a
+                // layer + two full-size DstIn gradients every frame was the
+                // contributor lag on mid-range GPUs. A rounded clip is free.
                 .clip(MaterialTheme.shapes.large)
-                .wallEdgeFade()
                 .pointerInput(geometry, viewport) {
                     val maximumVelocity = 6000.dp.toPx().let { Velocity(it, it) }
                     awaitEachGesture {
@@ -368,7 +377,7 @@ internal fun onScreenFaces(
 /** The size a face is drawn at, rounded up to a step, so a pinch does not re-decode per frame. */
 internal fun avatarBucket(targetPx: Int): Int {
     var bucket = 32
-    while (bucket < targetPx && bucket < 512) bucket *= 2
+    while (bucket < targetPx && bucket < 128) bucket *= 2
     return bucket
 }
 
@@ -400,13 +409,10 @@ internal fun ContributorAvatar(
     }
 
     Box(
-        modifier = modifier
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(
-                BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                CircleShape
-            ),
+        // One clip, no border/background layer per face: at ~60 composed
+        // faces those extra layers were measurable overdraw. The initial
+        // placeholder paints its own circle behind the letter.
+        modifier = modifier.clip(CircleShape),
         contentAlignment = Alignment.Center
     ) {
         val picture = bitmap
@@ -418,6 +424,11 @@ internal fun ContributorAvatar(
                 modifier = Modifier.fillMaxSize()
             )
         } else {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
+            )
             Text(
                 text = contributor.name.firstOrNull()?.uppercase() ?: "?",
                 style = MaterialTheme.typography.headlineMedium,
