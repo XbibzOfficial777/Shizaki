@@ -74,6 +74,18 @@
       "languages": []
     },
     {
+      "name": "Xbibz Official",
+      "login": "XbibzModder777",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/218609032?v=4",
+      "commits": 17,
+      "areas": [
+        "APP",
+        "I18N",
+        "DOCS"
+      ],
+      "languages": []
+    },
+    {
       "name": "Ryfter",
       "login": "Ryfter",
       "avatarUrl": "https://github.com/Ryfter.png?size=256",
@@ -106,18 +118,6 @@
       "languages": [
         "fr"
       ]
-    },
-    {
-      "name": "Xbibz Official",
-      "login": "XbibzModder777",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/218609032?v=4",
-      "commits": 8,
-      "areas": [
-        "APP",
-        "I18N",
-        "DOCS"
-      ],
-      "languages": []
     },
     {
       "name": "MES-mitutti",
