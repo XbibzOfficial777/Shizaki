@@ -1,6 +1,7 @@
 package moe.shizuku.manager.utils
 
 import android.content.Context
+import android.os.Build
 import android.widget.Toast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -349,11 +350,17 @@ object UpdateHelper {
                     // Each release carries the debug APK as well, and the API lists it
                     // first, so prefer the one that is not debug: it is the only one
                     // signed with the release key and able to install over this build.
-                    val asset =
-                        release.assets.firstOrNull {
-                            it.name.endsWith(".apk") && !it.name.endsWith("-debug.apk")
-                        } ?: release.assets.firstOrNull { it.name.endsWith(".apk") }
-                            ?: return@mapNotNull null
+                    // Releases carry per-ABI splits plus universal: pick the split matching
+                    // this device's first supported ABI, else universal, else any release APK.
+                    val apks = release.assets.filter {
+                        it.name.endsWith(".apk") && !it.name.endsWith("-debug.apk")
+                    }
+                    val asset = Build.SUPPORTED_ABIS.firstNotNullOfOrNull { abi ->
+                        apks.firstOrNull { it.name.contains(abi) }
+                    } ?: apks.firstOrNull { it.name.contains("universal") }
+                        ?: apks.firstOrNull()
+                        ?: release.assets.firstOrNull { it.name.endsWith(".apk") }
+                        ?: return@mapNotNull null
 
                     Release(
                         version = version,
