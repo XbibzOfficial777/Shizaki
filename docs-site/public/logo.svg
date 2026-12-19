@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <!-- Gradien Lingkaran Merah -->
+    <radialGradient id="circleGrad" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#f2444d" />
+      <stop offset="58%" stop-color="#d91e31" />
+      <stop offset="100%" stop-color="#ab0e24" />
+    </radialGradient>
+    <!-- Gradien Segienam Kaca -->
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8e96" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#ff4757" stop-opacity="0.20" />
+    </linearGradient>
+    <!-- Gradien Kilauan (Sheen) -->
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <!-- Gradien Kucing Putih -->
+    <linearGradient id="catGrad" x1="0%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#f7f4f9" />
+      <stop offset="100%" stop-color="#e3dce8" />
+    </linearGradient>
+    <!-- Bayangan Lembut Kucing -->
+    <filter id="catShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="8" stdDeviation="9" flood-color="#5c0412" flood-opacity="0.26" />
+    </filter>
+    <!-- Bayangan Lembut Badge -->
+    <filter id="badgeShadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#610514" flood-opacity="0.22" />
+    </filter>
+    <!-- Clip Path Lingkaran -->
+    <clipPath id="circleClip">
+      <circle cx="250" cy="250" r="220" />
+    </clipPath>
+    <!-- Clip Path Segienam Presisi (Flat-Top) -->
+    <clipPath id="hexClip">
+      <polygon points="200.5,140.4 315.5,140.4 373,240 315.5,339.6 200.5,339.6 143,240" />
+    </clipPath>
+    <style>
+      .badge { transform-origin: 250px 250px; animation: badgeFloat 4.6s ease-in-out infinite; }
+      .hex-layer { transform-origin: 258px 240px; animation: hexBreathe 5.5s ease-in-out infinite; }
+      .sheen { animation: sheenSweep 4.8s ease-in-out infinite; }
+      .cat-pivot { transform-origin: 155px 410px; animation: catBob 4s ease-in-out infinite; }
+      .eye { transform-box: fill-box; transform-origin: center; animation: eyeBlink 4.2s ease-in-out infinite; }
+      @keyframes badgeFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+      @keyframes hexBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+      @keyframes sheenSweep { 0% { transform: translateX(-260px) skewX(-24deg); } 52%, 100% { transform: translateX(300px) skewX(-24deg); } }
+      @keyframes catBob { 0%, 100% { transform: rotate(0deg) translateY(0px); } 50% { transform: rotate(1.8deg) translateY(-4px); } }
+      @keyframes eyeBlink { 0%, 44%, 50%, 92%, 100% { transform: scaleY(1); } 47% { transform: scaleY(0.1); } }
+    </style>
+  </defs>
+  <g class="badge">
+    <circle cx="250" cy="250" r="220" fill="url(#circleGrad)" filter="url(#badgeShadow)" />
+    <g clip-path="url(#circleClip)">
+      <g class="hex-layer">
+        <polygon points="200.5,140.4 315.5,140.4 373,240 315.5,339.6 200.5,339.6 143,240" fill="url(#hexGrad)" stroke="#ffa3aa" stroke-opacity="0.65" stroke-width="2" />
+        <g clip-path="url(#hexClip)">
+          <polygon points="140,140 278,140 218,345 140,345" fill="#ffffff" fill-opacity="0.1" />
+          <rect class="sheen" x="120" y="130" width="90" height="220" fill="url(#sheenGrad)" />
+        </g>
+      </g>
+      <g class="cat-pivot" filter="url(#catShadow)">
+        <g transform="translate(155, 365) rotate(21)">
+          <path d="M -148,180 L -148,-22 C -148,-78 -132,-128 -114,-154 C -104,-168 -88,-168 -74,-150 L -48,-112 C -18,-122 18,-122 48,-112 L 74,-150 C 88,-168 104,-168 114,-154 C 132,-128 148,-78 148,-22 L 148,180 Z" fill="url(#catGrad)" />
+          <path d="M -98,-126 L -74,-96" stroke="#ece6f2" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+          <path d="M 98,-126 L 74,-96" stroke="#ece6f2" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+          <circle class="eye" cx="-58" cy="-34" r="11" fill="#8f0f29" />
+          <circle class="eye" cx="58" cy="-34" r="11" fill="#8f0f29" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
