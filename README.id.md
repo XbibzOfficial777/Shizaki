@@ -4,6 +4,8 @@
 
 # Shizaki
 
+
+> **Branch:** `stable` adalah branch default dan tempat release dibuat. `dev` tempat fitur baru masuk lebih dulu.
 **Kekuatan Shizuku. Jiwa liquid glass.**
 
 Biarkan aplikasi lu memakai API sistem lewat ADB atau root — dibungkus

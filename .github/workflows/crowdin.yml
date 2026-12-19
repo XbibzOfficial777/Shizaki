@@ -11,7 +11,7 @@ name: Translations
 # a look before it is made.
 on:
   push:
-    branches: [master]
+    branches: [stable]
     paths:
       - manager/src/main/res/values/strings.xml
       - crowdin.yml
@@ -78,7 +78,7 @@ jobs:
           localization_branch_name: l10n
           push_translations: true
           create_pull_request: true
-          pull_request_base_branch_name: master
+          pull_request_base_branch_name: stable
           pull_request_title: 'chore(i18n): new translations from Crowdin'
           pull_request_body: >-
             Translations that arrived in Crowdin since the last sync. Only
@@ -134,7 +134,7 @@ jobs:
           set -euo pipefail
 
           git checkout -B l10n origin/l10n
-          python3 ci/repair-translations.py changed.txt origin/l10n origin/master
+          python3 ci/repair-translations.py changed.txt origin/l10n origin/stable
 
           if git diff --quiet; then
             echo "the export has no translation the check refuses"
@@ -160,7 +160,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          if git diff --quiet origin/master HEAD; then
+          if git diff --quiet origin/stable HEAD; then
             echo "empty=true" >> "$GITHUB_OUTPUT"
             gh pr close ${{ steps.pr.outputs.number }} --delete-branch
             echo "closed the pull request: no translation survived the check"
@@ -208,7 +208,7 @@ jobs:
 
       - name: Check it before merging it
         if: steps.pr.outputs.skip != 'true' && steps.left.outputs.empty != 'true'
-        run: python3 ci/check-translations.py changed.txt origin/l10n origin/master
+        run: python3 ci/check-translations.py changed.txt origin/l10n origin/stable
 
       - name: Merge it
         if: steps.pr.outputs.skip != 'true' && steps.left.outputs.empty != 'true'

@@ -18,6 +18,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import moe.shizuku.manager.AppConstants
+import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppBarActivity
 import moe.shizuku.manager.databinding.AdbPairingTutorialActivityBinding
 import moe.shizuku.manager.home.AdbPairDialogFragment
@@ -193,7 +194,7 @@ class AdbPairingTutorialActivity : AppBarActivity() {
                 val mode = getSystemService(AppOpsManager::class.java)
                     .noteOpNoThrow("android:start_foreground", android.os.Process.myUid(), packageName, null, null)
                 if (mode == AppOpsManager.MODE_ERRORED) {
-                    Toast.makeText(this, "OP_START_FOREGROUND is denied. What are you doing?", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, R.string.toast_foreground_denied, Toast.LENGTH_LONG).show()
                 }
                 startService(intent)
             }

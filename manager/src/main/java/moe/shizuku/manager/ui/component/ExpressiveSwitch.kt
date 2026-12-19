@@ -1,12 +1,8 @@
 package moe.shizuku.manager.ui.component
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
@@ -44,7 +40,7 @@ fun ExpressiveSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     focusableWhenDisabled: Boolean = false,
-    colors: SwitchColors = SwitchDefaults.colors()
+    colors: SwitchColors? = null
 ) {
     val steadyFocus = focusableWhenDisabled && onCheckedChange != null && LocalTelevision.current
     val toggle = if (steadyFocus) {
@@ -67,13 +63,20 @@ fun ExpressiveSwitch(
         onCheckedChange = if (steadyFocus) null else onCheckedChange,
         modifier = modifier.then(toggle),
         enabled = enabled,
-        colors = colors,
-        thumbContent = {
-            Icon(
-                imageVector = if (checked) Icons.Rounded.Check else Icons.Rounded.Remove,
-                contentDescription = null,
-                modifier = Modifier.size(SwitchDefaults.IconSize)
-            )
-        }
+        // Clean glass switch: no oversized check/minus glyph in the thumb (it read as a
+        // broken slider), brand-coloured track when on, quiet translucent track when off.
+        colors = colors ?: SwitchDefaults.colors(
+            checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+            checkedTrackColor = MaterialTheme.colorScheme.primary,
+            checkedBorderColor = MaterialTheme.colorScheme.primary,
+            uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+            uncheckedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.7f),
+            disabledCheckedThumbColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+            disabledCheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+            disabledUncheckedThumbColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+            disabledUncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+            disabledUncheckedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+        )
     )
 }

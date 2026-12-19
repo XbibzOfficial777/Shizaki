@@ -8,7 +8,7 @@ name: Contributors
 # The branch rather than a release asset or a gist: it needs no extra setup, raw.githubusercontent
 # serves it directly, and the file's own history is the record of how the credits changed.
 #
-# This never touches master. The snapshot is generated data, and a commit for it on every run would
+# This never touches stable. The snapshot is generated data, and a commit for it on every run would
 # be noise; the app reads it from the branch and falls back to the copy shipped in the APK.
 on:
   schedule:
@@ -16,7 +16,7 @@ on:
     - cron: '41 4 * * 1'
   workflow_dispatch:
   push:
-    branches: [master]
+    branches: [stable]
     paths:
       - ci/update-contributors.py
       - .github/workflows/contributors.yml

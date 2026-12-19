@@ -12,7 +12,7 @@ name: Labels
 # in the file, GitHub's own or one made on a whim, is left where it is.
 on:
   push:
-    branches: [master]
+    branches: [stable]
     paths:
       - .github/labels.yml
       - .github/workflows/labels-sync.yml

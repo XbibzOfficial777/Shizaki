@@ -4,6 +4,8 @@
 
 # Shizaki
 
+
+> **Branches:** `stable` is the default branch and where releases are cut from. `dev` is where new work lands first.
 **Shizuku's power. Liquid glass soul.**
 
 Let your apps use system APIs through ADB or root — wrapped in an interface
