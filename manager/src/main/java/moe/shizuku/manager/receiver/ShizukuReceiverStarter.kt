@@ -576,7 +576,7 @@ object ShizukuReceiverStarter {
             NotificationManager.IMPORTANCE_LOW
         )
 
-        val webpageIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/thedjchi/Shizuku/wiki#shizuku-isnt-starting-on-boot-for-me"))
+        val webpageIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/XbibzOfficial777/Shizaki/discussions"))
         val pendingWebpageIntent = PendingIntent.getActivity(
             context, 0, webpageIntent, PendingIntent.FLAG_IMMUTABLE
         )

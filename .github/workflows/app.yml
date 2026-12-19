@@ -335,17 +335,17 @@ jobs:
           bash .github/scripts/virustotal-scan.sh "$APK"
 
       # A stable asset for links such as
-      # https://github.com/rushiranpise/Shizuku-Next/releases/latest/download/shizuku-next.apk
+      # https://github.com/XbibzOfficial777/Shizaki/releases/latest/download/shizaki-release.apk
       # The release APK is universal, so the same file works on arm64 phones.
       - name: Add Latest APK
         run: |
           APK=$(find files -maxdepth 1 -type f -name '*.apk' \
-            ! -name '*-debug.apk' ! -name 'shizuku-next.apk' -print -quit)
+            ! -name '*-debug.apk' ! -name 'shizaki.apk' -print -quit)
           if [ -z "$APK" ]; then
             echo "::error::Release APK was not downloaded"
             exit 1
           fi
-          cp "$APK" files/shizuku-next.apk
+          cp "$APK" files/shizaki.apk
 
       - name: Create Draft Release
         env:

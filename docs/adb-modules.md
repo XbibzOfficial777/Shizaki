@@ -1,4 +1,4 @@
-# Writing an ADB module for Shizuku-Next
+# Writing an ADB module for Shizaki
 
 An ADB module adds to Shizuku: a zip with a `module.prop` in it, whose scripts run through the
 Shizuku server with the environment the ADB module format defines, and whose optional WebUI is a page

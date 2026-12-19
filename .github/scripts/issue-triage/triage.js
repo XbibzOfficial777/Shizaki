@@ -28,7 +28,7 @@ const { collectCodeContext } = require('./code-context');
 const { createRepo } = require('./repo');
 
 const SETUP_URL =
-  'https://github.com/rushiranpise/Shizuku-Next/blob/master/.github/workflows/issue-triage.yml';
+  'https://github.com/XbibzOfficial777/Shizaki/blob/master/.github/workflows/issue-triage.yml';
 
 const MAX_REPLY_TOKENS = 2000;
 
