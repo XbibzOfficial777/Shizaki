@@ -72,3 +72,6 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:
  .brand small{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}section{opacity:1;transform:none}}
+
+.nav-num{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent);font-variant-numeric:tabular-nums}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center}

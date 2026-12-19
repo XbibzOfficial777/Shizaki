@@ -264,7 +264,7 @@ jobs:
 
           sections = []
           if breaking:
-              sections.append("### ⚠️ Breaking changes\n\n" + "\n".join(breaking))
+              sections.append("### Breaking changes\n\n" + "\n".join(breaking))
           for type_ in ORDER:
               if buckets[type_]:
                   sections.append(f"### {titles[type_]}\n\n" + "\n".join(buckets[type_]))

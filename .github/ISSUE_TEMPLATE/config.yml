@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 💬 Discussions — questions, ideas, show & tell
+  - name: Discussions — questions, ideas, show & tell
     url: https://github.com/XbibzOfficial777/Shizaki/discussions
     about: Ask how to use Shizaki, share setups, or float an idea before filing an issue.
-  - name: 📖 Upstream wiki
+  - name: Upstream wiki
     url: https://github.com/XbibzOfficial777/Shizaki/discussions
     about: Documents the engine behaviour Shizaki inherits. Worth a read before a bug report.
-  - name: 🔒 Security vulnerability
+  - name: Security vulnerability
     url: https://github.com/XbibzOfficial777/Shizaki/security/advisories/new
     about: Report privately — never in a public issue.

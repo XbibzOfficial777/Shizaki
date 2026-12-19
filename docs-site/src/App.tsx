@@ -52,7 +52,7 @@ export default function App() {
     <>
       <div className="orb a" /><div className="orb b" />
       <header><div className="bar">
-        <button className="iconbtn" id="menuBtn" aria-label="Menu" onClick={() => setMenu(!menu)}>☰</button>
+        <button className="iconbtn" id="menuBtn" aria-label="Menu" onClick={() => setMenu(!menu)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <img src={logo} alt="Shizaki" />
         <div className="brand">Shizaki<small>Xbibz Official Technology ID</small></div>
         <div className="spacer" />
@@ -64,7 +64,7 @@ export default function App() {
           ))}
         </div>
         <button className="iconbtn" aria-label="Theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-          {theme === "dark" ? "☀️" : "🌙"}
+          {theme === "dark" ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>}
         </button>
       </div></header>
 
@@ -86,10 +86,10 @@ export default function App() {
           <input className="search" type="search" placeholder={t.search} value={query}
             onChange={(e) => setQuery(e.target.value)} />
           <nav>
-            {visible.map((s) => (
+            {visible.map((s, i) => (
               <a key={s.id} href={`#${s.id}`} className={active === s.id ? "active" : ""}
                 onClick={() => setMenu(false)}>
-                <span>{s.icon}</span>{s.title[lang]}
+                <span className="nav-num">{String(i + 1).padStart(2, "0")}</span>{s.title[lang]}
               </a>
             ))}
           </nav>
@@ -98,7 +98,7 @@ export default function App() {
           {visible.length === 0 && <div className="empty">{t.empty}</div>}
           {visible.map((s) => (
             <section key={s.id} id={s.id}>
-              <h2><span>{s.icon}</span>{s.title[lang]}</h2>
+              <h2>{s.title[lang]}</h2>
               <div dangerouslySetInnerHTML={{ __html: s.body[lang] }} />
             </section>
           ))}
@@ -106,7 +106,7 @@ export default function App() {
       </div>
       <footer dangerouslySetInnerHTML={{ __html: t.footer }} />
       <button id="topBtn" className={top ? "show" : ""} aria-label="Top"
-        onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>↑</button>
+        onClick={() => scrollTo({ top: 0, behavior: "smooth" })}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     </>
   );
 }

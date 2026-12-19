@@ -11,7 +11,7 @@
 - [ ] `./gradlew :manager:assembleDebug` builds
 - [ ] Tested on a real device (which one? Android version?)
 - [ ] UI change: screenshot / screen recording attached
-- [ ] No realtime backdrop blur added to scrolling surfaces (perf is a feature 🫧)
+- [ ] No realtime backdrop blur added to scrolling surfaces
 
 ## Notes for the reviewer
 

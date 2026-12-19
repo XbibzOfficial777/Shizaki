@@ -131,14 +131,14 @@ jobs:
           {
             echo "## What's new"
             echo
-            section "✨ New" '^feat(\(|!|:)'
-            section "🐛 Fixes" '^fix(\(|!|:)'
-            section "⚡ Performance" '^perf(\(|!|:)'
+            section "New features" '^feat(\(|!|:)'
+            section "Bug fixes" '^fix(\(|!|:)'
+            section "Performance" '^perf(\(|!|:)'
             other=$(printf '%s\n' "$subjects" | grep -ivE '^(feat|fix|perf)(\(|!|:)' \
               | grep -ivE '^(chore|ci|build|docs|style|test)(\(|!|:)' \
               | sed -E 's/^[a-z]+(\(([^)]+)\))?!?:[[:space:]]*/\2: /; s/^: //' \
               | sed -E 's/^(.)/\U\1/' | sed 's/^/- /' || true)
-            if [ -n "$other" ]; then printf '### 🔧 Improvements\n\n%s\n\n' "$other"; fi
+            if [ -n "$other" ]; then printf '### Improvements\n\n%s\n\n' "$other"; fi
             # Nothing user-facing grouped (e.g. only chores): say so plainly.
             if ! printf '%s\n' "$subjects" | grep -iqE '^(feat|fix|perf|refactor)(\(|!|:)' \
                && [ -z "$other" ]; then
