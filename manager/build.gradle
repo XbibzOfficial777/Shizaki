@@ -177,7 +177,7 @@ afterEvaluate {
 
 android.applicationVariants.configureEach { variant ->
     variant.outputs.configureEach {
-        def abiFilter = filters.find { it.filterType.name() == "ABI" }?.identifier
+        def abiFilter = filters.find { it.filterType == "ABI" }?.identifier
         outputFileName = "shizaki-v${variant.versionName}-${abiFilter ?: "universal"}-${variant.name}.apk"
 
         variant.assembleProvider.get().doLast {
