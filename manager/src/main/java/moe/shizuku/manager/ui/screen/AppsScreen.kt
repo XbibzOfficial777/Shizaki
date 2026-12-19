@@ -106,6 +106,8 @@ import moe.shizuku.manager.ui.component.stripHtmlTags
 import moe.shizuku.manager.ui.component.WatchSearchField
 import moe.shizuku.manager.ui.theme.LocalWatch
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import java.text.DateFormat
+import java.util.Date
 
 /**
  * The Shizuku half of the filter: whether this app is allowed to use the service.
@@ -322,7 +324,11 @@ fun AppsScreen(
         }
         // The two timestamps the package manager keeps: when it was installed, and when the
         // APK was last replaced. They differ for anything that has been updated.
+        // Authorized apps first: this tab exists to manage access, so the apps holding it
+        // should not be buried under every installed package. Order inside each half still
+        // follows the chosen sort.
         filtered.sortedForDisplay(sort.order) { appLabel(pm, it) }
+            .sortedByDescending { it.rowKey() in grantedKeys }
     }
 
     val selectionMode = selected.isNotEmpty()
@@ -883,7 +889,14 @@ fun AppsScreen(
                             // make room for the chip and the switch: they moved to the line under it,
                             // with the package name giving way instead.
                             supportingContent = {
-                                AppRowLine(pi.packageLine()) {
+                                val updated = remember(pi.packageName, pi.lastUpdateTime) {
+                                    DateFormat.getDateInstance(DateFormat.MEDIUM)
+                                        .format(Date(pi.lastUpdateTime))
+                                }
+                                AppRowLine(
+                                    pi.packageLine() + "  ·  " +
+                                        stringResource(R.string.apps_last_updated, updated)
+                                ) {
                                     // The process count comes first when there is one, then the
                                     // same chips every app list carries.
                                     if (!selectionMode && processes.isNotEmpty()) {

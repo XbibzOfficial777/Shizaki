@@ -56,6 +56,10 @@ internal object ContributorAvatars {
      *
      * Returns null when there is nothing to draw, which the wall answers with the person's initial.
      */
+    /** Memory-cache hit without suspending, so a returning face draws instantly. */
+    fun peek(contributor: Contributor, targetPx: Int): ImageBitmap? =
+        memory.get(cacheKey(contributor, targetPx))
+
     suspend fun load(context: Context, contributor: Contributor, targetPx: Int): ImageBitmap? {
         val url = contributor.avatarUrl ?: return null
 

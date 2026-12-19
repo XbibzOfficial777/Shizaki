@@ -2140,10 +2140,11 @@ private fun SettingsIcon(icon: ImageVector) {
 @Composable
 private fun rememberContributors(): List<Contributor> {
     val context = LocalContext.current
-    var contributors by remember(context) {
-        mutableStateOf(ContributorCredits.initial(context))
-    }
+    // Parsed off the main thread: reading + JSON-parsing the snapshot synchronously in
+    // composition was part of the lag when opening this section.
+    var contributors by remember(context) { mutableStateOf(emptyList<Contributor>()) }
     LaunchedEffect(context) {
+        contributors = withContext(Dispatchers.IO) { ContributorCredits.initial(context) }
         ContributorCredits.refresh(context)?.let { contributors = it }
     }
     return contributors

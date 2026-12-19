@@ -162,7 +162,7 @@ internal fun ContributorWall(
                     viewport = viewport,
                     scale = scale,
                     offset = offset,
-                    reach = with(density) { AvatarSize.toPx() } * scale
+                    reach = with(density) { AvatarSize.toPx() } * scale * 2.5f
                 )
             )
         }
@@ -175,7 +175,7 @@ internal fun ContributorWall(
                     viewport = viewport,
                     scale = scale,
                     offset = offset,
-                    reach = with(density) { AvatarSize.toPx() } * scale
+                    reach = with(density) { AvatarSize.toPx() } * scale * 2.5f
                 )
                 if (onScreen != visible) visible = onScreen
 
@@ -303,14 +303,11 @@ internal fun ContributorWall(
                 },
             contentAlignment = Alignment.Center
         ) {
+            // Only faces near the viewport are composed (143 faces at once was the opening
+            // lag); the visibility reach is widened so faces compose before they slide in.
             contributors.forEachIndexed { index, contributor ->
-                // Every face stays composed, including the ones the wall's own clip is hiding. Not
-                // composing them was measured and is worse: a drag that moves the wall then composes
-                // and decodes the faces coming into view, which cost 17.5% janky frames against
-                // 8.2% for keeping them all - the churn of arriving faces costs more than the
-                // drawing of ones nobody sees. What is worth skipping is the *loading* of a picture
-                // (see [visible]), because that is the part that is not bounded by the frame.
-                key(index) {
+                if (index !in visible) return@forEachIndexed
+                key(contributor.login ?: contributor.name) {
                     ContributorAvatar(
                         contributor = contributor,
                         onScreen = index in visible,
@@ -390,7 +387,7 @@ internal fun ContributorAvatar(
 ) {
     val context = LocalContext.current
     val bitmap by produceState<ImageBitmap?>(
-        initialValue = null,
+        initialValue = ContributorAvatars.peek(contributor, targetPx),
         contributor.avatarUrl,
         onScreen,
         targetPx

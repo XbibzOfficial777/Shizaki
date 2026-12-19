@@ -1644,4 +1644,5 @@
 <string name="install_source_aosp_package_installer">AOSP Package Installer</string>
 
     <string name="toast_foreground_denied">OP_START_FOREGROUND is denied. What are you doing?</string>
+    <string name="apps_last_updated">Updated %1$s</string>
 </resources>

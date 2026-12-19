@@ -1552,4 +1552,5 @@
     <string name="permission_group_label">Shizaki</string>
     <string name="permission_group_description">@string/permission_label</string>
     <string name="toast_foreground_denied">OP_START_FOREGROUND 被拒绝。你在做什么？</string>
+    <string name="apps_last_updated">更新于 %1$s</string>
 </resources>
