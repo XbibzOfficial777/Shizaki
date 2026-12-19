@@ -18,7 +18,7 @@
     <string name="home_wireless_adb_summary">通过无线调试启动。</string>
     <string name="home_usb_adb_title"><![CDATA[通过 USB 调试启动]]></string>
     <string name="home_usb_adb_summary">通过 USB 调试启动。</string>
-    <string name="home_support_body">Shizaki 免费且无广告。请作者喝杯咖啡，就是对维护工作的支持。</string>
+    <string name="home_support_body">Shizaki 免费且无广告。通过 Sociabuzz 捐赠，就是对维护工作的支持。</string>
     <string name="diagnostics_title">诊断</string>
     <string name="diagnostics_copy">复制诊断信息</string>
     <string name="diagnostics_copied">诊断信息已复制</string>
@@ -910,7 +910,7 @@
     <string name="settings_translate_note">在 Crowdin 上翻译此应用。</string>
     <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
     <string name="settings_report_bug">报告错误</string>
-    <string name="settings_support_coffee">请我喝杯咖啡</string>
+    <string name="settings_support_coffee">通过 Sociabuzz 捐赠</string>
     <string name="settings_support_coffee_note">支持 Shizaki 的开发</string>
     <string name="settings_contributors">贡献者</string>
     <string name="settings_contributors_hint">拖动浏览 · 双指缩放 · 点按查看详情</string>
@@ -1524,4 +1524,5 @@
     <string name="install_source_shell">终端</string>
     <string name="install_source_google_package_installer">Google 包安装器</string>
     <string name="install_source_aosp_package_installer">AOSP 包安装器</string>
+    <string name="about_developer">开发者</string>
 </resources>

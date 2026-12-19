@@ -177,7 +177,8 @@ afterEvaluate {
 
 android.applicationVariants.configureEach { variant ->
     variant.outputs.configureEach {
-        outputFileName = "shizuku-v${variant.versionName}-${variant.name}.apk"
+        def abiFilter = filters.find { it.filterType.name() == "ABI" }?.identifier
+        outputFileName = "shizaki-v${variant.versionName}-${abiFilter ?: "universal"}-${variant.name}.apk"
 
         variant.assembleProvider.get().doLast {
             def outDir = new File(rootDir, "out")

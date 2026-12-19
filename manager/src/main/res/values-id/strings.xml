@@ -18,7 +18,7 @@
     <string name="home_wireless_adb_summary">Mulai menggunakan debugging nirkabel.</string>
     <string name="home_usb_adb_title"><![CDATA[Mulai lewat debugging USB]]></string>
     <string name="home_usb_adb_summary">Mulai menggunakan debugging USB.</string>
-    <string name="home_support_body">Shizaki ini gratis dan tanpa iklan. Secangkir kopi dihitung sebagai bagian dari waktu yang dibutuhkan untuk perawatan.</string>
+    <string name="home_support_body">Shizaki ini gratis dan tanpa iklan. Donasi lewat Sociabuzz membantu waktu yang dibutuhkan untuk perawatannya.</string>
     <string name="diagnostics_title">Diagnosis</string>
     <string name="diagnostics_copy">Salin diagnosis</string>
     <string name="diagnostics_copied">Diagnosis disalin</string>
@@ -1054,4 +1054,7 @@
     <string name="install_details_target">SDK target</string>
     <string name="install_location_auto">Otomatis</string>
     <string name="install_source_shell">Shell</string>
+    <string name="settings_support_coffee">Donasi lewat Sociabuzz</string>
+    <string name="settings_support_coffee_note">Dukung pengembangan Shizaki</string>
+    <string name="about_developer">Pengembang</string>
 </resources>
