@@ -9,7 +9,6 @@ import android.content.pm.PackageInstaller
 import android.os.Build
 import android.util.Log
 import com.reandroid.apk.ApkModule
-import com.reandroid.archive.FileInputSource
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ktx.registerNotExportedReceiver
@@ -19,6 +18,9 @@ import moe.shizuku.manager.utils.renamePackage
 import moe.shizuku.manager.utils.stubApkModule
 import moe.shizuku.manager.utils.ApkSigner
 import java.io.File
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
 
 private const val TAG = "ApkUtils"
 
@@ -80,14 +82,12 @@ fun File.changePackageName(
         Log.i(TAG, "The copy is called $displayName in the launcher")
     }
 
-    Log.i(TAG, "Inserting signing key")
-    val key = ApkSigner.getSigningKey(maybeCreateSigningKey)
-    val keystore = ApkSigner.keystoreFile
-    val keyInputSource = FileInputSource(keystore, "assets/${keystore.name}")
-    module.add(keyInputSource)
-
+    // The signing key is never written into the APK: it lives only in this
+    // app's private files directory. A copy that needs to sign later must
+    // already hold the key there (legacy copies migrate it from the asset
+    // their old APK carried, once, in ApkSigner).
     val outFile = File(workDir, "signed.apk")
-    return module.buildAndSign(outFile)
+    return module.buildAndSign(outFile, maybeCreateSigningKey)
 }
 
 /**
@@ -138,6 +138,7 @@ private fun ApkModule.buildAndSign(
     Log.i(TAG, "Building new APK")
     val unsignedApk = File(workDir, "unsigned.apk")
     writeApk(unsignedApk)
+    stripLegacySigningKeyAsset(unsignedApk)
 
     Log.i(TAG, "Signing APK")
     val key = ApkSigner.getSigningKey(maybeCreateSigningKey)
@@ -323,4 +324,38 @@ private fun Context.createInstallerPendingIntent(
         callbackIntent,
         flags,
     )
+}
+
+/**
+ * Removes `assets/signing-key.bks` from an APK being repackaged, so a source
+ * APK built before the key stopped being embedded cannot pass the private
+ * key on into the copy. No-op when the entry is absent. Stored entries keep
+ * their method, CRC and sizes; the signer re-aligns what it needs.
+ */
+private fun stripLegacySigningKeyAsset(apk: File) {
+    val entryName = "assets/signing-key.bks"
+    val hasEntry = ZipFile(apk).use { zip -> zip.getEntry(entryName) != null }
+    if (!hasEntry) return
+    Log.i(TAG, "Removing embedded signing key from repackaged APK")
+    val stripped = File(apk.parentFile, "unsigned-stripped.apk")
+    ZipFile(apk).use { zip ->
+        ZipOutputStream(stripped.outputStream().buffered()).use { out ->
+            for (entry in zip.entries()) {
+                if (entry.name == entryName) continue
+                val copy = ZipEntry(entry.name).apply {
+                    method = entry.method
+                    time = entry.time
+                    if (entry.method == ZipEntry.STORED) {
+                        crc = entry.crc
+                        size = entry.size
+                        compressedSize = entry.compressedSize
+                    }
+                }
+                out.putNextEntry(copy)
+                zip.getInputStream(entry).use { it.copyTo(out) }
+                out.closeEntry()
+            }
+        }
+    }
+    check(stripped.renameTo(apk)) { "Could not replace APK after removing signing key" }
 }
