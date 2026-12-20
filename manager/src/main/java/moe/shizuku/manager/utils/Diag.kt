@@ -1,5 +1,6 @@
 package moe.shizuku.manager.utils
 
+import android.content.Context
 import android.util.Log
 import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ktx.isUserUnlockedCompat
@@ -315,6 +316,10 @@ object Diag {
         .entries
         .sortedByDescending { it.value }
         .map { it.key }
+
+    /** The log file's measured size, for the cache screen. */
+    fun fileSize(context: Context): Long =
+        File(context.filesDir, FILE_NAME).takeIf { it.isFile }?.length() ?: 0L
 
     fun clear() {
         synchronized(lock) {

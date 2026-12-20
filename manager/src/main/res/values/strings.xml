@@ -1687,4 +1687,7 @@
     <string name="update_channel_stable_note">Stable gets tested releases</string>
     <string name="update_downloading_percent">Downloading update… %1$d%%</string>
     <string name="update_installing">Installing update…</string>
+    <string name="settings_cache">Cache</string>
+    <string name="settings_cache_summary">%1$s used by update downloads, avatars, WebUI and logs. Tap to clear; modules and settings are kept.</string>
+    <string name="settings_cache_cleared">Cache cleared, %1$s left</string>
 </resources>

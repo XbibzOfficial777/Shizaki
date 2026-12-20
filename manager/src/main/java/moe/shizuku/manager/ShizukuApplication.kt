@@ -17,6 +17,7 @@ import moe.shizuku.manager.service.RingerLockService
 import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.utils.AppLocale
 import moe.shizuku.manager.utils.BootTimeline
+import moe.shizuku.manager.utils.CacheManager
 import moe.shizuku.manager.utils.Diag
 import moe.shizuku.manager.worker.UpdateCheckWorker
 import moe.shizuku.manager.authorization.PermissionExpiry
@@ -174,6 +175,8 @@ class ShizukuApplication : Application() {
         application = this
         appContext = applicationContext
         recordCrashes()
+        // Cache bound: old/oversized app-cache files go at start, off the main thread.
+        Thread { CacheManager.autoTrim(this) }.start()
         init(this)
     }
 

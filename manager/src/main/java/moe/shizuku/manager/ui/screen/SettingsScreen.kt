@@ -36,6 +36,7 @@ import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Contrast
 import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.DeveloperMode
 import androidx.compose.material.icons.outlined.Devices
@@ -133,6 +134,7 @@ import moe.shizuku.manager.start.canOfferPersistAdbPort
 import moe.shizuku.manager.start.restoreDeveloperOptions
 import moe.shizuku.manager.start.startMethodLabelRes
 import moe.shizuku.manager.utils.AppLocale
+import moe.shizuku.manager.utils.CacheManager
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
@@ -391,6 +393,12 @@ fun SettingsScreen(
     var batteryPrompt by remember { mutableStateOf<(() -> Unit)?>(null) }
     var restorePending by remember { mutableStateOf<SettingsBackup.Backup?>(null) }
     val scope = rememberCoroutineScope()
+    var cacheBytes by remember { mutableStateOf<Long?>(null) }
+    LaunchedEffect(section) {
+        if (section == SettingsSection.TOOLS) {
+            cacheBytes = withContext(Dispatchers.IO) { CacheManager.totalBytes(context) }
+        }
+    }
 
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json")
@@ -1118,6 +1126,42 @@ fun SettingsScreen(
                                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
                             },
                             onClick = { onOpenDetail(Detail.INTENTS) }
+                        )
+                    }
+                }
+            }
+
+            item {
+                SegmentedColumn(modifier = Modifier.fillMaxWidth()) {
+                    item {
+                        SegmentedListItem(
+                            centerSlots = true,
+                            leadingContent = { SettingsIcon(Icons.Outlined.DeleteSweep) },
+                            headlineContent = { Text(stringResource(R.string.settings_cache)) },
+                            supportingContent = {
+                                Text(
+                                    stringResource(
+                                        R.string.settings_cache_summary,
+                                        CacheManager.formatSize(cacheBytes ?: 0L)
+                                    )
+                                )
+                            },
+                            onClick = {
+                                scope.launch {
+                                    val left = withContext(Dispatchers.IO) {
+                                        CacheManager.clearAll(context)
+                                    }
+                                    cacheBytes = left
+                                    Toast.makeText(
+                                        context,
+                                        context.getString(
+                                            R.string.settings_cache_cleared,
+                                            CacheManager.formatSize(left)
+                                        ),
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
                         )
                     }
                 }

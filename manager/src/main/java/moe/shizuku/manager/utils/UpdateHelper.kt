@@ -203,6 +203,14 @@ object UpdateHelper {
      * every update APK is deleted: that is the state after a successful install or once
      * the running version has caught up with the newest release.
      */
+    /** Drops the in-memory release list and its ETag; the next check fetches fresh. */
+    fun clearReleaseCache() {
+        fetchedAt = 0L
+        fetchedForBeta = null
+        releasesEtag = null
+        _available.value = null
+    }
+
     fun cleanupDownloads(keepFilename: String? = null) {
         // Never pull files from under an in-flight download/install.
         if (_progress.value != UpdateProgress.Idle) return

@@ -1601,4 +1601,7 @@
     <string name="update_channel_stable_note">Stable menerima rilis teruji</string>
     <string name="update_downloading_percent">Mengunduh pembaruan… %1$d%%</string>
     <string name="update_installing">Memasang pembaruan…</string>
+    <string name="settings_cache">Cache</string>
+    <string name="settings_cache_summary">%1$s dipakai unduhan update, avatar, WebUI, dan log. Ketuk untuk menghapus; modul dan pengaturan tetap aman.</string>
+    <string name="settings_cache_cleared">Cache dihapus, tersisa %1$s</string>
 </resources>
