@@ -45,7 +45,7 @@ Shizaki 保留了原始包名和 API，因此为 Shizuku 开发的应用无需�
 | 工具 | Shell、带过滤/搜索/导出的日志查看器、文件浏览器、APK 安装器 |
 | 更新 | 应用内更新器，支持 stable/beta 渠道、更新日志、自动选择 ABI、SHA-256 校验 |
 | 备份 | 导出与恢复管理器设置和授权 |
-| 界面 | Material 3，液态玻璃导航栏、主题与 38 种语言 |
+| 界面 | Material 3，两种界面风格——Plain（默认）与 Liquid Glass——主题，以及 38 种翻译语言加英语 |
 
 设备在无线调试配对列表中显示为 `Shizaki-Dev`。
 
@@ -63,7 +63,7 @@ Shizaki 保留相同的包名与 API，现有 Shizuku 应用无需修改即可�
 | 备份 | 将设置、主题、语言与授权导出到一个文件并可恢复；旧备份文件仍可读取 |
 | 快捷访问 | 桌面状态小部件与快捷设置磁贴，可启动或停止服务器 |
 | 诊断 | 日志查看器，支持过滤、搜索与导出，便于反馈问题 |
-| 界面 | Material 3、动画启动屏，以及可拖动的液态玻璃导航气泡；不使用实时背景模糊，在中端 GPU 上依然流畅 |
+| 界面 | Material 3、动画启动屏，以及两种界面风格：Plain（默认，不透明的 Material 表面）或 Liquid Glass（可拖动的导航气泡，不使用实时背景模糊，在中端 GPU 上依然流畅） |
 | 语言 | 印度尼西亚语、英语与中文文档，管理器界面完整本地化 |
 | 下载 | universal、arm64-v8a、armeabi-v7a 与 x86_64 四种 APK，均经 R8 混淆压缩与资源收缩 |
 | 文档 | 三语文档站，含完整故障排查 |
@@ -103,10 +103,10 @@ Shizaki 前需先卸载原版 Shizuku。用户应用无需重装。
 
 ## 从源码构建
 
-要求：JDK 21 与 Android SDK（API 36）。
+要求：JDK 21、Android SDK（API 36）、NDK 29（`29.0.14206865`）与 build-tools 37（`37.0.0`）。
 
 ```bash
-git clone https://github.com/XbibzOfficial777/Shizaki.git
+git clone --recurse-submodules https://github.com/XbibzOfficial777/Shizaki.git
 cd Shizaki
 ./gradlew :manager:assembleRelease
 ```

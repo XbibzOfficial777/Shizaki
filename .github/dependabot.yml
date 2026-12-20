@@ -5,8 +5,9 @@ version: 2
 # issues. Pinning has one cost - a pin stays where it was put - and this is what pays it: a pull
 # request a week with the pins moved on, and the version beside each pin is what it moved to.
 #
-# Only the workflows. A dependency bump for the build arrives as a pull request that has to pass
-# the build regardless, and those are rare enough to do by hand.
+# The same weekly cadence covers the build dependencies, grouped by ecosystem so a Compose bump
+# does not arrive tangled with a Kotlin one. Major bumps are left to a human on purpose: they are
+# the ones that break builds, and a red pull request every week trains everyone to ignore them.
 updates:
   - package-ecosystem: github-actions
     directory: /
@@ -30,7 +31,59 @@ updates:
       prefix: build
     open-pull-requests-limit: 3
     groups:
-      gradle-minor-patch:
+      # Compose first: androidx.compose.* also matches the androidx group below.
+      compose:
+        patterns:
+          - "androidx.compose.*"
+          - "androidx.activity:activity-compose"
+          - "androidx.lifecycle:lifecycle-*-compose"
+        update-types: [minor, patch]
+      androidx:
+        patterns:
+          - "androidx.*"
+        exclude-patterns:
+          - "androidx.compose.*"
+          - "androidx.activity:activity-compose"
+          - "androidx.lifecycle:lifecycle-*-compose"
+        update-types: [minor, patch]
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin*"
+          - "org.jetbrains.kotlinx:*"
+        update-types: [minor, patch]
+      gradle-other:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "androidx.*"
+          - "org.jetbrains.kotlin*"
+          - "org.jetbrains.kotlinx:*"
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /docs-site
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    open-pull-requests-limit: 3
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: cargo
+    directory: /manager/src/main/rust/shizaki-hash
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    open-pull-requests-limit: 3
+    groups:
+      cargo-minor-patch:
         update-types: [minor, patch]
     ignore:
       - dependency-name: "*"

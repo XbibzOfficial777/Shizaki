@@ -1,0 +1,17 @@
+Shizaki adalah fork dari Shizuku, dikelola oleh Xbibz Official Technology ID. Nama paket (moe.shizuku.privileged.api) dan API-nya tetap sama, jadi aplikasi yang mendukung Shizuku tetap bekerja tanpa perubahan, sementara manager-nya menambahkan hal-hal yang tidak ada di versi aslinya.
+
+Shizuku membuat aplikasi biasa bisa memakai API sistem secara langsung dengan bantuan proses lokal yang dimulai lewat adb atau root. Cara kerjanya berbeda dari root tradisional atau modul Xposed: proses aplikasi itu sendiri bisa memanggil API sistem dengan privileg pengguna shell atau root, tanpa IPC untuk setiap panggilan.
+
+Yang ditambahkan Shizaki:
+- Updater dalam aplikasi dengan channel stable dan beta, changelog, pemilihan ABI otomatis, dan verifikasi SHA-256 untuk APK yang diunduh
+- Otorisasi per aplikasi dengan izin sementara (1 jam, 24 jam, 7 hari, atau permanen) dan riwayat otorisasi
+- Manajemen aplikasi: app ops, kontrol baterai dan jaringan untuk aplikasi terotorisasi
+- Alat: shell, penampil log dengan filter, pencarian dan ekspor, browser berkas, dan installer APK
+- Cadangan dan pemulihan pengaturan manager serta otorisasi dalam satu file
+- Widget status di layar utama dan tile Quick Settings
+- Dua gaya antarmuka, Biasa (default) dan Liquid Glass, dengan tema dan 38 bahasa terjemahan plus Inggris
+- Opsi watchdog dan mulai saat boot; perangkat terhubung dengan nama Shizaki-Dev lewat wireless debugging
+
+Catatan: Shizaki ditandatangani kunci yang berbeda dari Shizuku resmi. Copot Shizuku resmi (atau fork lain) sebelum memasang Shizaki, dan hentikan server yang dimulai aplikasi lama, atau mulai ulang perangkat, terlebih dahulu. Aplikasi pengguna tidak perlu dipasang ulang.
+
+Membutuhkan Android 7.0 (API 24) atau lebih baru.

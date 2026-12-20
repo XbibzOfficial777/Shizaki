@@ -1,0 +1,1 @@
+Use system APIs directly with normal apps through a local privileged server.
