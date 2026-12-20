@@ -1,6 +1,10 @@
 package moe.shizuku.manager.ui.screen
 
+import android.net.Uri
 import android.os.Build
+import android.webkit.MimeTypeMap
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
@@ -23,7 +27,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import java.io.ByteArrayInputStream
 import java.io.File
+import java.security.MessageDigest
 import kotlinx.coroutines.CompletableDeferred
 import moe.shizuku.manager.module.AdbModule
 import moe.shizuku.manager.module.AdbModuleManager
@@ -93,17 +99,18 @@ fun ModuleWebUiScreen(
                     webView = this
 
                     settings.javaScriptEnabled = true
-                    settings.blockNetworkLoads = true
-                    settings.allowFileAccess = true
+                    // No file or content access at all: the page is served from a
+                    // per-module virtual https origin by shouldInterceptRequest
+                    // below, which only ever reads inside the module's web root.
+                    // A page therefore cannot walk out of its folder with ../ or
+                    // reach the app's private files through a file URL, and its
+                    // fetch() of a neighbouring file still works, same-origin.
+                    settings.allowFileAccess = false
                     settings.allowContentAccess = false
-
-                    // A page that ships its own data has to be able to read it: without this a
-                    // fetch() of a file sitting next to index.html is refused, and that looks like
-                    // the module being broken rather than like a setting of ours. Deprecated
-                    // because file URLs are a sharp edge in general; a module page is loaded
-                    // from a file and only ever reaches its own folder, so it stays.
                     @Suppress("DEPRECATION")
-                    settings.setAllowFileAccessFromFileURLs(true)
+                    settings.setAllowFileAccessFromFileURLs(false)
+                    @Suppress("DEPRECATION")
+                    settings.setAllowUniversalAccessFromFileURLs(false)
 
                     // Pages that keep a little state expect to find it where they left it.
                     settings.domStorageEnabled = true
@@ -118,6 +125,7 @@ fun ModuleWebUiScreen(
 
                     // Where the page is in its own history, read as it goes: it is what decides
                     // whether back steps inside the page or leaves it.
+                    val moduleHost = moduleWebUiHost(module.id)
                     webViewClient = object : WebViewClient() {
                         override fun doUpdateVisitedHistory(
                             view: WebView,
@@ -125,6 +133,36 @@ fun ModuleWebUiScreen(
                             isReload: Boolean,
                         ) {
                             canGoBack = view.canGoBack()
+                        }
+
+                        override fun shouldOverrideUrlLoading(
+                            view: WebView,
+                            request: WebResourceRequest,
+                        ): Boolean {
+                            val uri = request.url
+                            // Navigation stays on the module's own origin; anything
+                            // else (real sites, file:, intent:) is refused.
+                            return !(uri.scheme == "https" && uri.host == moduleHost)
+                        }
+
+                        override fun shouldInterceptRequest(
+                            view: WebView,
+                            request: WebResourceRequest,
+                        ): WebResourceResponse? {
+                            val uri = request.url
+                            return when {
+                                uri.scheme == "https" && uri.host == moduleHost ->
+                                    serveModuleWebFile(webRoot, uri)
+                                // data:/blob: are the page's own bytes, not a load.
+                                uri.scheme == "data" || uri.scheme == "blob" -> null
+                                // No internet and no file/content access: every
+                                // other load is answered with a refusal here
+                                // rather than reaching the network or disk.
+                                else -> WebResourceResponse(
+                                    "text/plain", "utf-8", 403, "Forbidden",
+                                    emptyMap(), ByteArrayInputStream(ByteArray(0))
+                                )
+                            }
                         }
                     }
 
@@ -135,7 +173,7 @@ fun ModuleWebUiScreen(
                         "Shizuku"
                     )
 
-                    loadUrl("file://${File(webRoot, ModuleProp.WEB_UI_ENTRY).absolutePath}")
+                    loadUrl("https://${moduleWebUiHost(module.id)}/${ModuleProp.WEB_UI_ENTRY}")
                 }
             }
         )
@@ -157,4 +195,61 @@ fun ModuleWebUiScreen(
             }
         )
     }
+}
+
+/**
+ * The virtual origin a module's page is served from. Derived from the module
+ * id so each module gets its own origin (and its own DOM storage), and never
+ * a name that resolves anywhere real.
+ */
+private fun moduleWebUiHost(moduleId: String): String {
+    val digest = MessageDigest.getInstance("SHA-256")
+        .digest(moduleId.toByteArray(Charsets.UTF_8))
+    val hex = digest.take(8).joinToString("") { "%02x".format(it) }
+    return "m$hex.module.local"
+}
+
+/**
+ * Serves one file from inside [webRoot] for [uri], or a 404. The requested
+ * path is resolved against the canonical web root and refused unless the
+ * canonical result stays inside it, so `..`, encoded separators and symlinks
+ * pointing out of the folder cannot escape.
+ */
+private fun serveModuleWebFile(webRoot: File, uri: Uri): WebResourceResponse {
+    fun notFound() = WebResourceResponse(
+        "text/plain", "utf-8", 404, "Not Found",
+        emptyMap(), ByteArrayInputStream(ByteArray(0))
+    )
+
+    val segments = uri.pathSegments.orEmpty()
+    if (segments.any { it == ".." || it.contains('/') || it.contains('\\') || it.contains('\u0000') }) {
+        return notFound()
+    }
+    val root = webRoot.canonicalFile
+    var target = if (segments.isEmpty()) root else File(root, segments.joinToString("/")).canonicalFile
+    if (target != root && !target.path.startsWith(root.path + File.separator)) return notFound()
+    if (target.isDirectory) {
+        target = File(target, ModuleProp.WEB_UI_ENTRY).canonicalFile
+        if (!target.path.startsWith(root.path + File.separator)) return notFound()
+    }
+    if (!target.isFile) return notFound()
+
+    val extension = target.extension.lowercase()
+    val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension)
+        ?: when (extension) {
+            "js", "mjs" -> "text/javascript"
+            "json" -> "application/json"
+            "svg" -> "image/svg+xml"
+            "wasm" -> "application/wasm"
+            else -> "application/octet-stream"
+        }
+    val charset = if (mime.startsWith("text/") || mime == "application/json") "utf-8" else null
+    return WebResourceResponse(
+        mime, charset, 200, "OK",
+        mapOf(
+            "Cache-Control" to "no-store",
+            "X-Content-Type-Options" to "nosniff",
+        ),
+        target.inputStream()
+    )
 }
