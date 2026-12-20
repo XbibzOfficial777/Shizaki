@@ -300,40 +300,46 @@ fun AppsScreen(
     val personalCount = remember(all) { all.count { it.isPersonalProfile() } }
     val hasWork = personalCount < all.size
 
-    val shown = remember(
+    // Filtered and sorted off the main thread: over a thousand packages, with a
+    // label lookup in the comparator, this was main-thread work per keystroke.
+    // The previous list stays on screen until the new one lands.
+    var shown by remember { mutableStateOf<List<PackageInfo>>(emptyList()) }
+    LaunchedEffect(
         all, query, sort.order, filter, kind,
         userPackages, systemPackages, disabledPackages, launcherless, grantedKeys
     ) {
-        val q = query.trim()
-        val byKind = when (kind) {
-            ManageFilter.ALL -> all
-            ManageFilter.USER -> all.filter { it.packageName in userPackages }
-            ManageFilter.SYSTEM -> all.filter { it.packageName in systemPackages }
-            ManageFilter.DISABLED -> all.filter { it.firewallKey() in disabledPackages }
-            ManageFilter.HIDDEN -> all.filter { it.firewallKey() in launcherless }
-            ManageFilter.PERSONAL -> all.filter { it.isPersonalProfile() }
-            ManageFilter.WORK -> all.filterNot { it.isPersonalProfile() }
-        }
-        val byFilter = when (filter) {
-            AppFilter.ALL -> byKind
-            AppFilter.GRANTED -> byKind.filter { it.rowKey() in grantedKeys }
-            AppFilter.REVOKED -> byKind.filter { it.rowKey() !in grantedKeys }
-        }
-        val filtered = if (q.isBlank()) {
-            byFilter
-        } else {
-            byFilter.filter {
-                val label = appLabel(pm, it)
-                label.contains(q, ignoreCase = true) || it.packageName.contains(q, ignoreCase = true)
+        shown = withContext(Dispatchers.Default) {
+            val q = query.trim()
+            val byKind = when (kind) {
+                ManageFilter.ALL -> all
+                ManageFilter.USER -> all.filter { it.packageName in userPackages }
+                ManageFilter.SYSTEM -> all.filter { it.packageName in systemPackages }
+                ManageFilter.DISABLED -> all.filter { it.firewallKey() in disabledPackages }
+                ManageFilter.HIDDEN -> all.filter { it.firewallKey() in launcherless }
+                ManageFilter.PERSONAL -> all.filter { it.isPersonalProfile() }
+                ManageFilter.WORK -> all.filterNot { it.isPersonalProfile() }
             }
+            val byFilter = when (filter) {
+                AppFilter.ALL -> byKind
+                AppFilter.GRANTED -> byKind.filter { it.rowKey() in grantedKeys }
+                AppFilter.REVOKED -> byKind.filter { it.rowKey() !in grantedKeys }
+            }
+            val filtered = if (q.isBlank()) {
+                byFilter
+            } else {
+                byFilter.filter {
+                    val label = appLabel(pm, it)
+                    label.contains(q, ignoreCase = true) || it.packageName.contains(q, ignoreCase = true)
+                }
+            }
+            // The two timestamps the package manager keeps: when it was installed, and when the
+            // APK was last replaced. They differ for anything that has been updated.
+            // Authorized apps first: this tab exists to manage access, so the apps holding it
+            // should not be buried under every installed package. Order inside each half still
+            // follows the chosen sort.
+            filtered.sortedForDisplay(sort.order) { appLabel(pm, it) }
+                .sortedByDescending { it.rowKey() in grantedKeys }
         }
-        // The two timestamps the package manager keeps: when it was installed, and when the
-        // APK was last replaced. They differ for anything that has been updated.
-        // Authorized apps first: this tab exists to manage access, so the apps holding it
-        // should not be buried under every installed package. Order inside each half still
-        // follows the chosen sort.
-        filtered.sortedForDisplay(sort.order) { appLabel(pm, it) }
-            .sortedByDescending { it.rowKey() in grantedKeys }
     }
 
     val selectionMode = selected.isNotEmpty()

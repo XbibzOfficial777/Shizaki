@@ -14,7 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,7 +40,7 @@ fun UpdateNotesDialog(
     // Once Update is tapped the dialog stays up and shows the download/install progress
     // (mirrored in a notification if it is dismissed); when the update finishes or
     // fails, progress returns to Idle and the dialog closes itself.
-    val progress by UpdateHelper.progress.collectAsState()
+    val progress by UpdateHelper.progress.collectAsStateWithLifecycle()
     var started by remember { mutableStateOf(false) }
     LaunchedEffect(started, progress) {
         if (started && progress is UpdateHelper.UpdateProgress.Idle) onDismiss()

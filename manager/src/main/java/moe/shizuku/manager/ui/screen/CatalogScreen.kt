@@ -43,7 +43,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -66,7 +66,10 @@ import java.util.TimeZone
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.shizuku.manager.R
@@ -230,7 +233,6 @@ fun CatalogScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
-    val releaseChecks by ModuleCatalog.appReleases.collectAsState()
 
     var repos by remember { mutableStateOf<List<ModuleRepo>?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -275,11 +277,18 @@ fun CatalogScreen(
             matchesQuery && matchesCategory
         }
     }
-    val shown = remember(matches, sort, updatedWithin, releaseChecks, refreshRequest, filterVersion) {
-        val now = System.currentTimeMillis()
-        matches.map { repo ->
-            repo.copy(release = ModuleCatalog.effectiveAppRelease(repo, releaseChecks[repo.fullName.lowercase()]))
-        }.filter { withinDays(it.releasedAt, updatedWithin.days, now) }.sortedWith(sort.order)
+    // Sorted and date-filtered off the main thread, and deliberately not keyed
+    // on the release checks: each check used to copy and re-sort the whole
+    // thousand-repo list and recompose the screen. A row now overlays its own
+    // checked release (see below); the order stays the index's, which also
+    // stops the list jumping under the reader as checks land.
+    var shown by remember { mutableStateOf<List<ModuleRepo>>(emptyList()) }
+    LaunchedEffect(matches, sort, updatedWithin, refreshRequest, filterVersion) {
+        shown = withContext(Dispatchers.Default) {
+            val now = System.currentTimeMillis()
+            matches.filter { withinDays(it.releasedAt, updatedWithin.days, now) }
+                .sortedWith(sort.order)
+        }
     }
 
     LaunchedEffect(refreshRequest) {
@@ -463,8 +472,20 @@ fun CatalogScreen(
                 }
             }
 
-            items(shown.size, key = { shown[it].fullName }) { index ->
+            items(shown.size, key = { shown[it].fullName }, contentType = { "repo" }) { index ->
                 val repo = shown[index]
+                // Only this row's checked release, so one check landing
+                // recomposes one row instead of the whole list.
+                val checkedRelease by remember(repo.fullName) {
+                    ModuleCatalog.appReleases
+                        .map { it[repo.fullName.lowercase()] }
+                        .distinctUntilChanged()
+                }.collectAsStateWithLifecycle(initialValue = null)
+                val effectiveRepo = remember(repo, checkedRelease) {
+                    repo.copy(
+                        release = ModuleCatalog.effectiveAppRelease(repo, checkedRelease)
+                    )
+                }
                 val expanded = openRepo == repo.fullName
                 var checked by remember(expanded) { mutableStateOf(false) }
                 val canCheck = expanded || !listState.isScrollInProgress
@@ -544,7 +565,7 @@ fun CatalogScreen(
                             // reader expand the card to learn either was the gap. Both yield
                             // first when the row is narrow - the stars and the date are the
                             // two that stay readable at any width.
-                            repo.release?.let { it.tag.ifEmpty { it.name } }
+                            effectiveRepo.release?.let { it.tag.ifEmpty { it.name } }
                                 ?.takeIf { it.isNotEmpty() }?.let { version ->
                                     Text(
                                         text = "  -  $version",
@@ -566,7 +587,7 @@ fun CatalogScreen(
                             repo.language?.let { language ->
                                 Text(text = "  -  $language", style = MaterialTheme.typography.labelMedium)
                             }
-                            repo.releasedAt.take(10).takeIf { it.isNotEmpty() }?.let { updated ->
+                            effectiveRepo.releasedAt.take(10).takeIf { it.isNotEmpty() }?.let { updated ->
                                 Text(text = "  -  $updated", style = MaterialTheme.typography.labelMedium)
                             }
                         }
@@ -574,7 +595,7 @@ fun CatalogScreen(
                         if (openRepo == repo.fullName) {
                             // Prefer a compatible GitHub release. The directory still supplies the
                             // initial card without waiting for a separate GitHub request per item.
-                            val release = repo.release
+                            val release = effectiveRepo.release
                             val apkUrl = release?.apkUrl?.takeIf { it.isNotBlank() }
 
                             Text(
@@ -603,7 +624,7 @@ fun CatalogScreen(
                                 if (apkUrl != null) {
                                     PillButton(
                                         enabled = installing == null && checked,
-                                        onClick = { installApk(repo) }
+                                        onClick = { installApk(effectiveRepo) }
                                     ) {
                                         Icon(
                                             imageVector = Icons.Filled.Download,

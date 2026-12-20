@@ -307,32 +307,37 @@ fun ManageScreen(
         derivedFor = version
     }
 
-    val shown = remember(
+    // Off the main thread, like the Apps list: a thousand packages filtered
+    // and sorted per keystroke is not composition work.
+    var shown by remember { mutableStateOf<List<PackageInfo>>(emptyList()) }
+    LaunchedEffect(
         apps, query, sort.order, filter,
         systemPackages, userPackages, disabledPackages, launcherless, pinned
     ) {
-        val byFilter = when (filter) {
-            ManageFilter.ALL -> apps
-            ManageFilter.USER -> apps.filter { it.packageName in userPackages }
-            ManageFilter.SYSTEM -> apps.filter { it.packageName in systemPackages }
-            ManageFilter.DISABLED -> apps.filter { it.packageName in disabledPackages }
-            ManageFilter.HIDDEN -> apps.filter { it.firewallKey() in launcherless }
-            ManageFilter.PERSONAL -> apps.filter { it.isPersonalProfile() }
-            ManageFilter.WORK -> apps.filterNot { it.isPersonalProfile() }
-        }
-        val trimmed = query.trim()
-        val filtered = if (trimmed.isBlank()) {
-            byFilter
-        } else {
-            byFilter.filter {
-                appLabel(pm, it).contains(trimmed, ignoreCase = true) ||
-                    it.packageName.contains(trimmed, ignoreCase = true)
+        shown = withContext(Dispatchers.Default) {
+            val byFilter = when (filter) {
+                ManageFilter.ALL -> apps
+                ManageFilter.USER -> apps.filter { it.packageName in userPackages }
+                ManageFilter.SYSTEM -> apps.filter { it.packageName in systemPackages }
+                ManageFilter.DISABLED -> apps.filter { it.packageName in disabledPackages }
+                ManageFilter.HIDDEN -> apps.filter { it.firewallKey() in launcherless }
+                ManageFilter.PERSONAL -> apps.filter { it.isPersonalProfile() }
+                ManageFilter.WORK -> apps.filterNot { it.isPersonalProfile() }
             }
+            val trimmed = query.trim()
+            val filtered = if (trimmed.isBlank()) {
+                byFilter
+            } else {
+                byFilter.filter {
+                    appLabel(pm, it).contains(trimmed, ignoreCase = true) ||
+                        it.packageName.contains(trimmed, ignoreCase = true)
+                }
+            }
+            // The chosen order first, then pinned apps on top of it with a stable sort, so the
+            // order inside each group is still the one that was asked for.
+            filtered.sortedForDisplay(sort.order) { appLabel(pm, it) }
+                .sortedBy { it.firewallKey() !in pinned }
         }
-        // The chosen order first, then pinned apps on top of it with a stable sort, so the
-        // order inside each group is still the one that was asked for.
-        filtered.sortedForDisplay(sort.order) { appLabel(pm, it) }
-            .sortedBy { it.firewallKey() !in pinned }
     }
 
     if (selecting) {
@@ -611,7 +616,7 @@ fun ManageScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(shown, key = { it.rowKey() }) { pi ->
+                items(shown, key = { it.rowKey() }, contentType = { "app" }) { pi ->
                     val removed = pi.firewallKey() in removedPackages
 
                     SegmentedCard {
@@ -634,7 +639,12 @@ fun ManageScreen(
                                 // space so the labels stay aligned with the rest.
                                 if (removed) Box(modifier = Modifier.padding(20.dp)) else AppIcon(pi)
                             },
-                            headlineContent = { Text(appLabel(pm, pi)) },
+                            headlineContent = {
+                                val label = remember(pi.rowKey(), pi.lastUpdateTime) {
+                                    appLabel(pm, pi)
+                                }
+                                Text(label)
+                            },
                             // The name has the whole first line now; the package, the chips and
                             // the arrow share the line under it, and the package gives way.
                             supportingContent = {

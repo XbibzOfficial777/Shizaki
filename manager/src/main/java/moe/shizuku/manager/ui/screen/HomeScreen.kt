@@ -83,7 +83,7 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -207,7 +207,7 @@ fun HomeScreen(bottomPadding: Dp) {
     var selinuxRes by remember { mutableStateOf<Int?>(null) }
     var seccompRes by remember { mutableStateOf<Int?>(null) }
     var diagnostics by remember { mutableStateOf("") }
-    val startStatus by StartStatusReporter.status.collectAsState()
+    val startStatus by StartStatusReporter.status.collectAsStateWithLifecycle()
 
     // A start on a device that has not paired fails at the handshake. The pairing record says
     // where that stands before the attempt, so the wireless Start becomes a Pair button on a
