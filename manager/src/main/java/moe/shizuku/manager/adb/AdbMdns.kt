@@ -99,6 +99,15 @@ class AdbMdns(
         }
     }
 
+    /**
+     * Discovery refused to start. [running] has to say so, or every later [start] returns
+     * as if a search were under way and a retry can never search again. A failure from a
+     * listener a newer search has replaced says nothing about that search, so it is ignored.
+     */
+    private fun onDiscoveryStartFailed(failed: DiscoveryListener) {
+        if (listener === failed) running = false
+    }
+
     private fun onServiceFound(info: NsdServiceInfo) {
         synchronized(resolveLock) {
             if (pendingResolve == null) {
@@ -212,7 +221,16 @@ class AdbMdns(
     }
 
     private fun onServiceResolved(resolvedService: NsdServiceInfo) {
-        val host = hostAddressOf(resolvedService) ?: return
+        // A resolved service with no address is still a finished resolve: returning here
+        // without draining left pendingResolve set for good, so every service found after
+        // it queued behind one that had already answered and discovery looked like it had
+        // found nothing at all.
+        val host = hostAddressOf(resolvedService)
+        if (host == null) {
+            Log.w(TAG, "onServiceResolved without host: ${resolvedService.serviceName}")
+            drainResolveQueue()
+            return
+        }
         if (running && NetworkInterface.getNetworkInterfaces()
                 .asSequence()
                 .any { networkInterface ->
@@ -256,7 +274,8 @@ class AdbMdns(
         }
 
         override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
-            Log.v(TAG, "onStartDiscoveryFailed: $serviceType, $errorCode")
+            Log.w(TAG, "onStartDiscoveryFailed: $serviceType, $errorCode")
+            adbMdns.onDiscoveryStartFailed(this)
         }
 
         override fun onDiscoveryStopped(serviceType: String) {

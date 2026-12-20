@@ -69,6 +69,8 @@
     <string name="adb_pairing">Pairing</string>
     <string name="dialog_adb_pairing_title">Pair with device</string>
     <string name="dialog_adb_pairing_discovery">Looking for pairing service</string>
+    <string name="dialog_adb_pairing_not_found">No pairing service found yet. Make sure \"Pair device with pairing code\" is open under Wireless debugging, type the port shown there above, or search again.</string>
+    <string name="dialog_adb_pairing_search_again">Search again</string>
     <string name="dialog_adb_pairing_paring_code">Pairing code</string>
     <string name="paring_code_is_wrong">The pairing code is incorrect.</string>
     <string name="cannot_connect_port">Can\'t connect to wireless debugging service.\n\nPlease ensure that Shizaki is whitelisted in all firewall, ad-block, VPN, or similar apps that can restrict network access.</string>
