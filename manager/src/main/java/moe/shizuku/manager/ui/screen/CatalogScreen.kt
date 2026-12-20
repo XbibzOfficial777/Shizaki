@@ -1,6 +1,5 @@
 package moe.shizuku.manager.ui.screen
 
-import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -55,7 +54,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -82,6 +80,7 @@ import moe.shizuku.manager.ui.component.PillButton
 import moe.shizuku.manager.ui.component.ScrollToTopButton
 import moe.shizuku.manager.ui.component.PillButtonQuiet
 import moe.shizuku.manager.ui.component.cardOutline
+import moe.shizuku.manager.ui.component.BitmapCache
 import moe.shizuku.manager.utils.CustomTabsHelper
 
 /** What a catalog lists. */
@@ -670,15 +669,15 @@ fun CatalogScreen(
 /** A repository's avatar, fetched once and kept for as long as the row is. */
 @Composable
 private fun Avatar(url: String?) {
-    var bitmap by remember(url) { mutableStateOf<ImageBitmap?>(null) }
+    var bitmap by remember(url) {
+        mutableStateOf(url?.let { BitmapCache.peek(it, 192) })
+    }
 
     LaunchedEffect(url) {
-        if (url == null) return@LaunchedEffect
-
-        bitmap = runCatching {
-            val bytes = ModuleCatalog.download(url)
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
-        }.getOrNull()
+        if (url == null || bitmap != null) return@LaunchedEffect
+        // Cached and downsampled: scrolling back to a row neither refetches
+        // nor re-decodes its avatar at the size GitHub serves it.
+        bitmap = BitmapCache.load(url, maxPx = 192) { ModuleCatalog.download(url) }
     }
 
     val image = bitmap

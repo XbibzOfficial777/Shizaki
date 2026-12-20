@@ -1,6 +1,5 @@
 package moe.shizuku.manager.ui.screen
 
-import android.graphics.BitmapFactory
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -63,7 +62,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -79,6 +77,7 @@ import moe.shizuku.manager.module.ModuleRepo
 import moe.shizuku.manager.module.ModuleSettings
 import moe.shizuku.manager.module.Release
 import moe.shizuku.manager.ui.component.cardOutline
+import moe.shizuku.manager.ui.component.BitmapCache
 import moe.shizuku.manager.utils.CustomTabsHelper
 
 /**
@@ -499,15 +498,13 @@ private fun ModuleRepoCard(
  */
 @Composable
 private fun BoxScope.RepoBanner(url: String?) {
-    var bitmap by remember(url) { mutableStateOf<ImageBitmap?>(null) }
+    var bitmap by remember(url) {
+        mutableStateOf(url?.let { BitmapCache.peek(it, 720) })
+    }
 
     LaunchedEffect(url) {
-        if (url == null) return@LaunchedEffect
-
-        bitmap = runCatching {
-            val bytes = ModuleCatalog.download(url)
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
-        }.getOrNull()
+        if (url == null || bitmap != null) return@LaunchedEffect
+        bitmap = BitmapCache.load(url, maxPx = 720) { ModuleCatalog.download(url) }
     }
 
     val image = bitmap ?: return

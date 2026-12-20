@@ -3,6 +3,7 @@ package moe.shizuku.manager.ui.component
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.util.LruCache
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -49,7 +50,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import moe.shizuku.manager.R
@@ -57,6 +57,8 @@ import moe.shizuku.manager.manage.FirewallKey
 import moe.shizuku.manager.manage.RemovedPackageInfo
 import moe.shizuku.manager.manage.firewallKey
 import moe.shizuku.manager.utils.UserHandleCompat
+import me.zhanghai.android.appiconloader.AppIconLoader
+import java.util.Locale
 
 /**
  * The pictures the two app screens share: a filter chip that carries its own count, the
@@ -65,12 +67,29 @@ import moe.shizuku.manager.utils.UserHandleCompat
  * the same list about different questions, and they should not drift apart.
  */
 
+/**
+ * Labels by package, user, update time and locale.
+ *
+ * loadLabel opens the other app's resources, and the sort comparators ask for a
+ * label per comparison - a thousand-app list sorted by name was thousands of
+ * resource loads on the main thread, every keystroke of a search. The update
+ * time in the key is what keeps an updated app from keeping its old name, and
+ * the locale keeps a language change from serving the previous one.
+ */
+private val labelCache = LruCache<String, String>(1024)
+
 /** The label, or the package name when there is no application record to read one from. */
-fun appLabel(pm: PackageManager, pi: PackageInfo): String =
-    runCatching { pi.applicationInfo?.loadLabel(pm)?.toString() }
+fun appLabel(pm: PackageManager, pi: PackageInfo): String {
+    val key = pi.packageName + "#" + (pi.applicationInfo?.uid ?: 0) + "#" +
+        pi.lastUpdateTime + "#" + Locale.getDefault().toLanguageTag()
+    labelCache.get(key)?.let { return it }
+    val label = runCatching { pi.applicationInfo?.loadLabel(pm)?.toString() }
         .getOrNull()
         ?.takeIf { it.isNotBlank() }
         ?: pi.packageName
+    labelCache.put(key, label)
+    return label
+}
 
 /**
  * One filter, sized to its share of the row rather than to its label, with its label and how
@@ -520,13 +539,38 @@ fun CenteredMessage(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
+/**
+ * Icons by package, user, update time and pixel size, a few megabytes of them.
+ *
+ * A row that scrolls away is disposed, and without this its icon was decoded
+ * again on the way back - loadIcon plus a bitmap conversion, per row, per
+ * pass over the list. The loader does the adaptive-icon work the platform
+ * drawable did, at the size actually drawn instead of a fixed 96px.
+ */
+private val iconCache = object : LruCache<String, ImageBitmap>(8 * 1024 * 1024) {
+    override fun sizeOf(key: String, value: ImageBitmap): Int =
+        value.width * value.height * 4
+}
+
 @Composable
 fun AppIcon(pi: PackageInfo) {
     val context = LocalContext.current
-    val icon = remember(pi.packageName) {
-        runCatching { pi.applicationInfo!!.loadIcon(context.packageManager) }.getOrNull()
+    val density = LocalDensity.current
+    val sizePx = with(density) { 40.dp.roundToPx() }
+    val key = pi.packageName + "#" + (pi.applicationInfo?.uid ?: 0) + "#" +
+        pi.lastUpdateTime + "#" + sizePx
+    val bitmap by produceState<ImageBitmap?>(iconCache.get(key), key) {
+        if (value != null) return@produceState
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val ai = pi.applicationInfo ?: return@runCatching null
+                AppIconLoader(sizePx, false, context.applicationContext)
+                    .loadIcon(ai)
+                    .asImageBitmap()
+            }.getOrNull()?.also { iconCache.put(key, it) }
+        }
     }
-    AppIcon(icon)
+    AppIcon(bitmap)
 }
 
 /**
@@ -536,21 +580,28 @@ fun AppIcon(pi: PackageInfo) {
 @Composable
 fun AppIcon(packageName: String) {
     val context = LocalContext.current
-    val icon = remember(packageName) {
-        runCatching { context.packageManager.getApplicationIcon(packageName) }.getOrNull()
+    val density = LocalDensity.current
+    val sizePx = with(density) { 40.dp.roundToPx() }
+    val key = packageName + "#name#" + sizePx
+    val bitmap by produceState<ImageBitmap?>(iconCache.get(key), key) {
+        if (value != null) return@produceState
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                @Suppress("DEPRECATION")
+                val ai = context.packageManager.getApplicationInfo(packageName, 0)
+                AppIconLoader(sizePx, false, context.applicationContext)
+                    .loadIcon(ai)
+                    .asImageBitmap()
+            }.getOrNull()?.also { iconCache.put(key, it) }
+        }
     }
-    AppIcon(icon)
+    AppIcon(bitmap)
 }
 
 @Composable
-private fun AppIcon(drawable: android.graphics.drawable.Drawable?) {
-    val bitmap by produceState<ImageBitmap?>(null, drawable) {
-        value = withContext(Dispatchers.IO) {
-            runCatching { drawable?.toBitmap(96, 96)?.asImageBitmap() }.getOrNull()
-        }
-    }
+private fun AppIcon(bitmap: ImageBitmap?) {
     if (bitmap != null) {
-        Image(bitmap = bitmap!!, contentDescription = null, modifier = Modifier.size(40.dp))
+        Image(bitmap = bitmap, contentDescription = null, modifier = Modifier.size(40.dp))
     } else {
         Spacer(modifier = Modifier.size(40.dp))
     }
