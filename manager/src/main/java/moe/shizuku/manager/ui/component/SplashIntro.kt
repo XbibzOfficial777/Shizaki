@@ -43,7 +43,7 @@ import moe.shizuku.manager.R
  * splash_logo with transparent padding so nothing is cropped) floats in
  * with a sheen sweep and a soft blink-like settle, mirroring the SVG's
  * badgeFloat / sheenSweep / eyeBlink. It never blocks input longer than
- * ~600 ms and is skipped when animations are off (reduced motion).
+ * 300 ms in total and is skipped when animations are off (reduced motion).
  */
 @Composable
 internal fun SplashIntro() {
@@ -65,10 +65,10 @@ internal fun SplashIntro() {
     val fade = remember { Animatable(1f) }
     LaunchedEffect(Unit) {
         launch {
-            progress.animateTo(1f, tween(420, easing = FastOutSlowInEasing))
+            progress.animateTo(1f, tween(200, easing = FastOutSlowInEasing))
         }
-        delay(420)
-        fade.animateTo(0f, tween(200, easing = FastOutSlowInEasing))
+        delay(200)
+        fade.animateTo(0f, tween(100, easing = FastOutSlowInEasing))
         visible = false
     }
 
