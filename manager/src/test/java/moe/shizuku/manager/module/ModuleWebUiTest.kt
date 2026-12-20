@@ -244,6 +244,39 @@ class ModuleWebUiTest {
         )
     }
 
+    @Test
+    fun `a WebUI intent names its module the AxManager way and Shizaki's`() {
+        // AxManager: ACTION_VIEW, data axwebui:<id>, extra id. Shizaki reads both schemes
+        // and a bare extra, which is what am start --es id sends.
+        assertEquals("stellar", webUiModuleId("axwebui:stellar", null))
+        assertEquals("stellar", webUiModuleId("shizakiwebui:stellar", null))
+        assertEquals("stellar", webUiModuleId(null, "stellar"))
+        assertEquals("stellar", webUiModuleId("axwebui:stellar", "other"))
+        assertNull(webUiModuleId("https://example.com/stellar", null))
+        assertNull(webUiModuleId("axwebui:", null))
+        assertNull(webUiModuleId(null, " "))
+        assertNull(webUiModuleId(null, null))
+    }
+
+    @Test
+    fun `an action that only launches a standalone WebUI app is a shim`() {
+        // Stellar Tweaks' shape: the action looks for WebUI X and sends the person to a
+        // store when it is missing, while the module ships its own webroot.
+        val stellar = """
+            if pm path com.dergoogler.mmrl.wx >/dev/null; then
+              am start -n com.dergoogler.mmrl.wx/.WebUIActivity --es MOD_ID stellar
+            else
+              echo "[!] WebUI App is required for access feature.."
+            fi
+        """.trimIndent()
+        assertTrue(isStandaloneWebUiShim(stellar, hasWebUi = true))
+        assertTrue(isStandaloneWebUiShim("am start io.github.a13e300.ksuwebui/.WebUIActivity", true))
+        // No WebUI of its own: the shim is the only page there is, so it still runs.
+        assertFalse(isStandaloneWebUiShim(stellar, hasWebUi = false))
+        // An ordinary action is not a shim, whatever else it does.
+        assertFalse(isStandaloneWebUiShim("cmd power set-mode 0; echo done", hasWebUi = true))
+    }
+
     /** The timeout a parsed options object means, failing loudly when it was refused. */
     private fun timeoutOf(options: ModuleWebUi.Options): Int {
         assertTrue("expected options to be honoured, not refused", options is ModuleWebUi.Options.Supported)

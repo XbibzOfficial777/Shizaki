@@ -671,6 +671,10 @@
     <string name="modules_service_start">Start service</string>
     <string name="modules_service_stop">Stop service</string>
     <string name="modules_web_ui">Open WebUI</string>
+    <string name="modules_web_ui_not_found">That module is not installed.</string>
+    <string name="modules_web_ui_disabled">That module is switched off.</string>
+    <string name="modules_web_ui_none">That module has no WebUI.</string>
+    <string name="modules_action_opens_web_ui">This action only launches a standalone WebUI app, so Shizaki opened the module\'s WebUI itself.</string>
     <string name="modules_delete">Delete</string>
     <string name="modules_delete_confirm">Delete %1$s?</string>
     <string name="modules_delete_confirm_message">The module and everything in its directory are removed, logs included.</string>

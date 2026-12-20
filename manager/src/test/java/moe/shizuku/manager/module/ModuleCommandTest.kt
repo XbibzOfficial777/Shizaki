@@ -113,6 +113,34 @@ class ModuleCommandTest {
     }
 
     @Test
+    fun `an action module gets the AxManager environment and the WebUI helper`() {
+        // AxManager gives every plugin process the same environment, action.sh included:
+        // AXERON, AXERONVER, AXERONDIR/BIN/XBIN, TMPDIR, HOSTNAME, AXERON_PLUGIN, and
+        // $AXERONXBIN:$AXERONBIN at the front of PATH.
+        val module = module("stellar-like")
+        File(module.directory, "action.sh").writeText("echo hi\n")
+        File(module.directory, "webroot").mkdirs()
+        File(module.directory, "webroot/index.html").writeText("<html></html>")
+
+        val env = moduleCompatEnv(module, arch = "arm64", apiLevel = 35)
+        assertTrue(env.contains("HOSTNAME=axeron"))
+        assertTrue(env.contains("AXERON=true"))
+        assertTrue(env.contains("SHIZAKI_WEBUI=true"))
+        assertTrue(env.contains("AXERON_PLUGIN='stellar-like'"))
+        val bin = File(folder.root, "bin")
+        val xbin = File(folder.root, "xbin")
+        assertTrue(env.contains("PATH='${xbin.absolutePath}':'${bin.absolutePath}':\$PATH"))
+        // The helper a script opens its own WebUI with, in AXERONBIN, executable.
+        val helper = File(bin, "shizaki-webui")
+        assertTrue(helper.isFile)
+        assertTrue(helper.canExecute())
+        val text = helper.readText()
+        assertTrue(text.contains("moe.shizuku.manager.module.ModuleWebUiActivity"))
+        assertTrue(text.contains("axwebui:\$id"))
+        assertTrue(text.contains("AXERON_PLUGIN"))
+    }
+
+    @Test
     fun `customize runs sourced with installer variables and functions`() {
         val module = module("stellar-like")
         val script = File(module.directory, "customize.sh").apply { writeText("ui_print hi\n") }

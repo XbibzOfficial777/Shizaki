@@ -190,6 +190,18 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- A module's WebUI as its own activity, opened by component the way AxManager opens
+             one: ACTION_VIEW, data axwebui:<id> or shizakiwebui:<id>, extra id. A module script
+             running as shell reaches it with am start; INTERACT_ACROSS_USERS_FULL is held by
+             shell and root and not by ordinary apps, so nothing else can pop a module's page
+             up uninvited. documentLaunchMode matches tasks by intent data, so each module's
+             page is its own recents task. -->
+        <activity
+            android:name=".module.ModuleWebUiActivity"
+            android:autoRemoveFromRecents="true"
+            android:documentLaunchMode="intoExisting"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
         <activity
             android:name=".adb.AdbPairingTutorialActivity"
             android:label="@string/adb_pairing" />

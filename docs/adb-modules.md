@@ -262,11 +262,30 @@ Two bounds differ from KernelSU, on purpose:
 - **The package list is gated** like a command; a closed gate answers `[]`. `toast`,
   `fullScreen`, `enableInsets`, `exit` and `moduleInfo` run nothing and are not gated.
 
-One thing this does not fix: a module whose `action.sh` checks whether the WebUI X app
-(`com.dergoogler.mmrl.wx`) is installed and opens its Play Store page when it is not. That check
-is the module's own script deciding another app must exist; Shizaki does not pretend to be that
-app. Open such a module's WebUI directly from its card in Shizaki instead - the page itself runs
-here, through `window.ksu`, with no extra app.
+A module whose `action.sh` is only a launcher for a standalone WebUI app - it checks for WebUI X
+(`com.dergoogler.mmrl.wx`) or KSUWebUIStandalone (`io.github.a13e300.ksuwebui`) and opens a store
+page when neither is installed, the Magisk shape Stellar Tweaks ships - does not run that shim
+here. Shizaki hosts the WebUI itself, as KernelSU and AxManager do, so the Action button opens
+the module's own page and says why. Shizaki still does not pretend either standalone app is
+installed; an action that does anything else runs exactly as written.
+
+A script can also open its own WebUI itself, the way AxManager's activity is opened - by
+component, from the shell:
+
+```sh
+shizaki-webui            # this module (id from $AXERON_PLUGIN)
+shizaki-webui stellar    # another module by id
+# the same thing by hand:
+am start -a android.intent.action.VIEW \
+  -n moe.shizuku.privileged.api/moe.shizuku.manager.module.ModuleWebUiActivity \
+  -d "axwebui:$AXERON_PLUGIN" --es id "$AXERON_PLUGIN"
+```
+
+`axwebui:<id>` is AxManager's data shape and `shizakiwebui:<id>` is Shizaki's own; both are
+read, as is a bare `id` extra. The activity is guarded by a permission the shell holds and
+ordinary apps do not, and opening the page grants nothing by itself - the bridge inside still
+follows the module's enabled state, access mode and trust. Scripts also see
+`SHIZAKI_WEBUI=true`: a WebUI host really is here, which is the honest form of the marker.
 
 
 ### AxManager plugin compatibility (`window.Axeron`)
@@ -311,11 +330,13 @@ The plugin lifecycle runs, each step approved like any command unless the module
 - **`system/bin`** is put at the front of `PATH` for the module's scripts and page commands.
 
 The environment answers to the AxManager names with the documented values and Shizaki's real
-paths: `AXERON=true`, `AXERONVER=30000` (the compatibility level implemented here, which is
-what `axeronPlugin` is compared against), `AXERON_PLUGIN=<id>`, `MODDIR` the module directory,
-`AXERONDIR` the folder modules live in, `AXERONBIN` its `bin`, `AXERONXBIN` the module's
-`system/bin`, `TMPDIR` its `cache`, plus `BOOTMODE=true`, `ARCH`, `IS64BIT`, `API` and the
-honest extra marker `SHIZAKI=true`. Nothing pretends to be `/data/adb/axeron`: a script that
+paths, for every script a compat-format module runs, `action.sh` included: `AXERON=true`,
+`AXERONVER=30000` (the compatibility level implemented here, which is what `axeronPlugin` is
+compared against), `AXERON_PLUGIN=<id>`, `HOSTNAME=axeron`, `MODDIR` the module directory,
+`AXERONDIR` the folder modules live in, `AXERONBIN` its `bin` (holding the `shizaki-webui`
+helper above), `AXERONXBIN` the module's `system/bin`, `TMPDIR` its `cache`,
+`$AXERONXBIN:$AXERONBIN` at the front of `PATH`, plus `BOOTMODE=true`, `ARCH`, `IS64BIT`,
+`API` and the honest extra markers `SHIZAKI=true` and `SHIZAKI_WEBUI=true`. Nothing pretends to be `/data/adb/axeron`: a script that
 checks where it is sees the truth, and one that demands uid 0 or root-only paths fails as
 itself. Scripts run in the system `sh` as shell (uid 2000), not AxManager's bundled BusyBox
 and not root, so a plugin that needs BusyBox applets or root-only writes will find those

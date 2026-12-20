@@ -129,7 +129,7 @@ fun installerArch(supportedAbis: List<String>): String = when (supportedAbis.fir
  */
 val AdbModule.usesCompatEnv: Boolean
     get() = isAxManagerPlugin || customizeScript != null || postFsDataScript != null ||
-        uninstallScript != null || systemPropFile != null
+        uninstallScript != null || systemPropFile != null || actionScript != null || hasWebUi
 
 /**
  * The compatibility environment a module's scripts and page commands run with.
@@ -162,9 +162,20 @@ fun moduleCompatEnv(
         val bin = File(root, "bin").apply { mkdirs() }
         val xbin = module.systemBinDir ?: File(root, "xbin").apply { mkdirs() }
         val cache = File(root, "cache").apply { mkdirs() }
+        writeWebUiHelper(bin)
+        // AxManager puts $AXERONXBIN:$AXERONBIN at the front of PATH; the helper below lives
+        // in AXERONBIN, so a script can open its own WebUI by name.
+        append("PATH=").append(shellQuote(xbin.absolutePath)).append(':')
+            .append(shellQuote(bin.absolutePath)).append(":\$PATH ")
+        append("HOSTNAME=axeron ")
         append("AXERON=true ")
         append("AXERONVER=").append(AXERON_COMPAT_VERSION).append(' ')
         append("SHIZAKI=true ")
+        // The honest "a WebUI host is here" marker: Shizaki really does host module WebUIs
+        // (window.ksu/Axeron bridges, webroot serving), so a script that checks for a host
+        // instead of one named standalone app finds one. It does not claim any other app
+        // is installed.
+        append("SHIZAKI_WEBUI=true ")
         append("AXERON_PLUGIN=").append(shellQuote(module.id)).append(' ')
         append("AXERONDIR=").append(shellQuote(root.absolutePath)).append(' ')
         append("AXERONBIN=").append(shellQuote(bin.absolutePath)).append(' ')
@@ -174,6 +185,34 @@ fun moduleCompatEnv(
         append("ARCH=").append(shellQuote(arch)).append(' ')
         append("IS64BIT=").append(if (arch == "arm64" || arch == "x64") "true" else "false").append(' ')
         append("API=").append(apiLevel).append(' ')
+    }
+}
+
+/**
+ * The `shizaki-webui` helper in AXERONBIN, rebuilt whenever a compat environment is built.
+ *
+ * AxManager's bin folder holds its tools; Shizaki's holds this one: a script opens its own
+ * WebUI with `shizaki-webui` (or `shizaki-webui <id>` for another module), which starts
+ * [ModuleWebUiActivity] the way AxManager's activity is started - by component, ACTION_VIEW,
+ * data `axwebui:<id>`, extra `id`. The id defaults to `AXERON_PLUGIN`, which every module
+ * process already carries.
+ */
+fun writeWebUiHelper(bin: File) {
+    runCatching {
+        val helper = File(bin, "shizaki-webui")
+        val text = """
+            #!/system/bin/sh
+            # Open a module WebUI in Shizaki. Usage: shizaki-webui [module-id]
+            id="${'$'}{1:-${'$'}AXERON_PLUGIN}"
+            [ -n "${'$'}id" ] || { echo "usage: shizaki-webui [module-id]" >&2; exit 1; }
+            exec am start -a android.intent.action.VIEW \
+              -n moe.shizuku.privileged.api/moe.shizuku.manager.module.ModuleWebUiActivity \
+              -d "axwebui:${'$'}id" --es id "${'$'}id"
+        """.trimIndent() + "\n"
+        if (!helper.isFile || helper.readText() != text) {
+            helper.writeText(text)
+        }
+        helper.setExecutable(true, false)
     }
 }
 

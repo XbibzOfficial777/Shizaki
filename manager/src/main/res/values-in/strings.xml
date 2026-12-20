@@ -636,7 +636,11 @@
     <string name="modules_action_run">Jalankan Tindakan</string>
     <string name="modules_service_start">Mulai Layanan</string>
     <string name="modules_service_stop">Layanan Berhenti</string>
-    <string name="modules_web_ui">Buka Antarmuka Pengguna Weeb</string>
+    <string name="modules_web_ui">Buka WebUI</string>
+    <string name="modules_web_ui_not_found">Modul itu tidak terpasang.</string>
+    <string name="modules_web_ui_disabled">Modul itu sedang dimatikan.</string>
+    <string name="modules_web_ui_none">Modul itu tidak punya WebUI.</string>
+    <string name="modules_action_opens_web_ui">Action ini hanya membuka aplikasi WebUI terpisah, jadi Shizaki membuka WebUI modulnya langsung.</string>
     <string name="modules_delete">Hapus</string>
     <string name="modules_delete_confirm">Hapus %1$s?</string>
     <string name="modules_delete_confirm_message">Modul dan apapun di direktorinya dihapus, termasuk log catatannya.</string>

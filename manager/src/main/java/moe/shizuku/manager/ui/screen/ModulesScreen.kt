@@ -113,6 +113,7 @@ import moe.shizuku.manager.module.ModuleCommandRequest
 import moe.shizuku.manager.module.ModuleInstallException
 import moe.shizuku.manager.module.ModuleInstallProblem
 import moe.shizuku.manager.module.ModuleSettings
+import moe.shizuku.manager.module.isStandaloneWebUiShim
 import moe.shizuku.manager.module.ModuleUpdate
 import moe.shizuku.manager.ui.component.PillButton
 import moe.shizuku.manager.ui.component.PillButtonQuiet
@@ -552,7 +553,27 @@ fun ModulesScreen(
                                     reload()
                                 }
                             },
-                            onRunAction = { actionFor = module },
+                            onRunAction = {
+                                // An action that only launches a standalone WebUI app (the
+                                // Magisk shim Stellar Tweaks ships) can only fail here:
+                                // Shizaki hosts the WebUI itself, like KernelSU and
+                                // AxManager, so open the page instead of running the shim
+                                // into a store page. Any other action runs as written.
+                                val shim = module.actionScript?.let { script ->
+                                    runCatching { script.readText() }.getOrNull()
+                                }?.let { text -> isStandaloneWebUiShim(text, module.hasWebUi) }
+                                    ?: false
+                                if (shim) {
+                                    Toast.makeText(
+                                        context,
+                                        R.string.modules_action_opens_web_ui,
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                    webUiFor = module
+                                } else {
+                                    actionFor = module
+                                }
+                            },
                             onToggleService = {
                                 if (module.id in running) {
                                     AdbModuleManager.stopService(module)
@@ -1054,7 +1075,10 @@ private fun ModuleCard(
                             ModuleCompactButton(
                                 icon = Icons.AutoMirrored.Outlined.Wysiwyg,
                                 label = stringResource(R.string.modules_web_ui_short),
-                                showLabel = !module.hasAction && !module.hasService,
+                                // Always named: a module with an action hid this word, and
+                                // the page was there behind an unlabelled icon while its
+                                // action sent the person to a store for a WebUI app.
+                                showLabel = true,
                                 onClick = onOpenWebUi
                             )
                             Spacer(modifier = Modifier.weight(0.1f, true))
