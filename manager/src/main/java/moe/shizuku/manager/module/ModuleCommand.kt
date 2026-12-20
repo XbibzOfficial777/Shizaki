@@ -239,13 +239,20 @@ fun moduleCustomizeCommand(
     apiLevel: Int = Build.VERSION.SDK_INT,
 ): ModuleCommandLine {
     val directory = module.directory.absolutePath
+    // Exported, not bare assignments: `VAR=value ui_print() { ...; }` is a parse error in
+    // ash, because an assignment prefix is only legal before a command and a function
+    // definition is not one. That is exactly how Stellar Tweaks' customize.sh died on a
+    // real phone (exit 2, syntax error: unexpected "(") even though the script itself is
+    // plain POSIX. `export VAR=value ...; ui_print() { ...; }` is the legal shape, and
+    // the sourced script still sees every variable.
     val prefix = buildString {
-        append("cd ").append(shellQuote(directory)).append(" && ")
+        append("cd ").append(shellQuote(directory)).append(" && export ")
         append("MODDIR=").append(shellQuote(directory)).append(' ')
         append("MODPATH=").append(shellQuote(directory)).append(' ')
         if (zipFile != null) append("ZIPFILE=").append(shellQuote(zipFile.absolutePath)).append(' ')
         append("ASH_STANDALONE=1 ")
         append(moduleCompatEnv(module, arch, apiLevel))
+        append("; ")
     }
     val functions = listOf(
         "ui_print() { echo \"\$1\"; }",

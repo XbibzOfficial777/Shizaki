@@ -162,6 +162,23 @@ class ModuleCommandTest {
     }
 
     @Test
+    fun `customize exports its environment before defining functions`() {
+        // Regression, beta .14 on a real phone: `VAR=value ui_print() { ...; }` is a
+        // parse error in ash (exit 2, syntax error: unexpected "("), because an
+        // assignment prefix is only legal before a command. The environment must be
+        // exported as its own command, terminated before the function definitions.
+        val module = module("stellar-like")
+        val script = File(module.directory, "customize.sh").apply { writeText("ui_print hi\n") }
+
+        val line = moduleCustomizeCommand(module, script, null, arch = "arm64", apiLevel = 35)
+
+        assertTrue(line.full.contains("&& export MODDIR="))
+        val exportEnd = line.full.indexOf("; ui_print()")
+        assertTrue(exportEnd > 0)
+        assertTrue(line.full.substring(0, exportEnd).contains("AXERON=true"))
+    }
+
+    @Test
     fun `installer arch names follow the documented values`() {
         assertEquals("arm64", installerArch(listOf("arm64-v8a", "armeabi-v7a")))
         assertEquals("arm", installerArch(listOf("armeabi-v7a", "armeabi")))
