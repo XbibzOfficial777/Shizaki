@@ -135,13 +135,13 @@ class ModulePropTest {
     @Test
     fun `a refused module prop says exactly why`() {
         val noId = ModuleProp.parseDetailed("name=No Id\n")
-        assertTrue(noId is ModuleProp.ParseResult.Refused)
+        assertTrue(noId is ParseResult.Refused)
         assertEquals(
             "module.prop has no id",
-            (noId as ModuleProp.ParseResult.Refused).reason,
+            (noId as ParseResult.Refused).reason,
         )
         val badId = ModuleProp.parseDetailed("id=../evil\nname=Evil\n")
-        assertTrue(badId is ModuleProp.ParseResult.Refused)
-        assertTrue((badId as ModuleProp.ParseResult.Refused).reason.contains("../evil"))
+        assertTrue(badId is ParseResult.Refused)
+        assertTrue((badId as ParseResult.Refused).reason.contains("../evil"))
     }
 }

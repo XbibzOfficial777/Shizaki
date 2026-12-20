@@ -12,6 +12,12 @@ package moe.shizuku.manager.module
  * backslashes as syntax and unescapes what it reads, and a description holding any of those would
  * come out different from what the author wrote.
  */
+/** Why parsing refused a module.prop, in words the installer can show. */
+sealed interface ParseResult {
+    data class Ok(val prop: ModuleProp) : ParseResult
+    data class Refused(val reason: String) : ParseResult
+}
+
 data class ModuleProp(
     val id: String,
     val name: String,
@@ -63,12 +69,6 @@ data class ModuleProp(
          * Null covers both a missing id and one that could not be a directory name: a module zip is
          * an arbitrary file from the internet, and the id is what its contents are written under.
          */
-        /** Why [parse] refused a module.prop, in words the installer can show. */
-        sealed interface ParseResult {
-            data class Ok(val prop: ModuleProp) : ParseResult
-            data class Refused(val reason: String) : ParseResult
-        }
-
         fun parse(text: String): ModuleProp? = (parseDetailed(text) as? ParseResult.Ok)?.prop
 
         /**
