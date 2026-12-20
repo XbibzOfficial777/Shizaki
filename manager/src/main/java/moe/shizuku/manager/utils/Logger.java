@@ -2,6 +2,8 @@ package moe.shizuku.manager.utils;
 
 import android.util.Log;
 
+import moe.shizuku.manager.BuildConfig;
+
 import java.util.Locale;
 
 public class Logger {
@@ -15,7 +17,16 @@ public class Logger {
     }
 
     public boolean isLoggable(String tag, int level) {
-        return true;
+        // Verbose, debug and info are for development. In release they cost a
+        // logcat write (and the string formatting behind the varargs forms)
+        // on paths like every binder attach, for an audience of nobody -
+        // unless somebody turns the tag on with setprop, which is how a
+        // release build is debugged in the field. Warnings and errors stay:
+        // they are the record a bug report is read from.
+        if (BuildConfig.DEBUG || level >= Log.WARN) {
+            return true;
+        }
+        return Log.isLoggable(tag, level);
     }
 
     public void v(String msg) {

@@ -164,7 +164,11 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     /** True while a watch that could not be registered is waiting to be retried. */
     private final AtomicBoolean managerApkRetryPending = new AtomicBoolean();
 
-    private static final long MANAGER_RECHECK_INTERVAL_MS = 2000;
+    // A minute, not two seconds: every non-manager client's calls pass this
+    // check, and a mismatch meant a package-manager lookup per caller per
+    // interval. The APK watch is what normally notices a reinstall; this is
+    // only the fallback, and a minute of it being stale is the price.
+    private static final long MANAGER_RECHECK_INTERVAL_MS = 60_000;
 
     public ShizukuService() {
         super();
