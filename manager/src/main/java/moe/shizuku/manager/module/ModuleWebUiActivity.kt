@@ -15,7 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import moe.shizuku.manager.AppLocale
+import moe.shizuku.manager.utils.AppLocale
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ui.screen.ModuleWebUiScreen
 import moe.shizuku.manager.ui.theme.ShizukuTheme
