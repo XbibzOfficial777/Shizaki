@@ -48,12 +48,36 @@ public class ServiceStarter {
     @SuppressWarnings("FieldCanBeLocal")
     private static IBinder shizukuBinder;
 
+    // The command below is a shell string, and classname/processNameSuffix
+    // come from the client app. They are validated to the shapes they can
+    // legitimately have, and every interpolated value is quote-escaped, so a
+    // crafted name cannot break out of its quotes into a second command run
+    // as shell.
+    private static final java.util.regex.Pattern PACKAGE_NAME =
+            java.util.regex.Pattern.compile("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+");
+    private static final java.util.regex.Pattern CLASS_NAME =
+            java.util.regex.Pattern.compile("[A-Za-z_$][A-Za-z0-9_$]*(\\.[A-Za-z_$][A-Za-z0-9_$]*)+");
+    private static final java.util.regex.Pattern PROCESS_SUFFIX =
+            java.util.regex.Pattern.compile("[A-Za-z0-9_.-]*");
+
+    private static String shellQuoted(String value) {
+        return value == null ? "" : value.replace("'", "'\\''");
+    }
+
     public static String commandForUserService(String appProcess, String managerApkPath, String managerPackageName, String token, String packageName, String classname, String processNameSuffix, int callingUid, boolean debug) {
+        if (packageName == null || !PACKAGE_NAME.matcher(packageName).matches()
+                || managerPackageName == null || !PACKAGE_NAME.matcher(managerPackageName).matches()
+                || classname == null || !CLASS_NAME.matcher(classname).matches()
+                || processNameSuffix == null || !PROCESS_SUFFIX.matcher(processNameSuffix).matches()) {
+            throw new IllegalArgumentException("invalid user service package, class, or process name");
+        }
         String processName = String.format("%s:%s", packageName, processNameSuffix);
         return String.format(Locale.ENGLISH, USER_SERVICE_CMD_FORMAT,
-                managerApkPath, appProcess, debug ? (" " + DEBUG_ARGS) : "",
-                processName,
-                managerPackageName, token, packageName, classname, callingUid, debug ? (" " + "--debug-name=" + processName) : "");
+                shellQuoted(managerApkPath), appProcess, debug ? (" " + DEBUG_ARGS) : "",
+                shellQuoted(processName),
+                shellQuoted(managerPackageName), shellQuoted(token), shellQuoted(packageName),
+                shellQuoted(classname), callingUid,
+                debug ? (" " + "--debug-name=" + shellQuoted(processName)) : "");
     }
 
     private static String managerPackageName = BuildConfig.MANAGER_APPLICATION_ID;
