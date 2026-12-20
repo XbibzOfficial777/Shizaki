@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pre-Android-12 spelling of the same rule as data_extraction_rules:
+     settings.xml carries per-install secrets and the stealth signing key
+     must not leave the device in a backup. -->
 <full-backup-content xmlns:tools="http://schemas.android.com/tools">
-    <include
+    <exclude
         domain="sharedpref"
         path="settings.xml" />
+    <exclude
+        domain="file"
+        path="signing-key.bks" />
 </full-backup-content>
