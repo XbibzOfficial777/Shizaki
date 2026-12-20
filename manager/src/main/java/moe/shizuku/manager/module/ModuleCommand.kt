@@ -351,7 +351,7 @@ fun axeronPluginLinkCommand(module: AdbModule): String {
  * matched it - switching Stellar off left its daemon and tweaks running, and the pattern
  * could match the shell running the pkill itself. What every module process does carry is
  * the environment Shizaki started it with, `AXERON_PLUGIN=<id>` included, inherited by
- * daemons and WebUI commands alike. So the kill scans `/proc/*/environ` for that exact
+ * daemons and WebUI commands alike. So the kill scans each process environ under /proc for that exact
  * entry, plus exact-name kills for binaries in the module's `system/bin` (the way
  * Stellar's own uninstall.sh stops its daemon), always excluding this shell and its
  * parent.
