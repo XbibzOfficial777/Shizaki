@@ -173,7 +173,7 @@ class AdbPairingService : Service() {
     private fun onInput(code: String, host: String, port: Int): Notification {
         pairScope.launch(Dispatchers.IO) {
             val key = try {
-                AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizaki-team-dev")
+                AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "Shizaki-Dev")
             } catch (e: Throwable) {
                 e.printStackTrace()
                 return@launch

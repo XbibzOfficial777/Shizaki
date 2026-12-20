@@ -47,7 +47,7 @@ Shizaki 保留了原始包名和 API，因此为 Shizuku 开发的应用无需�
 | 备份 | 导出与恢复管理器设置和授权 |
 | 界面 | Material 3，液态玻璃导航栏、主题与 38 种语言 |
 
-设备在无线调试配对列表中显示为 `shizaki-team-dev`。
+设备在无线调试配对列表中显示为 `Shizaki-Dev`。
 
 ## 相比原版 Shizuku 的优势
 

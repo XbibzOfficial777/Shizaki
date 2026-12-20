@@ -49,7 +49,7 @@ untuk Shizuku tetap bekerja tanpa perubahan. Dikembangkan oleh
 | Cadangan | Ekspor dan pulihkan pengaturan serta otorisasi manager |
 | Antarmuka | Material 3 dengan bilah navigasi liquid glass, tema, dan 38 bahasa |
 
-Perangkat terhubung dengan nama `shizaki-team-dev` di daftar perangkat
+Perangkat terhubung dengan nama `Shizaki-Dev` di daftar perangkat
 wireless debugging.
 
 ## Keunggulan dibanding Shizuku asli

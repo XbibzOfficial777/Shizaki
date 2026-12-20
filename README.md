@@ -49,7 +49,7 @@ work with Shizaki unchanged. It is developed by
 | Backup | Export and restore manager settings and authorizations |
 | Interface | Material 3 with a liquid-glass navigation bar, themes, and 38 locales |
 
-The device pairs as `shizaki-team-dev` in the wireless-debugging paired
+The device pairs as `Shizaki-Dev` in the wireless-debugging paired
 devices list.
 
 ## Advantages over the original Shizuku

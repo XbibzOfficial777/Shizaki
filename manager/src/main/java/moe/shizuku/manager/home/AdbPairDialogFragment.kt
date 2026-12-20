@@ -172,7 +172,7 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
             val host = resolvedHost
 
             val key = try {
-                AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizaki-team-dev")
+                AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "Shizaki-Dev")
             } catch (e: Throwable) {
                 e.printStackTrace()
                 _result.postValue(AdbKeyException(e))

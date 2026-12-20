@@ -79,4 +79,4 @@ We appreciate the efforts of security researchers and community members who help
 
 ---
 
-Shizaki keeps the original package name (`moe.shizuku.privileged.api`) for compatibility and pairs as `shizaki-team-dev`. Reports about the inherited engine are welcome here too — if a flaw also affects upstream Shizuku, please say so, and we will coordinate disclosure with them.
+Shizaki keeps the original package name (`moe.shizuku.privileged.api`) for compatibility and pairs as `Shizaki-Dev`. Reports about the inherited engine are welcome here too — if a flaw also affects upstream Shizuku, please say so, and we will coordinate disclosure with them.
