@@ -34,7 +34,7 @@ def isBeta = project.hasProperty("beta")
 // revision 0 and its users are never offered the next revision. Bump this together with
 // the release tag; the release workflow also passes -PshizakiRevision parsed from the tag,
 // so a tagged build always matches its tag even if this default lags.
-def shizakiRevision = (project.findProperty("shizakiRevision") ?: "15").toString().toInteger()
+def shizakiRevision = (project.findProperty("shizakiRevision") ?: "16").toString().toInteger()
 ext {
     versionCode = gitCommitCount
     versionName = "${baseVersionName}${if (isBeta) "-beta" else ""}" +
