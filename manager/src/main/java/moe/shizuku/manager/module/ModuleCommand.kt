@@ -138,11 +138,14 @@ private val PROPERTY_NAME = Regex("^[A-Za-z0-9._-]+$")
  * was not verified.
  */
 fun systemPropCommand(props: List<Pair<String, String>>): String =
-    props.joinToString(separator = "
-") { (key, value) ->
-        "setprop ${shellQuote(key)} ${shellQuote(value)} 2>/dev/null; " +
-            "actual="\$(getprop ${shellQuote(key)})"; " +
-            "if [ "\$actual" = ${shellQuote(value)} ]; then " +
-            "echo ${shellQuote("$key=$value applied")}; " +
-            "else echo ${shellQuote("$key not applied (device holds: ")}" + ""\$actual)"; fi"
+    props.joinToString(separator = "\n") { (key, value) ->
+        buildString {
+            append("setprop ").append(shellQuote(key)).append(' ').append(shellQuote(value))
+            append(" 2>/dev/null; ")
+            append("actual=\"$(getprop ").append(shellQuote(key)).append(")\"; ")
+            append("if [ \"\$actual\" = ").append(shellQuote(value)).append(" ]; then ")
+            append("echo ").append(shellQuote("$key=$value applied")).append("; ")
+            append("else echo ").append(shellQuote("$key not applied (device holds: "))
+            append("\"\$actual)\"; fi")
+        }
     }
