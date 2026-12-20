@@ -1340,7 +1340,7 @@ private fun readDeviceStatus(): Pair<Int?, Int?> = readSelinuxStatus() to readSe
  * along.
  */
 private data class StatusFactEntry(
-    @StringRes val label: Int,
+    @param:StringRes val label: Int,
     val value: String,
     /** A quieter line under the value, for what the value is called rather than what it is. */
     val detail: String? = null

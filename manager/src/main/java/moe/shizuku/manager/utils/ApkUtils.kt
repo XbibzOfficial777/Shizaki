@@ -265,7 +265,15 @@ val installerReceiver =
 
             when (status) {
                 PackageInstaller.STATUS_PENDING_USER_ACTION -> {
-                    val confirmationIntent = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+                    // The typed overload arrived with Android 13 (API 33); below it the
+                    // deprecated one is the only way to read a parcelable extra.
+                    val confirmationIntent =
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
+                        } else {
+                            @Suppress("DEPRECATION")
+                            intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+                        }
                     if (confirmationIntent != null) {
                         context.startActivity(confirmationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     }

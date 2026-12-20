@@ -12,6 +12,8 @@ import java.net.InetSocketAddress
 import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.Executor
+import java.util.concurrent.atomic.AtomicBoolean
 
 @RequiresApi(Build.VERSION_CODES.R)
 class AdbMdns(
@@ -43,6 +45,17 @@ class AdbMdns(
     @Volatile
     private var pendingResolve: NsdServiceInfo? = null
     private val resolveQueue = ConcurrentLinkedQueue<NsdServiceInfo>()
+
+    /**
+     * The API 34 service-info callback currently registered, if any, and how to
+     * unregister it. Held as [Any] and a lambda rather than as the callback type:
+     * that class does not exist before Android 14, and this class runs from Android 11.
+     */
+    @Volatile
+    private var activeResolveCallback: Any? = null
+
+    @Volatile
+    private var unregisterResolve: (() -> Unit)? = null
     private val resolveLock = Any()
 
     fun start() {
@@ -69,6 +82,12 @@ class AdbMdns(
             resolveQueue.clear()
             pendingResolve = null
         }
+        // A registered callback would otherwise keep answering for a search that is
+        // over, and could hand the next search a service from this one.
+        val unregister = unregisterResolve
+        unregisterResolve = null
+        activeResolveCallback = null
+        unregister?.invoke()
         // Asked for whether or not the started callback has arrived yet: discovery can be
         // starting when this is called, and the request to stop it is what ends it either way.
         // The old check only stopped a search this class had been told had started, so a stop
@@ -97,11 +116,79 @@ class AdbMdns(
     private fun resolve(info: NsdServiceInfo) {
         pendingResolve = info
         try {
-            nsdManager.resolveService(info, ResolveListener(this))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                resolveWithServiceInfoCallback(info)
+            } else {
+                // resolveService is deprecated from Android 14, where the callback
+                // above replaces it; before that it is the only way to resolve.
+                @Suppress("DEPRECATION")
+                nsdManager.resolveService(info, ResolveListener(this))
+            }
         } catch (e: Exception) {
             Log.w(TAG, "onResolveFailed: ${info.serviceName}", e)
+            unregisterResolve = null
+            activeResolveCallback = null
             drainResolveQueue()
         }
+    }
+
+    /**
+     * Resolves [info] the Android 14 way, as a one-shot.
+     *
+     * A service-info callback is a subscription, not a resolve: it reports every
+     * update until it is unregistered. The queue above is built on one answer per
+     * service, so the first terminal callback - an update, a loss, a refused
+     * registration - unregisters and answers, and anything after it is ignored.
+     * The executor runs callbacks where they arrive, as the old resolve listener
+     * was called, rather than moving the work to another thread.
+     */
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun resolveWithServiceInfoCallback(info: NsdServiceInfo) {
+        val callback = object : NsdManager.ServiceInfoCallback {
+            private val handled = AtomicBoolean(false)
+
+            override fun onServiceUpdated(serviceInfo: NsdServiceInfo) {
+                if (!handled.compareAndSet(false, true)) return
+                clearServiceInfoCallback(this)
+                onServiceResolved(serviceInfo)
+            }
+
+            override fun onServiceLost() {
+                if (!handled.compareAndSet(false, true)) return
+                Log.w(TAG, "onServiceLost while resolving: ${info.serviceName}")
+                clearServiceInfoCallback(this)
+                onResolveFailed()
+            }
+
+            override fun onServiceInfoCallbackRegistrationFailed(errorCode: Int) {
+                if (!handled.compareAndSet(false, true)) return
+                Log.w(
+                    TAG,
+                    "onServiceInfoCallbackRegistrationFailed: ${info.serviceName}, code=$errorCode"
+                )
+                clearServiceInfoCallback(this)
+                onResolveFailed()
+            }
+
+            override fun onServiceInfoCallbackUnregistered() {
+                // The terminal callback above already answered; nothing follows this.
+            }
+        }
+        activeResolveCallback = callback
+        unregisterResolve = {
+            runCatching { nsdManager.unregisterServiceInfoCallback(callback) }
+        }
+        nsdManager.registerServiceInfoCallback(info, Executor { it.run() }, callback)
+    }
+
+    /** Unregisters [callback], forgetting it only if it is still the active one. */
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun clearServiceInfoCallback(callback: NsdManager.ServiceInfoCallback) {
+        if (activeResolveCallback === callback) {
+            activeResolveCallback = null
+            unregisterResolve = null
+        }
+        runCatching { nsdManager.unregisterServiceInfoCallback(callback) }
     }
 
     private fun onResolveFailed() {
@@ -125,7 +212,7 @@ class AdbMdns(
     }
 
     private fun onServiceResolved(resolvedService: NsdServiceInfo) {
-        val host = resolvedService.host?.hostAddress ?: return
+        val host = hostAddressOf(resolvedService) ?: return
         if (running && NetworkInterface.getNetworkInterfaces()
                 .asSequence()
                 .any { networkInterface ->
@@ -140,6 +227,19 @@ class AdbMdns(
         }
         drainResolveQueue()
     }
+
+    /**
+     * The service's first address. `host` is deprecated from Android 14 in favour of
+     * `hostAddresses`, which can carry several; the first is the one the old field
+     * reported, and the local-interface check below is what decides if it is ours.
+     */
+    private fun hostAddressOf(info: NsdServiceInfo): String? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            info.hostAddresses.firstOrNull()?.hostAddress
+        } else {
+            @Suppress("DEPRECATION")
+            info.host?.hostAddress
+        }
 
     private fun isPortAvailable(host: String, port: Int) = try {
         ServerSocket().use {

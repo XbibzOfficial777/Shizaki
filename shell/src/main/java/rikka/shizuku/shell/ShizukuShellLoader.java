@@ -180,6 +180,10 @@ public class ShizukuShellLoader {
         }
     }
 
+    // prepareMainLooper is deprecated but has no replacement for an
+    // app_process entry point that must establish the main looper itself;
+    // Looper.prepare() would leave getMainLooper() null.
+    @SuppressWarnings("deprecation")
     public static void main(String[] args) {
         ShizukuShellLoader.args = args;
 

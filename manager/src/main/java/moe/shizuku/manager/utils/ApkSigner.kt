@@ -41,7 +41,10 @@ object ApkSigner {
                 ApkSigner.SignerConfig.Builder(
                     "ShizukuSigner",
                     key.privateKey,
-                    listOf(cert)
+                    listOf(cert),
+                    // Not deterministic DSA signing: the key above is RSA, and false is
+                    // what the deprecated three-argument constructor passed anyway.
+                    false
                 ).build()
             )
         )

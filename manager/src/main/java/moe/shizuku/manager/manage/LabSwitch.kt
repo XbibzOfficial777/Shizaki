@@ -57,7 +57,7 @@ import rikka.shizuku.Shizuku
  * for whether it is running. Anything else would describe the last tap rather than the phone.
  */
 enum class LabSwitch(
-    @StringRes val label: Int,
+    @param:StringRes val label: Int,
     val image: ImageVector,
     /**
      * The platform setting this switch is, for the three that are a setting rather than this app's
@@ -349,7 +349,7 @@ enum class LabSwitch(
      * three answers out twice. Unknown is the third answer, and it has a label of its own, because
      * a state that could not be read is not the same thing as a feature that is off.
      */
-    enum class Look(@StringRes val label: Int) {
+    enum class Look(@param:StringRes val label: Int) {
         ON(R.string.lab_state_on),
         OFF(R.string.lab_state_off),
         UNKNOWN(R.string.lab_state_unavailable);

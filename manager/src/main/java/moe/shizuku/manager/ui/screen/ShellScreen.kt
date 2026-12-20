@@ -32,14 +32,14 @@ import androidx.compose.material.icons.rounded.KeyboardDoubleArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.LibraryBooks
+import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -66,6 +66,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.pm.PackageInfo
@@ -94,10 +95,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -110,6 +111,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import moe.shizuku.manager.ui.theme.LocalWatch
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
@@ -155,7 +157,7 @@ private const val MAX_LINES = 2000
  * input instead, so what runs is what you can read.
  */
 private data class QuickCommand(
-    @StringRes val label: Int,
+    @param:StringRes val label: Int,
     val command: String,
     val insertOnly: Boolean = false,
     /**
@@ -197,7 +199,7 @@ private val BARE_SU = Regex("""^su(?:\s+-\s*)?$""")
 fun ShellScreen(bottomPadding: Dp = 0.dp, onBack: (() -> Unit)? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     // The session, the output and the channel it arrives on outlive this screen, because it is
     // opened from the Labs list rather than being a page: leaving it to check something and
     // coming back has to find what was run still there. See ShellContinuity.
@@ -709,18 +711,25 @@ fun ShellScreen(bottomPadding: Dp = 0.dp, onBack: (() -> Unit)? = null) {
                                             )
                                         }
                                     } else {
-                                        val copied = try {
-                                            clipboard.setText(AnnotatedString(text))
-                                            true
-                                        } catch (e: Exception) {
-                                            Log.w(
-                                                AppConstants.TAG,
-                                                "Could not copy the shell output",
-                                                e
-                                            )
-                                            false
-                                        }
+                                        // setClipEntry suspends, so the copy and the
+                                        // answer about it share one launch: the snackbar
+                                        // still only says copied once it is.
                                         scope.launch {
+                                            val copied = try {
+                                                clipboard.setClipEntry(
+                                                    ClipEntry(ClipData.newPlainText(null, text))
+                                                )
+                                                true
+                                            } catch (e: CancellationException) {
+                                                throw e
+                                            } catch (e: Exception) {
+                                                Log.w(
+                                                    AppConstants.TAG,
+                                                    "Could not copy the shell output",
+                                                    e
+                                                )
+                                                false
+                                            }
                                             feedback.showSnackbar(
                                                 context.getString(
                                                     if (copied) {
@@ -934,7 +943,7 @@ fun ShellScreen(bottomPadding: Dp = 0.dp, onBack: (() -> Unit)? = null) {
                             label = { Text(stringResource(R.string.shell_library)) },
                             leadingIcon = {
                                 Icon(
-                                    Icons.Outlined.LibraryBooks,
+                                    Icons.AutoMirrored.Outlined.LibraryBooks,
                                     contentDescription = null,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -1020,7 +1029,7 @@ fun ShellScreen(bottomPadding: Dp = 0.dp, onBack: (() -> Unit)? = null) {
                 } else {
                     IconButton(onClick = { submit(field.text) }, enabled = field.text.isNotBlank()) {
                         Icon(
-                            Icons.Filled.Send,
+                            Icons.AutoMirrored.Filled.Send,
                             contentDescription = stringResource(R.string.shell_run)
                         )
                     }

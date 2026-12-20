@@ -9,8 +9,8 @@ import moe.shizuku.manager.utils.runShellCommand
 
 /** What an app's rotation should do while it is in front. */
 enum class RotationMode(
-    @StringRes val labelRes: Int,
-    @StringRes val noteRes: Int,
+    @param:StringRes val labelRes: Int,
+    @param:StringRes val noteRes: Int,
     /** Portrait and Landscape take over the display; Auto only sets the compat override. */
     val forced: Boolean = false,
     /** Surface rotation used for the two forced modes. */

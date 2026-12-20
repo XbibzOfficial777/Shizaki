@@ -41,7 +41,7 @@ import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.SelectAll
-import androidx.compose.material.icons.outlined.Sort
+import androidx.compose.material.icons.automirrored.outlined.Sort
 import moe.shizuku.manager.ui.component.AppAlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
@@ -389,7 +389,7 @@ fun FilesScreen(bottomPadding: Dp, onBack: () -> Unit) {
                     }
                     IconButton(onClick = { sortMenu = true }) {
                         Icon(
-                            Icons.Outlined.Sort,
+                            Icons.AutoMirrored.Outlined.Sort,
                             contentDescription = stringResource(R.string.files_sort)
                         )
                     }

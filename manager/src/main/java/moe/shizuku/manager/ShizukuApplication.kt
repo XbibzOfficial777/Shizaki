@@ -32,6 +32,9 @@ class ShizukuApplication : Application() {
         init {
             logd("ShizukuApplication", "init")
 
+            // libsu deprecates the flag, but merged stderr is what every shell caller in
+            // this app parses, and the builder offers no replacement for it; kept on purpose.
+            @Suppress("DEPRECATION")
             Shell.setDefaultBuilder(Shell.Builder.create().setFlags(Shell.FLAG_REDIRECT_STDERR))
             if (Build.VERSION.SDK_INT >= 28) {
                 HiddenApiBypass.setHiddenApiExemptions("")
@@ -68,7 +71,13 @@ class ShizukuApplication : Application() {
         // failed had nowhere to leave its account of itself. The media directory matters
         // most, since that is the one another app's process is allowed to write.
         runCatching { getExternalFilesDir(null)?.mkdirs() }
-        runCatching { getExternalMediaDirs()?.firstOrNull()?.mkdirs() }
+        runCatching {
+            // Deprecated with no replacement that names this directory: the media dir is
+            // the one another process may write the starter log into, so it is asked for
+            // by its old name rather than guessed from a path.
+            @Suppress("DEPRECATION")
+            getExternalMediaDirs()?.firstOrNull()?.mkdirs()
+        }
         // The preference is the source of truth, so re-apply it to the boot receiver here:
         // installs from before this read the component back and can be stuck disabled with
         // start on boot switched on.

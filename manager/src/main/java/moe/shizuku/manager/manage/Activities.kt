@@ -368,7 +368,12 @@ object Activities {
 
         intent.extras?.let { extras ->
             extras.keySet().forEach { key ->
-                when (val value = extras.get(key)) {
+                // The type is the question being asked, so there is no typed getter to
+                // ask it with: the untyped get is the only read that answers for
+                // whatever a caller put in.
+                @Suppress("DEPRECATION")
+                val value = extras.get(key)
+                when (value) {
                     is String -> triple("--es", key, value)
                     is Boolean -> triple("--ez", key, value.toString())
                     is Int -> triple("--ei", key, value.toString())

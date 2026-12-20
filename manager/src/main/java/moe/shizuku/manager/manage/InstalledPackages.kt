@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.content.Intent
+import android.os.Build
 import moe.shizuku.manager.utils.Diag
 import moe.shizuku.manager.utils.ShizukuSystemApis
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -81,7 +82,7 @@ object InstalledPackages {
                     val removed = RemovedPackageInfo(user.id)
                     removed.packageName = pi.packageName
                     removed.versionName = pi.versionName
-                    removed.versionCode = pi.versionCode
+                    copyVersionCode(removed, pi)
                     removed.firstInstallTime = pi.firstInstallTime
                     removed.lastUpdateTime = pi.lastUpdateTime
                     if (seen.add("${pi.packageName}#removed@${user.id}")) packages += removed
@@ -91,6 +92,22 @@ object InstalledPackages {
             }
         }
         return packages
+    }
+
+    /**
+     * Copies the version code onto a removed package's row.
+     *
+     * The long form arrived with Android 9 (API 28) and carries the major version the
+     * int field drops; below it the deprecated int is all the platform keeps, on both
+     * the reading and the writing side.
+     */
+    @Suppress("DEPRECATION")
+    private fun copyVersionCode(removed: RemovedPackageInfo, pi: PackageInfo) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            removed.setLongVersionCode(pi.longVersionCode)
+        } else {
+            removed.versionCode = pi.versionCode
+        }
     }
 
     /**

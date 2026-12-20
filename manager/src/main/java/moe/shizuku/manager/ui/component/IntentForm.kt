@@ -210,7 +210,12 @@ internal class IntentDraft {
 
         val loaded = mutableListOf<Extra>()
         parsed.extras?.keySet()?.forEach { key ->
-            when (val value = parsed.extras?.get(key)) {
+            // The type is the question being asked, so there is no typed getter to ask
+            // it with: the untyped get is the only read that answers for whatever the
+            // pasted intent carried.
+            @Suppress("DEPRECATION")
+            val value = parsed.extras?.get(key)
+            when (value) {
                 is String -> loaded += Extra(key, ExtraType.STRING, value, nextId++)
                 is Int -> loaded += Extra(key, ExtraType.INT, value.toString(), nextId++)
                 is Long -> loaded += Extra(key, ExtraType.LONG, value.toString(), nextId++)

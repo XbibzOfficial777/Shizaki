@@ -68,7 +68,7 @@ data class SettingKey(
  * the watch exists: hiding is for the length of the app that objects, and no longer.
  */
 enum class Signal(
-    @StringRes val labelRes: Int,
+    @param:StringRes val labelRes: Int,
     val keys: List<SettingKey>
 ) {
     DEVELOPER_OPTIONS(
@@ -1442,7 +1442,12 @@ object Hiding {
      * In-process and free: the tunnel is a network, and a network is something any app holding
      * ACCESS_NETWORK_STATE can see. That is what makes "back to what it was" possible at all -
      * an app that only knows how to force-stop a client can turn a VPN on that was never on.
+     *
+     * `allNetworks` is deprecated in favour of a network callback, but a callback answers
+     * over time and this is a question asked now; the active network is not a substitute
+     * either, since a tunnel need not be the default route. The snapshot stays.
      */
+    @Suppress("DEPRECATION")
     fun vpnUp(): Boolean = runCatching {
         val manager = connectivity() ?: return false
         manager.allNetworks

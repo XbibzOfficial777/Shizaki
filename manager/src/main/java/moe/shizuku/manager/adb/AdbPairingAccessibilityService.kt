@@ -12,8 +12,9 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 import kotlin.coroutines.resume
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -61,6 +62,15 @@ class AdbPairingAccessibilityService : AccessibilityService() {
     private data class PairingDialog(val code: String, val host: String?, val port: Int?)
 
     private val handler = Handler(Looper.getMainLooper())
+
+    /**
+     * The pairing attempt's own scope. Deliberately not cancelled in [onUnbind]: an
+     * attempt already under way is allowed to finish - it is what starts Shizuku, and
+     * success switches this service off itself - so tying it to the binding would
+     * strand a pairing the user already approved. A supervisor, so one failed attempt
+     * does not take the next one with it.
+     */
+    private val pairingScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private var pairing = false
 
@@ -526,7 +536,7 @@ class AdbPairingAccessibilityService : AccessibilityService() {
         }
         pairing = true
 
-        GlobalScope.launch(Dispatchers.IO) {
+        pairingScope.launch {
             // The dialog's own address when it has one, and the port the device advertises when
             // it does not: the pairing service is on `_adb-tls-pairing._tcp` either way, which
             // is how the notification flow finds it. On Android 17 this is the only way to
@@ -616,7 +626,10 @@ class AdbPairingAccessibilityService : AccessibilityService() {
     }
 
     private fun toast(message: String) {
-        GlobalScope.launch(Dispatchers.Main) {
+        // On the pairing scope rather than the handler: onUnbind clears the handler,
+        // and the success toast is posted just before disableSelf unbinds the service,
+        // so a handler post could be removed before it ever showed.
+        pairingScope.launch(Dispatchers.Main) {
             Toast.makeText(this@AdbPairingAccessibilityService, message, Toast.LENGTH_LONG).show()
         }
     }

@@ -1,5 +1,6 @@
 package moe.shizuku.manager
 
+import android.os.Build
 import android.os.Bundle
 import androidx.core.os.bundleOf
 import kotlinx.coroutines.android.asCoroutineDispatcher
@@ -37,7 +38,14 @@ class ShizukuManagerProvider : ShizukuProvider() {
                 extras.classLoader = BinderContainer::class.java.classLoader
 
                 val token = extras.getString(USER_SERVICE_ARG_TOKEN) ?: return null
-                val binder = extras.getParcelable<BinderContainer>(EXTRA_BINDER)?.binder ?: return null
+                // The typed overload arrived with Android 13 (API 33); below it the
+                // deprecated one is the only way to read a parcelable out of a Bundle.
+                val binder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    extras.getParcelable(EXTRA_BINDER, BinderContainer::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    extras.getParcelable<BinderContainer>(EXTRA_BINDER)
+                }?.binder ?: return null
 
                 return runBlocking {
                     try {

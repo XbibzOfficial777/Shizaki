@@ -1,4 +1,4 @@
 [submodule "api"]
 	path = api
-	url = https://github.com/rushiranpise/Shizuku-API
-	branch = master
+	url = https://github.com/XbibzOfficial777/Shizuku-API
+	branch = fix/deprecation-warnings

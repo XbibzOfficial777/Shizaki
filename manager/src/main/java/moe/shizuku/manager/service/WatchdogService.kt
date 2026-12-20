@@ -15,7 +15,6 @@ import android.os.IBinder
 import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import androidx.core.content.ContextCompat
 import androidx.work.WorkManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -837,14 +836,19 @@ class WatchdogService : Service() {
         @JvmStatic
         fun start(context: Context): Boolean {
             return try {
-                // ContextCompat, not the plain call: the two-argument startForegroundService
-                // only exists from Android 8 (API 26), and a NoSuchMethodError is an Error the
-                // catch below cannot see. The compat helper falls back to startService on the
-                // platforms that predate it.
-                val started = ContextCompat.startForegroundService(
-                    context,
-                    Intent(context, WatchdogService::class.java)
-                )
+                // The platform call, guarded by hand rather than through ContextCompat:
+                // startForegroundService only exists from Android 8 (API 26), and a
+                // NoSuchMethodError is an Error the catch below cannot see, so older
+                // platforms get startService - which is all the compat helper does.
+                // It is spelled out here because ContextCompat annotates its result
+                // non-null, and the null check below is not dead code: the platform
+                // really does answer null, as the next comment says.
+                val intent = Intent(context, WatchdogService::class.java)
+                val started = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    context.startForegroundService(intent)
+                } else {
+                    context.startService(intent)
+                }
                 // Null is the platform saying there is no such service to start: this one is not
                 // direct-boot aware, so before the first unlock the process cannot see it ("Unable to
                 // start service ... U=0: not found"), and the call returns instead of throwing. Taking

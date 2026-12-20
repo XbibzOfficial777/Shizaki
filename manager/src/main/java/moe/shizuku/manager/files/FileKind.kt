@@ -8,7 +8,7 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.InsertDriveFile
+import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.TextFields
@@ -47,7 +47,7 @@ val FileKind.icon: ImageVector
         FileKind.DOCUMENT -> Icons.Outlined.Description
         FileKind.CODE -> Icons.Outlined.Code
         FileKind.FONT -> Icons.Outlined.TextFields
-        FileKind.OTHER -> Icons.Outlined.InsertDriveFile
+        FileKind.OTHER -> Icons.AutoMirrored.Outlined.InsertDriveFile
     }
 
 fun kindOf(name: String, directory: Boolean): FileKind {

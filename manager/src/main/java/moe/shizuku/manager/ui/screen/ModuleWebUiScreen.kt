@@ -99,8 +99,11 @@ fun ModuleWebUiScreen(
 
                     // A page that ships its own data has to be able to read it: without this a
                     // fetch() of a file sitting next to index.html is refused, and that looks like
-                    // the module being broken rather than like a setting of ours.
-                    settings.allowFileAccessFromFileURLs = true
+                    // the module being broken rather than like a setting of ours. Deprecated
+                    // because file URLs are a sharp edge in general; a module page is loaded
+                    // from a file and only ever reaches its own folder, so it stays.
+                    @Suppress("DEPRECATION")
+                    settings.setAllowFileAccessFromFileURLs(true)
 
                     // Pages that keep a little state expect to find it where they left it.
                     settings.domStorageEnabled = true

@@ -33,7 +33,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.AccessibilityNew
 import androidx.compose.material.icons.outlined.DeveloperMode
 import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.Shield
@@ -136,7 +136,7 @@ import moe.shizuku.manager.utils.ShizukuStateMachine
  * is the same kind of list asking a different question.
  */
 enum class AppToggleFeature(
-    @StringRes val titleRes: Int,
+    @param:StringRes val titleRes: Int,
     val icon: ImageVector,
     /** The setting this list hides, or null for the two lists that are about an app op. */
     val signal: Signal? = null
@@ -1066,7 +1066,7 @@ fun LabsToggleScreen(
                                             }
                                         ) {
                                             Icon(
-                                                Icons.Outlined.OpenInNew,
+                                                Icons.AutoMirrored.Outlined.OpenInNew,
                                                 contentDescription = stringResource(
                                                     R.string.hiding_open_with_hiding
                                                 )

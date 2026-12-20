@@ -95,10 +95,10 @@ import moe.shizuku.manager.utils.runShellCommand
 
 /** A destructive action waiting for a yes. */
 private class PendingConfirm(
-    @StringRes val title: Int,
-    @StringRes val message: Int,
+    @param:StringRes val title: Int,
+    @param:StringRes val message: Int,
     val name: String,
-    @StringRes val done: Int,
+    @param:StringRes val done: Int,
     val action: () -> Boolean
 )
 

@@ -59,10 +59,10 @@ import moe.shizuku.manager.utils.runShellCommand
  * injects the sleep key the same way a keyboard would.
  */
 private enum class PowerAction(
-    @StringRes val titleRes: Int,
-    @StringRes val summaryRes: Int,
+    @param:StringRes val titleRes: Int,
+    @param:StringRes val summaryRes: Int,
     val command: String,
-    @StringRes val confirmRes: Int? = null,
+    @param:StringRes val confirmRes: Int? = null,
     /** Only root can send this one; the row is not shown where it cannot work. */
     val rootOnly: Boolean = false
 ) {

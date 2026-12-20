@@ -1,3 +1,9 @@
+// WifiConfiguration is deprecated, but it is the only object the privileged wifi service
+// accepts for writing a saved network as the shell/root, and the modern
+// WifiNetworkSuggestion/WifiNetworkSpecifier cannot write saved configs with passwords,
+// so this legacy API has no replacement for this use.
+@file:Suppress("DEPRECATION")
+
 package moe.shizuku.manager.manage
 
 import android.content.AttributionSource

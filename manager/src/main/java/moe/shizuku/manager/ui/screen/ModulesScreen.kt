@@ -40,7 +40,7 @@ import androidx.compose.material.icons.automirrored.outlined.Wysiwyg
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Sort
+import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.Download
@@ -377,7 +377,7 @@ fun ModulesScreen(
                         Box {
                             IconButton(onClick = { sortDialog = true }) {
                                 Icon(
-                                    imageVector = Icons.Filled.Sort,
+                                    imageVector = Icons.AutoMirrored.Filled.Sort,
                                     contentDescription = stringResource(R.string.modules_sort)
                                 )
                             }

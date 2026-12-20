@@ -5,7 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DeveloperMode
 import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.Translate
@@ -32,7 +32,7 @@ import java.util.Locale
  * they are read off the paths their commits changed, by `ci/update-contributors.py`.
  */
 internal enum class ContributionArea(
-    @StringRes val labelRes: Int,
+    @param:StringRes val labelRes: Int,
     val icon: ImageVector,
     val tint: Color
 ) {
@@ -41,7 +41,7 @@ internal enum class ContributionArea(
     ADB(R.string.contributor_area_adb, Icons.Outlined.Terminal, Color(0xFFB388FF)),
     BUILD(R.string.contributor_area_build, Icons.Outlined.DeveloperMode, Color(0xFFF9A825)),
     I18N(R.string.contributor_area_i18n, Icons.Outlined.Translate, Color(0xFFEF6C00)),
-    DOCS(R.string.contributor_area_docs, Icons.Outlined.MenuBook, Color(0xFF26A69A))
+    DOCS(R.string.contributor_area_docs, Icons.AutoMirrored.Outlined.MenuBook, Color(0xFF26A69A))
 }
 
 /**

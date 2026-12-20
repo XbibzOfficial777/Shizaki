@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -51,6 +52,8 @@ class LockedBootStartService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    // ATOMIC below is the delicate API; the comment at the launch is why it is needed.
+    @OptIn(DelicateCoroutinesApi::class)
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val method = intent?.getIntExtra(EXTRA_START_METHOD, ShizukuSettings.getStartMethod())
             ?: ShizukuSettings.getStartMethod()

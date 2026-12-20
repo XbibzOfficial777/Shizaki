@@ -227,7 +227,11 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
      * and SELinux deny, and a system start writes this from another app's process;
      * `Android/media/<package>` exists to be reachable from outside the app, so it is the
      * one that survives that. Both are this app's own directories, so it can read either.
+     *
+     * `getExternalMediaDirs` is deprecated with no replacement that names this
+     * directory, so it is asked for by its old name rather than guessed from a path.
      */
+    @Suppress("DEPRECATION")
     private fun starterLogFiles(): List<File> = listOfNotNull(
         appContext.getExternalFilesDir(null),
         appContext.getExternalMediaDirs()?.firstOrNull()

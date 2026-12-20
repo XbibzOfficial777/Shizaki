@@ -58,6 +58,20 @@ public class ServiceStarter {
 
     private static String managerPackageName = BuildConfig.MANAGER_APPLICATION_ID;
 
+    // The typed overload exists only from API 33; below that the deprecated
+    // untyped one is the only way to read the binder back out.
+    @SuppressWarnings("deprecation")
+    private static BinderContainer getBinderContainer(Bundle bundle) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return bundle.getParcelable(EXTRA_BINDER, BinderContainer.class);
+        }
+        return bundle.getParcelable(EXTRA_BINDER);
+    }
+
+    // prepareMainLooper is deprecated but has no replacement for an
+    // app_process entry point that must establish the main looper itself;
+    // Looper.prepare() would leave getMainLooper() null.
+    @SuppressWarnings("deprecation")
     public static void main(String[] args) {
         if (Looper.getMainLooper() == null) {
             Looper.prepareMainLooper();
@@ -147,7 +161,7 @@ public class ServiceStarter {
                 reply.setClassLoader(BinderContainer.class.getClassLoader());
 
                 Log.i(TAG, String.format("send binder to %s in user %d", managerPackageName, userId));
-                BinderContainer container = reply.getParcelable(EXTRA_BINDER);
+                BinderContainer container = getBinderContainer(reply);
 
                 if (container != null && container.binder != null && container.binder.pingBinder()) {
                     shizukuBinder = container.binder;

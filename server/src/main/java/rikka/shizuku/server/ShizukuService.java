@@ -98,6 +98,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     }
 
 
+    // prepareMainLooper is deprecated but has no replacement for an
+    // app_process entry point that must establish the main looper itself;
+    // Looper.prepare() would leave getMainLooper() null.
+    @SuppressWarnings("deprecation")
     public static void main(String[] args) {
         // First, and before anything can fail: from here on the manager can read what this
         // process did, which it otherwise cannot tell apart from the server never running.

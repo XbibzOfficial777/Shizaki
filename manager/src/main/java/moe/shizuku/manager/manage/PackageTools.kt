@@ -84,8 +84,8 @@ data class AppOp(
 /** One curated app op that the batch editor can apply to selected apps. */
 data class AppOpChoice(
     val name: String,
-    @StringRes val label: Int,
-    @StringRes val note: Int
+    @param:StringRes val label: Int,
+    @param:StringRes val note: Int
 )
 
 /**
@@ -98,8 +98,8 @@ data class AppOpChoice(
  */
 enum class StandbyBucket(
     val id: String,
-    @StringRes val label: Int,
-    @StringRes val note: Int,
+    @param:StringRes val label: Int,
+    @param:StringRes val note: Int,
     val settable: Boolean = true
 ) {
     EXEMPTED(
@@ -339,7 +339,19 @@ object PackageTools {
             val granted = flags.getOrElse(i) { 0 } and PackageInfo.REQUESTED_PERMISSION_GRANTED != 0
 
             val pi = runCatching { pm.getPermissionInfo(name, 0) }.getOrNull()
-            val raw = pi?.protectionLevel ?: 0
+            // protectionLevel split into getProtection() and getProtectionFlags() in
+            // Android 9 (API 28); put back together they are the same int the field
+            // held, which is what the masks below read. Below 28 the field is the
+            // only place the answer lives.
+            val raw = when {
+                pi == null -> 0
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ->
+                    pi.protection or pi.protectionFlags
+                else -> {
+                    @Suppress("DEPRECATION")
+                    pi.protectionLevel
+                }
+            }
             val base = raw and PROTECTION_MASK_BASE
             val development = raw and PermissionInfo.PROTECTION_FLAG_DEVELOPMENT != 0
             val privileged = raw and PermissionInfo.PROTECTION_FLAG_PRIVILEGED != 0

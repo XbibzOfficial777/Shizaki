@@ -1,3 +1,9 @@
+// WifiConfiguration is deprecated, but it is what the privileged wifi service returns for
+// saved networks read as the shell/root, and the modern
+// WifiNetworkSuggestion/WifiNetworkSpecifier cannot read saved configs with passwords,
+// so this legacy API has no replacement for this use.
+@file:Suppress("DEPRECATION")
+
 package moe.shizuku.manager.manage
 
 import android.content.AttributionSource

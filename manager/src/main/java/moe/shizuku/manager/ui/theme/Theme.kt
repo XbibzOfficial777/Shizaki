@@ -81,7 +81,14 @@ private const val WatchMinScale = 0.65f
  * focused layer - a tenth of the content colour - is close to invisible from a sofa: on a
  * black page the focused button was a shade of grey away from the rest. Pressed and dragged
  * stay as they are; only focus is raised to something that can be seen across a room.
+ *
+ * The constructor that takes a RippleAlpha is deprecated, and its replacement -
+ * RippleThemeConfiguration's focus options - has no opacity setting at all, only the
+ * choice between opacity and an inset ring. Switching to the ring would change what
+ * focus looks like on a TV rather than keep it, so the alpha stays until the new API
+ * can say it.
  */
+@Suppress("DEPRECATION")
 private val TelevisionRipple = RippleConfiguration(
     rippleAlpha = RippleAlpha(
         draggedAlpha = 0.16f,

@@ -338,7 +338,7 @@ private fun activeFeatures(context: Context): Set<Detail> = buildSet {
 
 /** One row of the list: what it is called, what is on it, and where it goes. */
 private data class LabEntry(
-    @StringRes val labelRes: Int,
+    @param:StringRes val labelRes: Int,
     val icon: ImageVector,
     val detail: Detail
 )

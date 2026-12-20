@@ -30,6 +30,10 @@ public class MultiLocaleEntity extends LinkedHashMap<String, String> {
         return get(sLocaleProvider.get());
     }
 
+    // The deprecated Locale constructors are kept on purpose: their legacy
+    // normalization (and toString form) is what the stored keys are matched
+    // against, and Locale.Builder rejects legacy/empty subtags these accept.
+    @SuppressWarnings("deprecation")
     public String get(@NonNull Locale locale) {
         if (size() > 0) {
             String language = locale.getLanguage();

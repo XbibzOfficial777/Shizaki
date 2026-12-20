@@ -1,5 +1,6 @@
 package rikka.shizuku.server
 
+import android.os.Build
 import android.os.FileObserver
 import android.util.Log
 import java.io.File
@@ -66,10 +67,29 @@ object ApkChangedObservers {
     }
 }
 
-/** Watches one APK folder for a `base.apk` deletion. */
-class ApkChangedObserver(private val path: String) : FileObserver(path, DELETE) {
+/**
+ * Watches one APK folder for a `base.apk` deletion.
+ *
+ * The [FileObserver] is held rather than extended, because which constructor builds
+ * it depends on the platform: the [File] one arrived with Android 10 (API 29), and a
+ * supertype constructor call cannot choose between the two. Below 29 the deprecated
+ * path constructor is the only one there is.
+ */
+class ApkChangedObserver(private val path: String) {
 
     private val listeners = CopyOnWriteArraySet<ApkChangedListener>()
+
+    private val observer: FileObserver =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            object : FileObserver(File(path), FileObserver.DELETE) {
+                override fun onEvent(event: Int, path: String?) = handleEvent(event, path)
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            object : FileObserver(path, FileObserver.DELETE) {
+                override fun onEvent(event: Int, path: String?) = handleEvent(event, path)
+            }
+        }
 
     /** Adds [listener], returning false when it was already registered. */
     fun addListener(listener: ApkChangedListener): Boolean {
@@ -90,7 +110,7 @@ class ApkChangedObserver(private val path: String) : FileObserver(path, DELETE) 
      * Stops the watch on a `base.apk` deletion, removes this observer from the shared map, and
      * tells every listener.
      */
-    override fun onEvent(event: Int, path: String?) {
+    private fun handleEvent(event: Int, path: String?) {
         Log.d("ShizukuServer", "onEvent: ${eventToString(event)} $path")
 
         if ((event and 0x00008000 /* IN_IGNORED */) != 0 || path == null) {
@@ -107,14 +127,14 @@ class ApkChangedObserver(private val path: String) : FileObserver(path, DELETE) 
     }
 
     /** Starts the inotify watch and logs its path. */
-    override fun startWatching() {
-        super.startWatching()
+    fun startWatching() {
+        observer.startWatching()
         Log.d("ShizukuServer", "start watching $path")
     }
 
     /** Stops the inotify watch and logs its path. */
-    override fun stopWatching() {
-        super.stopWatching()
+    fun stopWatching() {
+        observer.stopWatching()
         Log.d("ShizukuServer", "stop watching $path")
     }
 }

@@ -44,7 +44,7 @@ import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.NetworkCheck
 import androidx.compose.material.icons.outlined.Numbers
@@ -187,8 +187,8 @@ private fun paletteLabelRes(style: PaletteStyle): Int = when (style) {
 
 /** The settings categories. The tab lists these and opens one at a time. */
 private enum class SettingsSection(
-    @StringRes val titleRes: Int,
-    @StringRes val summaryRes: Int,
+    @param:StringRes val titleRes: Int,
+    @param:StringRes val summaryRes: Int,
     val icon: ImageVector
 ) {
     STARTUP(
@@ -1439,7 +1439,7 @@ fun SettingsScreen(
                     item {
                         SegmentedListItem(
                             centerSlots = true,
-                            leadingContent = { SettingsIcon(Icons.Outlined.MenuBook) },
+                            leadingContent = { SettingsIcon(Icons.AutoMirrored.Outlined.MenuBook) },
                             headlineContent = { Text(stringResource(R.string.settings_help)) },
                             trailingContent = {
                                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)

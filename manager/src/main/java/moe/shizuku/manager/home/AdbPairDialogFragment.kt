@@ -98,9 +98,13 @@ class AdbPairDialogFragment : DialogFragment() {
         }
     }
 
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
+        // In onCreate, not onViewCreated: this fragment shows a dialog and returns no
+        // view, so onViewCreated is never called for it and the result would go
+        // unobserved. LiveData only delivers once the fragment is started, by which
+        // point onCreateDialog has built the binding the observer touches.
         val context = requireContext()
 
         viewModel.result.observe(this) {
