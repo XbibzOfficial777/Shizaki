@@ -33,6 +33,9 @@ object ApkSigner {
             Security.addProvider(BouncyCastleProvider())
     }
 
+    // apksig 8.13 deprecates both SignerConfig.Builder constructors and offers no
+    // replacement yet, so the call below is suppressed until one exists.
+    @Suppress("DEPRECATION")
     fun sign(input: File, output: File, key: PrivateKeyEntry) {
         val cert = key.certificate as X509Certificate
 
@@ -41,10 +44,7 @@ object ApkSigner {
                 ApkSigner.SignerConfig.Builder(
                     "ShizukuSigner",
                     key.privateKey,
-                    listOf(cert),
-                    // Not deterministic DSA signing: the key above is RSA, and false is
-                    // what the deprecated three-argument constructor passed anyway.
-                    false
+                    listOf(cert)
                 ).build()
             )
         )
