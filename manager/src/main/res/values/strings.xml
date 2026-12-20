@@ -732,6 +732,9 @@
     <string name="settings_theme_system">Follow System</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
+    <string name="settings_interface_style">Interface style</string>
+    <string name="settings_interface_style_liquid_glass">Liquid Glass</string>
+    <string name="settings_interface_style_plain">Plain</string>
     <string name="intents_description">Automation apps can control Shizaki with these broadcasts. The auth token must be passed in the \"auth\" extra.</string>
     <string name="intents_require_token">Require the auth token</string>
     <string name="intents_require_token_summary">Start and stop intents need the token below. Turn this off to send them without a token.</string>

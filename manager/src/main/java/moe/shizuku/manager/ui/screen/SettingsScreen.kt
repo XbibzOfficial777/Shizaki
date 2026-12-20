@@ -36,6 +36,7 @@ import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Contrast
 import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.DeveloperMode
 import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.Info
@@ -276,6 +277,8 @@ fun SettingsScreen(
     var updateMode by remember { mutableStateOf(ShizukuSettings.getUpdateMode()) }
     var nightMode by remember { mutableStateOf(ShizukuSettings.getNightMode()) }
     var themeDialog by remember { mutableStateOf(false) }
+    var interfaceStyle by remember { mutableStateOf(ShizukuSettings.getInterfaceStyle()) }
+    var interfaceStyleDialog by remember { mutableStateOf(false) }
     var languageDialog by remember { mutableStateOf(false) }
     var language by remember { mutableStateOf(ShizukuSettings.getLanguageTag()) }
     var useSystemColor by remember {
@@ -1191,6 +1194,26 @@ fun SettingsScreen(
                     item {
                         SegmentedListItem(
                             centerSlots = true,
+                            leadingContent = { SettingsIcon(Icons.Outlined.Layers) },
+                            headlineContent = { Text(stringResource(R.string.settings_interface_style)) },
+                            supportingContent = {
+                                Text(
+                                    if (interfaceStyle == ShizukuSettings.InterfaceStyle.PLAIN) {
+                                        stringResource(R.string.settings_interface_style_plain)
+                                    } else {
+                                        stringResource(R.string.settings_interface_style_liquid_glass)
+                                    }
+                                )
+                            },
+                            trailingContent = {
+                                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                            },
+                            onClick = { interfaceStyleDialog = true }
+                        )
+                    }
+                    item {
+                        SegmentedListItem(
+                            centerSlots = true,
                             leadingContent = { SettingsIcon(Icons.Outlined.Palette) },
                             headlineContent = { Text(stringResource(R.string.settings_use_system_color)) },
                             supportingContent = {
@@ -1732,6 +1755,27 @@ fun SettingsScreen(
                 nightMode = value
                 ThemeState.refresh()
                 themeDialog = false
+            }
+        )
+    }
+
+    if (interfaceStyleDialog) {
+        ChoiceDialog(
+            title = stringResource(R.string.settings_interface_style),
+            options = listOf(
+                ShizukuSettings.InterfaceStyle.LIQUID_GLASS.toString() to
+                    stringResource(R.string.settings_interface_style_liquid_glass),
+                ShizukuSettings.InterfaceStyle.PLAIN.toString() to
+                    stringResource(R.string.settings_interface_style_plain),
+            ),
+            selected = interfaceStyle.toString(),
+            onDismiss = { interfaceStyleDialog = false },
+            onSelect = {
+                val value = it.toIntOrNull() ?: ShizukuSettings.InterfaceStyle.LIQUID_GLASS
+                ShizukuSettings.setInterfaceStyle(value)
+                interfaceStyle = value
+                ThemeState.refresh()
+                interfaceStyleDialog = false
             }
         )
     }

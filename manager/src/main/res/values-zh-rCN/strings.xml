@@ -695,6 +695,9 @@
     <string name="settings_theme_system">跟随系统</string>
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_dark">深色</string>
+    <string name="settings_interface_style">界面风格</string>
+    <string name="settings_interface_style_liquid_glass">液态玻璃</string>
+    <string name="settings_interface_style_plain">普通</string>
     <string name="intents_description">自动化应用可以通过这些广播控制 Shizaki。必须在 \"auth\" extra 中传入身份验证令牌。</string>
     <string name="intents_require_token">要求身份验证令牌</string>
     <string name="intents_require_token_summary">启动和停止意图需要下面的令牌。关闭此功能以便在没有令牌的情况下发送它们。</string>

@@ -701,6 +701,9 @@
     <string name="settings_theme_system">Ikuti sistem</string>
     <string name="settings_theme_light">Terang</string>
     <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_interface_style">Gaya antarmuka</string>
+    <string name="settings_interface_style_liquid_glass">Liquid Glass</string>
+    <string name="settings_interface_style_plain">Biasa</string>
     <string name="intents_description">Aplikasi otomatisasi dapat mengontrol Shizaki menggunakan siaran ini. Token autentikasi harus disertakan dalam ekstra \"auth\".</string>
     <string name="intents_require_token">Memerlukan token autentikasi</string>
     <string name="intents_require_token_summary">Perintah mulai dan hentikan memerlukan token di bawah ini. Matikan opsi ini untuk mengirimkannya tanpa token.</string>

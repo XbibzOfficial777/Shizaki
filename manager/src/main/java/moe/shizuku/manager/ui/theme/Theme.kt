@@ -50,6 +50,12 @@ const val DEFAULT_ACCENT_COLOR = "#D81F3E"
 val LocalAmoledTheme = staticCompositionLocalOf { false }
 
 /**
+ * True for the liquid glass interface style; false for plain opaque Material
+ * surfaces. The navigation bar stays draggable in both styles.
+ */
+val LocalLiquidGlass = staticCompositionLocalOf { true }
+
+/**
  * True on a television. A TV is driven by a remote's D-pad rather than a finger, so the few
  * places that lay themselves out for a thumb - the floating tab bar above all - read this and
  * do something a remote can reach instead. Everything else is the phone layout as it is.
@@ -215,6 +221,8 @@ fun ShizukuTheme(content: @Composable () -> Unit) {
         LocalDensity provides density,
         LocalWatch provides (alreadyWatch || watch),
         LocalAmoledTheme provides amoled,
+        LocalLiquidGlass provides
+            (ShizukuSettings.getInterfaceStyle() == ShizukuSettings.InterfaceStyle.LIQUID_GLASS),
         LocalTelevision provides television,
         LocalRippleConfiguration provides
             if (television) TelevisionRipple else LocalRippleConfiguration.current

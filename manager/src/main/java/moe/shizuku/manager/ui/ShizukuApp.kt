@@ -158,6 +158,7 @@ import moe.shizuku.manager.ui.screen.StealthScreen
 import moe.shizuku.manager.ui.screen.TerminalScreen
 import moe.shizuku.manager.ui.screen.WifiPasswordsScreen
 import moe.shizuku.manager.ui.theme.LocalAmoledTheme
+import moe.shizuku.manager.ui.theme.LocalLiquidGlass
 import moe.shizuku.manager.ui.theme.LocalTelevision
 import moe.shizuku.manager.ui.theme.LocalWatch
 import moe.shizuku.manager.ui.theme.ShizukuTheme
@@ -685,6 +686,7 @@ private fun MainTabs(
             navigationBottom
     }
 
+    val liquidGlass = LocalLiquidGlass.current
     val ambientTop = MaterialTheme.colorScheme.primary
     val ambientBottom = MaterialTheme.colorScheme.tertiary
     val pageBackground = MaterialTheme.colorScheme.background
@@ -706,8 +708,11 @@ private fun MainTabs(
                 )
                 onDrawBehind {
                     drawRect(pageBackground)
-                    drawRect(orbTop)
-                    drawRect(orbBottom)
+                    // Plain style keeps the page flat: no ambient orbs.
+                    if (liquidGlass) {
+                        drawRect(orbTop)
+                        drawRect(orbBottom)
+                    }
                 }
             }
             .then(
@@ -907,6 +912,9 @@ private fun PhoneTabBar(
 ) {
     val colors = MaterialTheme.colorScheme
     val amoled = LocalAmoledTheme.current
+    // Plain style: opaque bar and pill, no translucency, chromatic rim or stretch.
+    // The drag gesture below is identical, so the pill still slides between tabs.
+    val liquidGlass = LocalLiquidGlass.current
     val expandedHeight = FloatingToolbarDefaults.ContainerSize
     val height by animateDpAsState(
         targetValue = if (compact) 52.dp else expandedHeight,
@@ -927,27 +935,43 @@ private fun PhoneTabBar(
     // No backdrop sampling, no RenderEffect blur, no AGSL: the previous version recorded
     // the entire pager into a GraphicsLayer and blurred/refracted it every frame, which
     // is what made scrolling and dragging heavy on a Redmi Note 13.
-    val tint = remember(colors) {
-        Brush.verticalGradient(
-            0f to Color.White.copy(alpha = 0.30f),
-            0.35f to lerp(colors.surfaceContainerHigh, colors.primary, 0.10f).copy(alpha = 0.78f),
-            1f to colors.surfaceContainer.copy(alpha = 0.90f)
-        )
+    val tint = remember(colors, liquidGlass) {
+        if (liquidGlass) {
+            Brush.verticalGradient(
+                0f to Color.White.copy(alpha = 0.30f),
+                0.35f to lerp(colors.surfaceContainerHigh, colors.primary, 0.10f).copy(alpha = 0.78f),
+                1f to colors.surfaceContainer.copy(alpha = 0.90f)
+            )
+        } else {
+            Brush.verticalGradient(
+                listOf(colors.surfaceContainerHigh, colors.surfaceContainerHigh)
+            )
+        }
     }
-    val rim = remember(colors, amoled) {
-        Brush.verticalGradient(
-            0f to Color.White.copy(alpha = 0.85f),
-            0.5f to colors.outlineVariant.copy(alpha = 0.35f),
-            1f to colors.outlineVariant.copy(alpha = if (amoled) 0.9f else 0.6f)
-        )
+    val rim = remember(colors, amoled, liquidGlass) {
+        if (liquidGlass) {
+            Brush.verticalGradient(
+                0f to Color.White.copy(alpha = 0.85f),
+                0.5f to colors.outlineVariant.copy(alpha = 0.35f),
+                1f to colors.outlineVariant.copy(alpha = if (amoled) 0.9f else 0.6f)
+            )
+        } else {
+            Brush.verticalGradient(listOf(colors.outlineVariant, colors.outlineVariant))
+        }
     }
-    val bubbleBrush = remember(colors) {
-        Brush.verticalGradient(
-            0f to Color.White.copy(alpha = 0.72f),
-            0.38f to Color.White.copy(alpha = 0.28f),
-            0.72f to colors.primaryContainer.copy(alpha = 0.42f),
-            1f to lerp(colors.primaryContainer, colors.primary, 0.30f).copy(alpha = 0.58f)
-        )
+    val bubbleBrush = remember(colors, liquidGlass) {
+        if (liquidGlass) {
+            Brush.verticalGradient(
+                0f to Color.White.copy(alpha = 0.72f),
+                0.38f to Color.White.copy(alpha = 0.28f),
+                0.72f to colors.primaryContainer.copy(alpha = 0.42f),
+                1f to lerp(colors.primaryContainer, colors.primary, 0.30f).copy(alpha = 0.58f)
+            )
+        } else {
+            Brush.verticalGradient(
+                listOf(colors.secondaryContainer, colors.secondaryContainer)
+            )
+        }
     }
     // Chromatic edge refraction, faked with layered stroke gradients (cyan/magenta fringes
     // like Kyant0 AndroidLiquidGlass) instead of a per-frame AGSL shader.
@@ -1053,13 +1077,18 @@ private fun PhoneTabBar(
                     val pos = pillPosition.value.coerceIn(0f, tabs.lastIndex.toFloat())
                     val dir = if (isLtr) 1f else -1f
                     translationX = dir * (paddingPx + pos * slotPx)
-                    scaleX = stretch.value
-                    scaleY = 2f - stretch.value.coerceAtMost(1.3f) * 0.72f - 0.28f
-                    alpha = if (dragging) 0.96f else 0.88f
+                    if (liquidGlass) {
+                        scaleX = stretch.value
+                        scaleY = 2f - stretch.value.coerceAtMost(1.3f) * 0.72f - 0.28f
+                        alpha = if (dragging) 0.96f else 0.88f
+                    }
                 }
                 .clip(CircleShape)
                 .background(bubbleBrush)
-                .border(1.5.dp, chromaticRim, CircleShape)
+                .then(
+                    if (liquidGlass) Modifier.border(1.5.dp, chromaticRim, CircleShape)
+                    else Modifier
+                )
         )
         Row(
             modifier = Modifier
@@ -1088,7 +1117,11 @@ private fun PhoneTabBar(
                         containerColor = Color.Transparent,
                         contentColor = colors.onSurfaceVariant,
                         checkedContainerColor = Color.Transparent,
-                        checkedContentColor = colors.onPrimaryContainer
+                        checkedContentColor = if (liquidGlass) {
+                            colors.onPrimaryContainer
+                        } else {
+                            colors.onSecondaryContainer
+                        }
                     )
                 ) {
                     BadgedBox(

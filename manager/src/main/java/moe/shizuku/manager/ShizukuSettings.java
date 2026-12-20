@@ -66,6 +66,9 @@ public class ShizukuSettings {
         public static final String KEY_HIGH_CONTRAST = "high_contrast";
 
         public static final String KEY_USE_SYSTEM_COLOR = "use_system_color";
+
+        /** Interface style: liquid glass surfaces, or plain Material surfaces. */
+        public static final String KEY_INTERFACE_STYLE = "interface_style";
         /** Whether the floating navigation bar stays visible when a page scrolls. */
         public static final String KEY_ALWAYS_SHOW_NAVIGATION_BAR = "always_show_navigation_bar";
 
@@ -754,6 +757,24 @@ public class ShizukuSettings {
 
     public static void setAlwaysShowNavigationBar(boolean enable) {
         getPreferences().edit().putBoolean(Keys.KEY_ALWAYS_SHOW_NAVIGATION_BAR, enable).apply();
+    }
+
+    /** Interface styles: translucent liquid glass, or plain opaque Material. */
+    public static final class InterfaceStyle {
+        public static final int LIQUID_GLASS = 0;
+        public static final int PLAIN = 1;
+
+        private InterfaceStyle() {
+        }
+    }
+
+    public static int getInterfaceStyle() {
+        int style = getPreferences().getInt(Keys.KEY_INTERFACE_STYLE, InterfaceStyle.LIQUID_GLASS);
+        return style == InterfaceStyle.PLAIN ? InterfaceStyle.PLAIN : InterfaceStyle.LIQUID_GLASS;
+    }
+
+    public static void setInterfaceStyle(int style) {
+        getPreferences().edit().putInt(Keys.KEY_INTERFACE_STYLE, style).apply();
     }
 
     /**

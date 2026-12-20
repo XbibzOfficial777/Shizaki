@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import moe.shizuku.manager.ui.theme.LocalAmoledTheme
+import moe.shizuku.manager.ui.theme.LocalLiquidGlass
 
 /**
  * Performance-first Liquid Glass surface treatment.
@@ -26,6 +27,10 @@ import moe.shizuku.manager.ui.theme.LocalAmoledTheme
 @Composable
 fun Modifier.liquidGlass(shape: Shape): Modifier {
     val colors = MaterialTheme.colorScheme
+    // Plain style: an opaque surface with a hairline outline, no sheen or rim light.
+    if (!LocalLiquidGlass.current) {
+        return this.border(1.dp, colors.outlineVariant, shape)
+    }
     val amoled = LocalAmoledTheme.current
     val rim = remember(colors, amoled) {
         Brush.verticalGradient(
@@ -73,6 +78,7 @@ fun Modifier.liquidGlass(shape: Shape): Modifier {
 @Composable
 fun liquidGlassContainerColor(): Color {
     val colors = MaterialTheme.colorScheme
+    if (!LocalLiquidGlass.current) return colors.surfaceContainer
     return remember(colors) {
         lerp(colors.surfaceContainerHigh, colors.primary, 0.05f).copy(alpha = 0.90f)
     }
