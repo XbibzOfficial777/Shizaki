@@ -578,7 +578,6 @@ fun ModulesScreen(
                             },
                             onDelete = { pendingDelete = module }
                         )
-                    }
                 }
             }
             }
