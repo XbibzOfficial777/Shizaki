@@ -907,7 +907,7 @@
     <string name="settings_help">도움말</string>
     <string name="settings_translate">번역 참여</string>
     <string name="settings_translate_note">Crowdin에서 앱 번역에 참여하세요.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">버그 신고</string>
     <string name="settings_support_coffee">커피 한 잔 후원하기</string>
     <string name="settings_support_coffee_note">Shizaki 개발을 후원합니다</string>

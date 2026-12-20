@@ -65,6 +65,29 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Shown only when discovery has found nothing for a while: the port field above
+             already takes the port by hand, and this says so instead of leaving an empty
+             field that looks like it is still loading. Discovery keeps running behind it,
+             so a service that appears late still fills the port in and hides this. -->
+        <TextView
+            android:id="@+id/discovery_not_found"
+            style="@style/TextAppearance.Material3.BodySmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_adb_pairing_not_found"
+            android:textColor="?attr/colorError"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/discovery_retry"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_adb_pairing_search_again"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

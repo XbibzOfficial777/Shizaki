@@ -894,7 +894,7 @@
     <string name="settings_help">Ajuda</string>
     <string name="settings_translate">Participe da tradução</string>
     <string name="settings_translate_note">Traduza o aplicativo no Crowdin.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">Reportar um bug</string>
     <string name="settings_support_coffee">Me pague um café</string>
     <string name="settings_support_coffee_note">Apoie o desenvolvimento do Shizaki</string>

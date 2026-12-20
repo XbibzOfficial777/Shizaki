@@ -436,7 +436,7 @@ fun ManageScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.a11y_back)
                         )
                     }
                 }
@@ -480,7 +480,7 @@ fun ManageScreen(
                     }
                     TelevisionRefreshButton(refreshing, refresh)
                     IconButton(onClick = { sortMenu = true }) {
-                        Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null)
+                        Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.app_management_sort))
                     }
                     DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
                         DropdownMenuItem(

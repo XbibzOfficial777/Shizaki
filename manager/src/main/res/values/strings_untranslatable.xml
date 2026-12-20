@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="translation_url" translatable="false">https://crowdin.com/project/shizuku</string>
+    <string name="translation_url" translatable="false">https://crowdin.com/project/Shizuku-Next</string>
     <!-- The wiki belongs to the fork this is based on: it is where these features are
          documented, and this fork inherits them unchanged. -->
     <string name="help_url" translatable="false">https://github.com/XbibzOfficial777/Shizaki/discussions</string>

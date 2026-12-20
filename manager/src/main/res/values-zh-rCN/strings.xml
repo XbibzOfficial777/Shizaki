@@ -911,7 +911,7 @@
     <string name="settings_help">帮助</string>
     <string name="settings_translate">参与翻译</string>
     <string name="settings_translate_note">在 Crowdin 上翻译此应用。</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">报告错误</string>
     <string name="settings_support_coffee">通过 Sociabuzz 捐赠</string>
     <string name="settings_support_coffee_note">支持 Shizaki 的开发</string>

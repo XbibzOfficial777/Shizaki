@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
@@ -24,6 +25,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -95,7 +98,24 @@ class AdbPairDialogFragment : DialogFragment() {
             if (port > 0 && field.text.isNullOrEmpty()) {
                 field.setText(port.toString())
             }
+            updateDiscoveryStatus()
         }
+
+        viewModel.discoveryTimedOut.observe(this) { updateDiscoveryStatus() }
+
+        binding.discoveryRetry.setOnClickListener { viewModel.retryDiscovery() }
+    }
+
+    /**
+     * The not-found note and its Search again button, shown only while discovery has timed
+     * out and the port is still empty: a port typed by hand, or one discovery found late,
+     * is the answer the note was asking for, so it goes away either way.
+     */
+    private fun updateDiscoveryStatus() {
+        val show = viewModel.discoveryTimedOut.value == true &&
+            binding.port.editText?.text.isNullOrEmpty()
+        binding.discoveryNotFound.visibility = if (show) View.VISIBLE else View.GONE
+        binding.discoveryRetry.visibility = if (show) View.VISIBLE else View.GONE
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -153,16 +173,51 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
     private val _port = MutableLiveData<Int>()
     val port = _port as LiveData<Int>
 
+    /**
+     * True when discovery has found no pairing service for [DISCOVERY_TIMEOUT_MS]. It is a
+     * note, not a stop: discovery keeps running, and a service that appears afterwards
+     * still fills the port in and clears this.
+     */
+    private val _discoveryTimedOut = MutableLiveData(false)
+    val discoveryTimedOut = _discoveryTimedOut as LiveData<Boolean>
+
+    private var discoveryTimeout: Job? = null
+
     @Volatile
     private var resolvedHost: String = "127.0.0.1"
 
     private val adbMdns: AdbMdns = AdbMdns(appContext, AdbMdns.TLS_PAIRING) {
-        if (it.second > 0) resolvedHost = it.first
+        if (it.second > 0) {
+            resolvedHost = it.first
+            discoveryTimeout?.cancel()
+            _discoveryTimedOut.postValue(false)
+        }
         _port.postValue(it.second)
     }
 
     init {
         adbMdns.start()
+        armDiscoveryTimeout()
+    }
+
+    private fun armDiscoveryTimeout() {
+        discoveryTimeout?.cancel()
+        discoveryTimeout = viewModelScope.launch {
+            delay(DISCOVERY_TIMEOUT_MS)
+            if ((_port.value ?: -1) <= 0) _discoveryTimedOut.postValue(true)
+        }
+    }
+
+    /**
+     * Searches again from scratch. A discovery that failed to start, or one the platform
+     * has quietly wedged, answers nothing however long it is left; stopping and starting
+     * is the only way to ask again, and the manual port above stays available throughout.
+     */
+    fun retryDiscovery() {
+        _discoveryTimedOut.value = false
+        adbMdns.stop()
+        adbMdns.start()
+        armDiscoveryTimeout()
     }
 
     fun run(port: Int, password: String) {
@@ -203,6 +258,12 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
 
     override fun onCleared() {
         super.onCleared()
+        discoveryTimeout?.cancel()
         adbMdns.stop()
+    }
+
+    private companion object {
+        /** Long enough for a service that is merely slow, short enough to not look hung. */
+        const val DISCOVERY_TIMEOUT_MS = 15_000L
     }
 }

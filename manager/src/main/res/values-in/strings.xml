@@ -8,6 +8,10 @@
     <!-- To translators: you can leave your here -->
     <string name="home_status_adb_wireless">adb</string>
     <string name="home_status_adb_usb">adb</string>
+    <string name="a11y_back">Kembali</string>
+    <string name="a11y_close_search">Tutup pencarian</string>
+    <string name="a11y_clear_search">Hapus pencarian</string>
+    <string name="a11y_more_options">Opsi lainnya</string>
     <!-- Home - Adb -->
     <!-- Home - Wireless Adb -->
     <string name="home_wireless_adb_title"><![CDATA[Mulai via Debug Secara nirkabel]]></string>
@@ -58,6 +62,8 @@
     <string name="adb_pairing">Menyambungkan</string>
     <string name="dialog_adb_pairing_title">Sambungkan dengan perangkat</string>
     <string name="dialog_adb_pairing_discovery">Mencari layanan penyambung</string>
+    <string name="dialog_adb_pairing_not_found">Layanan penyambungan belum ditemukan. Pastikan \"Sambungkan perangkat dengan kode penyambungan\" terbuka di Debugging nirkabel, ketik port yang ditampilkan di atas, atau cari lagi.</string>
+    <string name="dialog_adb_pairing_search_again">Cari lagi</string>
     <string name="dialog_adb_pairing_paring_code">Kode penghubung</string>
     <string name="paring_code_is_wrong">Kode penghubung tidak sesuai.</string>
     <string name="cannot_connect_port">Tidak dapat terhubung ke layanan debugging nirkabel.\n\nPastikan Shizaki masuk daftar putih di semua firewall, pemblokir iklan, VPN, atau aplikasi serupa yang dapat membatasi akses jaringan.</string>
@@ -277,7 +283,7 @@
     <string name="force_dark_notification_title">Mode gelap paksa aktif</string>
     <string name="force_dark_notification_text">Sebuah aplikasi yang ada dalam daftar paksa mode gelap sedang terbuka</string>
     <string name="force_dark_notification_watching">Menunggu aplikasi dalam daftar terbuka</string>
-    <string name="tab_activities">Peluncur aktifitas</string>
+    <string name="tab_activities">Peluncur aktivitas</string>
     <string name="tab_power">Daya</string>
     <string name="power_description">Mulai ulang atau matikan layar tanpa menggunakan tombol ponsel.</string>
     <string name="power_needs_shizuku">Jalankan Shizaki terlebih dahulu untuk menggunakan opsi ini.</string>
@@ -521,7 +527,7 @@
     <string name="uid_name_root">root</string>
     <string name="uid_name_system">sistem</string>
     <string name="uid_name_shell">shell</string>
-    <string name="home_device_manager_version">Versi menejer</string>
+    <string name="home_device_manager_version">Versi pengelola</string>
     <string name="home_device_android_version">Versi Android</string>
     <string name="home_device_kernel_version">Versi kernel</string>
     <string name="home_device_model">Model perangkat</string>
@@ -568,6 +574,10 @@
     <string name="catalog_view_github">Lihat di GitHub</string>
     <string name="modules_repo_retry">Ulangi</string>
     <string name="modules_repo_error">Tidak bisa memuat repositori.</string>
+    <string name="catalog_error">Katalog tidak dapat dimuat.</string>
+    <string name="catalog_offline_note">Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="catalog_no_results">Tidak ada yang cocok dengan pencarian atau filter Anda.</string>
+    <string name="modules_repo_empty">Tidak ada modul untuk ditampilkan.</string>
     <string name="modules_repo_by_author">oleh %1$s</string>
     <string name="modules_repo_latest_version">Versi terbaru</string>
     <string name="modules_repo_loading">Memuat...</string>
@@ -804,6 +814,7 @@
     <string name="settings_after_start">Setelah Shizaki dimulai</string>
     <string name="settings_language">Bahasa</string>
     <string name="settings_language_system">Bawaan sistem</string>
+    <string name="settings_language_completeness">%1$s \u00b7 %2$d%% diterjemahkan</string>
     <string name="settings_black_night_theme">Tema hitam gelap</string>
     <string name="settings_black_night_theme_summary">Gunakan tema hitam gelap jika mode malam diaktifkan</string>
     <string name="settings_amoled_background_only">Hanya latar belakang hitam</string>
@@ -1170,7 +1181,7 @@
     <string name="settings_run_setup_summary">Langkah-langkah selamat datang: cara Shizaki dimulai dan apa yang dibutuhkannya</string>
     <string name="settings_translate">Ikut serta dalam penerjemahan</string>
     <string name="settings_translate_note">Terjemahkan aplikasi di Crowdin.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_contributors">Kontributor</string>
     <string name="settings_contributors_hint">Seret untuk menjelajah · Cubit untuk memperbesar · Ketuk untuk detail</string>
     <string name="contributor_view_github">Lihat di GitHub</string>

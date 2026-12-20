@@ -6,6 +6,13 @@
     -->
     <string name="app_name" translatable="false">Shizaki</string>
 
+    <!-- Accessibility labels for icon-only buttons: what a screen reader says for a button
+         that shows no text. -->
+    <string name="a11y_back">Back</string>
+    <string name="a11y_close_search">Close search</string>
+    <string name="a11y_clear_search">Clear search</string>
+    <string name="a11y_more_options">More options</string>
+
     <!-- To translators: you can leave your here -->
     <string name="home_status_adb_wireless">adb</string>
     <string name="home_status_adb_usb">adb</string>
@@ -62,6 +69,8 @@
     <string name="adb_pairing">Pairing</string>
     <string name="dialog_adb_pairing_title">Pair with device</string>
     <string name="dialog_adb_pairing_discovery">Looking for pairing service</string>
+    <string name="dialog_adb_pairing_not_found">No pairing service found yet. Make sure \"Pair device with pairing code\" is open under Wireless debugging, type the port shown there above, or search again.</string>
+    <string name="dialog_adb_pairing_search_again">Search again</string>
     <string name="dialog_adb_pairing_paring_code">Pairing code</string>
     <string name="paring_code_is_wrong">The pairing code is incorrect.</string>
     <string name="cannot_connect_port">Can\'t connect to wireless debugging service.\n\nPlease ensure that Shizaki is whitelisted in all firewall, ad-block, VPN, or similar apps that can restrict network access.</string>
@@ -598,6 +607,10 @@
     <string name="catalog_view_github">View on GitHub</string>
     <string name="modules_repo_retry">Retry</string>
     <string name="modules_repo_error">Could not load the repositories.</string>
+    <string name="catalog_error">Could not load the catalog.</string>
+    <string name="catalog_offline_note">Check your connection and try again.</string>
+    <string name="catalog_no_results">Nothing matches your search or filters.</string>
+    <string name="modules_repo_empty">No modules to show.</string>
     <string name="modules_repo_by_author">by %1$s</string>
     <string name="modules_repo_latest_version">Latest version</string>
     <string name="modules_repo_loading">Loading...</string>
@@ -904,6 +917,7 @@
     <string name="settings_auto_disable_usb_after_start_summary">Turn off USB debugging after Shizaki starts. Not applied while Start without Wi-Fi is on.</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_system">System default</string>
+    <string name="settings_language_completeness">%1$s \u00b7 %2$d%% translated</string>
     <string name="settings_black_night_theme">Amoled Black</string>
     <string name="settings_black_night_theme_summary">Use a pure black theme in dark mode</string>
     <string name="settings_amoled_background_only">Black background only</string>
@@ -975,7 +989,7 @@
     <string name="settings_help">Help</string>
     <string name="settings_translate">Participate in translation</string>
     <string name="settings_translate_note">Translate the app on Crowdin.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">Report a bug</string>
     <string name="settings_support_coffee">Donate via Sociabuzz</string>
     <string name="settings_support_coffee_note">Support the development of Shizaki</string>

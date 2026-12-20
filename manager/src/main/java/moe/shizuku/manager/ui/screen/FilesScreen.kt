@@ -262,7 +262,7 @@ fun FilesScreen(bottomPadding: Dp, onBack: () -> Unit) {
                 windowInsets = watchTopAppBarInsets(),
                 navigationIcon = {
                     IconButton(onClick = { selected = emptySet() }) {
-                        Icon(Icons.Outlined.Close, contentDescription = null)
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.manage_selection_close))
                     }
                 },
                 actions = {
@@ -275,7 +275,7 @@ fun FilesScreen(bottomPadding: Dp, onBack: () -> Unit) {
                         )
                     }
                     IconButton(onClick = { actionsMenu = true }) {
-                        Icon(Icons.Outlined.MoreVert, contentDescription = null)
+                        Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.a11y_more_options))
                     }
                     DropdownMenu(expanded = actionsMenu, onDismissRequest = { actionsMenu = false }) {
                         DropdownMenuItem(
@@ -351,7 +351,7 @@ fun FilesScreen(bottomPadding: Dp, onBack: () -> Unit) {
                 windowInsets = watchTopAppBarInsets(),
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.a11y_back))
                     }
                 },
                 actions = {
@@ -718,7 +718,7 @@ private fun FileRow(
 private fun RootChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Surface(
         modifier = Modifier
-            .height(34.dp)
+            .height(40.dp)
             .clip(MaterialTheme.shapes.large)
             .selectable(selected = selected, onClick = onClick),
         shape = MaterialTheme.shapes.large,

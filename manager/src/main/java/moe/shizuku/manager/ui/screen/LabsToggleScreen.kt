@@ -757,7 +757,7 @@ fun LabsToggleScreen(
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.a11y_back))
                 }
             },
             actions = {
@@ -990,7 +990,7 @@ fun LabsToggleScreen(
                             modifier = Modifier
                                 .padding(horizontal = 4.dp)
                                 .padding(bottom = 4.dp),
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
                             color = MaterialTheme.colorScheme.error
                         )
                     }

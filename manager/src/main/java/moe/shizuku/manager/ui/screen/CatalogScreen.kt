@@ -387,7 +387,7 @@ fun CatalogScreen(
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.a11y_back))
                 }
             },
             actions = {
@@ -396,7 +396,7 @@ fun CatalogScreen(
                 }
                 if (searching) {
                     IconButton(onClick = { searching = false; query = "" }) {
-                        Icon(Icons.Filled.Close, contentDescription = null)
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_close_search))
                     }
                 } else {
                     IconButton(onClick = { searching = true }) {
@@ -462,12 +462,51 @@ fun CatalogScreen(
                 }
             }
 
+            // A failed load said only the raw exception, with no way to ask again short of
+            // the refresh icon. Offline is the usual reason, so it is named, the raw
+            // message stays for the cases that are not offline, and Retry is right there.
             error?.let { message ->
                 item {
+                    Column {
+                        Text(
+                            text = stringResource(R.string.catalog_error),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = stringResource(R.string.catalog_offline_note),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                        if (message.isNotBlank()) {
+                            Text(
+                                text = message,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        }
+                        PillButton(
+                            onClick = { if (!refreshing) refreshRequest++ },
+                            modifier = Modifier.padding(top = 16.dp)
+                        ) {
+                            Text(stringResource(R.string.modules_repo_retry))
+                        }
+                    }
+                }
+            }
+
+            // Loaded, but the search or filters match nothing: a blank list under the
+            // filter row reads as a load that never finished.
+            if (repos != null && error == null && shown.isEmpty()) {
+                item {
                     Text(
-                        text = message,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.error
+                        text = stringResource(R.string.catalog_no_results),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 32.dp)
                     )
                 }
             }

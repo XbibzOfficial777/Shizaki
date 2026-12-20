@@ -949,7 +949,7 @@
     <string name="settings_help">Yardım</string>
     <string name="settings_translate">Çeviriye katkıda bulun</string>
     <string name="settings_translate_note">Crowdin\'de uygulamayı çevirin.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">Bir hata bildirin</string>
     <string name="settings_support_coffee">Bana bir kahve ısmarlayın</string>
     <string name="settings_support_coffee_note">Shizaki geliştirmesini destekleyin</string>

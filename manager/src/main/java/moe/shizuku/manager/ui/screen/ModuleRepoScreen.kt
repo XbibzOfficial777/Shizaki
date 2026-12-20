@@ -178,14 +178,14 @@ fun ModuleRepoScreen(
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.a11y_back))
                 }
             },
             actions = {
                 TelevisionRefreshButton(refreshing, refresh)
                 if (searching) {
                     IconButton(onClick = { searching = false; query = "" }) {
-                        Icon(Icons.Filled.Close, contentDescription = null)
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_close_search))
                     }
                 } else {
                     IconButton(onClick = { searching = true }) {
@@ -264,6 +264,23 @@ fun ModuleRepoScreen(
                         text = stringResource(R.string.modules_repo_error),
                         style = MaterialTheme.typography.titleMedium
                     )
+                    // What to do about it, and what actually happened: offline is the usual
+                    // reason this screen is reached, and the raw message is the difference
+                    // between "no connection" and a rate limit or a server error.
+                    Text(
+                        text = stringResource(R.string.catalog_offline_note),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                    error?.takeIf { it.isNotBlank() }?.let { message ->
+                        Text(
+                            text = message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
                     Button(
                         onClick = { scope.launch { load() } },
                         modifier = Modifier.padding(top = 16.dp)
@@ -290,6 +307,60 @@ fun ModuleRepoScreen(
                         contentPadding = PaddingValues(16.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
+                        // A refresh that failed over a list already on screen: the list stays,
+                        // and this says it may be stale instead of failing silently.
+                        if (error != null && all.isNotEmpty()) {
+                            item {
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.modules_repo_error) +
+                                            " " + stringResource(R.string.catalog_offline_note),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                    Button(
+                                        onClick = refresh,
+                                        modifier = Modifier.padding(top = 8.dp)
+                                    ) {
+                                        Text(stringResource(R.string.modules_repo_retry))
+                                    }
+                                }
+                            }
+                        }
+
+                        // Loaded, but nothing to show: a search with no match and an empty
+                        // catalog are different answers, and a blank list is neither.
+                        if (shown.isEmpty()) {
+                            item {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 32.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text(
+                                        text = stringResource(
+                                            if (query.isNotBlank()) {
+                                                R.string.catalog_no_results
+                                            } else {
+                                                R.string.modules_repo_empty
+                                            }
+                                        ),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    if (query.isBlank()) {
+                                        Button(
+                                            onClick = refresh,
+                                            modifier = Modifier.padding(top = 16.dp)
+                                        ) {
+                                            Text(stringResource(R.string.modules_repo_retry))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         items(shown.size, key = { shown[it].fullName }, contentType = { "repo" }) { index ->
                             val repo = shown[index]
 

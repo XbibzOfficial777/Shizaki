@@ -511,7 +511,7 @@ fun SettingsScreen(
             navigationIcon = {
                 if (currentSection != null) {
                     IconButton(onClick = { section = null }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.a11y_back))
                     }
                 }
             },
@@ -1867,7 +1867,18 @@ fun SettingsScreen(
         ChoiceDialog(
             title = stringResource(R.string.settings_language),
             options = ShizukuLocales.LOCALES.map { tag ->
-                tag to if (tag == AppLocale.SYSTEM) systemLabel else AppLocale.label(tag)
+                // A language under half translated says how far it got, so picking one is
+                // a choice made knowing most of the app will still read in English.
+                val percent = AppLocale.incompletePercentOf(tag)
+                tag to when {
+                    tag == AppLocale.SYSTEM -> systemLabel
+                    percent != null -> context.getString(
+                        R.string.settings_language_completeness,
+                        AppLocale.label(tag),
+                        percent
+                    )
+                    else -> AppLocale.label(tag)
+                }
             },
             selected = language,
             onDismiss = { languageDialog = false },

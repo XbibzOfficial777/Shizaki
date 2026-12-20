@@ -19,7 +19,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.border
@@ -121,6 +121,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
@@ -1206,6 +1207,7 @@ private fun WatchTabBar(
         ) {
             tabs.forEachIndexed { index, tab ->
                 val selected = pagerState.currentPage == index
+                val label = stringResource(tab.label)
                 Box(
                     modifier = Modifier
                         .size(36.dp)
@@ -1214,7 +1216,16 @@ private fun WatchTabBar(
                             if (selected) MaterialTheme.colorScheme.secondaryContainer
                             else Color.Transparent
                         )
-                        .clickable { if (!selected) onSelect(index) },
+                        // A tab, said as one: the phone bar's ToggleButton and the TV rail
+                        // both announce their label and whether they are the chosen one, and
+                        // a plain clickable box here announced neither - the icon's
+                        // description was the only word, with no selected state beside it.
+                        .selectable(
+                            selected = selected,
+                            role = Role.Tab,
+                            onClick = { if (!selected) onSelect(index) }
+                        )
+                        .semantics { contentDescription = label },
                     contentAlignment = Alignment.Center
                 ) {
                     BadgedBox(
@@ -1230,7 +1241,7 @@ private fun WatchTabBar(
                     ) {
                         Icon(
                             imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                            contentDescription = stringResource(tab.label),
+                            contentDescription = null,
                             modifier = Modifier.size(20.dp),
                             tint = if (selected) {
                                 MaterialTheme.colorScheme.onSecondaryContainer
