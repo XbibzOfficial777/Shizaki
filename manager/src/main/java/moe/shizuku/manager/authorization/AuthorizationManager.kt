@@ -138,6 +138,34 @@ object AuthorizationManager {
         }
     }
 
+    /**
+     * Tells the server the deadline of [uid]'s temporary grant (0 = permanent),
+     * so the server itself refuses the client once it passes instead of the
+     * deadline living only in this app's preferences. False when the server
+     * could not be reached; the caller keeps its own copy and retries.
+     */
+    fun setPermissionExpiry(uid: Int, expiresAtMillis: Long): Boolean {
+        if (Shizuku.getBinder() == null) return false
+        val data = Parcel.obtain()
+        val reply = Parcel.obtain()
+        return try {
+            data.writeInterfaceToken("moe.shizuku.server.IShizukuService")
+            data.writeInt(uid)
+            data.writeLong(expiresAtMillis)
+            Shizuku.getBinder()!!.transact(
+                ServerConstants.BINDER_TRANSACTION_setPermissionExpiry, data, reply, 0
+            )
+            reply.readException()
+            reply.readInt() == 1
+        } catch (e: Throwable) {
+            LOGGER.w(e, "setPermissionExpiry")
+            false
+        } finally {
+            reply.recycle()
+            data.recycle()
+        }
+    }
+
     fun granted(packageName: String, uid: Int): Boolean {
         return if (Shizuku.isPreV11()) {
             ShizukuSystemApis.checkPermission(Manifest.permission.API_V23, packageName, uid / 100000) == PackageManager.PERMISSION_GRANTED

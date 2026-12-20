@@ -2,6 +2,7 @@ package moe.shizuku.manager.module
 
 import android.os.Build
 import android.os.SystemClock
+import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.net.URI
@@ -121,7 +122,8 @@ object ModuleCatalog {
      *
      * gh-proxy serves the REST API as well as files; the other two refuse API requests, so they
      * are only used for raw files and release assets. No token or other credential is sent to
-     * any of them, and only public GitHub URLs are ever proxied.
+     * any of them, and only public GitHub URLs are ever proxied. Proxies carry metadata only:
+     * a module zip is fetched directly in [download], never through a mirror.
      */
     private const val GH_PROXY = "https://gh-proxy.com/"
     private val API_MIRRORS = listOf(GH_PROXY)
@@ -428,27 +430,45 @@ object ModuleCatalog {
             throw failure ?: ModuleCatalogException("The download could not be reached.")
         }
 
-    /** The bytes of an asset. A module is a few hundred kilobytes at most, so it is held whole. */
+    /**
+     * The bytes of a module zip.
+     *
+     * Unlike metadata, a module zip is code that will run with shell access, so
+     * it is never fetched through a third-party proxy: a proxy that can rewrite
+     * the archive owns the module. The URL must be https and is fetched
+     * directly, streamed under a hard size cap rather than read whole however
+     * large the answer claims to be.
+     */
     suspend fun download(url: String): ByteArray =
         withContext(Dispatchers.IO) {
-            var failure: Exception? = null
-
-            for (candidate in candidateUrls(url)) {
-                try {
-                    return@withContext open(candidate).use { response ->
-                        response.body?.bytes()
-                            ?: throw ModuleCatalogException("The download came back empty.")
-                    }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    failure = e
-                    if (!canTryAnother(e)) break
-                }
+            val parsed = url.toHttpUrlOrNull()
+                ?: throw ModuleCatalogException("The download address is not a valid URL.")
+            if (!parsed.isHttps) {
+                throw ModuleCatalogException("The download address is not https, so it was not fetched.")
             }
-
-            throw failure ?: ModuleCatalogException("The download could not be reached.")
+            open(url).use { response ->
+                val body = response.body
+                    ?: throw ModuleCatalogException("The download came back empty.")
+                body.byteStream().use { readCapped(it, MAX_MODULE_BYTES, "module") }
+            }
         }
+
+    /** Reads [stream] whole, refusing anything over [limit] bytes. */
+    private fun readCapped(stream: InputStream, limit: Long, what: String): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(64 * 1024)
+        var total = 0L
+        while (true) {
+            val read = stream.read(buffer)
+            if (read < 0) break
+            total += read
+            if (total > limit) {
+                throw ModuleCatalogException("The $what download is larger than ${limit / (1024 * 1024)} MB, so it was not fetched.")
+            }
+            out.write(buffer, 0, read)
+        }
+        return out.toByteArray()
+    }
 
     private fun get(url: String): String {
         var failure: Exception? = null
@@ -469,7 +489,10 @@ object ModuleCatalog {
 
     private fun getOnce(url: String, httpClient: OkHttpClient = client): String =
         open(url, httpClient).use { response ->
-            response.body?.string() ?: throw ModuleCatalogException("The answer came back empty.")
+            val body = response.body
+                ?: throw ModuleCatalogException("The answer came back empty.")
+            body.byteStream().use { readCapped(it, MAX_METADATA_BYTES, "metadata") }
+                .toString(Charsets.UTF_8)
         }
 
     private fun open(url: String, httpClient: OkHttpClient = client): Response {
@@ -529,6 +552,12 @@ object ModuleCatalog {
     private val verified = ConcurrentHashMap<String, Boolean>()
 
     private const val USER_AGENT = "Shizaki"
+
+    /** The largest module zip accepted: modules are a few hundred kilobytes. */
+    private const val MAX_MODULE_BYTES = 64L * 1024 * 1024
+
+    /** The largest metadata answer accepted (index, releases, manifests). */
+    private const val MAX_METADATA_BYTES = 16L * 1024 * 1024
 
     /**
      * What a failed call means to the person who made it.

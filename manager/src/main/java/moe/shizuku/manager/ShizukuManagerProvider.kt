@@ -58,7 +58,7 @@ class ShizukuManagerProvider : ShizukuProvider() {
                                     reply!!.putParcelable(EXTRA_BINDER, BinderContainer(Shizuku.getBinder()))
                                     reply
                                 } catch (e: Throwable) {
-                                    LOGGER.e(e, "attachUserService $token")
+                                    LOGGER.e(e, "attachUserService")
                                     null
                                 }
                             }

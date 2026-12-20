@@ -249,7 +249,32 @@ object Diag {
      * cannot drift apart.
      */
     fun line(entry: Entry): String =
-        "${stamp(entry.at)} ${entry.level} ${entry.tag}: ${entry.message}"
+        "${stamp(entry.at)} ${entry.level} ${entry.tag}: ${redact(entry.message)}"
+
+    private val TOKEN_ASSIGNMENT =
+        Regex("""(?i)(auth_token|auth|token)(["'\s]*[:=]["'\s]*)([A-Za-z0-9._\-+/=]{4,})""")
+
+    /**
+     * A log line with credentials taken out, for the copies that leave the
+     * phone: the export, the share sheet and the bug report all read through
+     * [line]. The current auth token is removed wherever it appears, and so
+     * is anything shaped like a token assignment, because a line that quoted
+     * an intent or a command line carries the token inside prose nobody
+     * reviewed for it.
+     */
+    fun redact(message: String): String {
+        var result = TOKEN_ASSIGNMENT.replace(message) { match ->
+            "${match.groupValues[1]}${match.groupValues[2]}<redacted>"
+        }
+        val current = runCatching {
+            moe.shizuku.manager.ShizukuSettings.getPreferences()
+                ?.getString("auth_token", null)
+        }.getOrNull()
+        if (!current.isNullOrEmpty()) {
+            result = result.replace(current, "<redacted>")
+        }
+        return result
+    }
 
     /** `HH:mm:ss.SSS`, the shape a log line wants. */
     fun stamp(at: Long): String =

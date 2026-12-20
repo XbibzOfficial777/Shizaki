@@ -58,10 +58,10 @@ public class ShizukuUserServiceManager extends UserServiceManager {
                 }
 
                 if (newSourceDir == null) {
-                    LOGGER.v("remove record %s because package %s has been removed", record.token, packageName);
+                    LOGGER.v("remove user service record because package %s has been removed", packageName);
                     record.removeSelf();
                 } else {
-                    LOGGER.v("update apk listener for record %s since package %s is upgrading", record.token, packageName);
+                    LOGGER.v("update apk listener since package %s is upgrading", packageName);
                     ApkChangedObservers.stop(this);
                     ApkChangedObservers.start(newSourceDir, this);
                 }

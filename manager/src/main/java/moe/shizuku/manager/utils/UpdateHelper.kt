@@ -386,14 +386,15 @@ object UpdateHelper {
      *
      * The APK goes to `pm install` over stdin (`-S` takes the byte count), which is the one way to
      * hand it a file that leaves nothing behind: a copy in shared storage would be a second 36 MB
-     * of the same APK sitting in the app's directory after every update. `-d` is there because a
-     * downgrade is a legitimate update on a phone that has moved back to a release.
+     * of the same APK sitting in the app's directory after every update. No `-d`: the updater
+     * only ever offers something newer, and silently allowing a downgrade would let a stale or
+     * swapped APK roll the app back to a version with known holes.
      *
      * False on any failure - no server, no permission, a refused install - and the caller falls
      * back to the session installer, which asks the user instead.
      */
     private suspend fun installWithShizuku(apk: File): Boolean = withContext(Dispatchers.IO) {
-        val process = newShellProcess("pm install -r -d -S ${apk.length()}")
+        val process = newShellProcess("pm install -r -S ${apk.length()}")
             ?: return@withContext false
 
         try {
@@ -423,6 +424,9 @@ object UpdateHelper {
      * handful of tab switches is enough to earn a rate limit.
      */
     private const val CACHE_TTL_MS = 5 * 60 * 1000L
+
+    /** The largest update APK accepted, whatever the release listing claims. */
+    private const val MAX_UPDATE_BYTES = 512L * 1024 * 1024
 
     private suspend fun fetchLatestRelease(useCache: Boolean = true): Release =
         withContext(Dispatchers.IO) {
@@ -510,7 +514,32 @@ object UpdateHelper {
      * A release whose asset carries no usable digest is refused outright: installing an
      * unverifiable APK is not an option.
      */
+    /**
+     * Whether [url] is a release asset of this project on GitHub, and nothing
+     * else. The digest already proves the bytes; this proves the address the
+     * bytes were asked from, so a tampered or redirected release listing
+     * cannot point the updater at an APK hosted somewhere else.
+     */
+    private fun isTrustedReleaseUrl(url: String): Boolean {
+        val parsed = runCatching { java.net.URI(url) }.getOrNull() ?: return false
+        if (parsed.scheme != "https" || parsed.host != "github.com") return false
+        val segments = parsed.path.orEmpty().split('/').filter { it.isNotEmpty() }
+        return segments.size >= 6 &&
+            segments[0] == "XbibzOfficial777" &&
+            segments[1] == "Shizaki" &&
+            segments[2] == "releases" &&
+            segments[3] == "download"
+    }
+
     private suspend fun Release.downloadVerified(): File? = withContext(Dispatchers.IO) {
+        if (!isTrustedReleaseUrl(url)) {
+            Diag.warn("UpdateHelper", "release $version asset URL is not a GitHub release of this project; refusing to download it")
+            return@withContext null
+        }
+        if (filename.isBlank() || filename != File(filename).name) {
+            Diag.warn("UpdateHelper", "release $version asset name is not a plain file name; refusing to download it")
+            return@withContext null
+        }
         if (!isValidSha256Digest(digest)) {
             Diag.warn("UpdateHelper", "release $version asset $filename has no usable SHA-256 digest; refusing to download it")
             return@withContext null
@@ -546,6 +575,11 @@ object UpdateHelper {
                             if (read < 0) break
                             output.write(buffer, 0, read)
                             downloaded += read
+                            if (downloaded > MAX_UPDATE_BYTES ||
+                                (sizeBytes > 0 && downloaded > sizeBytes)
+                            ) {
+                                throw IOException("update download larger than the release asset")
+                            }
                             val percent = downloadPercent(downloaded, total)
                             if (percent != null && percent != lastPercent) {
                                 lastPercent = percent

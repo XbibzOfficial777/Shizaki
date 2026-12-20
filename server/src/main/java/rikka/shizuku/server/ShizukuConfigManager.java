@@ -246,6 +246,39 @@ public class ShizukuConfigManager extends ConfigManager {
                     continue;
                 }
 
+                // A recorded grant is restored only for the signer it was made
+                // to and only until its deadline. A different signer under the
+                // same UID/package - a reinstall by somebody else, a recycled
+                // UID - loses the record instead of inheriting the grant, and
+                // an expired temporary grant is not brought back by a restart.
+                // Records from before signer hashes existed carry none; they
+                // are filled in at the next attach, so they pass here.
+                ShizukuConfig.PackageEntry recordedEntry = find(uid);
+                if (recordedEntry != null && recordedEntry.isAllowed()) {
+                    boolean expired = recordedEntry.isExpired(System.currentTimeMillis());
+                    String currentHash = recordedEntry.signingCertSha256 != null
+                            ? SigningCertHash.of(pi.packageName, UserHandleCompat.getUserId(uid))
+                            : null;
+                    boolean signerChanged = recordedEntry.signingCertSha256 != null
+                            && currentHash != null
+                            && !recordedEntry.signingCertSha256.equals(currentHash);
+                    if (expired || signerChanged) {
+                        LOGGER.i("remove config for uid %d since %s", uid,
+                                expired ? "its grant expired" : "its signing certificate changed");
+                        remove(uid);
+                        Android17Compat.revokeRuntimePermission(pi.packageName, PERMISSION,
+                                UserHandleCompat.getUserId(uid));
+                        continue;
+                    }
+                    if (recordedEntry.signingCertSha256 != null && currentHash == null) {
+                        // The signer could not be read, which is not evidence it
+                        // is the same one: do not restore the grant this start.
+                        LOGGER.w("cannot read signing certificate of %s; not restoring its grant",
+                                pi.packageName);
+                        continue;
+                    }
+                }
+
                 List<String> packages = new ArrayList<>();
                 packages.add(pi.packageName);
 
@@ -409,6 +442,59 @@ public class ShizukuConfigManager extends ConfigManager {
     public void remove(int uid) {
         synchronized (this) {
             removeLocked(uid);
+        }
+    }
+
+    /** Records the signer a grant belongs to; a no-op without a record or a hash. */
+    public void setSigningCertHash(int uid, String hash) {
+        if (hash == null) return;
+        synchronized (this) {
+            ShizukuConfig.PackageEntry entry = findLocked(uid);
+            if (entry == null || hash.equals(entry.signingCertSha256)) return;
+            entry.signingCertSha256 = hash;
+            scheduleWriteLocked();
+        }
+    }
+
+    /**
+     * Stores the deadline of a temporary grant (0 clears it). The record is
+     * created if needed so a deadline set before the grant lands is not lost;
+     * a placeholder carries no flags and grants nothing by itself.
+     */
+    public void setExpiresAt(int uid, long expiresAtMillis) {
+        synchronized (this) {
+            ShizukuConfig.PackageEntry entry = findLocked(uid);
+            if (entry == null) {
+                if (expiresAtMillis <= 0) return;
+                entry = new ShizukuConfig.PackageEntry(uid, 0);
+                config.packages.add(entry);
+            }
+            long value = Math.max(0, expiresAtMillis);
+            if (entry.expiresAtMillis == value) return;
+            entry.expiresAtMillis = value;
+            scheduleWriteLocked();
+        }
+    }
+
+    /** A snapshot of the records, for sweeps that must not hold the lock while acting. */
+    public List<ShizukuConfig.PackageEntry> entriesSnapshot() {
+        synchronized (this) {
+            return new ArrayList<>(config.packages);
+        }
+    }
+
+    /** Removes every record naming [packageName]; returns what was removed. */
+    public List<ShizukuConfig.PackageEntry> removeByPackage(String packageName) {
+        synchronized (this) {
+            List<ShizukuConfig.PackageEntry> removed = new ArrayList<>();
+            for (ShizukuConfig.PackageEntry entry : new ArrayList<>(config.packages)) {
+                if (entry.packages != null && entry.packages.contains(packageName)) {
+                    config.packages.remove(entry);
+                    removed.add(entry);
+                }
+            }
+            if (!removed.isEmpty()) scheduleWriteLocked();
+            return removed;
         }
     }
 }

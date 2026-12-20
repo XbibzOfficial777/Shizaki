@@ -90,8 +90,68 @@ object SettingsBackup {
         "running_start_method",
         "ringer_lock_mode",
         "server_ran_since_boot",
-        "setup_done"
+        "setup_done",
+        // Security switches are this install's own decision. A backup file -
+        // which anyone can hand the user - must not be able to turn the intent
+        // token or grant authentication off by being restored.
+        "require_intent_token",
+        "require_grant_authentication"
     )
+
+    /** The largest backup file read: settings are kilobytes, not megabytes. */
+    private const val MAX_BACKUP_BYTES = 1024 * 1024
+    private const val MAX_ENTRIES_PER_SECTION = 5000
+    private const val MAX_STRING_LENGTH = 256 * 1024
+    private const val MAX_SET_SIZE = 1000
+
+    /**
+     * Keys a restore may write: an allowlist, not a denylist.
+     *
+     * The named settings come from [ShizukuSettings.Keys] itself so a new
+     * setting is restorable without editing this file, plus the keys other
+     * features keep in the same files. Anything else in a backup - a key this
+     * build does not know, or one planted in a hand-edited file - is dropped
+     * instead of parked in the preferences for some future code to trust.
+     * [EXCLUDED_KEYS] still wins over this list.
+     */
+    private val RESTORABLE_KEYS: Set<String> by lazy {
+        val fromSettings = ShizukuSettings.Keys::class.java.fields
+            .filter { it.type == String::class.java }
+            .mapNotNull { runCatching { it.get(null) as? String }.getOrNull() }
+        (fromSettings + listOf(
+            // accessibility keep-alive file
+            "enabled", "auto_boot", "pinned",
+            // shell bookmarks file
+            "bookmarks",
+            // features that keep their own keys in the settings file
+            "activities_saved", "adb_root", "adb_wifi_enabled",
+            "firewall_blocked_packages", "firewall_mobile_only_packages",
+            "force_dark_apps", "force_dark_enabled", "force_dark_system_theme",
+            "force_normal",
+            "hiding_disabled_signals", "hiding_hidden_keys",
+            "hiding_restart_on_open", "hiding_restore_delay_seconds",
+            "hiding_vpn_chosen",
+            "labs_pinned_apps",
+            "module_access_mode", "module_allow_background",
+            "rotation_applied", "rotation_base", "rotation_enabled", "rotation_modes",
+            "voice_interaction_service"
+        )).toSet()
+    }
+
+    /** Per-package/per-module keys, restored by prefix; the suffix is checked in [isRestorable]. */
+    private val RESTORABLE_PREFIXES = listOf(
+        "permission_expiry_", "permission_expires_", "grant_expiry_", "grant_expires_",
+        "firewall_app_mode_",
+        "hiding_apps_",
+        "labs_gate_",
+        "labs_kept_",
+        "labs_sort_keep_place_",
+        "labs_sort_order_",
+        "module_source_",
+        "module_trusted_"
+    )
+
+    private val KEY_SHAPE = Regex("[A-Za-z0-9_.\-:]{1,256}")
 
     /** The values remembered to put a hidden setting back, which are not settings themselves. */
     private val EXCLUDED_PREFIXES = listOf("hiding_originals_")
@@ -206,10 +266,20 @@ object SettingsBackup {
     /** Reads a backup chosen by the user, or null when the file is not one of ours. */
     fun read(context: Context, uri: Uri): Backup? {
         return runCatching {
-            val text = context.contentResolver.openInputStream(uri)
-                ?.bufferedReader(Charsets.UTF_8)
-                ?.use { it.readText() }
-                ?: return@runCatching null
+            val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
+                val out = java.io.ByteArrayOutputStream()
+                val buffer = ByteArray(64 * 1024)
+                var total = 0
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    total += read
+                    if (total > MAX_BACKUP_BYTES) return@runCatching null
+                    out.write(buffer, 0, read)
+                }
+                out.toByteArray()
+            } ?: return@runCatching null
+            val text = bytes.toString(Charsets.UTF_8)
 
             val root = JSONObject(text)
             // The legacy name is the same file from before the rename, not a different format:
@@ -255,25 +325,28 @@ object SettingsBackup {
         }
 
         val editor = preferences.edit()
-        preferences.all.keys.filter(::isEligible).forEach(editor::remove)
-        val settings = backup.settings.filterKeys(::isEligible)
+        preferences.all.keys.filter(::isRestorable).forEach(editor::remove)
+        val settings = backup.settings.filterKeys(::isRestorable)
         settings.forEach { (key, value) -> value.write(editor, key) }
         if (!editor.commit()) return@synchronized null
 
         var applied = settings.size
         val accessibility = accessibilityPreferences(context)
-        val accessibilityEditor = accessibility.edit().clear()
-        // The same eligibility the export applied: a hand-edited file must not be able to park
-        // an excluded key in a side file the main preferences would have refused.
-        backup.accessibility.filterKeys(::isEligible).forEach { (key, value) ->
+        val accessibilityEditor = accessibility.edit()
+        accessibility.all.keys.filter(::isRestorable).forEach(accessibilityEditor::remove)
+        // The same allowlist the main file got: a hand-edited file must not be able to park
+        // a key in a side file that the main preferences would have refused.
+        backup.accessibility.filterKeys(::isRestorable).forEach { (key, value) ->
             value.write(accessibilityEditor, key)
             applied++
         }
         if (!accessibilityEditor.commit()) return@synchronized null
 
         backup.bookmarks?.let { bookmarks ->
-            val bookmarksEditor = bookmarkPreferences(context).edit().clear()
-            bookmarks.filterKeys(::isEligible).forEach { (key, value) ->
+            val bookmarksPrefs = bookmarkPreferences(context)
+            val bookmarksEditor = bookmarksPrefs.edit()
+            bookmarksPrefs.all.keys.filter(::isRestorable).forEach(bookmarksEditor::remove)
+            bookmarks.filterKeys(::isRestorable).forEach { (key, value) ->
                 value.write(bookmarksEditor, key)
                 applied++
             }
@@ -327,6 +400,19 @@ object SettingsBackup {
             Context.MODE_PRIVATE
         )
 
+    /**
+     * Whether a restore may write [key]: on the allowlist (or a known
+     * per-package prefix), well-formed, and not excluded. The security
+     * switches are in [EXCLUDED_KEYS], so they are never restored - and
+     * because apply only removes restorable keys, restoring cannot clear
+     * them either.
+     */
+    private fun isRestorable(key: String): Boolean {
+        if (key in EXCLUDED_KEYS || EXCLUDED_PREFIXES.any { key.startsWith(it) }) return false
+        if (!KEY_SHAPE.matches(key)) return false
+        return key in RESTORABLE_KEYS || RESTORABLE_PREFIXES.any { key.startsWith(it) }
+    }
+
     private fun isEligible(key: String): Boolean =
         PERMISSION_EXPIRY_PREFIXES.any { key.startsWith(it) } ||
             (key !in EXCLUDED_KEYS && EXCLUDED_PREFIXES.none { key.startsWith(it) })
@@ -334,6 +420,7 @@ object SettingsBackup {
     private fun shellAvailable(): Boolean = runCatching { Shizuku.pingBinder() }.getOrDefault(false)
 
     private fun decodePackages(array: JSONArray): Set<String>? {
+        if (array.length() > MAX_ENTRIES_PER_SECTION) return null
         val packages = mutableSetOf<String>()
         for (index in 0 until array.length()) {
             val packageName = array.opt(index) as? String ?: return null
@@ -352,10 +439,12 @@ object SettingsBackup {
     }
 
     private fun decode(json: JSONObject): Map<String, Value>? {
+        if (json.length() > MAX_ENTRIES_PER_SECTION) return null
         val result = mutableMapOf<String, Value>()
         val keys = json.keys()
         while (keys.hasNext()) {
             val key = keys.next()
+            if (!KEY_SHAPE.matches(key)) return null
             val value = json.optJSONObject(key)?.let(::decodeValue) ?: return null
             result[key] = value
         }
@@ -387,20 +476,32 @@ object SettingsBackup {
     private fun decodeValue(json: JSONObject): Value? {
         if (!json.has(KEY_VALUE)) return null
 
+        // Types are checked, not coerced: a backup that says "boolean" and
+        // carries a string is malformed or hand-edited, and guessing what it
+        // meant is how a security switch ends up flipped by a file.
+        val raw = json.opt(KEY_VALUE)
         return when (json.optString(KEY_TYPE)) {
-            "boolean" -> Value.Bool(json.optBoolean(KEY_VALUE))
-            "string" -> Value.Text(json.optString(KEY_VALUE))
-            "int" -> (json.opt(KEY_VALUE) as? Number)?.let { Value.IntValue(it.toInt()) }
-            "long" -> (json.opt(KEY_VALUE) as? Number)?.let { Value.LongValue(it.toLong()) }
-            "float" -> (json.opt(KEY_VALUE) as? Number)
+            "boolean" -> (raw as? Boolean)?.let { Value.Bool(it) }
+            "string" -> (raw as? String)
+                ?.takeIf { it.length <= MAX_STRING_LENGTH }
+                ?.let { Value.Text(it) }
+            "int" -> (raw as? Number)
+                ?.takeIf { it.toDouble() % 1.0 == 0.0 && it.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble() }
+                ?.let { Value.IntValue(it.toInt()) }
+            "long" -> (raw as? Number)
+                ?.takeIf { it.toDouble() % 1.0 == 0.0 }
+                ?.let { Value.LongValue(it.toLong()) }
+            "float" -> (raw as? Number)
                 ?.let { it.toFloat().takeIf { value -> value.isFinite() } }
                 ?.let { Value.FloatValue(it) }
 
             "string_set" -> {
                 val array = json.optJSONArray(KEY_VALUE) ?: return null
+                if (array.length() > MAX_SET_SIZE) return null
                 val values = mutableSetOf<String>()
                 for (index in 0 until array.length()) {
                     val item = array.opt(index) as? String ?: return null
+                    if (item.length > MAX_STRING_LENGTH) return null
                     values.add(item)
                 }
                 Value.StringSetValue(values)

@@ -27,6 +27,7 @@ object ApkSigner {
     private const val KEY_PASS = "keypass"
     private const val KEYSTORE_NAME = "signing-key.bks"
     private const val KEYSTORE_PASS = "storepass"
+    private const val MAX_KEYSTORE_BYTES = 1024L * 1024
 
     init {
         if (Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) == null)
@@ -52,30 +53,49 @@ object ApkSigner {
             .setOutputApk(output)
             .setV1SigningEnabled(false)
             .setV2SigningEnabled(true)
-            .setV3SigningEnabled(false)
+            .setV3SigningEnabled(true)
             .build()
             .sign()
     }
 
-    fun getSigningKey(createIfNeeded: Boolean = false): PrivateKeyEntry =
-        if (keystoreFile.exists()) {
-            loadKey()
-        } else try {
-            getSelfSigningKey()
-        } catch (e: IOException) {
-            if (createIfNeeded) createSigningKey()
-            else throw IllegalStateException("Signing key does not exist")
-        }
+    fun getSigningKey(createIfNeeded: Boolean = false): PrivateKeyEntry {
+        if (keystoreFile.exists()) return loadKey()
+        // Legacy migration, once: copies installed before the key stopped being
+        // embedded in the APK carry it as an asset. Extract that copy into the
+        // private files directory and verify it really is this app's key; APKs
+        // built now never contain the asset, so this path simply finds nothing.
+        migrateLegacyAssetKey()?.let { return it }
+        if (createIfNeeded) return createSigningKey()
+        throw IllegalStateException("Signing key does not exist")
+    }
 
-    private fun getSelfSigningKey(): PrivateKeyEntry {
-        appContext.assets.open(KEYSTORE_NAME).use { input ->
+    private fun migrateLegacyAssetKey(): PrivateKeyEntry? {
+        val input = try {
+            appContext.assets.open(KEYSTORE_NAME)
+        } catch (e: IOException) {
+            return null
+        }
+        input.use {
             keystoreFile.outputStream().use { output ->
-                input.copyTo(output)
+                val buffer = ByteArray(8192)
+                var total = 0L
+                while (true) {
+                    val read = it.read(buffer)
+                    if (read < 0) break
+                    total += read
+                    require(total <= MAX_KEYSTORE_BYTES) { "Legacy signing key asset is too large" }
+                    output.write(buffer, 0, read)
+                }
             }
         }
-
-        val key = loadKey()
+        val key = try {
+            loadKey()
+        } catch (e: Exception) {
+            keystoreFile.delete()
+            throw IllegalStateException("Legacy signing key could not be read", e)
+        }
         if (!key.matchesAppCert()) {
+            keystoreFile.delete()
             throw IllegalStateException("Signing key does not match app certificate")
         }
         return key
@@ -93,7 +113,7 @@ object ApkSigner {
 
     private fun generatePrivateKeyAndCert(): PrivateKeyCertificatePair {
         val keyPair = KeyPairGenerator.getInstance("RSA").apply {
-            initialize(2048)
+            initialize(3072)
         }.generateKeyPair()
 
         val now = Date()

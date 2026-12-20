@@ -52,7 +52,13 @@ internal fun authenticateIntent(context: Context, intent: Intent): Boolean {
             )
             false
         }
-        authToken != expectedToken -> {
+        // Constant-time: the token is the whole credential for these intents,
+        // and a comparison that stops at the first wrong character tells a
+        // sender guessing it how much of the guess was right.
+        !java.security.MessageDigest.isEqual(
+            authToken.toByteArray(Charsets.UTF_8),
+            expectedToken.toByteArray(Charsets.UTF_8)
+        ) -> {
             context.notifyAuthError(
                 R.string.notification_auth_invalid_title,
                 R.string.notification_auth_invalid_message

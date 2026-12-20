@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
+    <!-- settings.xml holds per-install secrets (the intent auth token, the ADB
+         key) alongside ordinary settings, and files/ holds the stealth
+         signing key. None of that belongs in a cloud backup: a restored copy
+         must mint its own credentials, not inherit this install's. -->
     <cloud-backup>
-        <include
+        <exclude
             domain="sharedpref"
             path="settings.xml" />
+        <exclude
+            domain="file"
+            path="signing-key.bks" />
     </cloud-backup>
     <device-transfer>
         <include

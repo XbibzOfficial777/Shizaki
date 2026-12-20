@@ -25,7 +25,11 @@ import rikka.shizuku.Shizuku
  * (see SettingsBackup): "this app until Friday" is a choice the user made, and an expiry
  * restored already in the past reads as expired, which is the safe direction.
  *
- * Enforcement is [enforceExpired], run by [PermissionExpiryWorker]: a one-time request armed
+ * The deadline is also pushed to the server (see [AuthorizationManager.setPermissionExpiry]),
+ * which stores it in its own grant record and refuses the client once it passes - including
+ * mid-session and across manager restarts. Enforcement here is the backstop for a server that
+ * was down when the deadline was set: [enforceExpired], run by [PermissionExpiryWorker]: a
+ * one-time request armed
  * for the next deadline, plus an hourly periodic backstop for everything a single alarm
  * cannot promise - the server being down when the deadline passes, the clock moving, the
  * device being off. An expired entry is removed only after its revoke actually ran; while
@@ -62,6 +66,7 @@ object PermissionExpiry {
             return
         }
         prefs(context).edit().putLong(key(packageName, uid), expiresAtMillis).apply()
+        pushToServer(uid, expiresAtMillis)
         Diag.info(TAG, "Access for $packageName (uid $uid) expires at $expiresAtMillis")
         schedule(context)
     }
@@ -69,7 +74,21 @@ object PermissionExpiry {
     /** Makes the access permanent again by forgetting its deadline. The grant is untouched. */
     fun clear(context: Context, packageName: String, uid: Int) {
         prefs(context).edit().remove(key(packageName, uid)).apply()
+        pushToServer(uid, 0L)
         schedule(context)
+    }
+
+    /**
+     * Hands a deadline to the server off the calling thread. A failure is not
+     * fatal: the stored copy stays, and [enforceExpired] re-pushes every
+     * deadline whenever it runs, so a server that was down catches up.
+     */
+    private fun pushToServer(uid: Int, expiresAtMillis: Long) {
+        Thread {
+            if (!AuthorizationManager.setPermissionExpiry(uid, expiresAtMillis)) {
+                Diag.warn(TAG, "Server did not take the expiry for uid $uid yet")
+            }
+        }.apply { isDaemon = true }.start()
     }
 
     /** The deadline for this app, or null when its access is permanent (or not granted). */
@@ -98,6 +117,13 @@ object PermissionExpiry {
      * before returning, so callers never have to remember to re-arm after enforcing.
      */
     fun enforceExpired(context: Context): Int {
+        // Re-push every deadline first: one set while the server was down is
+        // only in these preferences until now, and the server enforcing it is
+        // the point. Already-expired deadlines are pushed too; the server
+        // ends those grants on receipt.
+        for (entry in all(context)) {
+            AuthorizationManager.setPermissionExpiry(entry.uid, entry.expiresAtMillis)
+        }
         val now = System.currentTimeMillis()
         val expired = all(context).filter { it.expiresAtMillis <= now }
         if (expired.isEmpty()) {

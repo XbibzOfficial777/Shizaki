@@ -23,6 +23,9 @@ import kotlin.coroutines.resume
 object GrantAuthenticator {
 
     suspend fun authenticate(activity: FragmentActivity): Boolean {
+        // A fresh install that reaches a grant before the setup screen gets
+        // its defaults here too, not only from MainActivity.
+        ShizukuSettings.applyFreshInstallDefaults(activity)
         if (!ShizukuSettings.getRequireGrantAuthentication()) return true
         if (activity.isFinishing) return false
 

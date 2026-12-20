@@ -27,6 +27,14 @@ object FileOperations {
     /** How much is moved between the two descriptors at a time. */
     private const val Chunk = 64 * 1024
 
+    /**
+     * Extraction ceilings. A zip bomb is a small file that unpacks without
+     * end; these bounds are far above a real app-data archive or module and
+     * still stop an archive from filling the device.
+     */
+    private const val MAX_EXTRACT_ENTRIES = 200_000
+    private const val MAX_EXTRACT_BYTES = 16L * 1024 * 1024 * 1024
+
     enum class Stage { COPYING, MOVING, DELETING, COMPRESSING, EXTRACTING }
 
     /** How far along an operation is, in bytes where bytes are being moved and in files where not. */
@@ -180,9 +188,16 @@ object FileOperations {
             ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { input ->
                 ZipInputStream(input).use { zip ->
                     var done = 0L
+                    var entries = 0
                     while (true) {
                         if (cancelled()) return@run Outcome.Cancelled
                         val entry = zip.nextEntry ?: break
+                        entries++
+                        if (entries > MAX_EXTRACT_ENTRIES) {
+                            return@run Outcome.Failed(
+                                "archive has more than $MAX_EXTRACT_ENTRIES entries; refusing to extract it"
+                            )
+                        }
                         val entryName = entry.name
 
                         // Zip-slip: an archive may name `../../etc/passwd`, and following that
@@ -198,7 +213,10 @@ object FileOperations {
                         } else {
                             ParcelFileDescriptor.AutoCloseOutputStream(
                                 PrivilegedFiles.openWrite(target)
-                            ).use { out -> done += pump(zip, out, cancelled) ?: return@run Outcome.Cancelled }
+                            ).use { out ->
+                                done += pump(zip, out, cancelled, MAX_EXTRACT_BYTES - done)
+                                    ?: return@run Outcome.Cancelled
+                            }
                         }
                         zip.closeEntry()
                         onProgress(Progress(Stage.EXTRACTING, name(entryName), done, entry.size.coerceAtLeast(0)))
@@ -330,15 +348,23 @@ object FileOperations {
     }
 
     /** Moves bytes until the input ends, reporting how many, or null when it was cancelled. */
-    private fun pump(input: InputStream, output: OutputStream, cancelled: () -> Boolean): Long? {
+    private fun pump(
+        input: InputStream,
+        output: OutputStream,
+        cancelled: () -> Boolean,
+        limit: Long = Long.MAX_VALUE
+    ): Long? {
         val buffer = ByteArray(Chunk)
         var moved = 0L
         while (true) {
             if (cancelled()) return null
             val read = input.read(buffer)
             if (read <= 0) break
-            output.write(buffer, 0, read)
             moved += read
+            if (moved > limit) {
+                throw IOException("archive extracts to more than ${MAX_EXTRACT_BYTES / (1024 * 1024 * 1024)} GB; refusing to extract it")
+            }
+            output.write(buffer, 0, read)
         }
         // Flushed rather than left to close: a zip is finished by its own close, and a stream that
         // is still holding the tail is how the last chunk goes missing.
