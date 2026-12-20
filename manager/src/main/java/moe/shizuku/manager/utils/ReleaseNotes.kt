@@ -89,7 +89,6 @@ private fun humanizeCommit(line: String): String {
     }
     val scope = match.groupValues[3].trim()
     val subject = match.groupValues[4].trim()
-        .replaceFirstChar { it.uppercaseChar() }
     return if (scope.isEmpty()) subject
     else "${scope.replaceFirstChar { it.uppercaseChar() }}: $subject"
 }

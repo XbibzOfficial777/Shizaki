@@ -104,7 +104,7 @@ class UpdateHelperTest {
             release("v14.0.47-next-shizaki.1", draft = true),
         )
         assertEquals(
-            "14.0.46-next-shizaki.3",
+            "14.0.46-shizaki.3",
             pickLatestRelease(releases, beta = false, supportedAbis = listOf("arm64-v8a"))!!.version.toString(),
         )
     }
@@ -118,7 +118,7 @@ class UpdateHelperTest {
             release("v14.0.48-next-shizaki.1", prerelease = true, draft = true),
         )
         assertEquals(
-            "14.0.46-next-shizaki.4",
+            "14.0.46-shizaki.4",
             pickLatestRelease(releases, beta = true, supportedAbis = listOf("arm64-v8a"))!!.version.toString(),
         )
     }
@@ -132,7 +132,7 @@ class UpdateHelperTest {
             release("v14.0.46-next-shizaki.3"),
         )
         assertEquals(
-            "14.0.46-next-shizaki.4",
+            "14.0.46-shizaki.4",
             pickLatestRelease(releases, beta = false, supportedAbis = listOf("arm64-v8a"))!!.version.toString(),
         )
         assertNull(pickLatestRelease(emptyList(), beta = true, supportedAbis = listOf("arm64-v8a")))

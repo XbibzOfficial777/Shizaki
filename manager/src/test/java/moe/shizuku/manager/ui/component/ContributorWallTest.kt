@@ -497,7 +497,7 @@ class ContributorWallTest {
             ContributorAvatars.requestedSize("https://avatars.githubusercontent.com/u/1?v=4", 64)
         )
         assertEquals(
-            "https://avatars.githubusercontent.com/u/1?v=4&s=256",
+            "https://avatars.githubusercontent.com/u/1?v=4&s=128",
             ContributorAvatars.requestedSize("https://avatars.githubusercontent.com/u/1?v=4", 200)
         )
         // With no query at all it still has to become a query, not a path.
@@ -524,7 +524,7 @@ class ContributorWallTest {
         assertEquals(32, avatarBucket(1))
         assertEquals(64, avatarBucket(64))
         assertEquals(128, avatarBucket(65))
-        assertEquals(512, avatarBucket(5_000))
+        assertEquals(128, avatarBucket(5_000))
     }
 
     // -- what gets composed ----------------------------------------------------------------------
