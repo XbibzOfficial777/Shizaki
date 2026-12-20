@@ -151,7 +151,7 @@ object SettingsBackup {
         "module_trusted_"
     )
 
-    private val KEY_SHAPE = Regex("[A-Za-z0-9_.\-:]{1,256}")
+    private val KEY_SHAPE = Regex("[A-Za-z0-9_.\\-:]{1,256}")
 
     /** The values remembered to put a hidden setting back, which are not settings themselves. */
     private val EXCLUDED_PREFIXES = listOf("hiding_originals_")
