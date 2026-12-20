@@ -277,7 +277,7 @@
     <string name="force_dark_notification_title">Mode gelap paksa aktif</string>
     <string name="force_dark_notification_text">Sebuah aplikasi yang ada dalam daftar paksa mode gelap sedang terbuka</string>
     <string name="force_dark_notification_watching">Menunggu aplikasi dalam daftar terbuka</string>
-    <string name="tab_activities">Peluncur aktifitas</string>
+    <string name="tab_activities">Peluncur aktivitas</string>
     <string name="tab_power">Daya</string>
     <string name="power_description">Mulai ulang atau matikan layar tanpa menggunakan tombol ponsel.</string>
     <string name="power_needs_shizuku">Jalankan Shizaki terlebih dahulu untuk menggunakan opsi ini.</string>
@@ -521,7 +521,7 @@
     <string name="uid_name_root">root</string>
     <string name="uid_name_system">sistem</string>
     <string name="uid_name_shell">shell</string>
-    <string name="home_device_manager_version">Versi menejer</string>
+    <string name="home_device_manager_version">Versi pengelola</string>
     <string name="home_device_android_version">Versi Android</string>
     <string name="home_device_kernel_version">Versi kernel</string>
     <string name="home_device_model">Model perangkat</string>
@@ -1170,7 +1170,7 @@
     <string name="settings_run_setup_summary">Langkah-langkah selamat datang: cara Shizaki dimulai dan apa yang dibutuhkannya</string>
     <string name="settings_translate">Ikut serta dalam penerjemahan</string>
     <string name="settings_translate_note">Terjemahkan aplikasi di Crowdin.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_contributors">Kontributor</string>
     <string name="settings_contributors_hint">Seret untuk menjelajah · Cubit untuk memperbesar · Ketuk untuk detail</string>
     <string name="contributor_view_github">Lihat di GitHub</string>

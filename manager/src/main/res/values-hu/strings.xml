@@ -919,7 +919,7 @@ A Shizaki közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="settings_help">Segítség</string>
     <string name="settings_translate">Közreműködés a fordításban</string>
     <string name="settings_translate_note">Fordítsd le az alkalmazást a Crowdinon.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">Hiba jelentése</string>
     <string name="settings_support_coffee">Vegyen nekem egy kávét</string>
     <string name="settings_support_coffee_note">Támogassa a Shizaki Next fejlesztését</string>

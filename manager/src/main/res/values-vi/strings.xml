@@ -896,7 +896,7 @@
     <string name="settings_help">Giúp đỡ</string>
     <string name="settings_translate">Tham gia dịch thuật</string>
     <string name="settings_translate_note">Dịch ứng dụng trên Crowdin.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">Báo cáo lỗi</string>
     <string name="settings_support_coffee">Tặng nhà phát triển một ly cà phê</string>
     <string name="settings_support_coffee_note">Hãy ủng hộ sự phát triển của Shizaki</string>

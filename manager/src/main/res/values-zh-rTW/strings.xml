@@ -930,7 +930,7 @@
     <string name="settings_help">幫助</string>
     <string name="settings_translate">參與翻譯</string>
     <string name="settings_translate_note">在 Crowdin 上翻譯這個應用程式。</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">回報錯誤</string>
     <string name="settings_support_coffee">請我喝杯咖啡</string>
     <string name="settings_support_coffee_note">支持 Shizaki 的開發</string>

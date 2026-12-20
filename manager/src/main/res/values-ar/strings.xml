@@ -987,7 +987,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="settings_help">المساعدة</string>
     <string name="settings_translate">المشاركة في الترجمة</string>
     <string name="settings_translate_note">ترجم التطبيق على كراودن.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizaki-ext</string>
+    <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">الإبلاغ عن خطأ</string>
     <string name="settings_support_coffee">اشتري لي قهوة</string>
     <string name="settings_support_coffee_note">دعم تطوير شيزوكو-القادم</string>
