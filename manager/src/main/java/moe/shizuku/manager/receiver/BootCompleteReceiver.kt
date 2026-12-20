@@ -81,6 +81,9 @@ class BootCompleteReceiver : BroadcastReceiver() {
         // so its presence says nothing about this setting; ask the setting itself.
         if (ShizukuSettings.getStartOnBoot(context)) ShizukuReceiverStarter.start(context, reason = "boot")
         if (ShizukuSettings.getWatchdog()) WatchdogService.start(context)
+        // Trusted modules' boot lifecycle (post-fs-data, system.prop, service) once the server
+        // is up; it waits for the server itself and does nothing for untrusted modules.
+        moe.shizuku.manager.module.AdbModuleManager.startBootLifecycle(context)
         // A backstop for the unlock hook: a process woken before the unlock may have missed it.
         // Starting a watch that is already running only delivers it another start command.
         HidingWatchService.startIfArmed(context, "boot completed")

@@ -47,6 +47,29 @@ data class AdbModule(
 
     val hasService: Boolean get() = serviceScript != null
 
+    /** Whether this module declared itself an AxManager plugin in its `module.prop`. */
+    val isAxManagerPlugin: Boolean get() = prop.isAxManagerPlugin
+
+    /** The AxManager/Magisk install-time script, run once after the zip lands. */
+    val customizeScript: File?
+        get() = named("customize.sh")?.takeIf { it.isFile }
+
+    /** The AxManager/Magisk boot script, run when the server is up after a boot. */
+    val postFsDataScript: File?
+        get() = named("post-fs-data.sh")?.takeIf { it.isFile }
+
+    /** The AxManager/Magisk removal script, run before the module directory is deleted. */
+    val uninstallScript: File?
+        get() = named("uninstall.sh")?.takeIf { it.isFile }
+
+    /** Properties the module asks to have set, applied and verified one by one. */
+    val systemPropFile: File?
+        get() = named("system.prop")?.takeIf { it.isFile }
+
+    /** Binaries the module ships, put at the front of PATH while its scripts and page run. */
+    val systemBinDir: File?
+        get() = named("system/bin")?.takeIf { it.isDirectory }
+
     /** How much space the module takes, counted from what is on disk. */
     val sizeBytes: Long
         get() = directory.walkTopDown().filter { it.isFile }.sumOf { it.length() }

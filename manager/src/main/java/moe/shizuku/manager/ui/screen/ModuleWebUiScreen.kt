@@ -41,6 +41,7 @@ import moe.shizuku.manager.module.AdbModule
 import moe.shizuku.manager.module.AdbModuleManager
 import moe.shizuku.manager.module.ModuleCommandRequest
 import moe.shizuku.manager.module.ModuleJsBridge
+import moe.shizuku.manager.module.ModuleAxeronBridge
 import moe.shizuku.manager.module.ModuleKsuBridge
 import moe.shizuku.manager.module.ModuleProp
 import moe.shizuku.manager.module.ModuleSettings
@@ -160,6 +161,7 @@ fun ModuleWebUiScreen(
                     // Where the page is in its own history, read as it goes: it is what decides
                     // whether back steps inside the page or leaves it.
                     val moduleHost = moduleWebUiHost(module.id)
+                    val appContext = context.applicationContext
                     webViewClient = object : WebViewClient() {
                         override fun doUpdateVisitedHistory(
                             view: WebView,
@@ -186,7 +188,7 @@ fun ModuleWebUiScreen(
                             val uri = request.url
                             return when {
                                 uri.scheme == "https" && uri.host == moduleHost ->
-                                    serveModuleWebFile(webRoot, uri)
+                                    serveModuleWebFile(appContext, webRoot, uri)
                                 // data:/blob: are the page's own bytes, not a load.
                                 uri.scheme == "data" || uri.scheme == "blob" -> null
                                 // No internet and no file/content access: every
@@ -235,6 +237,23 @@ fun ModuleWebUiScreen(
                         "ksu"
                     )
 
+                    // AxManager's own object beside it, same gate and shell.
+                    addJavascriptInterface(
+                        ModuleAxeronBridge(
+                            module = module,
+                            context = context.applicationContext,
+                            evaluateJs = { js ->
+                                view.post { view.evaluateJavascript(js, null) }
+                            },
+                            runCommand = { command, timeoutSeconds ->
+                                AdbModuleManager.runWebUiCommand(
+                                    module, command, approve, timeoutSeconds
+                                )
+                            }
+                        ),
+                        "Axeron"
+                    )
+
                     loadUrl("https://${moduleWebUiHost(module.id)}/${ModuleProp.WEB_UI_ENTRY}")
                 }
             }
@@ -277,11 +296,33 @@ private fun moduleWebUiHost(moduleId: String): String {
  * canonical result stays inside it, so `..`, encoded separators and symlinks
  * pointing out of the folder cannot escape.
  */
-private fun serveModuleWebFile(webRoot: File, uri: Uri): WebResourceResponse {
+private fun serveModuleWebFile(
+    context: android.content.Context,
+    webRoot: File,
+    uri: Uri,
+): WebResourceResponse {
     fun notFound() = WebResourceResponse(
         "text/plain", "utf-8", 404, "Not Found",
         emptyMap(), ByteArrayInputStream(ByteArray(0))
     )
+
+    // The KernelSU/AxManager helper modules, served for real: a page importing "kernelsu" or
+    // "axeron" (the import map injected into index.html points here), or fetching these paths
+    // directly, gets the working helper that wraps window.ksu / window.Axeron.
+    val helper = when (uri.path) {
+        "/kernelsu.js", "/internal/kernelsu.js" -> "module-webui/kernelsu.js"
+        "/axeron.js", "/internal/axeron.js" -> "module-webui/axeron.js"
+        else -> null
+    }
+    if (helper != null) {
+        val bytes = runCatching { context.assets.open(helper).readBytes() }.getOrNull()
+            ?: return notFound()
+        return WebResourceResponse(
+            "text/javascript", "utf-8", 200, "OK",
+            mapOf("Cache-Control" to "no-store", "X-Content-Type-Options" to "nosniff"),
+            ByteArrayInputStream(bytes)
+        )
+    }
 
     val segments = uri.pathSegments.orEmpty()
     if (segments.any { it == ".." || it.contains('/') || it.contains('\\') || it.contains('\u0000') }) {
@@ -306,12 +347,29 @@ private fun serveModuleWebFile(webRoot: File, uri: Uri): WebResourceResponse {
             else -> "application/octet-stream"
         }
     val charset = if (mime.startsWith("text/") || mime == "application/json") "utf-8" else null
+    val stream = if (target.name == ModuleProp.WEB_UI_ENTRY) {
+        // Bare imports of the helper modules resolve to the copies served above. The map is
+        // injected rather than asked of the page, because a KernelSU page that writes
+        // `import { exec } from "kernelsu"` was written for a manager that provides it.
+        val html = target.readText()
+        val importMap = "<script type=\"importmap\">" +
+            "{\"imports\":{\"kernelsu\":\"/kernelsu.js\",\"axeron\":\"/axeron.js\"}}" +
+            "</script>"
+        val injected = when {
+            html.contains("</head>", ignoreCase = true) ->
+                html.replaceFirst(Regex("(?i)</head>"), "$importMap</head>")
+            else -> importMap + html
+        }
+        ByteArrayInputStream(injected.toByteArray(Charsets.UTF_8))
+    } else {
+        target.inputStream()
+    }
     return WebResourceResponse(
         mime, charset, 200, "OK",
         mapOf(
             "Cache-Control" to "no-store",
             "X-Content-Type-Options" to "nosniff",
         ),
-        target.inputStream()
+        stream
     )
 }

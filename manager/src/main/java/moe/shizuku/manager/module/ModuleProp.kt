@@ -27,7 +27,16 @@ data class ModuleProp(
     val action: String,
     /** Whether the module asks for the WebUI's shell bridge; a module without it gets no bridge. */
     val usesShellBridge: Boolean,
+    /**
+     * The AxManager plugin API level the module declares (`axeronPlugin=30000`), or null when it
+     * is not an AxManager plugin. Its presence is the marker: an AxManager plugin is a
+     * Magisk/KernelSU-layout module whose lifecycle scripts and `window.Axeron` page Shizaki runs
+     * through the same shell and gates as every other module.
+     */
+    val axeronPlugin: Int? = null,
 ) {
+    val isAxManagerPlugin: Boolean get() = axeronPlugin != null
+
     companion object {
         const val FILE_NAME = "module.prop"
 
@@ -81,7 +90,8 @@ data class ModuleProp(
                 banner = values["banner"],
                 webUi = values["webui"],
                 action = values["action"] ?: DEFAULT_ACTION,
-                usesShellBridge = values["usesshellbridge"]?.lowercase() == "true"
+                usesShellBridge = values["usesshellbridge"]?.lowercase() == "true",
+                axeronPlugin = values["axeronplugin"]?.toIntOrNull()
             )
         }
     }

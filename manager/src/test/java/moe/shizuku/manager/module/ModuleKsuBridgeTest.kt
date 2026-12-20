@@ -102,7 +102,11 @@ class ModuleKsuBridgeTest {
     fun `the command line shows the cd, the exports and the command itself`() {
         val dir = moduleDir()
         val options = supported("""{"cwd":"webroot","env":{"FOO":"a'b"}}""", dir)
-        val line = ModuleKsu.commandLine("sh ./run.sh", options, dir)
+        File(dir, ModuleProp.FILE_NAME).writeText("id=my-module\nname=My Module\n")
+        val module = AdbModule(
+            ModuleProp.parse(File(dir, ModuleProp.FILE_NAME).readText())!!, dir
+        )
+        val line = ModuleKsu.commandLine("sh ./run.sh", options, module)
 
         assertTrue(line.startsWith("cd '${File(dir, "webroot").canonicalPath}' && "))
         assertTrue(line.contains("export MODDIR='${dir.canonicalPath}'"))
@@ -225,5 +229,120 @@ class ModuleKsuBridgeTest {
         val found = info[1] as JsonObject
         assertEquals("Example", found["appLabel"]?.jsonPrimitive?.content)
         assertEquals("10234", found["uid"]?.jsonPrimitive?.content)
+    }
+}
+
+/**
+ * AxManager plugin compatibility: the marker in `module.prop`, the environment its scripts are
+ * promised, and the property report that says what actually landed.
+ */
+class ModuleAxManagerTest {
+
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    private fun module(propExtra: String = "", files: Map<String, String> = emptyMap()): AdbModule {
+        val dir = File(folder.root, "ax-plugin").apply { mkdirs() }
+        File(dir, ModuleProp.FILE_NAME)
+            .writeText("id=ax-plugin\nname=AX Plugin\n$propExtra")
+        files.forEach { (name, content) ->
+            File(dir, name).apply { parentFile?.mkdirs() }.writeText(content)
+        }
+        return AdbModule(ModuleProp.parse(File(dir, ModuleProp.FILE_NAME).readText())!!, dir)
+    }
+
+    @Test
+    fun `axeronPlugin marks an AxManager plugin and its absence does not`() {
+        assertEquals(30000, module("axeronPlugin=30000\n").prop.axeronPlugin)
+        assertTrue(module("axeronPlugin=30000\n").isAxManagerPlugin)
+        assertNull(module().prop.axeronPlugin)
+        assertFalse(module().isAxManagerPlugin)
+        // A value that is not a number is not a marker.
+        assertFalse(module("axeronPlugin=soon\n").isAxManagerPlugin)
+    }
+
+    @Test
+    fun `lifecycle files are found by their Magisk names`() {
+        val module = module(
+            "axeronPlugin=30000\n",
+            mapOf(
+                "customize.sh" to "echo hi",
+                "post-fs-data.sh" to "echo boot",
+                "uninstall.sh" to "echo bye",
+                "system.prop" to "a.b=1",
+                "system/bin/tool" to "binary"
+            )
+        )
+        assertEquals("customize.sh", module.customizeScript?.name)
+        assertEquals("post-fs-data.sh", module.postFsDataScript?.name)
+        assertEquals("uninstall.sh", module.uninstallScript?.name)
+        assertEquals("system.prop", module.systemPropFile?.name)
+        assertEquals("bin", module.systemBinDir?.name)
+    }
+
+    @Test
+    fun `the compat environment names real paths and puts system bin first`() {
+        val module = module(
+            "axeronPlugin=30000\n",
+            mapOf("system/bin/tool" to "binary")
+        )
+        val env = moduleCompatEnv(module)
+        assertTrue(env.contains("AXERON_PLUGIN='ax-plugin'"))
+        assertTrue(env.contains("AXERONDIR='${folder.root.absolutePath}'"))
+        assertTrue(env.contains("AXERONBIN='${File(module.directory, "system/bin").absolutePath}'"))
+        assertTrue(env.startsWith("PATH='${File(module.directory, "system/bin").absolutePath}':\$PATH"))
+        // No pretend AxManager paths, no borrowed version.
+        assertFalse(env.contains("/data/adb"))
+        assertTrue(env.contains("AXERONVER=0"))
+    }
+
+    @Test
+    fun `an ordinary module gets no Axeron environment`() {
+        assertEquals("", moduleCompatEnv(module()))
+    }
+
+    @Test
+    fun `system props are parsed literally and junk lines are not properties`() {
+        val props = parseSystemProps(
+            """
+            # a comment
+            persist.example.enabled=1
+            ro.example.name=hello world
+
+            not a property
+            =orphan
+            bad key!=x
+            debug.example=0
+            """.trimIndent()
+        )
+        assertEquals(
+            listOf(
+                "persist.example.enabled" to "1",
+                "ro.example.name" to "hello world",
+                "debug.example" to "0"
+            ),
+            props
+        )
+    }
+
+    @Test
+    fun `the system prop command sets then reads back every property`() {
+        val command = systemPropCommand(listOf("a.b" to "1", "c.d" to "x'y"))
+        assertTrue(command.contains("setprop 'a.b' '1'"))
+        assertTrue(command.contains("getprop 'a.b'"))
+        assertTrue(command.contains("a.b=1 applied"))
+        assertTrue(command.contains("a.b not applied"))
+        // Values are quoted, so a quote inside one cannot break out.
+        assertTrue(command.contains("setprop 'c.d' 'x'\\''y'"))
+    }
+
+    @Test
+    fun `the Axeron exec answer is the JSON shape its pages parse`() {
+        val json = Json.parseToJsonElement(
+            ModuleKsu.axeronExecJson(ModuleActionResult(0, "out", ""))
+        ) as JsonObject
+        assertEquals("0", json["errno"]?.jsonPrimitive?.content)
+        assertEquals("out", json["stdout"]?.jsonPrimitive?.content)
+        assertEquals("", json["stderr"]?.jsonPrimitive?.content)
     }
 }

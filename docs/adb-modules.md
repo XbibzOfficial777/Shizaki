@@ -268,6 +268,51 @@ is the module's own script deciding another app must exist; Shizaki does not pre
 app. Open such a module's WebUI directly from its card in Shizaki instead - the page itself runs
 here, through `window.ksu`, with no extra app.
 
+
+### AxManager plugin compatibility (`window.Axeron`)
+
+A plugin written for AxManager - Magisk/KernelSU layout, `axeronPlugin=<number>` in its
+`module.prop`, `webroot/index.html` - installs and runs here. The card carries an **AxManager**
+chip so where it came from is visible. Its page finds a `window.Axeron` object beside
+`window.ksu`:
+
+```javascript
+Axeron.exec("id", "{}");                 // synchronous: a JSON string {"errno":…,"stdout":…,"stderr":…}
+Axeron.exec("id", "{}", "callbackName"); // async: window[callbackName](errno, stdout, stderr)
+Axeron.exec("id", "callbackName");       // async, no options
+Axeron.toast("hello");
+```
+
+The `kernelsu` and `axeron` helper modules are served for real at `/kernelsu.js` and
+`/axeron.js` on the page's origin, and an import map injected into `index.html` resolves the
+bare imports (`import { exec } from "kernelsu"`) to them. The helpers wrap `window.ksu` /
+`window.Axeron` into the promises and event emitters those pages expect; every call still goes
+through the same gate, approval, clock and output cap as the other bridges.
+
+The plugin lifecycle runs, each step approved like any command unless the module is trusted:
+
+- **`customize.sh`** runs once after install, and its output is shown and logged
+  (`logs/install-last.log`).
+- **`system.prop`** is applied property by property with `setprop`, then read back with
+  `getprop`; the report says `applied` only where the device actually holds the value, and
+  `not applied` with what it holds instead. As shell (uid 2000) some properties are refused by
+  SELinux - those are reported, not pretended.
+- **`post-fs-data.sh`**, then `system.prop`, then **`service.sh`** run at boot once the server
+  is up, for trusted modules with Full access and background actions allowed. Nobody is there to
+  approve a command at boot, so trust is the bar; an untrusted plugin's boot scripts do not run
+  unattended.
+- **`uninstall.sh`** runs before the module directory is deleted; a failure is reported and the
+  deletion still happens.
+- **`system/bin`** is put at the front of `PATH` for the module's scripts and page commands.
+
+The environment answers to the AxManager names with Shizaki's real paths: `AXERON_PLUGIN=<id>`,
+`MODDIR` the module directory, `AXERONDIR` the folder modules live in, `AXERONBIN`/`AXERONXBIN`
+the module's `system/bin`, `TMPDIR` the module directory, `AXERON=1`, `AXERONVER=0`. Nothing
+pretends to be `/data/adb/axeron`, and no AxManager version is borrowed: a script that checks
+where it is sees the truth. Scripts run in the system `sh` as shell (uid 2000), not AxManager's
+bundled BusyBox and not root, so a plugin that needs BusyBox applets or root-only writes will
+find those commands failing - reported as they fail, not simulated.
+
 ### The gate
 
 Shell methods answer only when all of these hold:

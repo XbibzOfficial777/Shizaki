@@ -309,6 +309,13 @@ fun ModulesScreen(
                         context.getString(R.string.modules_installed, installed.name),
                         Toast.LENGTH_SHORT
                     ).show()
+                    // The AxManager/Magisk install lifecycle: customize.sh and system.prop,
+                    // approved like any command unless trusted, reported as it landed.
+                    val lifecycle = AdbModuleManager.runInstallLifecycle(installed, approve)
+                    if (lifecycle.stdout.isNotBlank()) {
+                        resultTitle = installed.name
+                        result = lifecycle
+                    }
                 }
             busy = false
             reload()
@@ -783,8 +790,17 @@ fun ModulesScreen(
                 PillButton(onClick = {
                     pendingDelete = null
                     running = running - module.id
-                    AdbModuleManager.delete(module)
-                    reload()
+                    scope.launch {
+                        // uninstall.sh first, while the module is still there to run it;
+                        // the directory goes afterwards either way.
+                        val lifecycle = AdbModuleManager.runUninstallLifecycle(module, approve)
+                        AdbModuleManager.delete(module)
+                        if (lifecycle != null && lifecycle.exitCode != 0) {
+                            resultTitle = module.name
+                            result = lifecycle
+                        }
+                        reload()
+                    }
                 }) { Text(stringResource(R.string.modules_delete)) }
             },
             dismissButton = {
@@ -954,6 +970,10 @@ private fun ModuleCard(
                     }
                     if (module.hasWebUi) {
                         ModuleChip(text = stringResource(R.string.modules_web_ui_short))
+                    }
+                    // Where the module came from, when it declared itself an AxManager plugin.
+                    if (module.isAxManagerPlugin) {
+                        ModuleChip(text = stringResource(R.string.modules_axmanager_short))
                     }
                     if (module.hasAction) {
                         ModuleChip(text = stringResource(R.string.modules_action_short))

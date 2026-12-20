@@ -116,10 +116,11 @@ object ModuleKsu {
      * whole of what runs, `cd` and exports included. `MODDIR` is always set, which is what
      * KernelSU pages use to find their own files.
      */
-    fun commandLine(command: String, options: Options.Supported, moduleDir: File): String =
+    fun commandLine(command: String, options: Options.Supported, module: AdbModule): String =
         buildString {
             append("cd ").append(shellQuote(options.cwd.absolutePath)).append(" && ")
-            append("export MODDIR=").append(shellQuote(moduleDir.canonicalFile.absolutePath))
+            append("export MODDIR=").append(shellQuote(module.directory.canonicalFile.absolutePath))
+            append(' ').append(moduleCompatEnv(module).trim())
             options.env.forEach { (key, value) ->
                 append(' ').append(key).append('=').append(shellQuote(value))
             }
@@ -207,6 +208,13 @@ object ModuleKsu {
         put("moduleDir", module.directory.absolutePath)
         put("modDir", module.directory.absolutePath)
         put("webRoot", module.webRoot?.absolutePath.orEmpty())
+    }.toString()
+
+    /** What the synchronous `Axeron.exec` answers: the result as a JSON string. */
+    fun axeronExecJson(result: ModuleActionResult): String = buildJsonObject {
+        put("errno", result.exitCode)
+        put("stdout", result.stdout)
+        put("stderr", result.stderr)
     }.toString()
 
     /** One installed package, in the shape `ksu.getPackagesInfo` answers with. */
@@ -304,7 +312,7 @@ class ModuleKsuBridge(
     fun exec(command: String): String {
         if (!gateOpen()) return ModuleKsu.syncOutput(refused())
         val options = ModuleKsu.Options.Supported(module.directory.canonicalFile, emptyMap())
-        val line = ModuleKsu.commandLine(command, options, module.directory)
+        val line = ModuleKsu.commandLine(command, options, module)
         return ModuleKsu.syncOutput(
             runBlocking { runCommand(line, ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS) }
         )
@@ -332,7 +340,7 @@ class ModuleKsuBridge(
                         refused()
                     } else {
                         runCommand(
-                            ModuleKsu.commandLine(command, options, module.directory),
+                            ModuleKsu.commandLine(command, options, module),
                             ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS
                         )
                     }
@@ -363,7 +371,7 @@ class ModuleKsuBridge(
                     ModuleKsu.commandLine(
                         ModuleKsu.spawnCommandLine(command, args),
                         options as ModuleKsu.Options.Supported,
-                        module.directory
+                        module
                     ),
                     ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS,
                     { chunk -> evaluateJs(ModuleKsu.spawnDataJs(callbackName, "stdout", chunk)) },
@@ -463,5 +471,77 @@ class ModuleKsuBridge(
                 )
             }
             .sortedBy { it.packageName }
+    }
+}
+
+/**
+ * The `window.Axeron` object an AxManager plugin's page talks to.
+ *
+ * AxManager adds this beside `window.ksu`: a synchronous `exec` answering a JSON string, the
+ * asynchronous callback form, and `toast`. It is the same bridge underneath - same gate, same
+ * approval, same clock and cap, same bounded options - wearing AxManager's shape, so a plugin
+ * page written against it runs here unchanged.
+ */
+class ModuleAxeronBridge(
+    private val module: AdbModule,
+    private val context: Context,
+    private val evaluateJs: (String) -> Unit,
+    private val runCommand: suspend (String, Int) -> ModuleActionResult,
+) {
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val main = Handler(Looper.getMainLooper())
+
+    private fun gateOpen(): Boolean =
+        ModuleWebUi.canUseShellBridge(
+            module,
+            ModuleSettings.getAccessMode(),
+            ModuleSettings.isTrusted(module.id)
+        )
+
+    private fun refused(): ModuleActionResult =
+        ModuleActionResult(-1, "", "This module has no shell bridge.")
+
+    private fun resolve(command: String, optionsJson: String?): Pair<String?, ModuleActionResult?> =
+        when (val options = ModuleKsu.optionsFrom(optionsJson, module.directory)) {
+            is ModuleKsu.Options.Refused -> null to ModuleActionResult(-1, "", options.reason)
+            is ModuleKsu.Options.Supported ->
+                if (!gateOpen()) null to refused()
+                else ModuleKsu.commandLine(command, options, module) to null
+        }
+
+    /** Runs [command] and waits, answering `{"errno":…,"stdout":…,"stderr":…}` as a JSON string. */
+    @JavascriptInterface
+    fun exec(command: String, optionsJson: String?): String {
+        val (line, failure) = resolve(command, optionsJson)
+        val result = failure ?: runBlocking {
+            runCommand(line!!, ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS)
+        }
+        return ModuleKsu.axeronExecJson(result)
+    }
+
+    /** The asynchronous form with no options. */
+    @JavascriptInterface
+    fun exec(command: String, callbackName: String) {
+        exec(command, null, callbackName)
+    }
+
+    /**
+     * Returns at once and calls `window[callbackName](errno, stdout, stderr)` when the command
+     * ends - refused options and a closed gate included, so the page is never left waiting.
+     */
+    @JavascriptInterface
+    fun exec(command: String, optionsJson: String?, callbackName: String) {
+        if (!ModuleKsu.isCallbackName(callbackName)) return
+        scope.launch {
+            val (line, failure) = resolve(command, optionsJson)
+            val result = failure ?: runCommand(line!!, ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS)
+            evaluateJs(ModuleKsu.execCallbackJs(callbackName, result))
+        }
+    }
+
+    @JavascriptInterface
+    fun toast(message: String) {
+        main.post { Toast.makeText(context, message, Toast.LENGTH_SHORT).show() }
     }
 }

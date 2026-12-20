@@ -49,6 +49,7 @@ fun moduleScriptCommand(
         append("SHIZUKU_MODULE_MODE=").append(shellQuote(mode.value)).append(' ')
         append("SHIZUKU_MODULE_TRUSTED=").append(if (trusted) "1" else "0").append(' ')
         append("SHIZUKU_MODULE_BACKGROUND=").append(if (background) "1" else "0").append(' ')
+        append(moduleCompatEnv(module))
         append("sh ").append(shellQuote(script.absolutePath))
     }
 }
@@ -76,3 +77,72 @@ object ModuleRunLimits {
     const val MIN_WEB_UI_TIMEOUT_SECONDS = 1
     const val MAX_WEB_UI_TIMEOUT_SECONDS = 600
 }
+
+/**
+ * The compatibility environment a module's scripts and page commands run with.
+ *
+ * An AxManager plugin's scripts read `AXERON_PLUGIN`, `AXERONDIR` and friends and expect their
+ * own `system/bin` at the front of PATH. Those names are answered here, pointing at Shizaki's
+ * real module storage - the module's own directory and the folder modules live in - not at a
+ * pretend `/data/adb/axeron`: a script that writes under `AXERONDIR` writes somewhere real, and
+ * one that checks where it is sees the truth. `AXERONVER` is 0 rather than a borrowed version
+ * number, because this is Shizaki answering to those names, not AxManager.
+ *
+ * Every module gets `MODDIR` and the PATH entry when it ships `system/bin`; the Axeron names are
+ * only set for a module that declared `axeronPlugin`, so an ordinary module's environment does
+ * not claim a format it never asked for.
+ */
+fun moduleCompatEnv(module: AdbModule): String = buildString {
+    val directory = module.directory.absolutePath
+    module.systemBinDir?.let { bin ->
+        append("PATH=").append(shellQuote(bin.absolutePath)).append(":\$PATH ")
+    }
+    if (module.isAxManagerPlugin) {
+        val root = module.directory.parentFile?.absolutePath ?: directory
+        append("AXERON=1 ")
+        append("AXERONVER=0 ")
+        append("AXERON_PLUGIN=").append(shellQuote(module.id)).append(' ')
+        append("AXERONDIR=").append(shellQuote(root)).append(' ')
+        append("AXERONBIN=").append(shellQuote(module.systemBinDir?.absolutePath ?: directory)).append(' ')
+        append("AXERONXBIN=").append(shellQuote(module.systemBinDir?.absolutePath ?: directory)).append(' ')
+        append("TMPDIR=").append(shellQuote(directory)).append(' ')
+    }
+}
+
+/**
+ * The properties a `system.prop` asks for, in file order.
+ *
+ * Blank lines and `#` comments are not properties; a line without `=` is not one either. Values
+ * are read literally, the same way `module.prop` is.
+ */
+fun parseSystemProps(text: String): List<Pair<String, String>> =
+    text.lineSequence().mapNotNull { raw ->
+        val line = raw.trim()
+        if (line.isEmpty() || line.startsWith("#")) return@mapNotNull null
+        val separator = line.indexOf('=')
+        if (separator <= 0) return@mapNotNull null
+        val key = line.substring(0, separator).trim()
+        if (!PROPERTY_NAME.matches(key)) return@mapNotNull null
+        key to line.substring(separator + 1).trim()
+    }.toList()
+
+private val PROPERTY_NAME = Regex("^[A-Za-z0-9._-]+$")
+
+/**
+ * The command that applies [props] and reports each one as it actually landed.
+ *
+ * `setprop` as shell (uid 2000) can write some properties and is refused others by SELinux, and
+ * it does not say which. So each property is set and then read back with `getprop`, and the line
+ * printed is the read-back verdict - `applied` only when the value on the device is the value
+ * asked for, `not applied` with what the device holds instead. Nothing is reported as done that
+ * was not verified.
+ */
+fun systemPropCommand(props: List<Pair<String, String>>): String =
+    props.joinToString(separator = "
+") { (key, value) ->
+        "setprop ${shellQuote(key)} ${shellQuote(value)} 2>/dev/null; " +
+            "actual="\$(getprop ${shellQuote(key)})"; " +
+            "if [ "\$actual" = ${shellQuote(value)} ]; then " +
+            "echo ${shellQuote("$key=$value applied")}; " +
+            "else echo ${shellQuote("$key not applied (device holds: ")}" + ""\$actual)"; fi"
+    }

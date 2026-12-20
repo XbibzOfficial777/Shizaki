@@ -131,6 +131,153 @@ object AdbModuleManager {
 
     fun delete(module: AdbModule): Boolean = module.directory.deleteRecursively()
 
+    /**
+     * The install-time half of an AxManager/Magisk module's lifecycle, run after the zip lands.
+     *
+     * `customize.sh` runs as a script like any other - shown for approval unless trusted - and
+     * `system.prop` is applied property by property with each one read back, so the report says
+     * what actually landed on the device and what shell was refused. A module with neither gets
+     * an empty report. The combined output is written to the module's install log and returned
+     * for the screen to show.
+     */
+    suspend fun runInstallLifecycle(
+        module: AdbModule,
+        approve: suspend (ModuleCommandRequest) -> Boolean,
+    ): ModuleActionResult {
+        val report = StringBuilder()
+        var exitCode = 0
+
+        module.customizeScript?.let { script ->
+            val result = runScript(
+                module = module,
+                script = script,
+                missing = "This module has no customize script.",
+                background = false,
+                approve = approve,
+                log = File(module.logsDir, "install-last.log")
+            )
+            if (result.exitCode != 0) exitCode = result.exitCode
+            report.appendLine("customize.sh (exit ${result.exitCode}):")
+            report.appendLine(result.combinedOutput)
+        }
+
+        applySystemProps(module, approve)?.let { result ->
+            report.appendLine("system.prop:")
+            report.appendLine(result.combinedOutput)
+        }
+
+        val combined = ModuleActionResult(exitCode, report.toString().trim(), "")
+        if (report.isNotEmpty()) {
+            runCatching {
+                module.logsDir.mkdirs()
+                File(module.logsDir, "install-last.log").writeText(combined.combinedOutput)
+            }
+        }
+        return combined
+    }
+
+    /**
+     * Applies the module's `system.prop`, verified per property, or null when it has none.
+     *
+     * The command is shown for approval like any other unless the module is trusted, and the
+     * answer is the read-back report [systemPropCommand] prints - applied only where `getprop`
+     * agrees afterwards.
+     */
+    suspend fun applySystemProps(
+        module: AdbModule,
+        approve: suspend (ModuleCommandRequest) -> Boolean,
+    ): ModuleActionResult? {
+        val file = module.systemPropFile ?: return null
+        val props = parseSystemProps(runCatching { file.readText() }.getOrDefault(""))
+        if (props.isEmpty()) return ModuleActionResult(0, "No properties to apply.", "")
+        if (!module.enabled) return ModuleActionResult(-1, "", "The module is switched off.")
+
+        val command = systemPropCommand(props)
+        if (!ModuleSettings.isTrusted(module.id) &&
+            !approve(ModuleCommandRequest(module, ModuleCommandSource.ACTION, command))
+        ) {
+            return ModuleActionResult(-1, "", "The command was not approved.")
+        }
+        return runCommand(command)
+    }
+
+    /**
+     * The removal half of the lifecycle: `uninstall.sh`, run before the directory is deleted.
+     *
+     * Null when the module shipped none. The caller deletes afterwards either way - a removal
+     * script that fails is reported, not allowed to keep the module installed against the
+     * user's word.
+     */
+    suspend fun runUninstallLifecycle(
+        module: AdbModule,
+        approve: suspend (ModuleCommandRequest) -> Boolean,
+    ): ModuleActionResult? {
+        val script = module.uninstallScript ?: return null
+        return runScript(
+            module = module,
+            script = script,
+            missing = "This module has no uninstall script.",
+            background = false,
+            approve = approve,
+            log = File(module.logsDir, "uninstall-last.log")
+        )
+    }
+
+    /**
+     * The boot half of the lifecycle, for when the server is up after a boot.
+     *
+     * There is nobody to approve a command at boot, so this only runs for modules the user has
+     * marked trusted, with Full access and background actions allowed - the same bar a service
+     * has to clear, plus the trust that stands in for the approval nobody is there to give.
+     * For each such module: `post-fs-data.sh`, then `system.prop` applied and verified, then
+     * `service.sh` started. Everything is logged beside the module.
+     */
+    fun startBootLifecycle(context: Context) {
+        scope.launch {
+            // The server may still be starting; a boot script that runs before it is up would
+            // only fail. Wait for it, but not forever.
+            val deadline = System.currentTimeMillis() + 5 * 60 * 1000L
+            while (!moe.shizuku.manager.utils.ShizukuStateMachine.isRunning()) {
+                if (System.currentTimeMillis() > deadline) return@launch
+                delay(2_000)
+            }
+
+            val approve: suspend (ModuleCommandRequest) -> Boolean =
+                { request -> ModuleSettings.isTrusted(request.module.id) }
+            list(context)
+                .filter { it.enabled && ModuleSettings.isTrusted(it.id) }
+                .filter {
+                    ModuleWebUi.canRunService(
+                        it,
+                        ModuleSettings.getAccessMode(),
+                        ModuleSettings.allowsBackground()
+                    )
+                }
+                .forEach { module ->
+                    module.postFsDataScript?.let { script ->
+                        runScript(
+                            module = module,
+                            script = script,
+                            missing = "This module has no post-fs-data script.",
+                            background = true,
+                            approve = approve,
+                            log = File(module.logsDir, "post-fs-data-last.log")
+                        )
+                    }
+                    applySystemProps(module, approve)?.let { result ->
+                        runCatching {
+                            module.logsDir.mkdirs()
+                            File(module.logsDir, "system-prop-last.log")
+                                .writeText(result.combinedOutput)
+                        }
+                    }
+                    if (module.hasService && !isServiceRunning(module)) {
+                        startService(module, approve)
+                    }
+                }
+        }
+    }
+
     fun isServiceRunning(module: AdbModule): Boolean =
         services[module.id]?.let { process ->
             // A process that has exited throws here, and a service that has exited is not running.
