@@ -2,6 +2,8 @@ package moe.shizuku.manager.settings
 
 import android.app.Dialog
 import android.app.NotificationManager
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.DialogInterface
 import android.os.Bundle
@@ -13,15 +15,23 @@ import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import moe.shizuku.manager.R
 import moe.shizuku.manager.databinding.BugReportDialogBinding
 import moe.shizuku.manager.ktx.asLink
+import moe.shizuku.manager.manage.Hiding
+import moe.shizuku.manager.service.HidingWatchService
+import moe.shizuku.manager.start.StartMethodGuard
+import moe.shizuku.manager.ui.screen.buildDiagnostics
 import moe.shizuku.manager.ktx.applyTemplateArgs
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.shareAppLog
 import moe.shizuku.manager.worker.AdbStartWorker
+import rikka.shizuku.Shizuku
 
 class BugReportDialog : DialogFragment() {
 
@@ -48,6 +58,7 @@ class BugReportDialog : DialogFragment() {
             issuesText.applyTemplateArgs(issuesLink)
             methodText.applyTemplateArgs("GitHub")
             shareLog.setOnClickListener { shareLog() }
+            copyDiagnostics.setOnClickListener { copyDiagnosticsToClipboard() }
         }
 
         fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
@@ -151,6 +162,45 @@ class BugReportDialog : DialogFragment() {
      * be two different things. What this adds is only what to say when it cannot: a button that
      * appears to do nothing is worse than one that reports it could not.
      */
+    /**
+     * The structured diagnostics block, on the clipboard for the issue being written.
+     *
+     * The same [buildDiagnostics] the Home card copies, read the same way - binder state,
+     * uid, the start method Start would use, hiding, battery, root - so a report pasted
+     * from here and one pasted from Home cannot disagree. Read off the main thread: the
+     * root probe and the start-method guard can both spawn a shell.
+     */
+    private fun copyDiagnosticsToClipboard() {
+        lifecycleScope.launch {
+            val context = context ?: return@launch
+            val diagnostics = withContext(Dispatchers.Default) {
+                val running = runCatching { Shizuku.pingBinder() }.getOrDefault(false)
+                buildDiagnostics(
+                    context = context,
+                    running = running,
+                    uid = if (running) {
+                        runCatching { Shizuku.getUid() }.getOrDefault(-1)
+                    } else {
+                        -1
+                    },
+                    method = StartMethodGuard.resolve(),
+                    hidingActive = HidingWatchService.isRunning() && Hiding.isActive(),
+                    batteryIgnored = SettingsHelper.isIgnoringBatteryOptimizations(context),
+                    rooted = runCatching { EnvironmentUtils.isRooted() }.getOrDefault(false)
+                )
+            }
+            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE)
+                as ClipboardManager
+            clipboard.setPrimaryClip(
+                ClipData.newPlainText(
+                    context.getString(R.string.diagnostics_title),
+                    diagnostics
+                )
+            )
+            Toast.makeText(context, R.string.diagnostics_copied, Toast.LENGTH_SHORT).show()
+        }
+    }
+
     private fun shareLog() {
         lifecycleScope.launch {
             val context = context ?: return@launch

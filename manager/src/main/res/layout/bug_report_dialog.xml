@@ -69,6 +69,16 @@
             android:layout_height="wrap_content"
             android:text="@string/bug_report_dialog_share_log" />
 
+        <!-- The same structured block the Home screen's diagnostics card copies, here where
+             a report is actually being written: pasting it into the issue answers the
+             version, device, service and start-method questions up front. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/copyDiagnostics"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/diagnostics_copy" />
+
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>
