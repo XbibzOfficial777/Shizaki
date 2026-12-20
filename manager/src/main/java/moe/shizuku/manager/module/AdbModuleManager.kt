@@ -271,6 +271,45 @@ object AdbModuleManager {
         return runCommand(command, timeoutSeconds = timeoutSeconds)
     }
 
+    /**
+     * The same as [runWebUiCommand], with the output handed over as it is read.
+     *
+     * This is what a KernelSU-style page's `spawn` runs through: the gate and the approval are
+     * the same ones, and so are the clock and the per-stream cap - the only difference is that
+     * [onStdout] and [onStderr] hear each piece when it arrives instead of the page waiting for
+     * the whole of it. The finished run is still returned whole.
+     */
+    suspend fun runWebUiCommandStreaming(
+        module: AdbModule,
+        command: String,
+        approve: suspend (ModuleCommandRequest) -> Boolean,
+        timeoutSeconds: Int = ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS,
+        onStdout: (String) -> Unit = {},
+        onStderr: (String) -> Unit = {},
+    ): ModuleActionResult {
+        if (!ModuleWebUi.canUseShellBridge(
+                module,
+                ModuleSettings.getAccessMode(),
+                ModuleSettings.isTrusted(module.id)
+            )
+        ) {
+            return ModuleActionResult(-1, "", "This module has no shell bridge.")
+        }
+
+        if (!ModuleSettings.isTrusted(module.id) &&
+            !approve(ModuleCommandRequest(module, ModuleCommandSource.WEB_UI, command))
+        ) {
+            return ModuleActionResult(-1, "", "The command was not approved.")
+        }
+
+        return runCommand(
+            command,
+            timeoutSeconds = timeoutSeconds,
+            onStdout = onStdout,
+            onStderr = onStderr
+        )
+    }
+
     private suspend fun runScript(
         module: AdbModule,
         script: File?,
@@ -318,6 +357,8 @@ object AdbModuleManager {
         onOutput: (String) -> Unit = {},
         moduleId: String? = null,
         timeoutSeconds: Int = ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS,
+        onStdout: (String) -> Unit = onOutput,
+        onStderr: (String) -> Unit = onOutput,
     ): ModuleActionResult = withContext(Dispatchers.IO) {
         val process = newShellProcess(command)
             ?: return@withContext ModuleActionResult(-1, "", "Shizuku is not running.")
@@ -328,7 +369,8 @@ object AdbModuleManager {
         // The two streams are read at once and each reports its own pieces, so what the caller is
         // handed is serialised here: one piece at a time, and never two of them at once.
         val reporting = Any()
-        val report: (String) -> Unit = { text -> synchronized(reporting) { onOutput(text) } }
+        val reportOut: (String) -> Unit = { text -> synchronized(reporting) { onStdout(text) } }
+        val reportErr: (String) -> Unit = { text -> synchronized(reporting) { onStderr(text) } }
 
         if (moduleId != null) actions[moduleId] = process
 
@@ -337,8 +379,8 @@ object AdbModuleManager {
                 // Both streams are read on their own coroutine: a command that writes a lot would
                 // otherwise block on a full pipe while the other stream is being read.
                 val readers = listOf(
-                    launch { readCapped(process.inputStream, stdout, report) },
-                    launch { readCapped(process.errorStream, stderr, report) }
+                    launch { readCapped(process.inputStream, stdout, reportOut) },
+                    launch { readCapped(process.errorStream, stderr, reportErr) }
                 )
 
                 val exitCode = awaitExit(process, timeoutSeconds * 1000L)

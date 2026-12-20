@@ -156,16 +156,18 @@ history before leaving it.
 The WebView is configured for an offline page:
 
 - JavaScript is on;
-- **there is no network**: `blockNetworkLoads` is set, so a page cannot reach the internet at all;
-- files next to the page can be read, including with `fetch()` (`allowFileAccess` and
-  `allowFileAccessFromFileURLs`), because a page that ships its own data has to be able to read it;
-- `content://` URLs are not readable;
+- **there is no network**: the page is served from a per-module virtual https origin by request
+  interception, which only ever reads inside the module's WebUI directory, and every other load
+  is refused - a page cannot reach the internet, walk out of its folder with `../`, or read the
+  app's private files;
+- files next to the page can be read, including with `fetch()`, same-origin;
+- `content://` and `file:` URLs are not readable;
 - `localStorage` and `sessionStorage` work;
 - the platform is allowed to darken a light page when the app is dark.
 
 ### The bridge
 
-`window.Shizuku` is the whole of what the page can reach.
+`window.Shizuku` and `window.ksu` (below) are the whole of what the page can reach.
 
 ```javascript
 const info = JSON.parse(window.Shizuku.getModuleInfo());
@@ -214,6 +216,57 @@ not a command: nothing runs, so nothing is reviewed, and it is not behind the ga
 that most needs the person at these settings is the one whose module cannot run anything yet. The
 page closes for it; the module list arrives with the settings dialog already open on it, and the
 switches it flips take effect the next time the page asks for anything.
+
+
+### KernelSU / WebUI X compatibility (`window.ksu`)
+
+A module written for KernelSU's WebUI - the format WebUI X and the other KernelSU-style managers
+also speak - finds a `window.ksu` object beside `window.Shizuku`, with the API those pages were
+written against:
+
+```javascript
+ksu.exec("id");                                   // synchronous: stdout, then stderr after a newline
+ksu.exec("id", "callbackName");                   // async: window[callbackName](errno, stdout, stderr)
+ksu.exec("sh ./run.sh", JSON.stringify({ cwd: "/data/adb/modules/my-module" }), "callbackName");
+ksu.spawn("logcat", JSON.stringify(["-d"]), "{}", "emitterName");
+// window[emitterName].stdout.emit('data', chunk), .stderr likewise,
+// then .emit('error', {exitCode, message}) when it failed, and .emit('exit', code) last
+ksu.toast("hello");
+ksu.fullScreen(true);
+ksu.enableInsets(true);                           // enableEdgeToEdge is the same call
+ksu.exit();
+JSON.parse(ksu.moduleInfo());                     // module.prop fields, moduleDir and modDir
+JSON.parse(ksu.listPackages("user"));             // "user", "system", anything else for all
+JSON.parse(ksu.getPackagesInfo(JSON.stringify(["com.example.app"])));
+```
+
+`listAllPackages()`, `listUserPackages()` and `listSystemPackages()` are there too. The WebUI
+directory may be `webroot/` (the KernelSU name), `webui/` or `web/`, with or without a `webui`
+key in `module.prop`.
+
+The rules do not change with the name. Every command goes through the same gate as the Shizuku
+bridge - the module switched on, **Full access**, and `usesShellBridge=true` or the module
+trusted - the same approval unless trusted, the same 120-second clock and 64 KB per-stream output
+cap (`spawn` streams within that cap; it is a command with a live feed, not a daemon). A KernelSU
+module's `module.prop` has no `usesShellBridge` key, so in practice the way in is marking the
+module trusted. Commands run as shell (uid 2000) through Shizaki, not as root: a page that
+assumes root will find the commands it may not run failing, which is the honest answer.
+
+Two bounds differ from KernelSU, on purpose:
+
+- **`cwd` must stay inside the module directory** (relative paths resolve there, and it is the
+  default). The command itself may still name any path - that is the user's approval to give -
+  but the page does not get to choose where else a command starts. `env` is honoured for plain
+  variable names; `MODDIR` is always set. Unknown options are refused by name, and the refusal
+  still arrives at the callback.
+- **The package list is gated** like a command; a closed gate answers `[]`. `toast`,
+  `fullScreen`, `enableInsets`, `exit` and `moduleInfo` run nothing and are not gated.
+
+One thing this does not fix: a module whose `action.sh` checks whether the WebUI X app
+(`com.dergoogler.mmrl.wx`) is installed and opens its Play Store page when it is not. That check
+is the module's own script deciding another app must exist; Shizaki does not pretend to be that
+app. Open such a module's WebUI directly from its card in Shizaki instead - the page itself runs
+here, through `window.ksu`, with no extra app.
 
 ### The gate
 
@@ -301,5 +354,6 @@ Everything above works as the format documents it. These are the differences wor
 | ReCommand, command suggestions, AI checker | not provided | provided |
 | Full Trust and the shell bridge | Full access plus either `usesShellBridge=true` or trust | the same rule |
 | WebUI internet, WebUI download gates | not applicable - a page has no network at all | trust bypasses them |
+| KernelSU `window.ksu` bridge | provided, same gate/approval/clock/cap; `cwd` bounded to the module directory, commands run as shell | not part of the format |
 | `update.json` | this app's own convention | not part of the format |
 | Module catalogue | GitHub topic search, newest release's first zip | topic search, with per-author limits |

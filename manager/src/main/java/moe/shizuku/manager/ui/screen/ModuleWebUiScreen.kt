@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import android.app.Activity
 import android.net.Uri
 import android.os.Build
 import android.webkit.MimeTypeMap
@@ -27,7 +28,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.security.MessageDigest
@@ -37,6 +41,7 @@ import moe.shizuku.manager.module.AdbModule
 import moe.shizuku.manager.module.AdbModuleManager
 import moe.shizuku.manager.module.ModuleCommandRequest
 import moe.shizuku.manager.module.ModuleJsBridge
+import moe.shizuku.manager.module.ModuleKsuBridge
 import moe.shizuku.manager.module.ModuleProp
 import moe.shizuku.manager.module.ModuleSettings
 
@@ -65,6 +70,33 @@ fun ModuleWebUiScreen(
     var webView by remember { mutableStateOf<WebView?>(null) }
     var canGoBack by remember { mutableStateOf(false) }
 
+    // What a KernelSU-style page asked of the window around it: fullScreen hides the system bars
+    // and this screen's own bar, enableInsets lets the page take the whole screen under them.
+    // Both are the page's to ask and the person's to leave - back still leaves, and leaving the
+    // screen restores the bars below.
+    var fullScreen by remember { mutableStateOf(false) }
+    var insets by remember { mutableStateOf(false) }
+    val activity = LocalContext.current as? Activity
+
+    androidx.compose.runtime.DisposableEffect(fullScreen, activity) {
+        val window = activity?.window
+        if (window != null) {
+            val controller = WindowCompat.getInsetsController(window, window.decorView)
+            if (fullScreen) {
+                controller.hide(WindowInsetsCompat.Type.systemBars())
+            } else {
+                controller.show(WindowInsetsCompat.Type.systemBars())
+            }
+        }
+        onDispose {
+            val w = activity?.window
+            if (w != null) {
+                WindowCompat.getInsetsController(w, w.decorView)
+                    .show(WindowInsetsCompat.Type.systemBars())
+            }
+        }
+    }
+
     val approve: suspend (ModuleCommandRequest) -> Boolean = { request ->
         if (ModuleSettings.isTrusted(request.module.id)) {
             true
@@ -82,7 +114,7 @@ fun ModuleWebUiScreen(
     BackHandler(enabled = active && canGoBack) { webView?.goBack() }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
+        if (!fullScreen && !insets) TopAppBar(
             title = { Text(module.name) },
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {
@@ -173,6 +205,34 @@ fun ModuleWebUiScreen(
                             AdbModuleManager.runWebUiCommand(module, command, approve, timeoutSeconds)
                         },
                         "Shizuku"
+                    )
+
+                    // The KernelSU/WebUI X name for the same bridge, so a module written for
+                    // those managers runs its page here without an extra app. Same gate, same
+                    // approval, same shell - see ModuleKsuBridge.
+                    val view = this
+                    addJavascriptInterface(
+                        ModuleKsuBridge(
+                            module = module,
+                            context = context.applicationContext,
+                            evaluateJs = { js ->
+                                view.post { view.evaluateJavascript(js, null) }
+                            },
+                            onFullScreen = { fullScreen = it },
+                            onInsets = { insets = it },
+                            onExit = onBack,
+                            runCommand = { command, timeoutSeconds ->
+                                AdbModuleManager.runWebUiCommand(
+                                    module, command, approve, timeoutSeconds
+                                )
+                            },
+                            runStreaming = { command, timeoutSeconds, onStdout, onStderr ->
+                                AdbModuleManager.runWebUiCommandStreaming(
+                                    module, command, approve, timeoutSeconds, onStdout, onStderr
+                                )
+                            }
+                        ),
+                        "ksu"
                     )
 
                     loadUrl("https://${moduleWebUiHost(module.id)}/${ModuleProp.WEB_UI_ENTRY}")
