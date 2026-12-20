@@ -187,8 +187,8 @@ object ModulePackage {
             "no module.prop at the root of the zip",
         )
         return when (val parsed = ModuleProp.parseDetailed(text)) {
-            is ModuleProp.ParseResult.Ok -> parsed.prop
-            is ModuleProp.ParseResult.Refused ->
+            is ParseResult.Ok -> parsed.prop
+            is ParseResult.Refused ->
                 throw ModuleInstallException(ModuleInstallProblem.NOT_A_MODULE, parsed.reason)
         }
     }
