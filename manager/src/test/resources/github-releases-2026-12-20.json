@@ -1,0 +1,158 @@
+[
+ {
+  "tag_name": "v14.0.47-shizaki.11",
+  "prerelease": false,
+  "draft": false,
+  "published_at": "2026-12-20T11:51:39Z",
+  "body": "",
+  "assets": [
+   {
+    "name": "shizaki-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.11/shizaki-arm64-v8a.apk",
+    "digest": "sha256:3aa595736601ebde89b08a99426f911403915c10e606cf3380784f6f1e067524",
+    "size": 7778748
+   },
+   {
+    "name": "shizaki-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.11/shizaki-armeabi-v7a.apk",
+    "digest": "sha256:5823f569d599816df256f2a7ea1c0fd09d1681a027705188142682ee333eebc5",
+    "size": 7746630
+   },
+   {
+    "name": "shizaki-release.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.11/shizaki-release.apk",
+    "digest": "sha256:22459e92e99790578732e2d197fa4b239bfc92903534f26fd6ed184efebbc440",
+    "size": 8245417
+   },
+   {
+    "name": "shizaki-universal.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.11/shizaki-universal.apk",
+    "digest": "sha256:22459e92e99790578732e2d197fa4b239bfc92903534f26fd6ed184efebbc440",
+    "size": 8245417
+   },
+   {
+    "name": "shizaki-x86_64.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.11/shizaki-x86_64.apk",
+    "digest": "sha256:3f9ceb203c9713a82a51c9c0dd7946729b42b716e01544f9d12321a825cdaad3",
+    "size": 7797245
+   }
+  ]
+ },
+ {
+  "tag_name": "v14.0.47-shizaki.10",
+  "prerelease": false,
+  "draft": false,
+  "published_at": "2026-12-20T07:19:37Z",
+  "body": "",
+  "assets": [
+   {
+    "name": "shizaki-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.10/shizaki-arm64-v8a.apk",
+    "digest": "sha256:a779b0d944db926a5e714aaf163abae041022b7c4998fa842e218ba814c4ba3e",
+    "size": 7760696
+   },
+   {
+    "name": "shizaki-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.10/shizaki-armeabi-v7a.apk",
+    "digest": "sha256:2f4e8f6ba89ea085d91307077c5b8765c06e758a35ff5a7d365f58dcbaf32e99",
+    "size": 7728578
+   },
+   {
+    "name": "shizaki-release.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.10/shizaki-release.apk",
+    "digest": "sha256:299610ac41c6b2f2fe1bf61a1adc66c684e96a31dbbf270c0c1fedc4fe0aad30",
+    "size": 8227365
+   },
+   {
+    "name": "shizaki-universal.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.10/shizaki-universal.apk",
+    "digest": "sha256:299610ac41c6b2f2fe1bf61a1adc66c684e96a31dbbf270c0c1fedc4fe0aad30",
+    "size": 8227365
+   },
+   {
+    "name": "shizaki-x86_64.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-shizaki.10/shizaki-x86_64.apk",
+    "digest": "sha256:3d942a6f68d91d4957c53ddbf478aa7a6df20a76c67437d8fdfaad6de0b45912",
+    "size": 7779193
+   }
+  ]
+ },
+ {
+  "tag_name": "v14.0.47-next-shizaki.9",
+  "prerelease": true,
+  "draft": false,
+  "published_at": "2026-12-20T04:52:43Z",
+  "body": "",
+  "assets": [
+   {
+    "name": "shizaki-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.9/shizaki-arm64-v8a.apk",
+    "digest": "sha256:ee23498f1511c050f0c7b1cbb29804da40472997fe583c13010ead7f3e33f696",
+    "size": 7716220
+   },
+   {
+    "name": "shizaki-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.9/shizaki-armeabi-v7a.apk",
+    "digest": "sha256:8ecc12109c155e8cd31a1e346cf4c804e2c214c7280410ffdc08932310fcbc75",
+    "size": 7684102
+   },
+   {
+    "name": "shizaki-release.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.9/shizaki-release.apk",
+    "digest": "sha256:65e1156f2ff30a0588578a37ee193310e7d0d38e08edf70dc0f0601710b81e67",
+    "size": 8182889
+   },
+   {
+    "name": "shizaki-universal.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.9/shizaki-universal.apk",
+    "digest": "sha256:65e1156f2ff30a0588578a37ee193310e7d0d38e08edf70dc0f0601710b81e67",
+    "size": 8182889
+   },
+   {
+    "name": "shizaki-x86_64.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.9/shizaki-x86_64.apk",
+    "digest": "sha256:a87ba4f04ffabc88adce19a0de120ad1e2610d35ee6326fa7a71f1e9f5be8d43",
+    "size": 7734717
+   }
+  ]
+ },
+ {
+  "tag_name": "v14.0.47-next-shizaki.8",
+  "prerelease": true,
+  "draft": false,
+  "published_at": "2026-12-20T04:13:55Z",
+  "body": "",
+  "assets": [
+   {
+    "name": "shizaki-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.8/shizaki-arm64-v8a.apk",
+    "digest": "sha256:9cae72e66573f794963a38427f4fcb5055d04d4ec588c564a7897abfd21d6988",
+    "size": 7715536
+   },
+   {
+    "name": "shizaki-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.8/shizaki-armeabi-v7a.apk",
+    "digest": "sha256:431b4fa80e96a9fc148f8fbb07384de80e3fcc31cb55d6604ff7a8b27a7ca864",
+    "size": 7683418
+   },
+   {
+    "name": "shizaki-release.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.8/shizaki-release.apk",
+    "digest": "sha256:27b98f06e2600637f5f1e03a7e25255c10a0c16a6470affeac75c45eb628ea4d",
+    "size": 8182205
+   },
+   {
+    "name": "shizaki-universal.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.8/shizaki-universal.apk",
+    "digest": "sha256:27b98f06e2600637f5f1e03a7e25255c10a0c16a6470affeac75c45eb628ea4d",
+    "size": 8182205
+   },
+   {
+    "name": "shizaki-x86_64.apk",
+    "browser_download_url": "https://github.com/XbibzOfficial777/Shizaki/releases/download/v14.0.47-next-shizaki.8/shizaki-x86_64.apk",
+    "digest": "sha256:5315c82c8d6790732be2d20dda5b648b37f6369f42e29ad0e5be8c302f271f4a",
+    "size": 7734033
+   }
+  ]
+ }
+]

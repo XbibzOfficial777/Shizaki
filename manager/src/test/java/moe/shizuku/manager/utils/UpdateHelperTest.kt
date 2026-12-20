@@ -270,6 +270,56 @@ class UpdateHelperTest {
         assertNull(downloadPercent(420, -1))
     }
 
+    // --- The .11 trigger bug: manual check served the pre-release cache ---
+
+    /**
+     * The live GitHub release list as fetched on 2026-12-20 after .11 was published
+     * (fields the updater reads, values verbatim), decoded with the same decoder the
+     * check uses. A phone running .10 on the stable channel must be offered .11 with
+     * its arm64 split; on beta the same, since .11 outranks the .9/.8 prereleases.
+     */
+    @Test
+    fun `real release list offers 11 to a 10 install on both channels`() {
+        val body = javaClass.getResourceAsStream("/github-releases-2026-12-20.json")!!
+            .bufferedReader().use { it.readText() }
+        val releases = decodeGitHubReleases(body)
+        val current = Version.parse("14.0.47-shizaki.10")!!
+
+        for (beta in listOf(false, true)) {
+            val picked = pickLatestRelease(releases, beta, listOf("arm64-v8a", "armeabi-v7a"))!!
+            assertEquals("14.0.47-shizaki.11", picked.version.toString())
+            assertEquals("shizaki-arm64-v8a.apk", picked.filename)
+            assertTrue(isUpdateCandidate(current, picked.version))
+        }
+        // And a .11 install is offered nothing from the same list.
+        val picked = pickLatestRelease(releases, beta = false, listOf("arm64-v8a"))!!
+        assertFalse(isUpdateCandidate(Version.parse("14.0.47-shizaki.11")!!, picked.version))
+    }
+
+    @Test
+    fun `manual check never serves the cache or sends a validator`() {
+        val ttl = 5 * 60 * 1000L
+        // Cache filled one minute ago, same channel: an unforced check reuses it,
+        // a manual (forced) check does not - this is the .11 regression.
+        assertTrue(shouldServeFromCache(false, true, false, false, 0L, 60_000L, ttl))
+        assertFalse(shouldServeFromCache(true, true, false, false, 0L, 60_000L, ttl))
+        // Past the TTL, other channel, or nothing cached: never served.
+        assertFalse(shouldServeFromCache(false, true, false, false, 0L, ttl, ttl))
+        assertFalse(shouldServeFromCache(false, true, true, false, 0L, 60_000L, ttl))
+        assertFalse(shouldServeFromCache(false, false, null, false, 0L, 60_000L, ttl))
+
+        val etag = "W/\"1a57225518bb58c4e7a449ab474566289d0121836b146668e877007f74e53518\""
+        // Unforced revalidation sends the stored ETag; GitHub answers 304 while the
+        // list is unchanged and 200 once a release changes it, so the new release is
+        // picked up. A manual check sends no validator, so no 304 can hand it the
+        // pre-release list.
+        assertEquals(etag, conditionalEtag(false, etag, false, false, true))
+        assertNull(conditionalEtag(true, etag, false, false, true))
+        assertNull(conditionalEtag(false, etag, true, false, true))
+        assertNull(conditionalEtag(false, null, false, false, true))
+        assertNull(conditionalEtag(false, etag, false, false, false))
+    }
+
     @Test
     fun `asset filenames must be plain apk names`() {
         assertEquals("shizaki-arm64-v8a.apk", safeAssetFilename("shizaki-arm64-v8a.apk"))

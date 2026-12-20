@@ -453,6 +453,15 @@ fun HomeScreen(bottomPadding: Dp) {
         // the declaration, or a reboot, and a warning that outlives its cause is one nobody reads.
         permissionOwner = readPermissionOwnership(context)
 
+        // The update card is asked again on every resume too, not only when the screen
+        // first opens: a release published while the app sat in the background - the
+        // usual case, the user is waiting for it - otherwise never appears until the
+        // process restarts. The check itself is TTL-cached, so this is cheap.
+        scope.launch {
+            pendingUpdate = runCatching {
+                if (UpdateHelper.isCheckForUpdatesEnabled()) UpdateHelper.availableRelease() else null
+            }.getOrNull()
+        }
     }
 
     LaunchedEffect(Unit) {

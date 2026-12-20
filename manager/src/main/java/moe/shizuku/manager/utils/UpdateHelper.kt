@@ -28,7 +28,6 @@ object UpdateHelper {
     private val appContext = ShizukuApplication.appContext
 
     private val client = OkHttpClient()
-    private val json = Json { ignoreUnknownKeys = true }
 
     /**
      * A release version. [revision] is the Shizaki fork revision: tags and versionNames look
@@ -175,7 +174,15 @@ object UpdateHelper {
      * Every failure comes back as [CheckResult.Failed], so the caller can say why nothing
      * happened instead of reporting a silent "up to date".
      */
-    suspend fun checkNow(): CheckResult = check()
+    /**
+     * The manual "check now": always a fresh request, never the TTL cache and never a
+     * conditional one. A user who taps this right after a release is published - having
+     * opened the app, and so filled the cache, minutes before it existed - must be
+     * offered that release, not told the cached list is the latest there is. That is
+     * exactly what happened with .11: the manual check served the five-minute cache
+     * from before the release and reported "already the latest".
+     */
+    suspend fun checkNow(): CheckResult = check(forceFresh = true)
 
     /**
      * Clears downloaded update APKs from the cache, keeping [keepFilename] — the APK for
@@ -243,10 +250,10 @@ object UpdateHelper {
      * failure is turned into a message instead of an exception so callers can tell a real
      * "up to date" apart from a check that never happened.
      */
-    private suspend fun check(): CheckResult =
+    private suspend fun check(forceFresh: Boolean = false): CheckResult =
         try {
             val current = Version.parse(getVersionName())
-            val latest = fetchLatestRelease()
+            val latest = fetchLatestRelease(forceFresh = forceFresh)
             if (current == null || !isUpdateCandidate(current, latest.version)) {
                 // Nothing newer on this channel — including the downgrade case, where the
                 // channel's newest is older than what is running. Any downloaded APK is
@@ -431,19 +438,27 @@ object UpdateHelper {
     /** The largest update APK accepted, whatever the release listing claims. */
     private const val MAX_UPDATE_BYTES = 512L * 1024 * 1024
 
-    private suspend fun fetchLatestRelease(useCache: Boolean = true): Release =
+    private suspend fun fetchLatestRelease(forceFresh: Boolean = false): Release =
         withContext(Dispatchers.IO) {
             val beta = ShizukuSettings.getUpdateMode() == ShizukuSettings.UpdateMode.BETA
             // The cache is per channel: switching stable<->beta must not keep serving the
-            // other channel's answer for the rest of the TTL.
-            if (useCache && ::latestRelease.isInitialized && fetchedForBeta == beta &&
-                System.currentTimeMillis() - fetchedAt < CACHE_TTL_MS
+            // other channel's answer for the rest of the TTL. A forced (manual) check
+            // never serves it at all.
+            if (shouldServeFromCache(
+                    forceFresh = forceFresh,
+                    hasCached = ::latestRelease.isInitialized,
+                    cachedForBeta = fetchedForBeta,
+                    beta = beta,
+                    fetchedAtMs = fetchedAt,
+                    nowMs = System.currentTimeMillis(),
+                    ttlMs = CACHE_TTL_MS,
+                )
             ) {
                 return@withContext latestRelease
             }
 
             try {
-                requestLatestRelease(beta).also {
+                requestLatestRelease(beta, forceFresh).also {
                     latestRelease = it
                     fetchedAt = System.currentTimeMillis()
                     fetchedForBeta = beta
@@ -456,7 +471,7 @@ object UpdateHelper {
             }
         }
 
-    private fun requestLatestRelease(beta: Boolean): Release {
+    private fun requestLatestRelease(beta: Boolean, forceFresh: Boolean = false): Release {
         // Ten, not GitHub's default thirty: each entry carries its full
         // notes and asset list, and the newest release for either channel
         // is within the last few. Ten leaves room for a run of betas above
@@ -470,9 +485,23 @@ object UpdateHelper {
         // release already parsed instead of downloading and decoding the
         // list again. Only for the channel that list was picked for - the
         // other channel's answer is a different pick from the same list.
-        val etag = releasesEtag
-        if (etag != null && fetchedForBeta == beta && ::latestRelease.isInitialized) {
+        // A forced (manual) check sends no validator at all and asks caches
+        // not to answer for GitHub either: GitHub's list carries
+        // `Cache-Control: public, max-age=60`, so even an unconditional
+        // request can be answered by an edge cache up to a minute behind a
+        // just-published release.
+        val etag = conditionalEtag(
+            forceFresh = forceFresh,
+            etag = releasesEtag,
+            cachedForBeta = fetchedForBeta,
+            beta = beta,
+            hasCached = ::latestRelease.isInitialized,
+        )
+        if (etag != null) {
             requestBuilder.header("If-None-Match", etag)
+        }
+        if (forceFresh) {
+            requestBuilder.header("Cache-Control", "no-cache")
         }
         val request = requestBuilder.build()
 
@@ -496,7 +525,7 @@ object UpdateHelper {
 
             val releases =
                 try {
-                    json.decodeFromString<List<GitHubRelease>>(body)
+                    decodeGitHubReleases(body)
                 } catch (e: SerializationException) {
                     throw UpdateCheckException(
                         appContext.getString(R.string.update_check_failed), e
@@ -644,6 +673,47 @@ object UpdateHelper {
     fun File.sha256(): String = NativeHash.sha256(this)
 
 }
+
+/**
+ * Whether a check may answer from the in-memory release instead of asking GitHub.
+ * Only an unforced check, only for the channel the cached pick was made for, and only
+ * inside the TTL. A forced (manual) check never serves the cache: the cache is filled
+ * by opening the app, so a release published minutes later would otherwise be hidden
+ * behind it and the manual check would report the cached list as the latest.
+ */
+internal fun shouldServeFromCache(
+    forceFresh: Boolean,
+    hasCached: Boolean,
+    cachedForBeta: Boolean?,
+    beta: Boolean,
+    fetchedAtMs: Long,
+    nowMs: Long,
+    ttlMs: Long,
+): Boolean =
+    !forceFresh && hasCached && cachedForBeta == beta && nowMs - fetchedAtMs < ttlMs
+
+/**
+ * The `If-None-Match` validator a check may send, or null for an unconditional request.
+ * A forced (manual) check sends none, so a 304 can never hand it the pre-release list;
+ * an unforced check revalidates only against the channel its cached pick came from.
+ * When GitHub's list has changed the ETag differs and the answer is a full 200 with the
+ * new release in it (verified against the live API: same ETag answers 304, a stale one
+ * answers 200).
+ */
+internal fun conditionalEtag(
+    forceFresh: Boolean,
+    etag: String?,
+    cachedForBeta: Boolean?,
+    beta: Boolean,
+    hasCached: Boolean,
+): String? =
+    if (!forceFresh && hasCached && cachedForBeta == beta) etag else null
+
+private val releasesJson = Json { ignoreUnknownKeys = true }
+
+/** Decodes a GitHub release list exactly as the update check does. */
+internal fun decodeGitHubReleases(body: String): List<UpdateHelper.GitHubRelease> =
+    releasesJson.decodeFromString(body)
 
 /** ABI tokens a release asset name can carry, for telling a wrong-arch split from a plain APK. */
 private val knownAbis = listOf("arm64-v8a", "armeabi-v7a", "armeabi", "x86_64", "x86", "riscv64")
