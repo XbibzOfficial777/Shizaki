@@ -6,7 +6,7 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,8 +48,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -281,7 +281,7 @@ private const val PAGES = 3
 @Composable
 private fun WelcomePage() {
     SetupPage {
-        SetupHero(Icons.Rounded.AdminPanelSettings)
+        SetupHero()
         SetupTitle(stringResource(R.string.setup_welcome_title))
         SetupBody(stringResource(R.string.setup_welcome_body))
     }
@@ -505,22 +505,16 @@ private fun SetupPage(content: @Composable () -> Unit) {
 }
 
 /** The mark at the top of a page: one icon, tinted, with nothing to read beside it. */
+/** The official Shizaki logo, on its own red disc so it reads on light and dark alike. */
 @Composable
-private fun SetupHero(icon: ImageVector) {
-    Box(
+private fun SetupHero() {
+    Image(
+        painter = painterResource(R.drawable.splash_logo),
+        contentDescription = null,
         modifier = Modifier
-            .size(72.dp)
+            .size(88.dp)
             .clip(MaterialTheme.shapes.extraLarge)
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(36.dp)
-        )
-    }
+    )
 }
 
 @Composable

@@ -18,7 +18,7 @@
     <string name="home_wireless_adb_summary">Indítás vezeték nélküli hibakeresés használatával.</string>
     <string name="home_usb_adb_title"><![CDATA[Indítás USB hibakereséssel]]></string>
     <string name="home_usb_adb_summary">Indítás USB hibakeresés használatával.</string>
-    <string name="home_support_body">A Shizaki Next ingyenes, és nem tartalmaz hirdetéseket. Egy kávé fedezi a fenntartásához szükséges időt.</string>
+    <string name="home_support_body">A Shizaki ingyenes, és nem tartalmaz hirdetéseket. Egy kávé fedezi a fenntartásához szükséges időt.</string>
     <string name="diagnostics_title">Diagnosztika</string>
     <string name="diagnostics_copy">Diagnosztika másolása</string>
     <string name="diagnostics_copied">Diagnosztika másolva</string>
@@ -922,7 +922,7 @@ A Shizaki közvetlenül a párbeszédpanelből olvassa be a kódot és a portot,
     <string name="crowdin_url">https://crowdin.com/project/Shizuku-Next</string>
     <string name="settings_report_bug">Hiba jelentése</string>
     <string name="settings_support_coffee">Vegyen nekem egy kávét</string>
-    <string name="settings_support_coffee_note">Támogassa a Shizaki Next fejlesztését</string>
+    <string name="settings_support_coffee_note">Támogassa a Shizaki fejlesztését</string>
     <string name="settings_contributors">Közreműködők</string>
     <string name="settings_contributors_hint">Húzással felfedezheti · Két ujjal nagyíthat · Érintéssel megtekintheti a részleteket</string>
     <!--

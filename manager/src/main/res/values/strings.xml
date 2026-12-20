@@ -88,9 +88,9 @@
          App info, so there is no "Allow restricted settings" to point at; ^1 is the app-ops
          command. -->
     <string name="dialog_adb_pairing_accessibility_permission_tv">Android blocks this switch for apps installed outside an app store, and on a TV, App info has no \"Allow restricted settings\" option to unblock it. A computer connected to this TV over ADB is needed once: either grant the permission above, which lets Shizaki turn the service on by itself, or unblock the switch with:\n\n^1</string>
-    <string name="dialog_adb_pairing_accessibility_enable_watch">Automatic pairing reads the code from the system dialog, so Shizaki\'s accessibility service has to be on. Enable it on the next screen.\n\nIf the switch is greyed out, open App info and allow restricted settings.</string>
+    <string name="dialog_adb_pairing_accessibility_enable_watch">Automatic pairing reads the code from the system dialog, so Shizaki\'s accessibility service has to be on. Enable it on the screen that opens.\n\nIf the switch is greyed out, open App info and allow restricted settings.</string>
     <string name="dialog_adb_pairing_open_app_info">App info</string>
-    <string name="dialog_adb_pairing_accessibility_enable">Automatic pairing reads the code out of the system dialog through Shizaki\'s accessibility service, so it has to be enabled, and only for as long as it takes: the service turns itself off once the code is found, or after a minute to save power. Shizaki normally enables it on its own, and that needs the WRITE_SECURE_SETTINGS permission, which a fresh install has not been granted yet.\n\nEnable it on the next screen, type the code yourself under Manual, or grant the permission once:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="dialog_adb_pairing_accessibility_enable">Automatic pairing reads the code out of the system dialog through Shizaki\'s accessibility service, so it has to be enabled, and only for as long as it takes: the service turns itself off once the code is found, or after a minute to save power. Shizaki normally enables it on its own, and that needs the WRITE_SECURE_SETTINGS permission, which a fresh install has not been granted yet.\n\nEnable it on the screen that opens, type the code yourself under Manual, or grant the permission once:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
     <string name="dialog_adb_pairing_accessibility_navigate">Please start pairing by performing the following steps:\n- Navigate to \"Developer Options\"\n- Enable \"USB debugging\" and \"Wireless debugging\"\n- Tap the left side of \"Wireless debugging\"\n- Tap \"Pair device with pairing code.\" Shizaki will automatically detect the pairing code.</string>
     <string name="adb_pairing_requires_multi_window">First, open split-screen mode.</string>
     <string name="adb_pairing_requires_multi_window_reason">The system requires the pairing dialog to always be visible. Using split-screen mode is the only way to let this app and the system dialog be visible at the same time.</string>
@@ -329,7 +329,7 @@
     <string name="power_needs_shizuku_rooted">Shizaki is not running. Only soft reboot is available.</string>
     <string name="power_failed">Could not run %1$s</string>
     <string name="tab_display">Display</string>
-    <string name="display_description">Change the screen resolution, density, and refresh rate. If the screen becomes hard to use, tap Reset next to the setting.</string>
+    <string name="display_description">Change the screen resolution, density, and refresh rate. If the screen becomes hard to use, tap Reset beside the setting.</string>
     <string name="display_needs_shizuku">Start Shizaki to view or change these settings.</string>
     <string name="display_resolution">Resolution</string>
     <string name="display_resolution_summary">Screen size in pixels (width x height). This changes how large the system draws the screen, not the physical display.</string>
@@ -1140,7 +1140,7 @@
     <string name="shell_search_hint">Find</string>
     <string name="shell_search_position">%1$d of %2$d</string>
     <string name="shell_search_previous">Previous match</string>
-    <string name="shell_search_next">Next match</string>
+    <string name="shell_search_next">Later match</string>
     <string name="shell_search_close">Close search</string>
     <string name="shell_more">More</string>
     <string name="shell_save_output">Save</string>
@@ -1196,7 +1196,7 @@
     <string name="shell_copy_too_large">Output is too long to copy. Use Save instead.</string>
     <string name="shell_copy_failed">Could not copy the output. Use Save instead.</string>
     <string name="shell_history_previous">Previous command</string>
-    <string name="shell_history_next">Next command</string>
+    <string name="shell_history_next">Later command</string>
 
     <!-- Watchdog -->
     <string name="watchdog_running">Watchdog is active</string>

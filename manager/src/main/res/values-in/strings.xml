@@ -842,9 +842,9 @@
       than what the app is worth: the app is Shizaki, the service it manages is Shizaki.
     -->
     <string name="setup_action_skip">Lewati</string>
-    <string name="setup_action_continue">Lanjutkan</string>
+    <string name="setup_action_continue">Berikutnya</string>
     <string name="setup_action_done">Selesai</string>
-    <string name="setup_welcome_title">Selamat datang ke Shizaki-Lanjutan</string>
+    <string name="setup_welcome_title">Selamat datang di Shizaki</string>
     <string name="setup_start_title">Bagaimana cara menjalankan Shizaki?</string>
     <string name="setup_root_title">Akar</string>
     <string name="setup_wireless_title">Debugging nirkabel</string>

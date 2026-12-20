@@ -970,7 +970,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="setup_action_skip">تخطي</string>
     <string name="setup_action_continue">متابعة</string>
     <string name="setup_action_done">انجز</string>
-    <string name="setup_welcome_title">مرحبا بكم في شيزوكو-التالي</string>
+    <string name="setup_welcome_title">مرحبًا بك في Shizaki</string>
     <string name="setup_welcome_body">شيزوكو - التالي يبدأ ويدير خدمة شيزوكو، التي تتيح للتطبيقات استخدام الأذونات التي تحتاج عادة إلى مشرف أو جذر. كل شيء هنا يمكن تغييره لاحقا في الإعدادات.</string>
     <string name="setup_start_title">كيف ينبغي أن يبدأ شيزوكو؟</string>
     <string name="setup_start_body">هذا يقرر المكان الذي تحصل فيه الخدمة على أذوناتها. يمكنك تغييره في وقت لاحق من الإعدادات، تحت أسلوب البدء.</string>
