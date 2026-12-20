@@ -41,6 +41,11 @@ object AppInstall {
     /** How many zip entries are read before an unnamed file is treated as a plain apk. */
     private const val MAX_PROBE_ENTRIES = 256
 
+    /** The largest package staged: generous for an app, a wall against a runaway stream. */
+    private const val MAX_STAGE_BYTES = 2L * 1024 * 1024 * 1024
+
+    private val PACKAGE_NAME = Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")
+
     /**
      * The flags `pm install` takes, as the screen's switches.
      *
@@ -287,28 +292,34 @@ object AppInstall {
             add("--bypass-low-target-sdk-block")
         }
         add("--user")
-        add(options.user)
+        // Free-form values are quoted before they reach the shell script this
+        // list is joined into: an installer package or referrer typed with a
+        // semicolon in it is a value, not a second command.
+        add(quoted(options.user.takeIf { it == "current" || it == "all" || it.all(Char::isDigit) }
+            ?: "current"))
         if (options.location in 1..2) {
             add("--install-location")
             add(options.location.toString())
         }
-        options.installerPackage?.trim()?.takeIf { it.isNotEmpty() }?.let {
-            add("-i")
-            add(it)
-        }
+        options.installerPackage?.trim()
+            ?.takeIf { PACKAGE_NAME.matches(it) }
+            ?.let {
+                add("-i")
+                add(quoted(it))
+            }
         // The rest of what this `pm` documents, in the order its own help lists them. Every one
         // of these is a thing a terminal could do and a phone could not, which is the whole
         // reason the screen exists.
         if (options.instant) add("--instant")
         if (options.rollback) add("--enable-rollback")
         if (options.ignoreDexoptProfile) add("--ignore-dexopt-profile")
-        options.dexoptFilter?.takeIf { it.isNotBlank() }?.let {
+        options.dexoptFilter?.trim()?.takeIf { it.isNotEmpty() }?.let {
             add("--dexopt-compiler-filter")
-            add(it)
+            add(quoted(it))
         }
         options.referrer?.trim()?.takeIf { it.isNotEmpty() }?.let {
             add("--referrer")
-            add(it)
+            add(quoted(it))
         }
     }
 
@@ -322,15 +333,40 @@ object AppInstall {
      * this app's, and it is the caller's to remove afterwards.
      */
     suspend fun stage(source: InputStream, name: String): String? = withContext(Dispatchers.IO) {
+        // The name comes from a download or a picked file's display name, so
+        // it is treated as hostile: only its final segment, reduced to a safe
+        // alphabet, under a prefix of ours. A name like ../../x or one with
+        // shell characters in it cannot choose where the file lands.
+        val target = "$ShellWorkspace/shizaki-stage-${System.currentTimeMillis()}-${sanitizedFileName(name)}"
         runCatching {
-            val target = "$ShellWorkspace/${name.ifBlank { "package.apk" }}"
-
             ParcelFileDescriptor.AutoCloseOutputStream(PrivilegedFiles.openWrite(target)).use { sink ->
-                source.copyTo(sink)
+                val buffer = ByteArray(64 * 1024)
+                var total = 0L
+                while (true) {
+                    val read = source.read(buffer)
+                    if (read < 0) break
+                    total += read
+                    require(total <= MAX_STAGE_BYTES) { "package is larger than $MAX_STAGE_BYTES bytes" }
+                    sink.write(buffer, 0, read)
+                }
             }
-
             target
-        }.getOrNull()
+        }.getOrElse {
+            runCatching { PrivilegedFiles.delete(target) }
+            null
+        }
+    }
+
+    /** [name] reduced to a plain file name: no directories, no leading dots, safe characters. */
+    internal fun sanitizedFileName(name: String): String {
+        val base = name.substringAfterLast('/').substringAfterLast('\\')
+        val cleaned = base
+            .map { if (it.isLetterOrDigit() || it == '.' || it == '-' || it == '_') it else '-' }
+            .joinToString("")
+            .trim('.')
+            .take(100)
+            .trim('.')
+        return cleaned.ifEmpty { "package.apk" }
     }
 
     /**
