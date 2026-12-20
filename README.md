@@ -45,6 +45,30 @@ work with Shizaki unchanged. It is developed by
 The device pairs as `shizaki-team-dev` in the wireless-debugging paired
 devices list.
 
+## Advantages over the original Shizuku
+
+Shizaki keeps the same package name and API, so existing Shizuku apps work
+unchanged. On top of that base it adds the parts the original manager does
+not ship:
+
+| Area | Shizaki addition |
+|---|---|
+| Updates | In-app updater with stable/beta channels, update notifications, in-app changelog, automatic ABI selection, download progress, reuse of an already-downloaded verified APK, and automatic installer cleanup after install |
+| Update integrity | Downloaded APKs are verified with a streaming SHA-256 implemented in Rust, with a Kotlin fallback; version comparison is strict, including the `-shizaki.N` revision, so there are no downgrades or false triggers |
+| Permissions | Temporary per-app permissions (1 hour, 24 hours, 7 days, or permanent) that revoke themselves on expiry, plus authorization history |
+| App management | Authorized apps first, search and sorting, app ops, battery and network controls |
+| Backup | Export and restore settings, theme, language, and authorizations in one file; older backup files stay readable |
+| Quick access | Home-screen status widget and Quick Settings tile to start or stop the server |
+| Diagnostics | Log viewer with filter, search, and export for bug reports |
+| Interface | Material 3, animated splash screen, and a draggable liquid-glass navigation bubble built without realtime backdrop blur, so it stays smooth on mid-range GPUs |
+| Languages | Indonesian, English, and Chinese documentation, and a fully localized manager interface |
+| Downloads | Universal, arm64-v8a, armeabi-v7a, and x86_64 APK variants, R8-minified and resource-shrunk |
+| Documentation | A trilingual documentation site with complete troubleshooting |
+
+The trade-off is the signing key: Shizaki is signed by Xbibz Official
+Technology ID, so the original Shizuku must be uninstalled before installing
+Shizaki. User apps do not need to be reinstalled.
+
 ## Install
 
 Download the APK from [Releases](https://github.com/XbibzOfficial777/Shizaki/releases/latest).

@@ -45,6 +45,30 @@ untuk Shizuku tetap bekerja tanpa perubahan. Dikembangkan oleh
 Perangkat terhubung dengan nama `shizaki-team-dev` di daftar perangkat
 wireless debugging.
 
+## Keunggulan dibanding Shizuku asli
+
+Shizaki mempertahankan nama paket dan API yang sama, jadi aplikasi Shizuku
+yang sudah ada tetap bekerja tanpa perubahan. Di atas fondasi itu, Shizaki
+menambahkan hal-hal yang tidak ada di manager aslinya:
+
+| Area | Tambahan di Shizaki |
+|---|---|
+| Pembaruan | Updater dalam aplikasi dengan channel stable/beta, notifikasi update, changelog di dalam aplikasi, pemilihan ABI otomatis, persentase unduhan, APK terunduh yang terverifikasi dipakai ulang, dan file installer dihapus otomatis setelah terpasang |
+| Integritas update | APK yang diunduh diverifikasi SHA-256 streaming yang ditulis dalam Rust, dengan fallback Kotlin; perbandingan versi ketat termasuk revisi `-shizaki.N`, jadi tidak ada downgrade atau trigger palsu |
+| Izin | Izin sementara per aplikasi (1 jam, 24 jam, 7 hari, atau permanen) yang dicabut otomatis saat kedaluwarsa, plus riwayat otorisasi |
+| Manajemen aplikasi | Aplikasi terotorisasi di urutan atas, pencarian dan pengurutan, app ops, kontrol baterai dan jaringan |
+| Cadangan | Ekspor dan pulihkan pengaturan, tema, bahasa, dan otorisasi dalam satu file; file backup lama tetap terbaca |
+| Akses cepat | Widget status di home screen dan Quick Settings tile untuk memulai atau menghentikan server |
+| Diagnostik | Penampil log dengan filter, pencarian, dan ekspor untuk laporan bug |
+| Antarmuka | Material 3, splash screen beranimasi, dan gelembung navigasi liquid glass yang bisa digeser tanpa blur backdrop realtime, jadi tetap halus di GPU kelas menengah |
+| Bahasa | Dokumentasi Indonesia, English, dan Mandarin, serta antarmuka manager yang terlokalisasi penuh |
+| Unduhan | Varian APK universal, arm64-v8a, armeabi-v7a, dan x86_64, dengan R8 minify dan shrink resources |
+| Dokumentasi | Situs dokumentasi tiga bahasa dengan troubleshooting lengkap |
+
+Konsekuensinya ada di kunci tanda tangan: Shizaki ditandatangani Xbibz
+Official Technology ID, jadi Shizuku asli harus di-uninstall sebelum memasang
+Shizaki. Aplikasi pengguna tidak perlu diinstal ulang.
+
 ## Instalasi
 
 Unduh APK dari [Releases](https://github.com/XbibzOfficial777/Shizaki/releases/latest).
