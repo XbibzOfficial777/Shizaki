@@ -9,7 +9,7 @@ import java.util.List;
 
 public class ShizukuConfig {
 
-    public static final int LATEST_VERSION = 2;
+    public static final int LATEST_VERSION = 3;
 
     @SerializedName("version")
     public int version = LATEST_VERSION;
@@ -27,6 +27,23 @@ public class ShizukuConfig {
 
         @SerializedName("packages")
         public List<String> packages;
+
+        /**
+         * SHA-256 of the signing certificates the grant was made to, hex; null
+         * in records written before grants were tied to a signer. Those are
+         * filled in at the next attach of a matching package, not trusted
+         * blindly forever.
+         */
+        @SerializedName("signingCertSha256")
+        public String signingCertSha256;
+
+        /** Wall-clock deadline of a temporary grant, epoch millis; 0 is permanent. */
+        @SerializedName("expiresAtMillis")
+        public long expiresAtMillis;
+
+        public boolean isExpired(long nowMillis) {
+            return expiresAtMillis > 0 && expiresAtMillis <= nowMillis;
+        }
 
         public PackageEntry(int uid, int flags) {
             this.uid = uid;

@@ -28,6 +28,8 @@ public class ServerConstants {
     public static final int BINDER_TRANSACTION_getApplications = 10001;
     public static final int BINDER_TRANSACTION_getClientProcesses = 10002;
     public static final int BINDER_TRANSACTION_stopClientProcess = 10003;
+    /** Manager only: uid (int), expiresAtMillis (long, 0 = permanent). Replies int 1/0. */
+    public static final int BINDER_TRANSACTION_setPermissionExpiry = 10004;
 
     public static final String KEY_CLIENT_PROCESS_UID = "client_process_uid";
     public static final String KEY_CLIENT_PROCESS_PID = "client_process_pid";

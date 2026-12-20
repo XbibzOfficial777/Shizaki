@@ -166,6 +166,28 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     private static final long MANAGER_RECHECK_INTERVAL_MS = 2000;
 
+    /** How often expired temporary grants are swept while the server runs. */
+    private static final long EXPIRY_SWEEP_INTERVAL_MS = 60 * 1000;
+
+    /**
+     * Permission prompts are rate-limited per UID: a client that asks in a
+     * loop must not be able to bury the user in confirmation dialogs (or wear
+     * them into tapping allow). One prompt per UID per cooldown, and a longer
+     * quiet period after the user says no.
+     */
+    private static final long PERMISSION_PROMPT_COOLDOWN_MS = 15 * 1000;
+    private static final long PERMISSION_DENIED_COOLDOWN_MS = 30 * 1000;
+    private final ConcurrentHashMap<Integer, Long> lastPermissionPromptAt = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Integer, Long> lastPermissionDeniedAt = new ConcurrentHashMap<>();
+
+    private final Runnable expirySweep = new Runnable() {
+        @Override
+        public void run() {
+            sweepExpiredGrants();
+            mainHandler.postDelayed(this, EXPIRY_SWEEP_INTERVAL_MS);
+        }
+    };
+
     public ShizukuService() {
         super();
 
@@ -194,6 +216,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         watchManagerApk(ai.sourceDir);
 
         BinderSender.register(this);
+
+        mainHandler.postDelayed(expirySweep, EXPIRY_SWEEP_INTERVAL_MS);
 
         // Before the hand-over below, not after: from that point on apps are waiting on this
         // process, and a looper that stops answering while they wait is the case the manager's
@@ -415,6 +439,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         if (isManagerAppId(callingUid)) {
             return true;
         }
+        if (clientRecord != null && isGrantExpired(callingUid)) {
+            clientRecord.allowed = false;
+            return false;
+        }
         if (clientRecord == null && checkCallingPermission() == PackageManager.PERMISSION_GRANTED) {
             return true;
         }
@@ -465,6 +493,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         isManager = MANAGER_APPLICATION_ID.equals(requestPackageName);
 
+        // The grant on record is checked against the app that is actually
+        // attaching before it is honoured: past its deadline, or signed by a
+        // different certificate than the one granted, it is removed and this
+        // attach is not allowed. A legacy record without a signer hash gets
+        // one recorded now, when the package matches the record.
+        boolean grantRevokedAtAttach = !isManager
+                && !verifyGrantAtAttach(callingUid, requestPackageName);
+
         // The existing client is taken, not just looked for: asking whether one is there and
         // adding one only when there is not left clientRecord null for a client that was already
         // registered, and the reply below dereferences it. A second attach from the same process
@@ -479,6 +515,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 LOGGER.w("Add client failed");
                 return;
             }
+        }
+
+        if (grantRevokedAtAttach) {
+            clientRecord.allowed = false;
         }
 
         LOGGER.d("attachApplication: %s %d %d", requestPackageName, callingUid, callingPid);
@@ -519,6 +559,17 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     @Override
     public void showPermissionConfirmation(int requestCode, @NonNull ClientRecord clientRecord, int callingUid, int callingPid, int userId) {
+        long now = SystemClock.elapsedRealtime();
+        Long lastPrompt = lastPermissionPromptAt.get(callingUid);
+        Long lastDenied = lastPermissionDeniedAt.get(callingUid);
+        if ((lastPrompt != null && now - lastPrompt < PERMISSION_PROMPT_COOLDOWN_MS)
+                || (lastDenied != null && now - lastDenied < PERMISSION_DENIED_COOLDOWN_MS)) {
+            LOGGER.w("permission prompt for uid %d rate-limited", callingUid);
+            clientRecord.dispatchRequestPermissionResult(requestCode, false);
+            return;
+        }
+        lastPermissionPromptAt.put(callingUid, now);
+
         ApplicationInfo ai = Android17Compat.getApplicationInfo(clientRecord.packageName, 0, userId);
         if (ai == null) {
             return;
@@ -585,6 +636,13 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         if (!onetime) {
             configManager.update(requestUid, packages, ConfigManager.MASK_PERMISSION, allowed ? ConfigManager.FLAG_ALLOWED : ConfigManager.FLAG_DENIED);
+            if (allowed) {
+                recordSigningCert(requestUid, packages);
+                lastPermissionDeniedAt.remove(requestUid);
+            } else {
+                configManager.setExpiresAt(requestUid, 0);
+                lastPermissionDeniedAt.put(requestUid, SystemClock.elapsedRealtime());
+            }
         }
 
         if (!onetime && allowed) {
@@ -615,6 +673,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private int  getFlagsForUidInternal(int uid, int mask, boolean allowRuntimePermission) {
         ShizukuConfig.PackageEntry entry = configManager.find(uid);
         if (entry != null) {
+            if (entry.isAllowed() && entry.isExpired(System.currentTimeMillis())) {
+                expireGrant(entry);
+                return 0;
+            }
             return entry.flags & mask;
         }
 
@@ -700,6 +762,121 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
 
         configManager.update(uid, packages, mask, value);
+        if ((mask & ConfigManager.MASK_PERMISSION) != 0) {
+            if ((value & ConfigManager.FLAG_ALLOWED) != 0) {
+                recordSigningCert(uid, packages);
+            } else {
+                configManager.setExpiresAt(uid, 0);
+            }
+        }
+    }
+
+    /**
+     * Whether the recorded grant for [uid] may be honoured for [packageName]
+     * attaching now. True also when there is no grant to check. An expired or
+     * differently-signed grant is removed here, not merely ignored, so it
+     * cannot come back on a later attach.
+     */
+    private boolean verifyGrantAtAttach(int uid, String packageName) {
+        ShizukuConfig.PackageEntry entry = configManager.find(uid);
+        if (entry == null || !entry.isAllowed()) return true;
+
+        if (entry.isExpired(System.currentTimeMillis())) {
+            LOGGER.i("grant for uid %d expired; removing it at attach", uid);
+            expireGrant(entry);
+            return false;
+        }
+
+        int userId = UserHandleCompat.getUserId(uid);
+        if (entry.signingCertSha256 != null) {
+            String current = SigningCertHash.of(packageName, userId);
+            if (current == null) {
+                // Unreadable is not the same as matching: this attach is not
+                // allowed, but the record stays for a later, readable check.
+                LOGGER.w("cannot read signing certificate of %s; not honouring its grant", packageName);
+                return false;
+            }
+            if (!entry.signingCertSha256.equals(current)) {
+                LOGGER.i("signing certificate of %s changed; removing grant for uid %d", packageName, uid);
+                configManager.remove(uid);
+                revokeRuntimePermission(entry);
+                onPermissionRevoked(packageName);
+                return false;
+            }
+            return true;
+        }
+
+        // Legacy record, written before grants carried a signer hash. The
+        // package has already been checked to belong to this UID; when it is
+        // also the package the record names (or the record names none, as
+        // older records could), its signer is recorded now and checked from
+        // here on.
+        if (entry.packages == null || entry.packages.isEmpty()
+                || entry.packages.contains(packageName)) {
+            String current = SigningCertHash.of(packageName, userId);
+            if (current != null) {
+                configManager.setSigningCertHash(uid, current);
+            }
+        }
+        return true;
+    }
+
+    private boolean isGrantExpired(int uid) {
+        ShizukuConfig.PackageEntry entry = configManager.find(uid);
+        if (entry != null && entry.isAllowed()
+                && entry.isExpired(System.currentTimeMillis())) {
+            expireGrant(entry);
+            return true;
+        }
+        return false;
+    }
+
+    /** Ends a temporary grant: record, attached clients, runtime permission, user services. */
+    private void expireGrant(ShizukuConfig.PackageEntry entry) {
+        configManager.remove(entry.uid);
+        for (ClientRecord record : clientManager.findClients(entry.uid)) {
+            record.allowed = false;
+        }
+        revokeRuntimePermission(entry);
+        if (entry.packages != null) {
+            for (String packageName : entry.packages) {
+                onPermissionRevoked(packageName);
+            }
+        }
+    }
+
+    private void revokeRuntimePermission(ShizukuConfig.PackageEntry entry) {
+        if (entry.packages == null) return;
+        int userId = UserHandleCompat.getUserId(entry.uid);
+        for (String packageName : entry.packages) {
+            Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
+        }
+    }
+
+    private void sweepExpiredGrants() {
+        long now = System.currentTimeMillis();
+        for (ShizukuConfig.PackageEntry entry : configManager.entriesSnapshot()) {
+            if (entry.isAllowed() && entry.isExpired(now)) {
+                LOGGER.i("grant for uid %d expired; removing it", entry.uid);
+                expireGrant(entry);
+            }
+        }
+    }
+
+    /** Ties the record for [uid] to the signer of the first package that can be read. */
+    private void recordSigningCert(int uid, List<String> packages) {
+        int userId = UserHandleCompat.getUserId(uid);
+        List<String> candidates = packages != null && !packages.isEmpty()
+                ? packages
+                : PackageManagerApis.getPackagesForUidNoThrow(uid);
+        for (String packageName : candidates) {
+            String hash = SigningCertHash.of(packageName, userId);
+            if (hash != null) {
+                configManager.setSigningCertHash(uid, hash);
+                return;
+            }
+        }
+        LOGGER.w("could not record signing certificate for uid %d", uid);
     }
 
     private void onPermissionRevoked(String packageName) {
@@ -818,6 +995,23 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     && stopClientProcess(uid, pid);
             reply.writeNoException();
             reply.writeInt(stopped ? 1 : 0);
+            return true;
+        }
+        if (code == ServerConstants.BINDER_TRANSACTION_setPermissionExpiry) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            int uid = data.readInt();
+            long expiresAtMillis = data.readLong();
+            boolean stored = isManagerAppId(Binder.getCallingUid());
+            if (stored) {
+                configManager.setExpiresAt(uid, expiresAtMillis);
+                ShizukuConfig.PackageEntry entry = configManager.find(uid);
+                if (entry != null && entry.isAllowed()
+                        && entry.isExpired(System.currentTimeMillis())) {
+                    expireGrant(entry);
+                }
+            }
+            reply.writeNoException();
+            reply.writeInt(stored ? 1 : 0);
             return true;
         }
         return super.onTransact(code, data, reply, flags);
@@ -1010,7 +1204,40 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     @Override
     public void dispatchPackageChanged(Intent intent) throws RemoteException {
+        if (intent == null || intent.getData() == null) return;
+        String action = intent.getAction();
+        String packageName = intent.getData().getSchemeSpecificPart();
+        if (packageName == null || packageName.isEmpty()) return;
+        boolean replacing = intent.getBooleanExtra(Intent.EXTRA_REPLACING, false);
 
+        if (Intent.ACTION_PACKAGE_REMOVED.equals(action) && !replacing) {
+            // Uninstalled: the grant goes with it, so a later reinstall (or a
+            // different app recycled into the UID) starts with nothing.
+            for (ShizukuConfig.PackageEntry entry : configManager.removeByPackage(packageName)) {
+                LOGGER.i("remove config for uid %d since %s was uninstalled", entry.uid, packageName);
+                for (ClientRecord record : clientManager.findClients(entry.uid)) {
+                    record.allowed = false;
+                }
+            }
+            onPermissionRevoked(packageName);
+        } else if (Intent.ACTION_PACKAGE_REPLACED.equals(action)
+                || (Intent.ACTION_PACKAGE_REMOVED.equals(action) && replacing)) {
+            // Updated in place: the record stands only if the signer does.
+            for (ShizukuConfig.PackageEntry entry : configManager.entriesSnapshot()) {
+                if (entry.packages == null || !entry.packages.contains(packageName)) continue;
+                if (entry.signingCertSha256 == null) continue;
+                String current = SigningCertHash.of(packageName,
+                        UserHandleCompat.getUserId(entry.uid));
+                if (current != null && !entry.signingCertSha256.equals(current)) {
+                    LOGGER.i("remove config for uid %d since %s changed signer", entry.uid, packageName);
+                    configManager.remove(entry.uid);
+                    for (ClientRecord record : clientManager.findClients(entry.uid)) {
+                        record.allowed = false;
+                    }
+                    onPermissionRevoked(packageName);
+                }
+            }
+        }
     }
 
     @Override
