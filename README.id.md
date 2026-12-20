@@ -30,6 +30,13 @@ Shizaki mempertahankan nama paket dan API asli, jadi aplikasi yang dibuat
 untuk Shizuku tetap bekerja tanpa perubahan. Dikembangkan oleh
 **Xbibz Official Technology ID**.
 
+## Tangkapan layar
+
+| <img src="docs/promo/laboratorium.jpg" width="220" alt="Laboratorium"> | <img src="docs/promo/temukan-modul.jpg" width="220" alt="Temukan modul"> | <img src="docs/promo/kelola-aplikasi.jpg" width="220" alt="Kelola aplikasi"> | <img src="docs/promo/pengaturan.jpg" width="220" alt="Pengaturan"> |
+| :---: | :---: | :---: | :---: |
+| **Laboratorium** | **Temukan modul** | **Kelola aplikasi** | **Pengaturan** |
+
+
 ## Fitur
 
 | Area | Isi |

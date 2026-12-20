@@ -28,6 +28,13 @@ Shizaki 是 Shizuku 的一个分支。它让应用以 ADB（shell）或 root 权
 Shizaki 保留了原始包名和 API，因此为 Shizuku 开发的应用无需修改即可
 使用。由 **Xbibz Official Technology ID** 开发。
 
+## 截图
+
+| <img src="docs/promo/laboratorium.jpg" width="220" alt="实验室"> | <img src="docs/promo/temukan-modul.jpg" width="220" alt="发现模块"> | <img src="docs/promo/kelola-aplikasi.jpg" width="220" alt="管理应用"> | <img src="docs/promo/pengaturan.jpg" width="220" alt="设置"> |
+| :---: | :---: | :---: | :---: |
+| **实验室** | **发现模块** | **管理应用** | **设置** |
+
+
 ## 功能
 
 | 领域 | 内容 |

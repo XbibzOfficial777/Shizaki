@@ -77,3 +77,8 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:
 .iconbtn{display:inline-flex;align-items:center;justify-content:center}
 
 img{forced-color-adjust:none}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:6px}
+.gallery figure{margin:0;text-align:center}
+.gallery img{width:100%;height:auto;border-radius:16px;border:1px solid var(--border);display:block}
+.gallery figcaption{margin-top:8px;font-size:.9rem;color:var(--muted);font-weight:600}

@@ -30,6 +30,13 @@ Shizaki keeps the original package name and API, so apps built for Shizuku
 work with Shizaki unchanged. It is developed by
 **Xbibz Official Technology ID**.
 
+## Screenshots
+
+| <img src="docs/promo/laboratorium.jpg" width="220" alt="Laboratory"> | <img src="docs/promo/temukan-modul.jpg" width="220" alt="Discover modules"> | <img src="docs/promo/kelola-aplikasi.jpg" width="220" alt="Manage apps"> | <img src="docs/promo/pengaturan.jpg" width="220" alt="Settings"> |
+| :---: | :---: | :---: | :---: |
+| **Laboratory** | **Discover modules** | **Manage apps** | **Settings** |
+
+
 ## Features
 
 | Area | What you get |
