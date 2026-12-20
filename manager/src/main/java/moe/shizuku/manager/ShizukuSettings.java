@@ -195,17 +195,48 @@ public class ShizukuSettings {
             return prefs.getBoolean(Keys.KEY_SETUP_DONE, true);
         }
 
-        boolean freshInstall = true;
+        boolean freshInstall = isFreshInstall(context);
+
+        if (freshInstall) {
+            applyFreshInstallDefaults(context);
+        }
+        prefs.edit().putBoolean(Keys.KEY_SETUP_DONE, !freshInstall).apply();
+        return !freshInstall;
+    }
+
+    /** A genuinely new install: never updated since it was first installed. */
+    private static boolean isFreshInstall(Context context) {
         try {
             PackageInfo info = context.getPackageManager()
                     .getPackageInfo(context.getPackageName(), 0);
             // A minute of slack, for a package manager that stamps the two fields in two calls.
-            freshInstall = info.lastUpdateTime - info.firstInstallTime < 60_000L;
+            return info.lastUpdateTime - info.firstInstallTime < 60_000L;
         } catch (PackageManager.NameNotFoundException ignored) {
+            return false;
         }
+    }
 
-        prefs.edit().putBoolean(Keys.KEY_SETUP_DONE, !freshInstall).apply();
-        return !freshInstall;
+    /**
+     * Defaults that only a new install gets.
+     *
+     * Grant authentication starts on: a grant hands another app the shell,
+     * and a phone that has just installed this has no habit to break. An
+     * existing install keeps whatever it has - including the old default of
+     * off - because flipping a security switch under somebody who arranged
+     * their phone around it is its own surprise. The two guards are what
+     * tell them apart: a value already stored is a decision, and a setup
+     * already seen means this install predates the default.
+     */
+    public static void applyFreshInstallDefaults(Context context) {
+        SharedPreferences prefs = getPreferences();
+        if (prefs == null
+                || prefs.contains(Keys.KEY_REQUIRE_GRANT_AUTHENTICATION)
+                || prefs.contains(Keys.KEY_SETUP_DONE)) {
+            return;
+        }
+        if (isFreshInstall(context)) {
+            prefs.edit().putBoolean(Keys.KEY_REQUIRE_GRANT_AUTHENTICATION, true).apply();
+        }
     }
 
     public static void setSetupDone() {
@@ -808,7 +839,8 @@ public class ShizukuSettings {
     /**
      * Whether creating a grant has to be confirmed with the device's authentication.
      *
-     * Off by default, so an existing phone behaves the same after updating. Revoking never asks.
+     * On for a new install (see applyFreshInstallDefaults); an existing phone keeps
+     * whatever it had, so updating changes nothing under it. Revoking never asks.
      */
     public static boolean getRequireGrantAuthentication() {
         return getPreferences().getBoolean(Keys.KEY_REQUIRE_GRANT_AUTHENTICATION, false);
