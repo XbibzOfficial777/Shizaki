@@ -814,6 +814,7 @@
     <string name="settings_after_start">Setelah Shizaki dimulai</string>
     <string name="settings_language">Bahasa</string>
     <string name="settings_language_system">Bawaan sistem</string>
+    <string name="settings_language_completeness">%1$s \u00b7 %2$d%% diterjemahkan</string>
     <string name="settings_black_night_theme">Tema hitam gelap</string>
     <string name="settings_black_night_theme_summary">Gunakan tema hitam gelap jika mode malam diaktifkan</string>
     <string name="settings_amoled_background_only">Hanya latar belakang hitam</string>

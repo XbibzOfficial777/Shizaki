@@ -917,6 +917,7 @@
     <string name="settings_auto_disable_usb_after_start_summary">Turn off USB debugging after Shizaki starts. Not applied while Start without Wi-Fi is on.</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_system">System default</string>
+    <string name="settings_language_completeness">%1$s \u00b7 %2$d%% translated</string>
     <string name="settings_black_night_theme">Amoled Black</string>
     <string name="settings_black_night_theme_summary">Use a pure black theme in dark mode</string>
     <string name="settings_amoled_background_only">Black background only</string>

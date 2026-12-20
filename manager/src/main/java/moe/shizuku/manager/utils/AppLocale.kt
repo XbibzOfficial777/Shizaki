@@ -134,6 +134,61 @@ object AppLocale {
     }
 
     /**
+     * How complete a language is, for the ones under half translated: the picker says so,
+     * because choosing one and finding most of the app still in English reads as a bug
+     * rather than as a translation that needs help. Counted from the string files in the
+     * tree (strings present in `values-<locale>` over the 1,490 in `values`) and written
+     * here by hand, since the generated locale list carries no counts; a language absent
+     * from the map is at least half translated, or is the source. Recount when the
+     * Crowdin sync moves a language across the line:
+     * `grep -c '<string name=' manager/src/main/res/values-<locale>/strings.xml`.
+     */
+    private val incompletePercent = mapOf(
+        "af" to 9,
+        "az" to 9,
+        "bn" to 5,
+        "el" to 8,
+        "fa" to 8,
+        "fil" to 23,
+        "fr" to 17,
+        "hy" to 8,
+        "ka" to 8,
+        "ms" to 8,
+        "nl" to 11,
+        "ru-BY" to 36,
+        "sl" to 8,
+        "sr" to 8,
+        "sv" to 8,
+        "ta" to 8,
+        "th" to 12,
+        "tr-CY" to 45
+    )
+
+    /**
+     * The completeness percentage to show beside [tag], or null when it is at least half
+     * translated. The generated tags are BCP 47, but a folder name can still reach here in
+     * Android's older shape (`pt-rBR`, legacy `in` for Indonesian), so the tag is put in
+     * one shape before it is looked up, and a regional variant falls back to its language
+     * (`sr-Cyrl-ME` to `sr`) while an exact regional entry (`ru-BY`, `tr-CY`) wins first.
+     */
+    fun incompletePercentOf(tag: String): Int? {
+        if (tag == SYSTEM) return null
+        val parts = tag.replace('_', '-').split('-').filter { it.isNotEmpty() }
+        if (parts.isEmpty()) return null
+        val language = when (val code = parts[0].lowercase(Locale.ROOT)) {
+            "in" -> "id"
+            "iw" -> "he"
+            "ji" -> "yi"
+            else -> code
+        }
+        val region = parts.drop(1).firstOrNull { part ->
+            part.length == 2 || (part.length == 3 && part[0] == 'r')
+        }?.removePrefix("r")?.uppercase(Locale.ROOT)
+        val canonical = if (region == null) language else "$language-$region"
+        return incompletePercent[canonical] ?: incompletePercent[language]
+    }
+
+    /**
      * The name of a language, in that language - "Русский" and not "Russian" - which is what makes
      * the list usable to somebody who cannot read the language it is written in now.
      */
