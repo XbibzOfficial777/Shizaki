@@ -633,6 +633,8 @@
     <string name="modules_card_author">Author: %1$s</string>
     <string name="modules_card_id">ID: %1$s</string>
     <string name="modules_disabled">Disabled</string>
+    <string name="modules_not_installed">Not installed</string>
+    <string name="modules_reinstall">Re-run install</string>
     <string name="modules_error_set_enabled">The module could not be switched on or off: its directory is not writable.</string>
     <string name="modules_trust">Trust</string>
     <string name="modules_untrust">Untrust</string>

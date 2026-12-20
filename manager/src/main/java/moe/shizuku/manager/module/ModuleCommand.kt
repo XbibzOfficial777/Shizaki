@@ -163,6 +163,7 @@ fun moduleCompatEnv(
         val xbin = module.systemBinDir ?: File(root, "xbin").apply { mkdirs() }
         val cache = File(root, "cache").apply { mkdirs() }
         writeWebUiHelper(bin)
+        ModuleShell.installInto(bin)
         // AxManager puts $AXERONXBIN:$AXERONBIN at the front of PATH; the helper below lives
         // in AXERONBIN, so a script can open its own WebUI by name.
         append("PATH=").append(shellQuote(xbin.absolutePath)).append(':')

@@ -531,6 +531,25 @@ fun ModulesScreen(
                                     errorRes = R.string.modules_error_set_enabled
                                 }
                                 reload()
+                                // The switch is the ignite, like AxManager's: on runs
+                                // post-fs-data/system.prop/service, off stops the
+                                // daemon. The marker alone left daemon modules
+                                // switched on with nothing running.
+                                scope.launch {
+                                    if (checked) {
+                                        val started = AdbModuleManager.ignite(module, approve)
+                                        if (started.exitCode == 0) {
+                                            if (module.hasService) running = running + module.id
+                                        } else {
+                                            resultTitle = module.name
+                                            result = started
+                                        }
+                                    } else {
+                                        AdbModuleManager.extinguish(module)
+                                        running = running - module.id
+                                    }
+                                    reload()
+                                }
                             },
                             onTrustReveal = {
                                 trustRevealed = if (module.id in trustRevealed) {
@@ -603,6 +622,17 @@ fun ModulesScreen(
                                         )
                                     }.onFailure { errorRes = R.string.modules_error_install_failed }
                                     busy = false
+                                    reload()
+                                }
+                            },
+                            onReinstall = {
+                                scope.launch {
+                                    busy = true
+                                    val lifecycle =
+                                        AdbModuleManager.runInstallLifecycle(module, approve)
+                                    busy = false
+                                    resultTitle = module.name
+                                    result = lifecycle
                                     reload()
                                 }
                             },
@@ -874,6 +904,7 @@ private fun ModuleCard(
     onToggleService: () -> Unit,
     onOpenWebUi: () -> Unit,
     onUpdate: (ModuleUpdate) -> Unit,
+    onReinstall: () -> Unit,
     onDelete: () -> Unit,
 ) {
     var bitmap by remember(module.banner) { mutableStateOf<ImageBitmap?>(null) }
@@ -986,6 +1017,13 @@ private fun ModuleCard(
                     if (trusted) {
                         ModuleChip(text = stringResource(R.string.modules_full_trust))
                     }
+                    if (module.installFailed) {
+                        ModuleChip(
+                            text = stringResource(R.string.modules_not_installed),
+                            container = MaterialTheme.colorScheme.errorContainer,
+                            content = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                    }
                     if (!enabled) {
                         ModuleChip(
                             text = stringResource(R.string.modules_disabled),
@@ -1042,6 +1080,16 @@ private fun ModuleCard(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        if (module.installFailed) {
+                            ModuleCompactButton(
+                                icon = Icons.Outlined.Download,
+                                label = stringResource(R.string.modules_reinstall),
+                                showLabel = true,
+                                onClick = onReinstall
+                            )
+                            Spacer(modifier = Modifier.weight(0.1f, true))
+                        }
+
                         if (module.hasAction) {
                             ModuleCompactButton(
                                 icon = Icons.Outlined.Terminal,

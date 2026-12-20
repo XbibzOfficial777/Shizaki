@@ -584,6 +584,8 @@
     <string name="modules_card_author">作者：%1$s</string>
     <string name="modules_card_id">ID：%1$s</string>
     <string name="modules_disabled">已停用</string>
+    <string name="modules_not_installed">未安装完成</string>
+    <string name="modules_reinstall">重新运行安装</string>
     <string name="modules_error_set_enabled">无法启用或停用该模块：其目录不可写。</string>
     <string name="modules_trust">信任</string>
     <string name="modules_untrust">取消信任</string>

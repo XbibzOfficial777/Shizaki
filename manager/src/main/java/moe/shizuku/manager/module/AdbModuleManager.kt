@@ -62,8 +62,10 @@ object AdbModuleManager {
     fun modulesRoot(context: Context): File =
         File(context.getExternalFilesDir(null) ?: context.filesDir, ROOT_DIR)
 
-    suspend fun list(context: Context): List<AdbModule> =
-        withContext(Dispatchers.IO) { installedModules(modulesRoot(context)) }
+    suspend fun list(context: Context): List<AdbModule> {
+        ModuleShell.learn(context)
+        return withContext(Dispatchers.IO) { installedModules(modulesRoot(context)) }
+    }
 
     /**
      * Installs the module in [uri].
@@ -72,6 +74,7 @@ object AdbModuleManager {
      * unpack - see [ModulePackage] - and the caller is expected to say which.
      */
     suspend fun install(context: Context, uri: Uri): AdbModule = withContext(Dispatchers.IO) {
+        ModuleShell.learn(context)
         val stream: InputStream = context.contentResolver.openInputStream(uri)
             ?: throw ModuleInstallException(ModuleInstallProblem.NOT_A_MODULE)
 
@@ -170,6 +173,13 @@ object AdbModuleManager {
         val report = StringBuilder()
         var exitCode = 0
 
+        // AxManager rebuilds $AXERONBIN on every start; the applet links are BusyBox's
+        // own --install, run as shell because the bin folder is shared storage.
+        if (module.usesCompatEnv) {
+            val root = module.directory.parentFile ?: module.directory
+            ModuleShell.appletInstallCommand(File(root, "bin"))?.let { runCommand(it) }
+        }
+
         module.customizeScript?.let { script ->
             // Sourced with the installer's documented variables and functions, not run
             // bare: environment detection in these scripts reads AXERON/BOOTMODE/ARCH
@@ -194,6 +204,17 @@ object AdbModuleManager {
         applySystemProps(module, approve)?.let { result ->
             report.appendLine("system.prop:")
             report.appendLine(result.combinedOutput)
+        }
+
+        // A failed customize means not installed, whatever else is on disk; a clean
+        // lifecycle clears a previous failure. Only modules with a customize script
+        // can fail this way - the rest installed by landing.
+        if (module.customizeScript != null) {
+            val marker = File(module.directory, AdbModule.INSTALL_FAILED_MARKER)
+            runCatching {
+                if (exitCode != 0) marker.writeText("customize.sh exit $exitCode\n")
+                else marker.delete()
+            }
         }
 
         val combined = ModuleActionResult(exitCode, report.toString().trim(), "")
@@ -233,7 +254,7 @@ object AdbModuleManager {
         ) {
             return ModuleActionResult(-1, "", "The command was not approved.")
         }
-        return runCommand(command)
+        return runCommand(command, module = module)
     }
 
     /**
@@ -268,6 +289,7 @@ object AdbModuleManager {
      * `service.sh` started. Everything is logged beside the module.
      */
     fun startBootLifecycle(context: Context) {
+        ModuleShell.learn(context)
         scope.launch {
             // The server may still be starting; a boot script that runs before it is up would
             // only fail. Wait for it, but not forever.
@@ -373,7 +395,7 @@ object AdbModuleManager {
             return ModuleActionResult(-1, "", "The command was not approved.")
         }
 
-        val process = newShellProcess(line.full)
+        val process = newShellProcess(shellLine(module, line.full))
             ?: return ModuleActionResult(-1, "", "Shizuku is not running.")
 
         services[module.id] = process
@@ -391,6 +413,60 @@ object AdbModuleManager {
         }
 
         return ModuleActionResult(0, "Started.", "")
+    }
+
+    /**
+     * Switches a module on the way AxManager ignites a plugin: post-fs-data, system.prop,
+     * then the service daemon, each approved like any other command unless trusted.
+     *
+     * The switch alone used to only remove the `disable` marker, so a daemon module
+     * switched on in the list never actually started until the next boot - Stellar
+     * Tweaks sat "Nonaktif" with no process behind it. Returns the first failing
+     * step's result, or the service start's.
+     */
+    suspend fun ignite(
+        module: AdbModule,
+        approve: suspend (ModuleCommandRequest) -> Boolean,
+    ): ModuleActionResult {
+        if (!module.enabled) return ModuleActionResult(-1, "", "The module is switched off.")
+        module.postFsDataScript?.let { script ->
+            val result = runScript(
+                module = module,
+                script = script,
+                missing = "This module has no post-fs-data script.",
+                background = true,
+                approve = approve,
+                log = File(module.logsDir, "post-fs-data-last.log")
+            )
+            if (result.exitCode != 0) return result
+        }
+        applySystemProps(module, approve)?.let { result ->
+            runCatching {
+                module.logsDir.mkdirs()
+                File(module.logsDir, "system-prop-last.log").writeText(result.combinedOutput)
+            }
+        }
+        return if (module.hasService && !isServiceRunning(module)) {
+            startService(module, approve)
+        } else {
+            ModuleActionResult(0, "Started.", "")
+        }
+    }
+
+    /**
+     * Switches a module off: its service process and whatever daemon it started.
+     *
+     * A service script commonly daemonises and exits, leaving the real process behind
+     * with the module directory in its command line; killing only the shell Shizaki
+     * started would leave that daemon running under a switched-off module. The
+     * directory path is the marker - the same one AxManager's AXERON_PLUGIN process
+     * tracking exists to find.
+     */
+    suspend fun extinguish(module: AdbModule) {
+        stopService(module)
+        runCommand(
+            "pkill -f ${shellQuote(module.directory.absolutePath)} 2>/dev/null; true"
+        )
     }
 
     fun stopService(module: AdbModule): Boolean {
@@ -450,7 +526,7 @@ object AdbModuleManager {
             return ModuleActionResult(-1, "", "The command was not approved.")
         }
 
-        return runCommand(line.full, timeoutSeconds = timeoutSeconds)
+        return runCommand(line.full, module = module, timeoutSeconds = timeoutSeconds)
     }
 
     /**
@@ -486,6 +562,7 @@ object AdbModuleManager {
 
         return runCommand(
             line.full,
+            module = module,
             timeoutSeconds = timeoutSeconds,
             onStdout = onStdout,
             onStderr = onStderr
@@ -518,7 +595,7 @@ object AdbModuleManager {
             return ModuleActionResult(-1, "", "The command was not approved.")
         }
 
-        val result = runCommand(line.full, onOutput, moduleId = module.id)
+        val result = runCommand(line.full, module = module, onOutput = onOutput, moduleId = module.id)
 
         runCatching {
             log.parentFile?.mkdirs()
@@ -535,15 +612,20 @@ object AdbModuleManager {
      * lives, which is how [stopAction] finds the process to kill - and why a run is only filed
      * when somebody could want it stopped. Null for a command nobody is offered a way to stop.
      */
+    /** [command] in BusyBox ash when the module is written for that format. */
+    private fun shellLine(module: AdbModule?, command: String): String =
+        if (module?.usesCompatEnv == true) ModuleShell.wrap(command) else command
+
     private suspend fun runCommand(
         command: String,
+        module: AdbModule? = null,
         onOutput: (String) -> Unit = {},
         moduleId: String? = null,
         timeoutSeconds: Int = ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS,
         onStdout: (String) -> Unit = onOutput,
         onStderr: (String) -> Unit = onOutput,
     ): ModuleActionResult = withContext(Dispatchers.IO) {
-        val process = newShellProcess(command)
+        val process = newShellProcess(shellLine(module, command))
             ?: return@withContext ModuleActionResult(-1, "", "Shizuku is not running.")
 
         val stdout = StringBuilder()

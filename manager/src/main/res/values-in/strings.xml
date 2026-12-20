@@ -600,6 +600,8 @@
     <string name="modules_card_author">Pembuat: %1$s</string>
     <string name="modules_card_id">ID: %1$s</string>
     <string name="modules_disabled">Nonaktif</string>
+    <string name="modules_not_installed">Belum terpasang</string>
+    <string name="modules_reinstall">Jalankan install lagi</string>
     <string name="modules_error_set_enabled">Modul ini tidak dapat dinyalakan dan dimatikan: direktorinya tidak memungkinkan untuk diedit isinya.</string>
     <string name="modules_trust">Aman</string>
     <string name="modules_untrust">Tidak Aman</string>

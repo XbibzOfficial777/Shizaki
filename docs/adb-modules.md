@@ -338,9 +338,18 @@ helper above), `AXERONXBIN` the module's `system/bin`, `TMPDIR` its `cache`,
 `$AXERONXBIN:$AXERONBIN` at the front of `PATH`, plus `BOOTMODE=true`, `ARCH`, `IS64BIT`,
 `API` and the honest extra markers `SHIZAKI=true` and `SHIZAKI_WEBUI=true`. Nothing pretends to be `/data/adb/axeron`: a script that
 checks where it is sees the truth, and one that demands uid 0 or root-only paths fails as
-itself. Scripts run in the system `sh` as shell (uid 2000), not AxManager's bundled BusyBox
-and not root, so a plugin that needs BusyBox applets or root-only writes will find those
-commands failing - reported as they fail, not simulated.
+itself. Scripts run as shell (uid 2000), not root, in the bundled BusyBox ash with
+standalone mode (`ASH_STANDALONE=1`), the same shell AxManager and Magisk run plugin
+scripts in: ash's bash-compatible syntax (`function name() { ... }`, `[[ ... ]]`) works,
+applets resolve inside BusyBox, and the binary itself is at `$AXERONBIN/busybox` with its
+applets linked beside it. The binary is Magisk's BusyBox 1.36.1.1 under GPL-2.0; see
+`THIRD_PARTY_NOTICES.md` for the licence and source. Root-only writes still fail as
+themselves - reported as they fail, not simulated.
+
+Switching a module on ignites it the way AxManager does: `post-fs-data.sh`, `system.prop`,
+then the `service.sh` daemon. Switching it off stops the service and the daemon it
+started. A module whose `customize.sh` last failed carries a **Not installed** chip and a
+**Re-run install** button instead of sitting silently disabled.
 
 ### The gate
 

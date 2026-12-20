@@ -22,6 +22,15 @@ data class AdbModule(
 
     val logsDir: File get() = File(directory, LOGS_DIR)
 
+    /**
+     * Whether the install lifecycle last failed for this module.
+     *
+     * A module whose `customize.sh` aborted is on disk but not installed: its binaries
+     * were never set up, and showing it as merely switched off hides that. The marker
+     * is written by the install lifecycle and cleared by a successful one.
+     */
+    val installFailed: Boolean get() = File(directory, INSTALL_FAILED_MARKER).exists()
+
     val lastActionLog: File get() = File(logsDir, "action-last.log")
     val lastServiceLog: File get() = File(logsDir, "service-last.log")
 
@@ -90,6 +99,7 @@ data class AdbModule(
     companion object {
         const val DISABLE_MARKER = "disable"
         const val LOGS_DIR = "logs"
+        const val INSTALL_FAILED_MARKER = ".install-failed"
     }
 }
 
