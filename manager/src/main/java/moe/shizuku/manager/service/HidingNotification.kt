@@ -33,6 +33,35 @@ internal class HidingNotification(
         else -> HidingChannel.HIDING
     }
 
+    // Equality over everything the rendered notification depends on, so the
+    // watch can skip re-posting the same state every poll. The channel and
+    // the two show* flags are derived, but they are what the text is chosen
+    // from, so they belong in the comparison.
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is HidingNotification) return false
+        return hidingFor == other.hidingFor &&
+            paused == other.paused &&
+            unavailable == other.unavailable &&
+            rotatingFor == other.rotatingFor &&
+            forcingDark == other.forcingDark &&
+            showHidingWatch == other.showHidingWatch &&
+            showRotationWatch == other.showRotationWatch &&
+            channel == other.channel
+    }
+
+    override fun hashCode(): Int {
+        var result = hidingFor?.hashCode() ?: 0
+        result = 31 * result + paused.hashCode()
+        result = 31 * result + unavailable.hashCode()
+        result = 31 * result + (rotatingFor?.hashCode() ?: 0)
+        result = 31 * result + forcingDark.hashCode()
+        result = 31 * result + showHidingWatch.hashCode()
+        result = 31 * result + showRotationWatch.hashCode()
+        result = 31 * result + channel.hashCode()
+        return result
+    }
+
     enum class Change { FOREGROUND, UPDATE, DETACH, REMOVE }
 
     fun changeFrom(previous: HidingChannel?): Change = when {

@@ -235,7 +235,12 @@ class WatchdogService : Service() {
     private fun startRecoveryLoop() {
         serviceScope.launch {
             while (isActive) {
-                delay(RECOVERY_POLL_MS)
+                // With the breaker open nothing will be attempted until the
+                // server comes back some other way or the user asks, so the
+                // half-minute probe (and its log line) is stretched: five
+                // minutes still notices an external recovery promptly enough
+                // for a state the user has already been told about.
+                delay(if (breaker.open) BREAKER_OPEN_POLL_MS else RECOVERY_POLL_MS)
                 if (ShizukuSettings.getManuallyStopped()) continue
                 // Nothing to recover until the server has run in this boot, when start on boot
                 // is off; the state listener wakes this loop up once it does.
@@ -769,6 +774,9 @@ class WatchdogService : Service() {
          * still the one who noticed.
          */
         private const val RECOVERY_POLL_MS = 30_000L
+
+        /** The recovery poll while the breaker is open and no attempt will be made. */
+        private const val BREAKER_OPEN_POLL_MS = 5 * 60_000L
 
         /**
          * How many failed starts inside [BREAKER_WINDOW_MS] mean the start itself is broken.
