@@ -22,7 +22,11 @@ enum class ModuleInstallProblem {
     SCRIPT_TOO_LARGE
 }
 
-class ModuleInstallException(val problem: ModuleInstallProblem) : Exception(problem.name)
+class ModuleInstallException(
+    val problem: ModuleInstallProblem,
+    /** The exact reason, shown after the generic message. */
+    val detail: String? = null,
+) : Exception(detail ?: problem.name)
 
 /**
  * What installing a module is allowed to do, and the checks that keep it to that.
@@ -87,11 +91,29 @@ object ModulePackage {
             val prop = extract(zip, staging)
 
             val installed = File(root, prop.id)
-            installed.deleteRecursively()
-
-            if (!staging.renameTo(installed)) {
-                throw ModuleInstallException(ModuleInstallProblem.NOT_A_MODULE)
+            // Reinstalling over a live module: its daemon may hold files open, so a
+            // plain delete can leave the directory behind and renameTo then fails -
+            // which used to be reported as "not a module" for a perfectly good zip
+            // (Stellar Tweaks over itself). Move the old copy aside first, fall back
+            // to copying, and say what actually failed.
+            val trash = File(root, ".replaced-${prop.id}")
+            trash.deleteRecursively()
+            if (installed.exists() && !installed.renameTo(trash)) {
+                installed.deleteRecursively()
             }
+            if (!staging.renameTo(installed)) {
+                val copied = runCatching {
+                    staging.copyRecursively(installed, overwrite = true)
+                    staging.deleteRecursively()
+                }.isSuccess && File(installed, ModuleProp.FILE_NAME).isFile
+                if (!copied) {
+                    throw ModuleInstallException(
+                        ModuleInstallProblem.NOT_A_MODULE,
+                        "could not replace the installed '${prop.id}' directory",
+                    )
+                }
+            }
+            trash.deleteRecursively()
 
             return AdbModule(prop, installed)
         } catch (e: Throwable) {
@@ -160,7 +182,14 @@ object ModulePackage {
             }
         }
 
-        return propText?.let { ModuleProp.parse(it) }
-            ?: throw ModuleInstallException(ModuleInstallProblem.NOT_A_MODULE)
+        val text = propText ?: throw ModuleInstallException(
+            ModuleInstallProblem.NOT_A_MODULE,
+            "no module.prop at the root of the zip",
+        )
+        return when (val parsed = ModuleProp.parseDetailed(text)) {
+            is ModuleProp.ParseResult.Ok -> parsed.prop
+            is ModuleProp.ParseResult.Refused ->
+                throw ModuleInstallException(ModuleInstallProblem.NOT_A_MODULE, parsed.reason)
+        }
     }
 }

@@ -63,7 +63,21 @@ data class ModuleProp(
          * Null covers both a missing id and one that could not be a directory name: a module zip is
          * an arbitrary file from the internet, and the id is what its contents are written under.
          */
-        fun parse(text: String): ModuleProp? {
+        /** Why [parse] refused a module.prop, in words the installer can show. */
+        sealed interface ParseResult {
+            data class Ok(val prop: ModuleProp) : ParseResult
+            data class Refused(val reason: String) : ParseResult
+        }
+
+        fun parse(text: String): ModuleProp? = (parseDetailed(text) as? ParseResult.Ok)?.prop
+
+        /**
+         * [text] as a module, or the exact reason it is not one. Real Magisk/KernelSU/
+         * AxManager props are accepted as they ship: `versionCode=0000` is 0, a version
+         * like `23.0-(Ataraxia)` is free text, and fields this manager does not use
+         * (`channel`, a `banner` pointing into webroot) never refuse a module.
+         */
+        fun parseDetailed(text: String): ParseResult {
             val values = linkedMapOf<String, String>()
             text.lineSequence().forEach { raw ->
                 val line = raw.trim()
@@ -78,9 +92,13 @@ data class ModuleProp(
 
             val id = values["id"].orEmpty()
             val name = values["name"].orEmpty()
-            if (!ID_PATTERN.matches(id) || name.isEmpty()) return null
+            if (id.isEmpty()) return ParseResult.Refused("module.prop has no id")
+            if (!ID_PATTERN.matches(id)) {
+                return ParseResult.Refused("module.prop id '$id' is not a usable directory name")
+            }
+            if (name.isEmpty()) return ParseResult.Refused("module.prop has no name")
 
-            return ModuleProp(
+            return ParseResult.Ok(ModuleProp(
                 id = id,
                 name = name,
                 version = values["version"],
@@ -92,7 +110,7 @@ data class ModuleProp(
                 action = values["action"] ?: DEFAULT_ACTION,
                 usesShellBridge = values["usesshellbridge"]?.lowercase() == "true",
                 axeronPlugin = values["axeronplugin"]?.toIntOrNull()
-            )
+            ))
         }
     }
 }

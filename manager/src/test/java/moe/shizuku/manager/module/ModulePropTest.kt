@@ -108,4 +108,40 @@ class ModulePropTest {
         assertNull(prop("name=My Module"))
         assertNull(prop(""))
     }
+
+    @Test
+    fun `the Stellar Tweaks module prop as it ships is accepted`() {
+        // Verbatim from the official Stellar Tweaks 23.0 zip: versionCode=0000,
+        // a parenthesised version, and fields this manager does not use.
+        val module = prop(
+            "id=stellar",
+            "name=Stellar Tweaks",
+            "version=23.0-(Ataraxia)",
+            "versionCode=0000",
+            "author=Skizoverse Developers",
+            "description=[Starting...] Personalized device performance for all cases.",
+            "channel=https://t.me/hosshi_prjkt",
+            "banner=/webroot/assets/index-10GH.png",
+            "axeronPlugin=14700",
+        )
+        assertNotNull(module)
+        assertEquals("stellar", module!!.id)
+        assertEquals(0L, module.versionCode)
+        assertEquals("23.0-(Ataraxia)", module.version)
+        assertEquals(14700, module.axeronPlugin)
+        assertTrue(module.isAxManagerPlugin)
+    }
+
+    @Test
+    fun `a refused module prop says exactly why`() {
+        val noId = ModuleProp.parseDetailed("name=No Id\n")
+        assertTrue(noId is ModuleProp.ParseResult.Refused)
+        assertEquals(
+            "module.prop has no id",
+            (noId as ModuleProp.ParseResult.Refused).reason,
+        )
+        val badId = ModuleProp.parseDetailed("id=../evil\nname=Evil\n")
+        assertTrue(badId is ModuleProp.ParseResult.Refused)
+        assertTrue((badId as ModuleProp.ParseResult.Refused).reason.contains("../evil"))
+    }
 }

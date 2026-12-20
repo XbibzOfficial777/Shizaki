@@ -181,6 +181,7 @@ fun ModulesScreen(
     var result by remember { mutableStateOf<ModuleActionResult?>(null) }
     var resultTitle by remember { mutableStateOf("") }
     var errorRes by remember { mutableStateOf<Int?>(null) }
+    var errorDetail by remember { mutableStateOf<String?>(null) }
     var pendingDelete by remember { mutableStateOf<AdbModule?>(null) }
     var running by remember { mutableStateOf<Set<String>>(emptySet()) }
 
@@ -302,6 +303,7 @@ fun ModulesScreen(
             busy = true
             runCatching { AdbModuleManager.install(context, uri) }
                 .onFailure { failure ->
+                    errorDetail = (failure as? ModuleInstallException)?.detail
                     errorRes = (failure as? ModuleInstallException)
                         ?.let { installProblem(it.problem) }
                         ?: R.string.modules_error_install_failed
@@ -868,7 +870,7 @@ fun ModulesScreen(
         AppAlertDialog(
             onDismissRequest = { errorRes = null },
             title = { Text(stringResource(R.string.error)) },
-            text = { Text(stringResource(messageRes)) },
+            text = { Text(stringResource(messageRes) + (errorDetail?.let { "\n\n$it" } ?: "")) },
             confirmButton = {
                 PillButton(onClick = { errorRes = null }) {
                     Text(stringResource(android.R.string.ok))
