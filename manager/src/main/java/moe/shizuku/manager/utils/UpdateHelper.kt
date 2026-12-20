@@ -127,6 +127,9 @@ object UpdateHelper {
     private var fetchedAt = 0L
     private var fetchedForBeta: Boolean? = null
 
+    /** The ETag of the last release list, for a conditional re-check. */
+    private var releasesEtag: String? = null
+
     /**
      * The outcome of one check. Keeping the failure separate from "nothing newer" is what
      * lets the UI say why a check did not happen - a rate-limited or offline check used to
@@ -454,14 +457,29 @@ object UpdateHelper {
         }
 
     private fun requestLatestRelease(beta: Boolean): Release {
-        val url = "https://api.github.com/repos/XbibzOfficial777/Shizaki/releases"
-        val request =
+        // Ten, not GitHub's default thirty: each entry carries its full
+        // notes and asset list, and the newest release for either channel
+        // is within the last few. Ten leaves room for a run of betas above
+        // the stable a stable-channel user is offered.
+        val url = "https://api.github.com/repos/XbibzOfficial777/Shizaki/releases?per_page=10"
+        val requestBuilder =
             Request.Builder()
                 .url(url)
                 .header("Accept", "application/vnd.github+json")
-                .build()
+        // A conditional request once the TTL has passed: a 304 reuses the
+        // release already parsed instead of downloading and decoding the
+        // list again. Only for the channel that list was picked for - the
+        // other channel's answer is a different pick from the same list.
+        val etag = releasesEtag
+        if (etag != null && fetchedForBeta == beta && ::latestRelease.isInitialized) {
+            requestBuilder.header("If-None-Match", etag)
+        }
+        val request = requestBuilder.build()
 
         client.newCall(request).execute().use { response ->
+            if (response.code == 304 && ::latestRelease.isInitialized) {
+                return latestRelease
+            }
             val body = response.body?.string().orEmpty()
 
             if (!response.isSuccessful) {
@@ -485,10 +503,12 @@ object UpdateHelper {
                     )
                 }
 
-            return pickLatestRelease(releases, beta, Build.SUPPORTED_ABIS.toList())
+            val picked = pickLatestRelease(releases, beta, Build.SUPPORTED_ABIS.toList())
                 ?: throw UpdateCheckException(
                     appContext.getString(R.string.update_check_no_release)
                 )
+            releasesEtag = response.header("ETag")
+            return picked
         }
     }
 

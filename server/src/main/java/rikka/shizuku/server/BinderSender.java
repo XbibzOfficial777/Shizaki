@@ -3,7 +3,6 @@ package rikka.shizuku.server;
 import static android.app.ActivityManagerHidden.UID_OBSERVER_ACTIVE;
 import static android.app.ActivityManagerHidden.UID_OBSERVER_CACHED;
 import static android.app.ActivityManagerHidden.UID_OBSERVER_GONE;
-import static android.app.ActivityManagerHidden.UID_OBSERVER_IDLE;
 
 import android.app.ActivityManagerHidden;
 import android.content.pm.PackageInfo;
@@ -16,6 +15,8 @@ import androidx.annotation.RequiresApi;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import kotlin.collections.ArraysKt;
 import rikka.hidden.compat.ActivityManagerApis;
@@ -102,9 +103,11 @@ public class BinderSender {
 
         @Override
         public void onUidIdle(int uid, boolean disabled) throws RemoteException {
+            // Idle is the opposite of starting: handing the binder out here
+            // woke the server (and wrote its log file) for apps going quiet.
+            // Active and cached cover the starts that matter, and the idle
+            // flag is no longer registered, so this should not be called.
             LOGGER.d("onUidIdle: uid=%d, disabled=%s", uid, Boolean.toString(disabled));
-
-            uidStarts(uid);
         }
 
         @Override
@@ -138,21 +141,44 @@ public class BinderSender {
         }
     }
 
+    /**
+     * Uids already proven to hold neither permission, and when that was proven.
+     *
+     * sendBinder is asked about every process that starts, and answering it
+     * meant a package-manager round trip per package of the uid, every time,
+     * for the overwhelming majority that are not clients at all. A package's
+     * requested permissions only change when it is updated, so the answer is
+     * kept for a while; the TTL is what bounds how long an app that gained
+     * the permission in an update waits for the binder to be handed to it
+     * proactively (it can still ask through the provider when it opens).
+     */
+    private static final Map<Integer, Long> NOT_CLIENT_UNTIL = new ConcurrentHashMap<>();
+    private static final long NOT_CLIENT_TTL_MS = 10 * 60 * 1000L;
+
     private static void sendBinder(int uid, int pid) throws RemoteException {
+        Long notClientUntil = NOT_CLIENT_UNTIL.get(uid);
+        if (notClientUntil != null) {
+            if (android.os.SystemClock.uptimeMillis() < notClientUntil) {
+                return;
+            }
+            NOT_CLIENT_UNTIL.remove(uid);
+        }
+
         List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
         if (packages.isEmpty())
             return;
 
         LOGGER.d("sendBinder to uid %d: packages=%s", uid, TextUtils.join(", ", packages));
-        ServerLog.mark("sendBinder to uid " + uid + ", pid " + pid);
 
         int userId = uid / 100000;
+        boolean sawManagerPackage = false;
         for (String packageName : packages) {
             PackageInfo pi = Android17Compat.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS, userId);
             if (pi == null || pi.requestedPermissions == null)
                 continue;
 
             if (ArraysKt.contains(pi.requestedPermissions, PERMISSION_MANAGER)) {
+                sawManagerPackage = true;
                 boolean granted;
                 if (pid == -1)
                     granted = Android17Compat.checkPermission(PERMISSION_MANAGER, uid) == PackageManager.PERMISSION_GRANTED;
@@ -160,13 +186,28 @@ public class BinderSender {
                     granted = ActivityManagerApis.checkPermission(PERMISSION_MANAGER, pid, uid) == PackageManager.PERMISSION_GRANTED;
 
                 if (granted) {
+                    // The file log is written only for a proven client: it is
+                    // an append to shared storage, and it used to happen for
+                    // every uid that started, client or not.
+                    ServerLog.mark("sendBinder to manager uid " + uid + ", pid " + pid);
                     ShizukuService.sendBinderToManager(sShizukuService, userId);
                     return;
                 }
             } else if (ArraysKt.contains(pi.requestedPermissions, PERMISSION)) {
+                ServerLog.mark("sendBinder to uid " + uid + ", pid " + pid);
                 ShizukuService.sendBinderToUserApp(sShizukuService, packageName, userId);
                 return;
             }
+        }
+
+        // Nobody under this uid asked for either permission. Remembered so
+        // the next process start under it costs a map lookup, not the
+        // package manager. A manager package whose permission is not (yet)
+        // granted is not cached: that grant can land at any moment, and the
+        // manager is the one client that must not wait out a TTL.
+        if (!sawManagerPackage) {
+            NOT_CLIENT_UNTIL.put(uid,
+                    android.os.SystemClock.uptimeMillis() + NOT_CLIENT_TTL_MS);
         }
     }
 
@@ -180,7 +221,7 @@ public class BinderSender {
         }
 
         if (Build.VERSION.SDK_INT >= 26) {
-            int flags = UID_OBSERVER_GONE | UID_OBSERVER_IDLE | UID_OBSERVER_ACTIVE;
+            int flags = UID_OBSERVER_GONE | UID_OBSERVER_ACTIVE;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
                 flags |= UID_OBSERVER_CACHED;
             }

@@ -1,6 +1,5 @@
 package moe.shizuku.manager.ui.screen
 
-import android.graphics.BitmapFactory
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -63,7 +63,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -71,7 +70,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import moe.shizuku.manager.R
 import moe.shizuku.manager.module.AdbModuleManager
 import moe.shizuku.manager.module.ModuleCatalog
@@ -79,6 +80,7 @@ import moe.shizuku.manager.module.ModuleRepo
 import moe.shizuku.manager.module.ModuleSettings
 import moe.shizuku.manager.module.Release
 import moe.shizuku.manager.ui.component.cardOutline
+import moe.shizuku.manager.ui.component.BitmapCache
 import moe.shizuku.manager.utils.CustomTabsHelper
 
 /**
@@ -125,19 +127,21 @@ fun ModuleRepoScreen(
 
     val all = repos ?: emptyList()
 
-    val shown = remember(all, query, sort) {
-        val matched = if (query.isBlank()) {
-            all
-        } else {
-            all.filter { repo ->
-                repo.fullName.contains(query, ignoreCase = true) ||
-                    repo.name.contains(query, ignoreCase = true) ||
-                    repo.description.contains(query, ignoreCase = true) ||
-                    (repo.owner?.login?.contains(query, ignoreCase = true) == true)
+    var shown by remember { mutableStateOf<List<ModuleRepo>>(emptyList()) }
+    LaunchedEffect(all, query, sort) {
+        shown = withContext(Dispatchers.Default) {
+            val matched = if (query.isBlank()) {
+                all
+            } else {
+                all.filter { repo ->
+                    repo.fullName.contains(query, ignoreCase = true) ||
+                        repo.name.contains(query, ignoreCase = true) ||
+                        repo.description.contains(query, ignoreCase = true) ||
+                        (repo.owner?.login?.contains(query, ignoreCase = true) == true)
+                }
             }
+            matched.sortedWith(sort.order())
         }
-
-        matched.sortedWith(sort.order())
     }
 
     val refresh: () -> Unit = {
@@ -286,7 +290,7 @@ fun ModuleRepoScreen(
                         contentPadding = PaddingValues(16.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        items(shown.size) { index ->
+                        items(shown.size, key = { shown[it].fullName }, contentType = { "repo" }) { index ->
                             val repo = shown[index]
 
                             ModuleRepoCard(
@@ -499,15 +503,13 @@ private fun ModuleRepoCard(
  */
 @Composable
 private fun BoxScope.RepoBanner(url: String?) {
-    var bitmap by remember(url) { mutableStateOf<ImageBitmap?>(null) }
+    var bitmap by remember(url) {
+        mutableStateOf(url?.let { BitmapCache.peek(it, 720) })
+    }
 
     LaunchedEffect(url) {
-        if (url == null) return@LaunchedEffect
-
-        bitmap = runCatching {
-            val bytes = ModuleCatalog.download(url)
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
-        }.getOrNull()
+        if (url == null || bitmap != null) return@LaunchedEffect
+        bitmap = BitmapCache.load(url, maxPx = 720) { ModuleCatalog.download(url) }
     }
 
     val image = bitmap ?: return

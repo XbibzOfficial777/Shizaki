@@ -4,11 +4,14 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
@@ -16,7 +19,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
@@ -53,6 +57,18 @@ class RingerLockService : Service() {
         /** Fast while locked, so a change is put back before the shade is even closed. */
         private const val LOCKED_POLL_MS = 300L
 
+        /**
+         * While locked with the screen off.
+         *
+         * 300ms polling all night is the cost; a full sleep until the screen
+         * lights would leave a mode changed in the dark (another app, a
+         * headset button) standing until somebody wakes the phone, which is
+         * the thing this lock exists to prevent. Five seconds bounds that,
+         * and the screen-on broadcast wakes the watch immediately, so the
+         * fast path is back before the shade can be pulled down.
+         */
+        private const val SCREEN_OFF_LOCKED_POLL_MS = 5_000L
+
         private val running = AtomicBoolean(false)
 
         fun isRunning(): Boolean = running.get()
@@ -87,6 +103,14 @@ class RingerLockService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var watching: Job? = null
 
+    /** Woken by the screen lighting, so the slow screen-off poll ends there. */
+    private val wake = Channel<Unit>(Channel.CONFLATED)
+    private val screen = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            wake.trySend(Unit)
+        }
+    }
+
     /** The mode the notification currently describes, so it is not posted on every pass. */
     private var shownMode = RingerLock.NO_MODE
 
@@ -110,6 +134,13 @@ class RingerLockService : Service() {
             startForeground(NOTIFICATION_ID, notification)
         }
 
+        ContextCompat.registerReceiver(
+            this, screen, IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_ON)
+                addAction(Intent.ACTION_USER_PRESENT)
+            }, ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+
         watching = scope.launch { watch() }
     }
 
@@ -121,6 +152,7 @@ class RingerLockService : Service() {
 
     override fun onDestroy() {
         running.set(false)
+        runCatching { unregisterReceiver(screen) }
         scope.cancel()
         super.onDestroy()
     }
@@ -146,7 +178,7 @@ class RingerLockService : Service() {
                     held = RingerLock.NO_MODE
                 }
                 notify(RingerLock.NO_MODE)
-                delay(UNLOCKED_POLL_MS)
+                withTimeoutOrNull(UNLOCKED_POLL_MS) { wake.receive() }
                 continue
             }
 
@@ -171,7 +203,10 @@ class RingerLockService : Service() {
             }
 
             notify(held)
-            delay(LOCKED_POLL_MS)
+            val screenOff = getSystemService(PowerManager::class.java)?.isInteractive == false
+            withTimeoutOrNull(
+                if (screenOff) SCREEN_OFF_LOCKED_POLL_MS else LOCKED_POLL_MS
+            ) { wake.receive() }
         }
     }
 

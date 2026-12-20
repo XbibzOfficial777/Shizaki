@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -71,6 +72,18 @@ class HidingWatchService : Service() {
         private const val TAG = AppConstants.TAG
 
         private const val POLL_MS = 1200L
+
+        /**
+         * The poll while the screen is off and nothing is being held.
+         *
+         * The foreground cannot change under a dark screen, so asking every
+         * 1.2s - a dumpsys through the shell - buys nothing. This is not a
+         * full sleep like the firewall's: a hold, a pending restore, rotation
+         * or force dark still poll at [POLL_MS], because those have state to
+         * put back and a server to ask for. Ten seconds bounds how stale the
+         * first pass after the screen lights can be.
+         */
+        private const val SCREEN_OFF_IDLE_POLL_MS = 10_000L
 
         /** How often the state is looked at while hiding is paused and there is nothing to do. */
         private const val IDLE_MS = 1500L
@@ -178,6 +191,9 @@ class HidingWatchService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var watching: Job? = null
     private var foregroundChannel: HidingChannel? = null
+
+    /** The last notification state actually posted, so the same one is not re-posted per poll. */
+    private var shownNotification: HidingNotification? = null
 
     /** When a start was last asked for, so a server that cannot come back is not nagged. */
     private var lastStartAttempt = 0L
@@ -325,7 +341,7 @@ class HidingWatchService : Service() {
                     notify(notification(hidingFor = null, paused = true))
                     paused = true
                 }
-                delay(IDLE_MS)
+                delay(if (screenOff()) SCREEN_OFF_IDLE_POLL_MS else IDLE_MS)
                 continue
             }
 
@@ -383,7 +399,10 @@ class HidingWatchService : Service() {
             notify(notification(hidingFor, paused = false, forcingDark = ForceDark.isApplied()))
             logState(hidingFor)
             askForTheServerBack(hidingFor)
-            delay(POLL_MS)
+            val idleScreenOff = screenOff() && hidingFor == null &&
+                !Hiding.waitingToRestore() &&
+                RotationOverride.applied() == null && !ForceDark.isApplied()
+            delay(if (idleScreenOff) SCREEN_OFF_IDLE_POLL_MS else POLL_MS)
         }
     }
 
@@ -443,7 +462,16 @@ class HidingWatchService : Service() {
             .onFailure { Diag.warn(TAG, "could not update the hiding notification", it) }
     }
 
+    private fun screenOff(): Boolean =
+        getSystemService(PowerManager::class.java)?.isInteractive == false
+
     private fun show(state: HidingNotification) {
+        // The same state as last poll: rebuilding and re-posting the
+        // notification every 1.2s was an IPC and a shade update for nothing.
+        // A detached/removed state is never skipped into existence - it is
+        // only equal to itself once it has actually been shown.
+        if (state == shownNotification) return
+        shownNotification = state
         val manager = getSystemService(NotificationManager::class.java)
         val channel = state.channel
         val notification = buildNotification(state)

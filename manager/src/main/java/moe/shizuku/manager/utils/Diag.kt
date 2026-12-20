@@ -5,6 +5,9 @@ import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ktx.isUserUnlockedCompat
 import java.io.File
 import java.text.SimpleDateFormat
+import java.util.concurrent.Executors
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 import java.util.Date
 import java.util.Locale
 
@@ -47,8 +50,36 @@ object Diag {
     private const val SEP = '\u001F'
 
     private val lock = Any()
+
+    /**
+     * Serialises the file itself. Held only by the writer thread and by
+     * [entries], which its caller already runs on IO; [append] never takes
+     * it, so a log line never waits on the disk. Lock order is fileLock
+     * then [lock], never the reverse.
+     */
+    private val fileLock = ReentrantLock()
+
     private var loaded = false
     private val entries = ArrayDeque<Entry>()
+
+    /** Serialised lines not yet written to the file, oldest first. Guarded by [lock]. */
+    private val pending = ArrayDeque<String>()
+
+    /** Whether a flush is queued or running. Guarded by [lock]. */
+    private var flushScheduled = false
+
+    /**
+     * The one thread that appends to the log file.
+     *
+     * Appending used to happen on the caller's thread, under the lock, one
+     * open/write/close per line - and callers include the main thread and
+     * the 1.2s hiding watch. Lines are now buffered and written in batches
+     * here; the in-memory ring is updated synchronously, so a reader in
+     * this process never misses a line the file has not caught up with.
+     */
+    private val writer = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "diag-writer").apply { isDaemon = true }
+    }
 
     private fun file(): File = File(ShizukuApplication.application.filesDir, FILE_NAME)
 
@@ -58,16 +89,18 @@ object Diag {
      * Not before the first unlock: the file lives in credential-encrypted storage, which does not
      * exist yet, and reading it then would find nothing and never look again. The lines said in
      * the meantime are kept in memory and put after the file's own when it can finally be read.
+     *
+     * Caller must hold [fileLock]; the read itself happens outside [lock] so
+     * appending a line does not wait for it.
      */
     private fun loadLocked() {
-        if (loaded || !storageReady()) return
-        loaded = true
-
-        val earlier = entries.toList()
-        entries.clear()
+        synchronized(lock) {
+            if (loaded || !storageReady()) return
+        }
 
         val cutoff = System.currentTimeMillis() - KEEP_MILLIS
         var pruned = false
+        val fromFile = ArrayDeque<Entry>()
         val f = file()
         if (f.exists()) {
             runCatching {
@@ -79,32 +112,52 @@ object Diag {
                         pruned = true
                         return@forEachLine
                     }
-                    entries.addLast(
+                    fromFile.addLast(
                         Entry(at, parts[1].firstOrNull() ?: 'I', parts[2], parts.drop(3).joinToString(""))
                     )
                 }
             }
         }
-        entries.addAll(earlier)
-        while (entries.size > MAX_LINES) {
-            entries.removeFirst()
-            pruned = true
+
+        val rewrite = synchronized(lock) {
+            if (loaded) {
+                // Another path loaded while the file was being read; its
+                // merge already covers the in-memory lines.
+                return
+            }
+            loaded = true
+            val earlier = entries.toList()
+            entries.clear()
+            entries.addAll(fromFile)
+            entries.addAll(earlier)
+            while (entries.size > MAX_LINES) {
+                entries.removeFirst()
+                pruned = true
+            }
+            // Rewritten rather than left, so a file holding nothing but yesterday is emptied when it
+            // is next opened instead of at some arbitrary point in its growth. Also what writes the
+            // lines from before the unlock, which had nowhere to go. Those lines are the pending
+            // ones, so the rewrite is what discharges them.
+            if (pruned || earlier.isNotEmpty()) {
+                pending.clear()
+                entries.toList()
+            } else {
+                null
+            }
         }
-        // Rewritten rather than left, so a file holding nothing but yesterday is emptied when it
-        // is next opened instead of at some arbitrary point in its growth. Also what writes the
-        // lines from before the unlock, which had nowhere to go.
-        if (pruned || earlier.isNotEmpty()) runCatching { rewriteLocked() }
+        if (rewrite != null) runCatching { rewriteLocked(rewrite) }
     }
 
     private fun storageReady(): Boolean = ShizukuApplication.application.isUserUnlockedCompat()
 
-    private fun rewriteLocked() {
+    /** Caller must hold [fileLock]. */
+    private fun rewriteLocked(snapshot: List<Entry>) {
         val f = file()
-        if (entries.isEmpty()) {
+        if (snapshot.isEmpty()) {
             f.delete()
             return
         }
-        f.writeText(entries.joinToString("\n") { it.serialise() } + "\n")
+        f.writeText(snapshot.joinToString("\n") { it.serialise() } + "\n")
     }
 
     private fun Entry.serialise(): String = "$at$SEP$level$SEP$tag$SEP$message"
@@ -160,10 +213,50 @@ object Diag {
 
     private fun append(at: Long, level: Char, tag: String, clean: String) {
         synchronized(lock) {
-            loadLocked()
             entries.addLast(Entry(at, level, tag, clean))
             while (entries.size > MAX_LINES) entries.removeFirst()
-            if (loaded) runCatching { file().appendText("$at$SEP$level$SEP$tag$SEP$clean\n") }
+            pending.addLast("$at$SEP$level$SEP$tag$SEP$clean")
+            while (pending.size > MAX_LINES) pending.removeFirst()
+        }
+        scheduleFlush()
+    }
+
+    private fun scheduleFlush() {
+        synchronized(lock) {
+            if (flushScheduled) return
+            flushScheduled = true
+        }
+        writer.execute { flush() }
+    }
+
+    /** Writes every buffered line in one append. Writer thread only. */
+    private fun flush() {
+        try {
+            fileLock.withLock {
+                loadLocked()
+                val batch = synchronized(lock) {
+                    if (!loaded || pending.isEmpty()) {
+                        null
+                    } else {
+                        val lines = pending.toList()
+                        pending.clear()
+                        lines
+                    }
+                }
+                if (batch != null) {
+                    runCatching { file().appendText(batch.joinToString("\n") + "\n") }
+                }
+            }
+        } finally {
+            val again = synchronized(lock) {
+                flushScheduled = false
+                // Lines that arrived while this flush ran, or that are still
+                // waiting for the first unlock, get another pass. Before the
+                // unlock that pass simply finds storage not ready and stops;
+                // the next append after unlock schedules the real one.
+                pending.isNotEmpty() && loaded
+            }
+            if (again) scheduleFlush()
         }
     }
 
@@ -185,16 +278,34 @@ object Diag {
      * Pruned on the way out as well as on the way in: a screen left open across midnight should
      * stop showing yesterday without waiting for the process to restart.
      */
-    fun entries(): List<Entry> = synchronized(lock) {
+    fun entries(): List<Entry> = fileLock.withLock {
         loadLocked()
-        val cutoff = System.currentTimeMillis() - KEEP_MILLIS
-        var dropped = false
-        while (entries.isNotEmpty() && entries.first().at < cutoff) {
-            entries.removeFirst()
-            dropped = true
+        val (snapshot, dropped) = synchronized(lock) {
+            val cutoff = System.currentTimeMillis() - KEEP_MILLIS
+            var dropped = false
+            while (entries.isNotEmpty() && entries.first().at < cutoff) {
+                entries.removeFirst()
+                dropped = true
+            }
+            entries.toList() to dropped
         }
-        if (dropped) runCatching { rewriteLocked() }
-        entries.toList()
+        if (dropped) {
+            // On the writer, not here: the rewrite has to discharge exactly
+            // the pending lines its snapshot contains, and only the writer
+            // serialises that against flushes and clears.
+            writer.execute {
+                fileLock.withLock {
+                    val (current, pendingCount) = synchronized(lock) {
+                        entries.toList() to pending.size
+                    }
+                    runCatching { rewriteLocked(current) }
+                    synchronized(lock) {
+                        repeat(minOf(pendingCount, pending.size)) { pending.removeFirst() }
+                    }
+                }
+            }
+        }
+        snapshot
     }
 
     /** The tags that have said something, most talkative first, for the screen's filters. */
@@ -209,7 +320,12 @@ object Diag {
         synchronized(lock) {
             loaded = true
             entries.clear()
-            runCatching { file().delete() }
+            pending.clear()
+        }
+        // Queued behind any flush already running, so a batch written just
+        // before the clear cannot land after the delete and resurrect it.
+        writer.execute {
+            fileLock.withLock { runCatching { file().delete() } }
         }
         Log.i("ShizukuManager", "the log was cleared")
     }

@@ -253,6 +253,9 @@ fun AppsScreen(
         }
         permanentGrantedKeys = granted
         launcherless = withoutLauncher
+        // Recorded, or the guard above never matches and every return to this tab
+        // re-asks the server about every package again.
+        derivedFor = running to version
     }
 
     // A temporary grant lives in the server's attached process, not in the saved flags. Its app
@@ -297,40 +300,46 @@ fun AppsScreen(
     val personalCount = remember(all) { all.count { it.isPersonalProfile() } }
     val hasWork = personalCount < all.size
 
-    val shown = remember(
+    // Filtered and sorted off the main thread: over a thousand packages, with a
+    // label lookup in the comparator, this was main-thread work per keystroke.
+    // The previous list stays on screen until the new one lands.
+    var shown by remember { mutableStateOf<List<PackageInfo>>(emptyList()) }
+    LaunchedEffect(
         all, query, sort.order, filter, kind,
         userPackages, systemPackages, disabledPackages, launcherless, grantedKeys
     ) {
-        val q = query.trim()
-        val byKind = when (kind) {
-            ManageFilter.ALL -> all
-            ManageFilter.USER -> all.filter { it.packageName in userPackages }
-            ManageFilter.SYSTEM -> all.filter { it.packageName in systemPackages }
-            ManageFilter.DISABLED -> all.filter { it.firewallKey() in disabledPackages }
-            ManageFilter.HIDDEN -> all.filter { it.firewallKey() in launcherless }
-            ManageFilter.PERSONAL -> all.filter { it.isPersonalProfile() }
-            ManageFilter.WORK -> all.filterNot { it.isPersonalProfile() }
-        }
-        val byFilter = when (filter) {
-            AppFilter.ALL -> byKind
-            AppFilter.GRANTED -> byKind.filter { it.rowKey() in grantedKeys }
-            AppFilter.REVOKED -> byKind.filter { it.rowKey() !in grantedKeys }
-        }
-        val filtered = if (q.isBlank()) {
-            byFilter
-        } else {
-            byFilter.filter {
-                val label = runCatching { it.applicationInfo?.loadLabel(pm)?.toString() ?: "" }.getOrDefault("")
-                label.contains(q, ignoreCase = true) || it.packageName.contains(q, ignoreCase = true)
+        shown = withContext(Dispatchers.Default) {
+            val q = query.trim()
+            val byKind = when (kind) {
+                ManageFilter.ALL -> all
+                ManageFilter.USER -> all.filter { it.packageName in userPackages }
+                ManageFilter.SYSTEM -> all.filter { it.packageName in systemPackages }
+                ManageFilter.DISABLED -> all.filter { it.firewallKey() in disabledPackages }
+                ManageFilter.HIDDEN -> all.filter { it.firewallKey() in launcherless }
+                ManageFilter.PERSONAL -> all.filter { it.isPersonalProfile() }
+                ManageFilter.WORK -> all.filterNot { it.isPersonalProfile() }
             }
+            val byFilter = when (filter) {
+                AppFilter.ALL -> byKind
+                AppFilter.GRANTED -> byKind.filter { it.rowKey() in grantedKeys }
+                AppFilter.REVOKED -> byKind.filter { it.rowKey() !in grantedKeys }
+            }
+            val filtered = if (q.isBlank()) {
+                byFilter
+            } else {
+                byFilter.filter {
+                    val label = appLabel(pm, it)
+                    label.contains(q, ignoreCase = true) || it.packageName.contains(q, ignoreCase = true)
+                }
+            }
+            // The two timestamps the package manager keeps: when it was installed, and when the
+            // APK was last replaced. They differ for anything that has been updated.
+            // Authorized apps first: this tab exists to manage access, so the apps holding it
+            // should not be buried under every installed package. Order inside each half still
+            // follows the chosen sort.
+            filtered.sortedForDisplay(sort.order) { appLabel(pm, it) }
+                .sortedByDescending { it.rowKey() in grantedKeys }
         }
-        // The two timestamps the package manager keeps: when it was installed, and when the
-        // APK was last replaced. They differ for anything that has been updated.
-        // Authorized apps first: this tab exists to manage access, so the apps holding it
-        // should not be buried under every installed package. Order inside each half still
-        // follows the chosen sort.
-        filtered.sortedForDisplay(sort.order) { appLabel(pm, it) }
-            .sortedByDescending { it.rowKey() in grantedKeys }
     }
 
     val selectionMode = selected.isNotEmpty()
@@ -369,6 +378,7 @@ fun AppsScreen(
     fun updateGrant(pi: PackageInfo, grant: Boolean) {
         if (!grant) {
             val result = runCatching { AuthorizationManager.revoke(pi.packageName, pi.applicationInfo!!.uid) }
+            if (result.isSuccess) permanentGrantedKeys = permanentGrantedKeys - pi.rowKey()
             PermissionExpiry.clear(context, pi.packageName, pi.applicationInfo!!.uid)
             if (result.exceptionOrNull() is SecurityException) permissionLimited = true
             version++
@@ -381,6 +391,7 @@ fun AppsScreen(
             val result = withContext(Dispatchers.IO) {
                 runCatching { AuthorizationManager.grant(pi.packageName, pi.applicationInfo!!.uid) }
             }
+            if (result.isSuccess) permanentGrantedKeys = permanentGrantedKeys + pi.rowKey()
             if (result.exceptionOrNull() is SecurityException) permissionLimited = true
             version++
         }
@@ -410,6 +421,11 @@ fun AppsScreen(
                 limited
             }
             if (limited) permissionLimited = true
+            if (!limited) {
+                val keys = apps.map { it.rowKey() }.toSet()
+                permanentGrantedKeys =
+                    if (grant) permanentGrantedKeys + keys else permanentGrantedKeys - keys
+            }
             version++
             if (limited) return@launch
 
@@ -435,6 +451,9 @@ fun AppsScreen(
                         }
                     }
                 }
+                val keys = apps.map { it.rowKey() }.toSet()
+                permanentGrantedKeys =
+                    if (grant) permanentGrantedKeys - keys else permanentGrantedKeys + keys
                 version++
             }
         }
@@ -449,6 +468,12 @@ fun AppsScreen(
     }
 
     val listState = rememberLazyListState()
+    // One formatter for the list rather than one per row per recomposition.
+    // DateFormat is not thread-safe; these are only ever used in composition.
+    val updatedFormat = remember { DateFormat.getDateInstance(DateFormat.MEDIUM) }
+    val expiryFormat = remember {
+        DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -845,12 +870,14 @@ fun AppsScreen(
             contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = bottomPadding),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(shown, key = { it.rowKey() }) { pi ->
+            items(shown, key = { it.rowKey() }, contentType = { "app" }) { pi ->
                 val uid = pi.applicationInfo!!.uid
                 val rowKey = pi.rowKey()
-                val permanentGranted = remember(rowKey, version, refreshKey) {
-                    runCatching { AuthorizationManager.granted(pi.packageName, uid) }.getOrDefault(false)
-                }
+                // From the set worked out once for the whole list: asking the server
+                // again per row put a binder round trip in composition for every
+                // row that scrolled into view.
+                val permanentGranted = rowKey in permanentGrantedKeys
+                val label = remember(rowKey, pi.lastUpdateTime) { appLabel(pm, pi) }
                 val oneTime = rowKey in oneTimeKeys
                 // The switch is on while either kind of access is held, so turning it off
                 // revokes the temporary grant as well as the permanent one.
@@ -882,19 +909,13 @@ fun AppsScreen(
                                 }
                             ),
                             leadingContent = { AppIcon(pi) },
-                            headlineContent = {
-                                Text(
-                                    runCatching { pi.applicationInfo!!.loadLabel(pm).toString() }
-                                        .getOrDefault(pi.packageName)
-                                )
-                            },
+                            headlineContent = { Text(label) },
                             // The name has the whole first line now, so a long one no longer wraps to
                             // make room for the chip and the switch: they moved to the line under it,
                             // with the package name giving way instead.
                             supportingContent = {
                                 val updated = remember(pi.packageName, pi.lastUpdateTime) {
-                                    DateFormat.getDateInstance(DateFormat.MEDIUM)
-                                        .format(Date(pi.lastUpdateTime))
+                                    updatedFormat.format(Date(pi.lastUpdateTime))
                                 }
                                 AppRowLine(
                                     pi.packageLine() + "  ·  " +
@@ -915,10 +936,15 @@ fun AppsScreen(
                                         oneTime = oneTime
                                     )
                                     if (!selectionMode && granted) {
-                                        val expiry = PermissionExpiry.expiryFor(context, pi.packageName, uid)
+                                        val expiry = remember(rowKey, version, refreshKey) {
+                                            PermissionExpiry.expiryFor(context, pi.packageName, uid)
+                                        }
+                                        val expiryText = remember(expiry) {
+                                            expiry?.let { expiryFormat.format(Date(it)) }
+                                        }
                                         StatusChip(
-                                            text = if (expiry == null) stringResource(R.string.permission_expiry_permanent)
-                                            else stringResource(R.string.permission_expiry_until, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(expiry))),
+                                            text = if (expiryText == null) stringResource(R.string.permission_expiry_permanent)
+                                            else stringResource(R.string.permission_expiry_until, expiryText),
                                             emphasis = ChipEmphasis.SOFT,
                                             modifier = Modifier.combinedClickable(onClick = { pendingExpiry = pi })
                                         )

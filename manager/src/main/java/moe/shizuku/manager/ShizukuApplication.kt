@@ -21,7 +21,6 @@ import moe.shizuku.manager.utils.Diag
 import moe.shizuku.manager.worker.UpdateCheckWorker
 import moe.shizuku.manager.authorization.PermissionExpiry
 import org.lsposed.hiddenapibypass.HiddenApiBypass
-import rikka.core.util.BuildUtils.atLeast30
 import rikka.shizuku.Shizuku
 import kotlin.concurrent.thread
 
@@ -39,9 +38,10 @@ class ShizukuApplication : Application() {
             if (Build.VERSION.SDK_INT >= 28) {
                 HiddenApiBypass.setHiddenApiExemptions("")
             }
-            if (atLeast30) {
-                System.loadLibrary("adb")
-            }
+            // libadb is not loaded here: only pairing uses it, and
+            // AdbPairingClient's own companion loads it then. Loading a
+            // BoringSSL-bearing .so in every process start - including the
+            // ones woken for a widget or a boot receiver - was pure cost.
         }
 
         lateinit var application: ShizukuApplication
@@ -99,12 +99,22 @@ class ShizukuApplication : Application() {
         // takes its alarms with it: without this a phone that updates while the watchdog is on
         // would lose the backstop until its next reboot, which is exactly the kind of window the
         // backstop exists to close. Safe to call when the watchdog is off - it checks.
-        WatchdogAlarmReceiver.schedule(context)
+        // Scheduling is WorkManager and AlarmManager IPC plus a preferences
+        // read, on every process start, for work that runs hours later.
+        // None of it is needed before the first frame, so it goes on a
+        // thread of its own; the requests themselves are unchanged.
+        val unlocked = context.isUserUnlockedCompat()
+        thread(name = "app-init-deferred") {
+            WatchdogAlarmReceiver.schedule(context)
 
-        // The background update check looks for a release and offers it in a notification.
-        // WorkManager needs the unlock, so a process that woke earlier leaves it to the next
-        // ordinary start; the periodic request itself survives if it was scheduled already.
-        if (context.isUserUnlockedCompat()) { UpdateCheckWorker.schedule(context); PermissionExpiry.schedule(context) }
+            // The background update check looks for a release and offers it in a notification.
+            // WorkManager needs the unlock, so a process that woke earlier leaves it to the next
+            // ordinary start; the periodic request itself survives if it was scheduled already.
+            if (unlocked) {
+                UpdateCheckWorker.schedule(context)
+                PermissionExpiry.schedule(context)
+            }
+        }
 
         // Hiding and force dark are both rules about the app in front, and the same watch holds
         // both. A process that died while either was armed starts it again rather than leaving the

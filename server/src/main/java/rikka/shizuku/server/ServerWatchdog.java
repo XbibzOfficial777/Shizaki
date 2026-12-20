@@ -35,8 +35,14 @@ public final class ServerWatchdog {
 
     private static final Logger LOGGER = new Logger("ServerWatchdog");
 
-    /** How often the main thread says it is still there. */
-    private static final long BEAT_INTERVAL_MS = 5_000;
+    /**
+     * How often the main thread says it is still there.
+     *
+     * 25s, not 5s: the beat is a wakeup on the main looper and the check is
+     * four binder pings, forever, to catch a hang whose threshold is a
+     * minute. At 25s a hang is still declared within about 85 seconds.
+     */
+    private static final long BEAT_INTERVAL_MS = 25_000;
 
     /**
      * How long the main thread may stay silent before this process is considered stuck.
@@ -47,8 +53,8 @@ public final class ServerWatchdog {
      */
     private static final long HANG_TIMEOUT_MS = 60_000;
 
-    /** How often both questions are asked. */
-    private static final long CHECK_INTERVAL_MS = 5_000;
+    /** How often both questions are asked. See {@link #BEAT_INTERVAL_MS}. */
+    private static final long CHECK_INTERVAL_MS = 25_000;
 
     /**
      * The system services this process cannot work without.

@@ -1,6 +1,5 @@
 package moe.shizuku.manager.ui.screen
 
-import android.graphics.BitmapFactory
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -31,6 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -91,7 +91,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -116,6 +115,7 @@ import moe.shizuku.manager.module.ModuleUpdate
 import moe.shizuku.manager.ui.component.PillButton
 import moe.shizuku.manager.ui.component.PillButtonQuiet
 import moe.shizuku.manager.ui.component.cardOutline
+import moe.shizuku.manager.ui.component.BitmapCache
 import moe.shizuku.manager.ui.theme.LocalWatch
 
 /**
@@ -495,8 +495,7 @@ fun ModulesScreen(
                     }
                 }
 
-                shown.forEach { module ->
-                    item {
+                items(shown, key = { it.id }, contentType = { "module" }) { module ->
                         ModuleCard(
                             module = module,
                             // Passed rather than read inside the card, and that is the whole of the
@@ -579,7 +578,6 @@ fun ModulesScreen(
                             },
                             onDelete = { pendingDelete = module }
                         )
-                    }
                 }
             }
             }
@@ -843,10 +841,9 @@ private fun ModuleCard(
 
     LaunchedEffect(module.banner) {
         val banner = module.banner ?: return@LaunchedEffect
-
-        bitmap = runCatching {
-            BitmapFactory.decodeFile(banner.absolutePath)?.asImageBitmap()
-        }.getOrNull()
+        // Off the main thread, downsampled and cached: a banner is whatever
+        // size its author shipped, behind a card a few hundred pixels wide.
+        bitmap = BitmapCache.loadFile(banner, maxPx = 720)
     }
 
     Card(
