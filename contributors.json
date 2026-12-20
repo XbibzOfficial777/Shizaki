@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "contributors": [
     {
       "name": "Rikka",
@@ -38,6 +38,18 @@
       "languages": []
     },
     {
+      "name": "Xbibz Official",
+      "login": "XbibzModder777",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/218609032?v=4",
+      "commits": 66,
+      "areas": [
+        "APP",
+        "I18N",
+        "DOCS"
+      ],
+      "languages": []
+    },
+    {
       "name": "ZQY",
       "login": "ryuunoakaihitomi",
       "avatarUrl": "https://avatars.githubusercontent.com/u/22442525?v=4",
@@ -70,18 +82,6 @@
         "APP",
         "ADB",
         "BUILD"
-      ],
-      "languages": []
-    },
-    {
-      "name": "Xbibz Official",
-      "login": "XbibzModder777",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/218609032?v=4",
-      "commits": 17,
-      "areas": [
-        "APP",
-        "I18N",
-        "DOCS"
       ],
       "languages": []
     },
