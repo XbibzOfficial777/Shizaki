@@ -1,0 +1,11 @@
+# Seed baseline profile for the startup path. NOT generated from a device
+# run and NOT measured: these are the classes every cold start touches,
+# listed by hand so the profile has something true to compile once the
+# generation setup in docs/baseline-profile.md is in place. Replace this
+# file with a generated profile; do not grow it by hand.
+Lmoe/shizuku/manager/ShizukuApplication;
+Lmoe/shizuku/manager/MainActivity;
+Lmoe/shizuku/manager/ShizukuSettings;
+Lmoe/shizuku/manager/ui/ShizukuAppKt;
+Lmoe/shizuku/manager/utils/Diag;
+Lmoe/shizuku/manager/utils/ShizukuStateMachine;
