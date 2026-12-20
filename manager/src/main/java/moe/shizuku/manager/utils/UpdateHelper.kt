@@ -4,6 +4,9 @@ import android.content.Context
 import android.os.Build
 import android.widget.Toast
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -155,6 +158,14 @@ object UpdateHelper {
         data object Installing : UpdateProgress
     }
 
+    /**
+     * The release on offer right now, or null. Updated by every check - manual, resume,
+     * and the realtime foreground poll - so a screen collecting this shows the update
+     * card the moment a release is detected, with no restart and no manual check.
+     */
+    private val _available = MutableStateFlow<Release?>(null)
+    val available: StateFlow<Release?> = _available.asStateFlow()
+
     private val _progress = MutableStateFlow<UpdateProgress>(UpdateProgress.Idle)
     val progress: StateFlow<UpdateProgress> = _progress.asStateFlow()
 
@@ -217,6 +228,33 @@ object UpdateHelper {
     suspend fun availableRelease(): Release? = (check() as? CheckResult.Available)?.release
 
     /**
+     * Realtime foreground polling: while the caller (the home screen) is composed, ask
+     * GitHub every [REALTIME_POLL_MS] with a conditional ETag request, bypassing the
+     * TTL cache. A 304 costs almost nothing and changes nothing; the moment a release
+     * is published the ETag differs, the answer is a full 200, and [available] emits it
+     * so the update card appears on its own - no app restart, no manual check. The
+     * channel is re-read every poll, so switching stable/beta takes effect at once.
+     * Cancelling the caller's scope stops the poll; nothing runs in the background.
+     */
+    suspend fun pollRealtime() {
+        while (coroutineContext.isActive) {
+            delay(REALTIME_POLL_MS)
+            if (!isCheckForUpdatesEnabled()) {
+                _available.value = null
+                continue
+            }
+            val before = _available.value?.version
+            val result = check(revalidate = true)
+            if (result is CheckResult.Available && shouldNotifyRealtime(before, result.release.version)) {
+                checkAndNotify()
+            }
+        }
+    }
+
+    /** Two minutes: realtime to a person waiting, 30 conditional requests an hour at most. */
+    const val REALTIME_POLL_MS = 2 * 60 * 1000L
+
+    /**
      * Checks for a release and posts one notification about it.
      *
      * The notification keeps its own record, apart from the card on the home screen: opening the
@@ -250,21 +288,23 @@ object UpdateHelper {
      * failure is turned into a message instead of an exception so callers can tell a real
      * "up to date" apart from a check that never happened.
      */
-    private suspend fun check(forceFresh: Boolean = false): CheckResult =
+    private suspend fun check(forceFresh: Boolean = false, revalidate: Boolean = false): CheckResult =
         try {
             val current = Version.parse(getVersionName())
-            val latest = fetchLatestRelease(forceFresh = forceFresh)
+            val latest = fetchLatestRelease(forceFresh = forceFresh, revalidate = revalidate)
             if (current == null || !isUpdateCandidate(current, latest.version)) {
                 // Nothing newer on this channel — including the downgrade case, where the
                 // channel's newest is older than what is running. Any downloaded APK is
                 // now stale (already installed, or for a version we have passed), so it
                 // is deleted rather than kept for reuse.
                 cleanupDownloads()
+                _available.value = null
                 CheckResult.UpToDate
             } else {
                 // Keep a previously downloaded copy of exactly this release: update()
                 // re-verifies its digest and installs it without downloading again.
                 cleanupDownloads(keepFilename = latest.filename)
+                _available.value = latest
                 CheckResult.Available(latest)
             }
         } catch (e: UpdateCheckException) {
@@ -438,13 +478,13 @@ object UpdateHelper {
     /** The largest update APK accepted, whatever the release listing claims. */
     private const val MAX_UPDATE_BYTES = 512L * 1024 * 1024
 
-    private suspend fun fetchLatestRelease(forceFresh: Boolean = false): Release =
+    private suspend fun fetchLatestRelease(forceFresh: Boolean = false, revalidate: Boolean = false): Release =
         withContext(Dispatchers.IO) {
             val beta = ShizukuSettings.getUpdateMode() == ShizukuSettings.UpdateMode.BETA
             // The cache is per channel: switching stable<->beta must not keep serving the
             // other channel's answer for the rest of the TTL. A forced (manual) check
             // never serves it at all.
-            if (shouldServeFromCache(
+            if (!revalidate && shouldServeFromCache(
                     forceFresh = forceFresh,
                     hasCached = ::latestRelease.isInitialized,
                     cachedForBeta = fetchedForBeta,
@@ -700,6 +740,16 @@ internal fun shouldServeFromCache(
  * new release in it (verified against the live API: same ETag answers 304, a stale one
  * answers 200).
  */
+/**
+ * Whether a realtime poll that found [found] should also post the notification: only
+ * when it is newer than what was already on offer, so the same release is not
+ * re-notified every two minutes. [checkAndNotify] keeps its own record as well.
+ */
+internal fun shouldNotifyRealtime(
+    alreadyOffered: UpdateHelper.Version?,
+    found: UpdateHelper.Version,
+): Boolean = alreadyOffered == null || found > alreadyOffered
+
 internal fun conditionalEtag(
     forceFresh: Boolean,
     etag: String?,

@@ -321,6 +321,22 @@ class UpdateHelperTest {
     }
 
     @Test
+    fun `realtime poll notifies only for a release newer than the one on offer`() {
+        val v15 = Version.parse("14.0.47-shizaki.15")!!
+        val v16 = Version.parse("14.0.47-shizaki.16")!!
+        // Nothing on offer yet, then a release appears while the app is open: notify.
+        assertTrue(shouldNotifyRealtime(null, v15))
+        // The same release found again by the next poll: no repeat notification.
+        assertFalse(shouldNotifyRealtime(v15, v15))
+        // A newer one published while waiting: notify again.
+        assertTrue(shouldNotifyRealtime(v15, v16))
+        assertFalse(shouldNotifyRealtime(v16, v15))
+        // The poll interval is the realtime contract: minutes, not the 12-hour
+        // background notification cadence.
+        assertEquals(2 * 60 * 1000L, UpdateHelper.REALTIME_POLL_MS)
+    }
+
+    @Test
     fun `asset filenames must be plain apk names`() {
         assertEquals("shizaki-arm64-v8a.apk", safeAssetFilename("shizaki-arm64-v8a.apk"))
         assertNull(safeAssetFilename("../shizaki.apk"))

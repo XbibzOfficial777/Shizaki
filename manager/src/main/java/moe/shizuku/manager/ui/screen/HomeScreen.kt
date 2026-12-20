@@ -174,7 +174,9 @@ fun HomeScreen(bottomPadding: Dp) {
     // still comes up.
     var permissionWarningDismissed by remember { mutableStateOf<PermissionOwnership?>(null) }
     // The release the card offers, notes included: null when there is nothing newer.
-    var pendingUpdate by remember { mutableStateOf<UpdateHelper.Release?>(null) }
+    // Collected, not asked once: the realtime poll emits a newly published release
+    // here and the card appears while the app stays open.
+    val pendingUpdate by UpdateHelper.available.collectAsStateWithLifecycle()
     var showChangelog by remember { mutableStateOf(false) }
     var rooted by remember { mutableStateOf(false) }
     // Debuggable builds can give adbd root without a root manager. The Root card, the
@@ -458,9 +460,9 @@ fun HomeScreen(bottomPadding: Dp) {
         // usual case, the user is waiting for it - otherwise never appears until the
         // process restarts. The check itself is TTL-cached, so this is cheap.
         scope.launch {
-            pendingUpdate = runCatching {
-                if (UpdateHelper.isCheckForUpdatesEnabled()) UpdateHelper.availableRelease() else null
-            }.getOrNull()
+            runCatching {
+                if (UpdateHelper.isCheckForUpdatesEnabled()) UpdateHelper.availableRelease()
+            }
         }
     }
 
@@ -472,9 +474,17 @@ fun HomeScreen(bottomPadding: Dp) {
         // and is not installed any more, and this is what tells the user whose it is.
         permissionOwner = readPermissionOwnership(context)
 
-        pendingUpdate = runCatching {
-            if (UpdateHelper.isCheckForUpdatesEnabled()) UpdateHelper.availableRelease() else null
-        }.getOrNull()    }
+        runCatching {
+            if (UpdateHelper.isCheckForUpdatesEnabled()) UpdateHelper.availableRelease()
+        }
+    }
+
+    // Realtime update detection while this screen is open: conditional ETag polls
+    // every two minutes, cancelled with the screen. A release published while the
+    // user waits appears on its own - no restart, no manual check.
+    LaunchedEffect(Unit) {
+        UpdateHelper.pollRealtime()
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
