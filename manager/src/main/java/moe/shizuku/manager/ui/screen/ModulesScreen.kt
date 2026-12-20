@@ -17,6 +17,8 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
@@ -834,6 +836,7 @@ fun ModulesScreen(
  * on a tap and there is no arrow saying so, because that is how theirs opens too.
  */
 @OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModuleCard(
     module: AdbModule,
@@ -941,11 +944,13 @@ private fun ModuleCard(
                 }
 
                 // Their chip row: what a module is, at a glance, always there rather than
-                // folded away - the size, and a chip for each thing it can do.
-                Row(
+                // folded away - the size, and a chip for each thing it can do. A FlowRow,
+                // because a plain Row squeezed the last chip until its word wrapped
+                // mid-word ("Tindaka/n") instead of moving to the next line whole.
+                FlowRow(
                     modifier = Modifier.padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     // Their size pill is the one label drawn in the app's own accent colour - a
                     // filled primary chip, from the library's own default - where the rest of the
@@ -1120,7 +1125,9 @@ private fun ModuleCompactButton(
             Text(
                 modifier = Modifier.padding(start = 7.dp),
                 text = label,
-                style = MaterialTheme.typography.labelMedium
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 1,
+                softWrap = false
             )
         }
     }
@@ -1170,6 +1177,8 @@ private fun ModuleChip(
         Text(
             text = text,
             style = MaterialTheme.typography.labelMedium,
+            maxLines = 1,
+            softWrap = false,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
         )
     }
@@ -1260,8 +1269,10 @@ private fun SortChoice(label: Int, selected: Boolean, onClick: () -> Unit) {
 /**
  * The command a module is about to run, shown before it runs.
  *
- * This is the whole of the review: the command as it will be handed to the shell, in the font a
- * command is read in, with no summary in between - a summary is what a person would nod at.
+ * The review leads with the command the module asked for, in the font a command is read in.
+ * The compatibility environment wrapped around it - the `cd`, the `AXERONDIR=...` row - is
+ * folded behind a details expander: it is part of what runs and stays one tap away, but it
+ * is not what the person is being asked about, and leading with it buried the command.
  *
  * Beside it sits the one choice a person asked often enough starts looking for: to stop being
  * asked. The review is the only place a command is ever approved, so it is where the asking is
@@ -1275,6 +1286,7 @@ fun CommandReviewDialog(
     onReject: () -> Unit,
 ) {
     var trustModule by remember(request) { mutableStateOf(false) }
+    var detailShown by remember(request) { mutableStateOf(false) }
 
     AppAlertDialog(
         onDismissRequest = onReject,
@@ -1292,10 +1304,32 @@ fun CommandReviewDialog(
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(
-                    text = request.command,
+                    text = request.shownCommand,
                     style = MaterialTheme.typography.bodySmall,
                     fontFamily = FontFamily.Monospace
                 )
+                request.detail?.takeIf { it.isNotBlank() && it != request.shownCommand }?.let { detail ->
+                    Text(
+                        text = stringResource(
+                            if (detailShown) R.string.modules_review_detail_hide
+                            else R.string.modules_review_detail
+                        ),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .clip(MaterialTheme.shapes.small)
+                            .clickable { detailShown = !detailShown }
+                            .padding(vertical = 2.dp)
+                    )
+                    if (detailShown) {
+                        Text(
+                            text = detail,
+                            style = MaterialTheme.typography.bodySmall,
+                            fontFamily = FontFamily.Monospace,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

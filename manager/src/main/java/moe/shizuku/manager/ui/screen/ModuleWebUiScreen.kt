@@ -39,6 +39,7 @@ import kotlinx.coroutines.CompletableDeferred
 import moe.shizuku.manager.R
 import moe.shizuku.manager.module.AdbModule
 import moe.shizuku.manager.module.AdbModuleManager
+import moe.shizuku.manager.module.ModuleCommandLine
 import moe.shizuku.manager.module.ModuleCommandRequest
 import moe.shizuku.manager.module.ModuleJsBridge
 import moe.shizuku.manager.module.ModuleAxeronBridge
@@ -204,7 +205,9 @@ fun ModuleWebUiScreen(
 
                     addJavascriptInterface(
                         ModuleJsBridge(module, onOpenSettings) { command, timeoutSeconds ->
-                            AdbModuleManager.runWebUiCommand(module, command, approve, timeoutSeconds)
+                            AdbModuleManager.runWebUiCommand(
+                                module, ModuleCommandLine(command, command), approve, timeoutSeconds
+                            )
                         },
                         "Shizuku"
                     )
@@ -223,14 +226,14 @@ fun ModuleWebUiScreen(
                             onFullScreen = { fullScreen = it },
                             onInsets = { insets = it },
                             onExit = onBack,
-                            runCommand = { command, timeoutSeconds ->
+                            runCommand = { line, timeoutSeconds ->
                                 AdbModuleManager.runWebUiCommand(
-                                    module, command, approve, timeoutSeconds
+                                    module, line, approve, timeoutSeconds
                                 )
                             },
-                            runStreaming = { command, timeoutSeconds, onStdout, onStderr ->
+                            runStreaming = { line, timeoutSeconds, onStdout, onStderr ->
                                 AdbModuleManager.runWebUiCommandStreaming(
-                                    module, command, approve, timeoutSeconds, onStdout, onStderr
+                                    module, line, approve, timeoutSeconds, onStdout, onStderr
                                 )
                             }
                         ),
@@ -245,9 +248,9 @@ fun ModuleWebUiScreen(
                             evaluateJs = { js ->
                                 view.post { view.evaluateJavascript(js, null) }
                             },
-                            runCommand = { command, timeoutSeconds ->
+                            runCommand = { line, timeoutSeconds ->
                                 AdbModuleManager.runWebUiCommand(
-                                    module, command, approve, timeoutSeconds
+                                    module, line, approve, timeoutSeconds
                                 )
                             }
                         ),

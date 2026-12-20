@@ -40,14 +40,14 @@ class ModuleCommandTest {
         val module = module()
         val command = command(module, ModuleAccessMode.FULL)
 
-        assertTrue(command.startsWith("cd '${module.directory.absolutePath}' && "))
-        assertTrue(command.contains("MODDIR='${module.directory.absolutePath}'"))
-        assertTrue(command.contains("ASH_STANDALONE=1"))
-        assertTrue(command.contains("SHIZUKU_MODULE_ID='my-module'"))
-        assertTrue(command.contains("SHIZUKU_MODULE_MODE='full'"))
-        assertTrue(command.contains("SHIZUKU_MODULE_TRUSTED=0"))
-        assertTrue(command.contains("SHIZUKU_MODULE_BACKGROUND=0"))
-        assertTrue(command.endsWith("sh '${File(module.directory, "action.sh").absolutePath}'"))
+        assertTrue(command.full.startsWith("cd '${module.directory.absolutePath}' && "))
+        assertTrue(command.full.contains("MODDIR='${module.directory.absolutePath}'"))
+        assertTrue(command.full.contains("ASH_STANDALONE=1"))
+        assertTrue(command.full.contains("SHIZUKU_MODULE_ID='my-module'"))
+        assertTrue(command.full.contains("SHIZUKU_MODULE_MODE='full'"))
+        assertTrue(command.full.contains("SHIZUKU_MODULE_TRUSTED=0"))
+        assertTrue(command.full.contains("SHIZUKU_MODULE_BACKGROUND=0"))
+        assertTrue(command.full.endsWith("sh '${File(module.directory, "action.sh").absolutePath}'"))
     }
 
     @Test
@@ -55,7 +55,7 @@ class ModuleCommandTest {
         assertEquals(ModuleAccessMode.SAFE, ModuleAccessMode.fromValue(null))
         assertEquals(ModuleAccessMode.SAFE, ModuleAccessMode.fromValue("nonsense"))
         assertEquals(ModuleAccessMode.FULL, ModuleAccessMode.fromValue("full"))
-        assertTrue(command(module()).contains("SHIZUKU_MODULE_MODE='safe'"))
+        assertTrue(command(module()).full.contains("SHIZUKU_MODULE_MODE='safe'"))
     }
 
     @Test
@@ -70,8 +70,8 @@ class ModuleCommandTest {
             background = true
         )
 
-        assertTrue(command.contains("SHIZUKU_MODULE_TRUSTED=1"))
-        assertTrue(command.contains("SHIZUKU_MODULE_BACKGROUND=1"))
+        assertTrue(command.full.contains("SHIZUKU_MODULE_TRUSTED=1"))
+        assertTrue(command.full.contains("SHIZUKU_MODULE_BACKGROUND=1"))
     }
 
     @Test
@@ -87,7 +87,58 @@ class ModuleCommandTest {
 
         // The path appears twice - as the directory to run from and as MODDIR - and both are a
         // single shell word each.
-        assertEquals(2, Regex(Regex.escape("'${dir.absolutePath.replace("'", "'\\''")}'")).findAll(command).count())
+        assertEquals(2, Regex(Regex.escape("'${dir.absolutePath.replace("'", "'\\''")}'")).findAll(command.full).count())
+    }
+
+    @Test
+    fun `a customize module without axeronPlugin still gets the installer environment`() {
+        // Stellar Tweaks' shape: customize.sh, no axeronPlugin declaration. Its
+        // installer detects the environment from these variables and aborted with
+        // "No environment detected" when it got none of them.
+        val module = module("stellar-like")
+        File(module.directory, "customize.sh").writeText("ui_print hi\n")
+
+        val env = moduleCompatEnv(module, arch = "arm64", apiLevel = 35)
+        assertTrue(env.contains("AXERON=true"))
+        assertTrue(env.contains("AXERONVER=30000"))
+        assertTrue(env.contains("AXERON_PLUGIN='stellar-like'"))
+        assertTrue(env.contains("BOOTMODE=true"))
+        assertTrue(env.contains("ARCH='arm64'"))
+        assertTrue(env.contains("IS64BIT=true"))
+        assertTrue(env.contains("API=35"))
+        assertTrue(env.contains("TMPDIR='${File(folder.root, "cache").absolutePath}'"))
+        // The folders the variables name are real.
+        assertTrue(File(folder.root, "cache").isDirectory)
+        assertTrue(File(folder.root, "bin").isDirectory)
+    }
+
+    @Test
+    fun `customize runs sourced with installer variables and functions`() {
+        val module = module("stellar-like")
+        val script = File(module.directory, "customize.sh").apply { writeText("ui_print hi\n") }
+        val zip = File(folder.root, "cache/stellar-like-install.zip")
+
+        val line = moduleCustomizeCommand(module, script, zip, arch = "arm64", apiLevel = 35)
+
+        assertEquals("customize.sh", line.shown)
+        assertTrue(line.full.contains("MODPATH='${module.directory.absolutePath}'"))
+        assertTrue(line.full.contains("ZIPFILE='${zip.absolutePath}'"))
+        assertTrue(line.full.contains("AXERON=true"))
+        assertTrue(line.full.contains("ui_print()"))
+        assertTrue(line.full.contains("abort()"))
+        assertTrue(line.full.contains("set_perm()"))
+        assertTrue(line.full.contains("set_perm_recursive()"))
+        assertTrue(line.full.endsWith(". '${script.absolutePath}'"))
+        // The environment is the folded detail, not the headline.
+        assertTrue(line.detail!!.contains("AXERONDIR="))
+    }
+
+    @Test
+    fun `installer arch names follow the documented values`() {
+        assertEquals("arm64", installerArch(listOf("arm64-v8a", "armeabi-v7a")))
+        assertEquals("arm", installerArch(listOf("armeabi-v7a", "armeabi")))
+        assertEquals("x64", installerArch(listOf("x86_64", "x86")))
+        assertEquals("x86", installerArch(listOf("x86")))
     }
 
     @Test

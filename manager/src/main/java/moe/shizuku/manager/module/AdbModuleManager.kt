@@ -75,7 +75,8 @@ object AdbModuleManager {
         val stream: InputStream = context.contentResolver.openInputStream(uri)
             ?: throw ModuleInstallException(ModuleInstallProblem.NOT_A_MODULE)
 
-        stream.use { ModulePackage.install(modulesRoot(context), it) }
+        val bytes = stream.use { it.readBytes() }
+        installBytes(modulesRoot(context), bytes)
     }
 
     /**
@@ -86,11 +87,33 @@ object AdbModuleManager {
      */
     suspend fun install(context: Context, bytes: ByteArray, source: String? = null): AdbModule =
         withContext(Dispatchers.IO) {
-            ByteArrayInputStream(bytes).use { ModulePackage.install(modulesRoot(context), it) }
+            installBytes(modulesRoot(context), bytes)
                 // Where it came from, when the caller knows: the catalogue is the caller that does,
                 // and this is what lets it show a repository as already installed afterwards.
                 .also { module -> source?.let { ModuleSettings.setSource(module.id, it) } }
         }
+
+    /**
+     * Installs from [bytes], keeping the zip itself beside the modules until the install
+     * lifecycle has run: an installer's `customize.sh` is promised `$ZIPFILE`, the real
+     * zip it was installed from, and some extract from it themselves. The lifecycle
+     * deletes it when it is done.
+     */
+    private fun installBytes(root: File, bytes: ByteArray): AdbModule {
+        val module = ByteArrayInputStream(bytes).use { ModulePackage.install(root, it) }
+        runCatching {
+            val zip = installZipFile(module)
+            zip.parentFile?.mkdirs()
+            zip.writeBytes(bytes)
+        }
+        return module
+    }
+
+    /** Where a module's install zip is kept for its `customize.sh`, as `$ZIPFILE`. */
+    fun installZipFile(module: AdbModule): File {
+        val root = module.directory.parentFile ?: module.directory
+        return File(File(root, "cache"), "${module.id}-install.zip")
+    }
 
     /**
      * The URL a module points at for its own updates, or null when it has none.
@@ -148,18 +171,25 @@ object AdbModuleManager {
         var exitCode = 0
 
         module.customizeScript?.let { script ->
+            // Sourced with the installer's documented variables and functions, not run
+            // bare: environment detection in these scripts reads AXERON/BOOTMODE/ARCH
+            // and friends, and without them it aborts before doing any work.
+            val zip = installZipFile(module).takeIf { it.isFile }
             val result = runScript(
                 module = module,
                 script = script,
                 missing = "This module has no customize script.",
                 background = false,
                 approve = approve,
-                log = File(module.logsDir, "install-last.log")
+                log = File(module.logsDir, "install-last.log"),
+                lineOverride = moduleCustomizeCommand(module, script, zip)
             )
             if (result.exitCode != 0) exitCode = result.exitCode
             report.appendLine("customize.sh (exit ${result.exitCode}):")
             report.appendLine(result.combinedOutput)
         }
+        // The zip was kept for customize.sh's $ZIPFILE; its work is done either way.
+        runCatching { installZipFile(module).delete() }
 
         applySystemProps(module, approve)?.let { result ->
             report.appendLine("system.prop:")
@@ -193,8 +223,13 @@ object AdbModuleManager {
         if (!module.enabled) return ModuleActionResult(-1, "", "The module is switched off.")
 
         val command = systemPropCommand(props)
+        val line = ModuleCommandLine(
+            full = command,
+            shown = props.joinToString(separator = "\n") { (key, value) -> "setprop $key $value" },
+            detail = command,
+        )
         if (!ModuleSettings.isTrusted(module.id) &&
-            !approve(ModuleCommandRequest(module, ModuleCommandSource.ACTION, command))
+            !approve(ModuleCommandRequest(module, ModuleCommandSource.ACTION, line))
         ) {
             return ModuleActionResult(-1, "", "The command was not approved.")
         }
@@ -333,12 +368,12 @@ object AdbModuleManager {
             return ModuleActionResult(-1, "", "The module is switched off.")
         }
 
-        val command = moduleScriptCommand(module, script, mode, ModuleSettings.isTrusted(module.id), true)
-        if (!approve(ModuleCommandRequest(module, ModuleCommandSource.SERVICE, command))) {
+        val line = moduleScriptCommand(module, script, mode, ModuleSettings.isTrusted(module.id), true)
+        if (!approve(ModuleCommandRequest(module, ModuleCommandSource.SERVICE, line))) {
             return ModuleActionResult(-1, "", "The command was not approved.")
         }
 
-        val process = newShellProcess(command)
+        val process = newShellProcess(line.full)
             ?: return ModuleActionResult(-1, "", "Shizuku is not running.")
 
         services[module.id] = process
@@ -396,7 +431,7 @@ object AdbModuleManager {
      */
     suspend fun runWebUiCommand(
         module: AdbModule,
-        command: String,
+        line: ModuleCommandLine,
         approve: suspend (ModuleCommandRequest) -> Boolean,
         timeoutSeconds: Int = ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS,
     ): ModuleActionResult {
@@ -410,12 +445,12 @@ object AdbModuleManager {
         }
 
         if (!ModuleSettings.isTrusted(module.id) &&
-            !approve(ModuleCommandRequest(module, ModuleCommandSource.WEB_UI, command))
+            !approve(ModuleCommandRequest(module, ModuleCommandSource.WEB_UI, line))
         ) {
             return ModuleActionResult(-1, "", "The command was not approved.")
         }
 
-        return runCommand(command, timeoutSeconds = timeoutSeconds)
+        return runCommand(line.full, timeoutSeconds = timeoutSeconds)
     }
 
     /**
@@ -428,7 +463,7 @@ object AdbModuleManager {
      */
     suspend fun runWebUiCommandStreaming(
         module: AdbModule,
-        command: String,
+        line: ModuleCommandLine,
         approve: suspend (ModuleCommandRequest) -> Boolean,
         timeoutSeconds: Int = ModuleRunLimits.SCRIPT_TIMEOUT_SECONDS,
         onStdout: (String) -> Unit = {},
@@ -444,13 +479,13 @@ object AdbModuleManager {
         }
 
         if (!ModuleSettings.isTrusted(module.id) &&
-            !approve(ModuleCommandRequest(module, ModuleCommandSource.WEB_UI, command))
+            !approve(ModuleCommandRequest(module, ModuleCommandSource.WEB_UI, line))
         ) {
             return ModuleActionResult(-1, "", "The command was not approved.")
         }
 
         return runCommand(
-            command,
+            line.full,
             timeoutSeconds = timeoutSeconds,
             onStdout = onStdout,
             onStderr = onStderr
@@ -465,12 +500,13 @@ object AdbModuleManager {
         approve: suspend (ModuleCommandRequest) -> Boolean,
         log: File,
         onOutput: (String) -> Unit = {},
+        lineOverride: ModuleCommandLine? = null,
     ): ModuleActionResult {
         if (script == null) return ModuleActionResult(-1, "", missing)
         if (!module.enabled) return ModuleActionResult(-1, "", "The module is switched off.")
 
         val mode = ModuleSettings.getAccessMode()
-        val command = moduleScriptCommand(
+        val line = lineOverride ?: moduleScriptCommand(
             module = module,
             script = script,
             mode = mode,
@@ -478,11 +514,11 @@ object AdbModuleManager {
             background = background
         )
 
-        if (!approve(ModuleCommandRequest(module, ModuleCommandSource.ACTION, command))) {
+        if (!approve(ModuleCommandRequest(module, ModuleCommandSource.ACTION, line))) {
             return ModuleActionResult(-1, "", "The command was not approved.")
         }
 
-        val result = runCommand(command, onOutput, moduleId = module.id)
+        val result = runCommand(line.full, onOutput, moduleId = module.id)
 
         runCatching {
             log.parentFile?.mkdirs()

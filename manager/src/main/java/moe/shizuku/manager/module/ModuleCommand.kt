@@ -1,6 +1,22 @@
 package moe.shizuku.manager.module
 
+import android.os.Build
 import java.io.File
+
+/**
+ * A command line as it runs, and as the approval dialog shows it.
+ *
+ * [full] is the whole line handed to the shell, compatibility environment and all.
+ * [shown] is the part the module actually asked for - its script, its page's command -
+ * and [detail] is the environment wrapped around it. The dialog leads with [shown] and
+ * folds [detail] behind an expander: nothing is hidden from the person approving, but
+ * a row of `AXERONDIR=...` assignments is no longer the first thing they have to read.
+ */
+data class ModuleCommandLine(
+    val full: String,
+    val shown: String,
+    val detail: String? = null,
+)
 
 /** How much a module is allowed to do, as the user set it. */
 enum class ModuleAccessMode(val value: String) {
@@ -38,10 +54,10 @@ fun moduleScriptCommand(
     mode: ModuleAccessMode,
     trusted: Boolean,
     background: Boolean,
-): String {
+): ModuleCommandLine {
     val directory = module.directory.absolutePath
-
-    return buildString {
+    val shown = "sh ${script.name}"
+    val prefix = buildString {
         append("cd ").append(shellQuote(directory)).append(" && ")
         append("MODDIR=").append(shellQuote(directory)).append(' ')
         append("ASH_STANDALONE=1 ")
@@ -50,8 +66,12 @@ fun moduleScriptCommand(
         append("SHIZUKU_MODULE_TRUSTED=").append(if (trusted) "1" else "0").append(' ')
         append("SHIZUKU_MODULE_BACKGROUND=").append(if (background) "1" else "0").append(' ')
         append(moduleCompatEnv(module))
-        append("sh ").append(shellQuote(script.absolutePath))
     }
+    return ModuleCommandLine(
+        full = prefix + "sh " + shellQuote(script.absolutePath),
+        shown = shown,
+        detail = prefix.trim(),
+    )
 }
 
 /**
@@ -79,34 +99,128 @@ object ModuleRunLimits {
 }
 
 /**
+ * The AxManager server version this compatibility layer answers as.
+ *
+ * `axeronPlugin` in a module's `module.prop` is compared against `AXERONVER`, and
+ * installers refuse to run when the server looks older than the module targets - with
+ * `AXERONVER=0` every such check failed and customize scripts reported "No environment
+ * detected". 30000 is the level whose documented environment (plugin lifecycle, WebUI
+ * `ksu`/`Axeron` objects, installer variables) Shizaki actually implements, so it is
+ * the honest number to answer with. It claims a compatibility level, not root: scripts
+ * still run as shell, and one that demands uid 0 or `/data/adb` fails as itself.
+ */
+const val AXERON_COMPAT_VERSION = 30000
+
+/** The `ARCH` name installer scripts expect, from the device's preferred ABI. */
+fun installerArch(supportedAbis: List<String>): String = when (supportedAbis.firstOrNull()) {
+    "arm64-v8a" -> "arm64"
+    "armeabi-v7a", "armeabi" -> "arm"
+    "x86_64" -> "x64"
+    "x86" -> "x86"
+    else -> supportedAbis.firstOrNull() ?: "arm64"
+}
+
+/**
+ * Whether a module is written for the Magisk/KernelSU/AxManager format, as opposed to
+ * only this app's own: it declared `axeronPlugin`, or it ships one of that format's
+ * lifecycle files. Stellar Tweaks ships `customize.sh` without declaring
+ * `axeronPlugin`, and its installer detects its environment from these variables - it
+ * got none of them and aborted with "No environment detected".
+ */
+val AdbModule.usesCompatEnv: Boolean
+    get() = isAxManagerPlugin || customizeScript != null || postFsDataScript != null ||
+        uninstallScript != null || systemPropFile != null
+
+/**
  * The compatibility environment a module's scripts and page commands run with.
  *
- * An AxManager plugin's scripts read `AXERON_PLUGIN`, `AXERONDIR` and friends and expect their
- * own `system/bin` at the front of PATH. Those names are answered here, pointing at Shizaki's
- * real module storage - the module's own directory and the folder modules live in - not at a
- * pretend `/data/adb/axeron`: a script that writes under `AXERONDIR` writes somewhere real, and
- * one that checks where it is sees the truth. `AXERONVER` is 0 rather than a borrowed version
- * number, because this is Shizaki answering to those names, not AxManager.
+ * The names and values are AxManager's documented ones: `AXERON=true` (not `1` -
+ * installers test for the word), `AXERONVER` the compatibility level above,
+ * `AXERON_PLUGIN` the module id, and the folder names pointing at Shizaki's real
+ * module storage - the folder modules live in, its `bin`, `xbin` and `cache` - not at
+ * a pretend `/data/adb/axeron`: a script that writes under `AXERONDIR` or `TMPDIR`
+ * writes somewhere real, and one that checks where it is sees the truth. The folders
+ * are created here so the paths are never dangling. `BOOTMODE`, `ARCH`, `IS64BIT` and
+ * `API` are the installer variables, set for every script so detection code finds the
+ * same environment wherever it runs. `SHIZAKI=true` is the honest extra marker for a
+ * script that wants to know exactly whose compatibility layer this is.
  *
- * Every module gets `MODDIR` and the PATH entry when it ships `system/bin`; the Axeron names are
- * only set for a module that declared `axeronPlugin`, so an ordinary module's environment does
- * not claim a format it never asked for.
+ * Every module gets the PATH entry when it ships `system/bin`; the Axeron names are
+ * only set for a module written for that format (see [usesCompatEnv]), so an ordinary
+ * module's environment does not claim a format it never asked for.
  */
-fun moduleCompatEnv(module: AdbModule): String = buildString {
-    val directory = module.directory.absolutePath
+fun moduleCompatEnv(
+    module: AdbModule,
+    arch: String = installerArch(Build.SUPPORTED_ABIS?.toList().orEmpty()),
+    apiLevel: Int = Build.VERSION.SDK_INT,
+): String = buildString {
     module.systemBinDir?.let { bin ->
         append("PATH=").append(shellQuote(bin.absolutePath)).append(":\$PATH ")
     }
-    if (module.isAxManagerPlugin) {
-        val root = module.directory.parentFile?.absolutePath ?: directory
-        append("AXERON=1 ")
-        append("AXERONVER=0 ")
+    if (module.usesCompatEnv) {
+        val root = module.directory.parentFile ?: module.directory
+        val bin = File(root, "bin").apply { mkdirs() }
+        val xbin = module.systemBinDir ?: File(root, "xbin").apply { mkdirs() }
+        val cache = File(root, "cache").apply { mkdirs() }
+        append("AXERON=true ")
+        append("AXERONVER=").append(AXERON_COMPAT_VERSION).append(' ')
+        append("SHIZAKI=true ")
         append("AXERON_PLUGIN=").append(shellQuote(module.id)).append(' ')
-        append("AXERONDIR=").append(shellQuote(root)).append(' ')
-        append("AXERONBIN=").append(shellQuote(module.systemBinDir?.absolutePath ?: directory)).append(' ')
-        append("AXERONXBIN=").append(shellQuote(module.systemBinDir?.absolutePath ?: directory)).append(' ')
-        append("TMPDIR=").append(shellQuote(directory)).append(' ')
+        append("AXERONDIR=").append(shellQuote(root.absolutePath)).append(' ')
+        append("AXERONBIN=").append(shellQuote(bin.absolutePath)).append(' ')
+        append("AXERONXBIN=").append(shellQuote(xbin.absolutePath)).append(' ')
+        append("TMPDIR=").append(shellQuote(cache.absolutePath)).append(' ')
+        append("BOOTMODE=true ")
+        append("ARCH=").append(shellQuote(arch)).append(' ')
+        append("IS64BIT=").append(if (arch == "arm64" || arch == "x64") "true" else "false").append(' ')
+        append("API=").append(apiLevel).append(' ')
     }
+}
+
+/**
+ * The command an installer's `customize.sh` runs as.
+ *
+ * In the Magisk/KernelSU/AxManager format the installer sources `customize.sh` with
+ * variables (`MODPATH`, `ZIPFILE`, `BOOTMODE`, `ARCH`, `IS64BIT`, `API`, the Axeron
+ * names) and functions (`ui_print`, `abort`, `set_perm`, `set_perm_recursive`) already
+ * defined. Running the file bare with `sh` gave it none of that, so environment
+ * detection failed before any real work. This defines the documented functions -
+ * `set_perm` is chown best-effort, chmod always, chcon only when a context is given,
+ * exactly as documented - then sources the script in the module directory with the
+ * full environment. [zipFile] is the real zip the module was installed from, kept
+ * until the lifecycle finishes, so a script that extracts from `$ZIPFILE` itself
+ * (the `SKIPUNZIP=1` shape) still can; the files are already extracted either way.
+ */
+fun moduleCustomizeCommand(
+    module: AdbModule,
+    script: File,
+    zipFile: File?,
+    arch: String = installerArch(Build.SUPPORTED_ABIS?.toList().orEmpty()),
+    apiLevel: Int = Build.VERSION.SDK_INT,
+): ModuleCommandLine {
+    val directory = module.directory.absolutePath
+    val prefix = buildString {
+        append("cd ").append(shellQuote(directory)).append(" && ")
+        append("MODDIR=").append(shellQuote(directory)).append(' ')
+        append("MODPATH=").append(shellQuote(directory)).append(' ')
+        if (zipFile != null) append("ZIPFILE=").append(shellQuote(zipFile.absolutePath)).append(' ')
+        append("ASH_STANDALONE=1 ")
+        append(moduleCompatEnv(module, arch, apiLevel))
+    }
+    val functions = listOf(
+        "ui_print() { echo \"\$1\"; }",
+        "abort() { echo \"\$1\"; exit 1; }",
+        "set_perm() { chown \"\$2:\$3\" \"\$1\" 2>/dev/null; chmod \"\$4\" \"\$1\" || return 1; " +
+            "[ -n \"\$5\" ] && chcon \"\$5\" \"\$1\" 2>/dev/null; return 0; }",
+        "set_perm_recursive() { find \"\$1\" -type d -exec chmod \"\$4\" {} + 2>/dev/null; " +
+            "find \"\$1\" -type f -exec chmod \"\$5\" {} + 2>/dev/null; " +
+            "chown -R \"\$2:\$3\" \"\$1\" 2>/dev/null; return 0; }",
+    ).joinToString(separator = "; ")
+    return ModuleCommandLine(
+        full = prefix + functions + "; . " + shellQuote(script.absolutePath),
+        shown = "customize.sh",
+        detail = prefix.trim(),
+    )
 }
 
 /**

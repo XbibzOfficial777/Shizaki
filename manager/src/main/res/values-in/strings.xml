@@ -644,6 +644,8 @@
     <string name="modules_review_message">%1$s meminta Shizaki untuk berjalan:</string>
     <string name="modules_review_approve">Jalankan</string>
     <string name="modules_review_trust">Percayakan %1$s, dan berhenti bertanya</string>
+    <string name="modules_review_detail">Detail perintah</string>
+    <string name="modules_review_detail_hide">Sembunyikan detail</string>
     <string name="modules_result_title">%1$s</string>
     <string name="modules_result_exit">Kode keluar %1$d</string>
     <string name="modules_error_not_a_module">File tersebut bukan modul: module.prop-nya tidak ada atau tidak dapat digunakan.</string>

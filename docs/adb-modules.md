@@ -291,8 +291,13 @@ through the same gate, approval, clock and output cap as the other bridges.
 
 The plugin lifecycle runs, each step approved like any command unless the module is trusted:
 
-- **`customize.sh`** runs once after install, and its output is shown and logged
-  (`logs/install-last.log`).
+- **`customize.sh`** runs once after install, sourced with the installer's documented
+  variables (`MODPATH`, `ZIPFILE` the real install zip, `BOOTMODE=true`, `ARCH`, `IS64BIT`,
+  `API`, the Axeron names below) and functions (`ui_print`, `abort`, `set_perm`,
+  `set_perm_recursive`), and its output is shown and logged (`logs/install-last.log`). The
+  files are already extracted; a `SKIPUNZIP=1` script can still extract from `$ZIPFILE`
+  itself. This applies to any module shipping the format's lifecycle files, declared
+  `axeronPlugin` or not.
 - **`system.prop`** is applied property by property with `setprop`, then read back with
   `getprop`; the report says `applied` only where the device actually holds the value, and
   `not applied` with what it holds instead. As shell (uid 2000) some properties are refused by
@@ -305,13 +310,16 @@ The plugin lifecycle runs, each step approved like any command unless the module
   deletion still happens.
 - **`system/bin`** is put at the front of `PATH` for the module's scripts and page commands.
 
-The environment answers to the AxManager names with Shizaki's real paths: `AXERON_PLUGIN=<id>`,
-`MODDIR` the module directory, `AXERONDIR` the folder modules live in, `AXERONBIN`/`AXERONXBIN`
-the module's `system/bin`, `TMPDIR` the module directory, `AXERON=1`, `AXERONVER=0`. Nothing
-pretends to be `/data/adb/axeron`, and no AxManager version is borrowed: a script that checks
-where it is sees the truth. Scripts run in the system `sh` as shell (uid 2000), not AxManager's
-bundled BusyBox and not root, so a plugin that needs BusyBox applets or root-only writes will
-find those commands failing - reported as they fail, not simulated.
+The environment answers to the AxManager names with the documented values and Shizaki's real
+paths: `AXERON=true`, `AXERONVER=30000` (the compatibility level implemented here, which is
+what `axeronPlugin` is compared against), `AXERON_PLUGIN=<id>`, `MODDIR` the module directory,
+`AXERONDIR` the folder modules live in, `AXERONBIN` its `bin`, `AXERONXBIN` the module's
+`system/bin`, `TMPDIR` its `cache`, plus `BOOTMODE=true`, `ARCH`, `IS64BIT`, `API` and the
+honest extra marker `SHIZAKI=true`. Nothing pretends to be `/data/adb/axeron`: a script that
+checks where it is sees the truth, and one that demands uid 0 or root-only paths fails as
+itself. Scripts run in the system `sh` as shell (uid 2000), not AxManager's bundled BusyBox
+and not root, so a plugin that needs BusyBox applets or root-only writes will find those
+commands failing - reported as they fail, not simulated.
 
 ### The gate
 

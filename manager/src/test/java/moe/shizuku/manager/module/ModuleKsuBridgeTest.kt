@@ -108,11 +108,11 @@ class ModuleKsuBridgeTest {
         )
         val line = ModuleKsu.commandLine("sh ./run.sh", options, module)
 
-        assertTrue(line.startsWith("cd '${File(dir, "webroot").canonicalPath}' && "))
-        assertTrue(line.contains("export MODDIR='${dir.canonicalPath}'"))
+        assertTrue(line.full.startsWith("cd '${File(dir, "webroot").canonicalPath}' && "))
+        assertTrue(line.full.contains("export MODDIR='${dir.canonicalPath}'"))
         // The value is quoted, so a quote inside it cannot break out of the assignment.
-        assertTrue(line.contains("FOO='a'\\''b'"))
-        assertTrue(line.endsWith("; sh ./run.sh"))
+        assertTrue(line.full.contains("FOO='a'\\''b'"))
+        assertTrue(line.full.endsWith("; sh ./run.sh"))
     }
 
     @Test
@@ -289,11 +289,14 @@ class ModuleAxManagerTest {
         val env = moduleCompatEnv(module)
         assertTrue(env.contains("AXERON_PLUGIN='ax-plugin'"))
         assertTrue(env.contains("AXERONDIR='${folder.root.absolutePath}'"))
-        assertTrue(env.contains("AXERONBIN='${File(module.directory, "system/bin").absolutePath}'"))
+        assertTrue(env.contains("AXERONBIN='${File(folder.root, "bin").absolutePath}'"))
+        assertTrue(env.contains("AXERONXBIN='${File(module.directory, "system/bin").absolutePath}'"))
         assertTrue(env.startsWith("PATH='${File(module.directory, "system/bin").absolutePath}':\$PATH"))
-        // No pretend AxManager paths, no borrowed version.
+        // No pretend AxManager paths; the documented marker values, so installer
+        // environment detection passes instead of aborting.
         assertFalse(env.contains("/data/adb"))
-        assertTrue(env.contains("AXERONVER=0"))
+        assertTrue(env.contains("AXERON=true"))
+        assertTrue(env.contains("AXERONVER=30000"))
     }
 
     @Test

@@ -12,12 +12,28 @@ enum class ModuleCommandSource {
     SERVICE
 }
 
-/** A command about to run, for the user to look at first. */
+/**
+ * A command about to run, for the user to look at first.
+ *
+ * [command] is the whole line that will run. [shownCommand] is the part the module
+ * asked for and [detail] the compatibility environment wrapped around it; the review
+ * dialog leads with the former and folds the latter behind an expander, so approving
+ * does not mean reading a row of environment assignments first - and nothing that
+ * runs is kept from the person approving it.
+ */
 data class ModuleCommandRequest(
     val module: AdbModule,
     val source: ModuleCommandSource,
-    val command: String
-)
+    val command: String,
+    val shownCommand: String = command,
+    val detail: String? = null,
+) {
+    constructor(
+        module: AdbModule,
+        source: ModuleCommandSource,
+        line: ModuleCommandLine,
+    ) : this(module, source, line.full, line.shown, line.detail)
+}
 
 /**
  * The `window.Shizuku` object a module's WebUI talks to.

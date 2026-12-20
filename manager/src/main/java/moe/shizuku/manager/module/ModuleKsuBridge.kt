@@ -116,16 +116,22 @@ object ModuleKsu {
      * whole of what runs, `cd` and exports included. `MODDIR` is always set, which is what
      * KernelSU pages use to find their own files.
      */
-    fun commandLine(command: String, options: Options.Supported, module: AdbModule): String =
-        buildString {
+    fun commandLine(command: String, options: Options.Supported, module: AdbModule): ModuleCommandLine {
+        val prefix = buildString {
             append("cd ").append(shellQuote(options.cwd.absolutePath)).append(" && ")
             append("export MODDIR=").append(shellQuote(module.directory.canonicalFile.absolutePath))
-            append(' ').append(moduleCompatEnv(module).trim())
+            val compat = moduleCompatEnv(module).trim()
+            if (compat.isNotEmpty()) append(' ').append(compat)
             options.env.forEach { (key, value) ->
                 append(' ').append(key).append('=').append(shellQuote(value))
             }
-            append("; ").append(command)
         }
+        return ModuleCommandLine(
+            full = "$prefix; $command",
+            shown = command,
+            detail = prefix,
+        )
+    }
 
     /**
      * The arguments of a `spawn`, read from the JSON array string the format passes.
@@ -282,9 +288,9 @@ class ModuleKsuBridge(
     private val onFullScreen: (Boolean) -> Unit,
     private val onInsets: (Boolean) -> Unit,
     private val onExit: () -> Unit,
-    private val runCommand: suspend (String, Int) -> ModuleActionResult,
+    private val runCommand: suspend (ModuleCommandLine, Int) -> ModuleActionResult,
     private val runStreaming: suspend (
-        String,
+        ModuleCommandLine,
         Int,
         (String) -> Unit,
         (String) -> Unit,
@@ -486,7 +492,7 @@ class ModuleAxeronBridge(
     private val module: AdbModule,
     private val context: Context,
     private val evaluateJs: (String) -> Unit,
-    private val runCommand: suspend (String, Int) -> ModuleActionResult,
+    private val runCommand: suspend (ModuleCommandLine, Int) -> ModuleActionResult,
 ) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -502,7 +508,7 @@ class ModuleAxeronBridge(
     private fun refused(): ModuleActionResult =
         ModuleActionResult(-1, "", "This module has no shell bridge.")
 
-    private fun resolve(command: String, optionsJson: String?): Pair<String?, ModuleActionResult?> =
+    private fun resolve(command: String, optionsJson: String?): Pair<ModuleCommandLine?, ModuleActionResult?> =
         when (val options = ModuleKsu.optionsFrom(optionsJson, module.directory)) {
             is ModuleKsu.Options.Refused -> null to ModuleActionResult(-1, "", options.reason)
             is ModuleKsu.Options.Supported ->
