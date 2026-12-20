@@ -835,8 +835,7 @@ fun ModulesScreen(
  * text: a module that has a picture shows it, and one that has none is a plain card. The card opens
  * on a tap and there is no arrow saying so, because that is how theirs opens too.
  */
-@OptIn(ExperimentalFoundationApi::class)
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 private fun ModuleCard(
     module: AdbModule,
