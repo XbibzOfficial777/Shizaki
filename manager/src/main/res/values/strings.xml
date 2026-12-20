@@ -607,6 +607,10 @@
     <string name="catalog_view_github">View on GitHub</string>
     <string name="modules_repo_retry">Retry</string>
     <string name="modules_repo_error">Could not load the repositories.</string>
+    <string name="catalog_error">Could not load the catalog.</string>
+    <string name="catalog_offline_note">Check your connection and try again.</string>
+    <string name="catalog_no_results">Nothing matches your search or filters.</string>
+    <string name="modules_repo_empty">No modules to show.</string>
     <string name="modules_repo_by_author">by %1$s</string>
     <string name="modules_repo_latest_version">Latest version</string>
     <string name="modules_repo_loading">Loading...</string>
