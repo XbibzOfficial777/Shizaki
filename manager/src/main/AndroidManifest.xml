@@ -401,7 +401,7 @@
             android:enabled="true"
             android:exported="true"
             android:label="@string/lab_switch_service"
-            android:icon="@drawable/ic_tile_service"
+            android:icon="@drawable/ic_system_icon"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />

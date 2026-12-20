@@ -769,7 +769,7 @@ public class ShizukuSettings {
     }
 
     public static int getInterfaceStyle() {
-        int style = getPreferences().getInt(Keys.KEY_INTERFACE_STYLE, InterfaceStyle.LIQUID_GLASS);
+        int style = getPreferences().getInt(Keys.KEY_INTERFACE_STYLE, InterfaceStyle.PLAIN);
         return style == InterfaceStyle.PLAIN ? InterfaceStyle.PLAIN : InterfaceStyle.LIQUID_GLASS;
     }
 

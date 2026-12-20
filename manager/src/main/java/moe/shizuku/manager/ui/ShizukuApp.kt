@@ -5,6 +5,12 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.Spring
@@ -355,6 +361,26 @@ fun ShizukuApp(
                 val tvReturn = remember { TelevisionReturn() }
                 val current = detail
 
+                // Detail screens slide in from the side they were opened from and
+                // slide back out on return, instead of hard-cutting over the tabs.
+                // Transform/alpha only, so it stays cheap on mid-range GPUs.
+                AnimatedContent(
+                    targetState = current,
+                    transitionSpec = {
+                        val forward = targetState != null
+                        val enter = slideInHorizontally(
+                            animationSpec = tween(300, easing = FastOutSlowInEasing)
+                        ) { width -> if (forward) width / 4 else -width / 4 } +
+                            fadeIn(animationSpec = tween(300, easing = FastOutSlowInEasing))
+                        val exit = slideOutHorizontally(
+                            animationSpec = tween(300, easing = FastOutSlowInEasing)
+                        ) { width -> if (forward) -width / 4 else width / 4 } +
+                            fadeOut(animationSpec = tween(300, easing = FastOutSlowInEasing))
+                        enter togetherWith exit
+                    },
+                    label = "detailTransition"
+                ) { target ->
+                val current = target
                 if (current != null) {
                     SideEffect { tvDetailWasOpen = true }
                     // A text field's keyboard is dismissed by Back before the screen it is on
@@ -533,6 +559,7 @@ fun ShizukuApp(
                     }
                 }
             }
+                }
             }
         }
     }

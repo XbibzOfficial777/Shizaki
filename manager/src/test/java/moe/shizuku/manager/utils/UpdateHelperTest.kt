@@ -36,6 +36,10 @@ class UpdateHelperTest {
         assertEquals(0, Version.parse("v14.0.46-next-shizaki")!!.revision)
         assertEquals(0, Version.parse("14.0.46-next")!!.revision)
         assertEquals(0, Version.parse("14.0.46")!!.revision)
+        // The current scheme has no "-next": 14.0.47-shizaki.10 is revision 10,
+        // and the parser shipped in .9 already accepts it (the -next was optional).
+        assertEquals(10, Version.parse("v14.0.47-shizaki.10")!!.revision)
+        assertEquals(10, Version.parse("14.0.47-beta-shizaki.10")!!.revision)
     }
 
     @Test
@@ -50,6 +54,16 @@ class UpdateHelperTest {
         assertEquals(bare, next)
         // The shipped bug: a .3 install must see .4 as an update.
         assertTrue(rev4 > Version.parse("14.0.46-next-shizaki.3")!!)
+        // A .9 install on the old "-next-shizaki" scheme must see .10 on the new
+        // scheme as an update, never as a downgrade or an equal version.
+        assertTrue(
+            Version.parse("v14.0.47-shizaki.10")!! >
+                Version.parse("14.0.47-next-shizaki.9")!!
+        )
+        assertTrue(
+            Version.parse("14.0.47-next-shizaki.9")!! <
+                Version.parse("v14.0.47-shizaki.10")!!
+        )
         // And a .5 install must see .6 (same base, next revision).
         assertTrue(
             Version.parse("v14.0.47-next-shizaki.6")!! >
@@ -75,7 +89,7 @@ class UpdateHelperTest {
         assertNull(Version.parse("nightly"))
         assertNull(Version.parse(""))
         val rev4 = Version.parse("v14.0.46-next-shizaki.4")!!
-        assertEquals("14.0.46-next-shizaki.4", rev4.toString())
+        assertEquals("14.0.46-shizaki.4", rev4.toString())
         assertEquals(rev4, Version.parse(rev4.toString()))
         assertEquals("14.0.46", Version.parse("14.0.46-next")!!.toString())
     }

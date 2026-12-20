@@ -16,7 +16,14 @@ import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -851,7 +858,16 @@ fun HomeScreen(bottomPadding: Dp) {
                         }
                     )
 
-                    if (otherMethodsOpen) {
+                    AnimatedVisibility(
+                        visible = otherMethodsOpen,
+                        enter = expandVertically(
+                            animationSpec = tween(300, easing = FastOutSlowInEasing)
+                        ) + fadeIn(animationSpec = tween(300, easing = FastOutSlowInEasing)),
+                        exit = shrinkVertically(
+                            animationSpec = tween(260, easing = FastOutSlowInEasing)
+                        ) + fadeOut(animationSpec = tween(260, easing = FastOutSlowInEasing))
+                    ) {
+                      Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         if (wirelessSupported) {
                             ExpressiveCard(
                                 icon = Icons.Rounded.Wifi,
@@ -962,6 +978,7 @@ fun HomeScreen(bottomPadding: Dp) {
                             enabled = !running,
                             onClick = { showAdbCommand = true }
                         )
+                      }
                     }
                 }
             }

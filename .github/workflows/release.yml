@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag like v14.0.46-next-shizaki.4 (or run manually) to build the
+# Push a tag like v14.0.47-shizaki.10 (or run manually) to build the
 # R8-shrunk release APK and publish it as a GitHub Release. The .N fork
 # revision is parsed from the tag and passed to Gradle, so the APK's
 # versionName always matches the tag the in-app updater compares against.
@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag, e.g. v14.0.46-next-shizaki.4'
+        description: 'Release tag, e.g. v14.0.47-shizaki.10'
         required: true
       prerelease:
         description: 'Publish as prerelease (beta channel only)'

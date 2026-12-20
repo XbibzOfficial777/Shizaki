@@ -39,7 +39,10 @@ import org.json.JSONObject
  */
 object AppDataArchive {
 
-    private const val FORMAT = "shizuku-next-app-data"
+    private const val FORMAT = "shizaki-app-data"
+
+    /** What this app called the same archive before it was Shizaki; still read, never written. */
+    private const val LEGACY_FORMAT = "shizuku-next-app-data"
     private const val VERSION = 1
 
     private const val MANIFEST = "manifest.json"
@@ -79,7 +82,7 @@ object AppDataArchive {
     /** A name that says whose data it is and when it was taken. */
     fun fileName(packageName: String): String {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
-        return "shizuku-next-$packageName-data-$stamp.zip"
+        return "shizaki-$packageName-data-$stamp.zip"
     }
 
     /** The sections this app has right now. Empty when Shizuku is not available. */
@@ -349,7 +352,7 @@ object AppDataArchive {
 
     private fun parseManifest(text: String): Manifest? = runCatching {
         val root = JSONObject(text)
-        if (root.optString("format") != FORMAT) return null
+        if (root.optString("format") !in setOf(FORMAT, LEGACY_FORMAT)) return null
         if (root.optInt("version", -1) != VERSION) return null
         val packageName = root.optString("package")
         if (packageName.isBlank()) return null

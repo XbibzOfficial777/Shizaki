@@ -32,7 +32,7 @@ object UpdateHelper {
 
     /**
      * A release version. [revision] is the Shizaki fork revision: tags and versionNames look
-     * like `v14.0.46-next-shizaki.4`, where `.4` is the fourth Shizaki build on the same
+     * like `v14.0.47-shizaki.10`, where `.4` is the fourth Shizaki build on the same
      * upstream base. A build with no `-shizaki.N` suffix is revision 0, so
      * `…-shizaki.4` > `…-shizaki.3` > `…-shizaki` = `…-next`. Without this, every fork
      * revision compared equal to the base and nobody on `.3` was ever offered `.4`.
@@ -59,7 +59,7 @@ object UpdateHelper {
         override fun toString(): String = buildString {
             append("$major.$minor.$patch")
             if (commit != 0) append(".r$commit")
-            if (revision != 0) append("-next-shizaki.$revision")
+            if (revision != 0) append("-shizaki.$revision")
         }
 
         companion object {

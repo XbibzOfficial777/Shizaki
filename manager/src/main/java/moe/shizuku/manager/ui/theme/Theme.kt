@@ -53,7 +53,7 @@ val LocalAmoledTheme = staticCompositionLocalOf { false }
  * True for the liquid glass interface style; false for plain opaque Material
  * surfaces. The navigation bar stays draggable in both styles.
  */
-val LocalLiquidGlass = staticCompositionLocalOf { true }
+val LocalLiquidGlass = staticCompositionLocalOf { false }
 
 /**
  * True on a television. A TV is driven by a remote's D-pad rather than a finger, so the few
