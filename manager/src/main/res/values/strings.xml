@@ -6,6 +6,13 @@
     -->
     <string name="app_name" translatable="false">Shizaki</string>
 
+    <!-- Accessibility labels for icon-only buttons: what a screen reader says for a button
+         that shows no text. -->
+    <string name="a11y_back">Back</string>
+    <string name="a11y_close_search">Close search</string>
+    <string name="a11y_clear_search">Clear search</string>
+    <string name="a11y_more_options">More options</string>
+
     <!-- To translators: you can leave your here -->
     <string name="home_status_adb_wireless">adb</string>
     <string name="home_status_adb_usb">adb</string>

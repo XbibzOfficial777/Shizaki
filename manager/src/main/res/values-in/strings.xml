@@ -8,6 +8,10 @@
     <!-- To translators: you can leave your here -->
     <string name="home_status_adb_wireless">adb</string>
     <string name="home_status_adb_usb">adb</string>
+    <string name="a11y_back">Kembali</string>
+    <string name="a11y_close_search">Tutup pencarian</string>
+    <string name="a11y_clear_search">Hapus pencarian</string>
+    <string name="a11y_more_options">Opsi lainnya</string>
     <!-- Home - Adb -->
     <!-- Home - Wireless Adb -->
     <string name="home_wireless_adb_title"><![CDATA[Mulai via Debug Secara nirkabel]]></string>

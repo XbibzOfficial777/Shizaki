@@ -464,13 +464,13 @@ fun AppsScreen(
                 windowInsets = watchTopAppBarInsets(),
                 navigationIcon = {
                     IconButton(onClick = { selected = emptySet() }) {
-                        Icon(Icons.Filled.Close, contentDescription = null)
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.manage_selection_close))
                     }
                 },
                 actions = {
                     Box {
                         IconButton(onClick = { selectionMenu = true }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = null)
+                            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.a11y_more_options))
                         }
                         DropdownMenu(
                             expanded = selectionMenu,
@@ -507,7 +507,7 @@ fun AppsScreen(
                 windowInsets = watchTopAppBarInsets(),
                 navigationIcon = {
                     IconButton(onClick = { selected = emptySet() }) {
-                        Icon(Icons.Filled.Close, contentDescription = null)
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.manage_selection_close))
                     }
                 },
                 actions = {
@@ -632,7 +632,7 @@ fun AppsScreen(
                     }
                     Box {
                         IconButton(onClick = { moreMenu = true }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = null)
+                            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.a11y_more_options))
                         }
                         DropdownMenu(
                             expanded = moreMenu,
@@ -699,7 +699,7 @@ fun AppsScreen(
                     }
                     TelevisionRefreshButton(refreshing, refresh)
                     IconButton(onClick = { sortMenu = true }) {
-                        Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null)
+                        Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.app_management_sort))
                     }
                     DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
                         DropdownMenuItem(

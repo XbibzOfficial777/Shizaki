@@ -362,7 +362,7 @@ fun ModulesScreen(
                     TelevisionRefreshButton(refreshing, refresh)
                     if (searching) {
                         IconButton(onClick = { searching = false; query = "" }) {
-                            Icon(Icons.Filled.Close, contentDescription = null)
+                            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_close_search))
                         }
                     } else {
                         IconButton(onClick = { searching = true }) {

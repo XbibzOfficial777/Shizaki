@@ -379,7 +379,7 @@ fun CatalogScreen(
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.a11y_back))
                 }
             },
             actions = {
@@ -388,7 +388,7 @@ fun CatalogScreen(
                 }
                 if (searching) {
                     IconButton(onClick = { searching = false; query = "" }) {
-                        Icon(Icons.Filled.Close, contentDescription = null)
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_close_search))
                     }
                 } else {
                     IconButton(onClick = { searching = true }) {

@@ -646,7 +646,7 @@ fun ShellScreen(bottomPadding: Dp = 0.dp, onBack: (() -> Unit)? = null) {
                         IconButton(onClick = onBack) {
                             Icon(
                                 Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = null
+                                contentDescription = stringResource(R.string.a11y_back)
                             )
                         }
                     }
