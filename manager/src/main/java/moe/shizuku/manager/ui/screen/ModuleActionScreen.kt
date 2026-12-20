@@ -34,6 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
@@ -66,14 +68,18 @@ fun ModuleActionScreen(module: AdbModule, onBack: () -> Unit) {
     var approval by remember { mutableStateOf<CompletableDeferred<Boolean>?>(null) }
     val consoleScroll = rememberScrollState()
 
+    val approvalMutex = remember { Mutex() }
     val approve: suspend (ModuleCommandRequest) -> Boolean = { request ->
         if (ModuleSettings.isTrusted(module.id)) {
             true
         } else {
-            val answer = CompletableDeferred<Boolean>()
-            approval = answer
-            pendingCommand = request
-            answer.await()
+            // Queue approvals so parallel commands cannot overwrite the pending slot.
+            approvalMutex.withLock {
+                val answer = CompletableDeferred<Boolean>()
+                approval = answer
+                pendingCommand = request
+                answer.await()
+            }
         }
     }
 

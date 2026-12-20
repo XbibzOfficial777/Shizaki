@@ -66,8 +66,51 @@ object CacheManager {
      * pulled from under an in-flight download, which [UpdateHelper.cleanupDownloads]
      * already guards.
      */
-    fun autoTrim(context: Context, now: Long = System.currentTimeMillis()) =
+    fun autoTrim(context: Context, now: Long = System.currentTimeMillis()) {
         trimDirectory(context.cacheDir, now)
+        runCatching { sweepLeftovers(context, now) }
+    }
+
+    /**
+     * The leftovers no screen shows: module install staging/trash and kept install zips
+     * older than an hour (a live install is minutes old), logcat captures beyond
+     * [LOGCAT_CAP_BYTES] total, exported logs beyond the newest [EXPORT_KEEP], and
+     * contributor avatars beyond [AVATAR_CAP_BYTES]. All oldest first, all re-creatable.
+     */
+    internal fun sweepLeftovers(context: Context, now: Long) {
+        val root = AdbModuleManager.modulesRoot(context)
+        root.listFiles()?.forEach { file ->
+            val leftover = file.name == ".installing" ||
+                file.name.startsWith(".replaced-") ||
+                (file.parentFile == File(root, "cache") && file.name.endsWith("-install.zip"))
+            if (leftover && now - file.lastModified() > LEFTOVER_AGE_MS) {
+                file.deleteRecursively()
+            }
+        }
+        File(root, "cache").listFiles()
+            ?.filter { it.name.endsWith("-install.zip") && now - it.lastModified() > LEFTOVER_AGE_MS }
+            ?.forEach { it.delete() }
+
+        val external = context.getExternalFilesDir(null) ?: context.filesDir
+        trimToCap(File(external, "logcat"), LOGCAT_CAP_BYTES)
+        external.listFiles()
+            ?.filter { it.name.startsWith("shizuku-log-") && it.name.endsWith(".txt") }
+            ?.sortedByDescending { it.lastModified() }
+            ?.drop(EXPORT_KEEP)
+            ?.forEach { it.delete() }
+        trimToCap(File(context.cacheDir, "contributor-avatars"), AVATAR_CAP_BYTES)
+    }
+
+    internal fun trimToCap(directory: File, capBytes: Long) {
+        val files = directory.listFiles()?.filter { it.isFile }
+            ?.sortedBy { it.lastModified() }?.toMutableList() ?: return
+        var total = files.sumOf { it.length() }
+        while (total > capBytes && files.isNotEmpty()) {
+            val oldest = files.removeAt(0)
+            total -= oldest.length()
+            oldest.delete()
+        }
+    }
 
     internal fun trimDirectory(directory: File, now: Long) {
         runCatching {
@@ -116,6 +159,11 @@ object CacheManager {
     private fun clearModuleLogs(context: Context) {
         moduleLogDirs(context).forEach { clearDirectory(it) }
     }
+
+    const val LEFTOVER_AGE_MS = 60L * 60 * 1000
+    const val LOGCAT_CAP_BYTES = 100L * 1024 * 1024
+    const val AVATAR_CAP_BYTES = 20L * 1024 * 1024
+    const val EXPORT_KEEP = 10
 
     const val ID_APP = "app"
     const val ID_EXTERNAL = "external"

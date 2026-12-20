@@ -102,6 +102,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 import moe.shizuku.manager.module.AdbModule
@@ -208,14 +210,18 @@ fun ModulesScreen(
      * A module the user has marked trusted runs without being asked again; anything else waits here
      * for the dialog, which is the only place a command is ever approved.
      */
+    val approvalMutex = remember { Mutex() }
     val approve: suspend (ModuleCommandRequest) -> Boolean = { request ->
         if (ModuleSettings.isTrusted(request.module.id)) {
             true
         } else {
-            val answer = CompletableDeferred<Boolean>()
-            approval = answer
-            pendingCommand = request
-            answer.await()
+            // Queue approvals so parallel commands cannot overwrite the pending slot.
+            approvalMutex.withLock {
+                val answer = CompletableDeferred<Boolean>()
+                approval = answer
+                pendingCommand = request
+                answer.await()
+            }
         }
     }
 
@@ -851,6 +857,11 @@ fun ModulesScreen(
                         // the directory goes afterwards either way.
                         val lifecycle = AdbModuleManager.runUninstallLifecycle(module, approve)
                         AdbModuleManager.delete(module)
+                        // The module's WebUI DOM storage goes with it, not orphaned.
+                        runCatching {
+                            android.webkit.WebStorage.getInstance()
+                                .deleteOrigin("https://" + moduleWebUiHost(module.id))
+                        }
                         if (lifecycle != null && lifecycle.exitCode != 0) {
                             resultTitle = module.name
                             result = lifecycle

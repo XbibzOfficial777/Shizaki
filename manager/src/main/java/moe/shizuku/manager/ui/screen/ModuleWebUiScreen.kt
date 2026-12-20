@@ -36,6 +36,8 @@ import java.io.ByteArrayInputStream
 import java.io.File
 import java.security.MessageDigest
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import moe.shizuku.manager.R
 import moe.shizuku.manager.module.AdbModule
 import moe.shizuku.manager.module.AdbModuleManager
@@ -99,14 +101,19 @@ fun ModuleWebUiScreen(
         }
     }
 
+    // Approvals queue: a page fires commands in parallel, and a single pending slot
+    // would be overwritten by the next one, leaving the first promise hanging forever.
+    val approvalMutex = remember { Mutex() }
     val approve: suspend (ModuleCommandRequest) -> Boolean = { request ->
         if (ModuleSettings.isTrusted(request.module.id)) {
             true
         } else {
-            val answer = CompletableDeferred<Boolean>()
-            approval = answer
-            pendingCommand = request
-            answer.await()
+            approvalMutex.withLock {
+                val answer = CompletableDeferred<Boolean>()
+                approval = answer
+                pendingCommand = request
+                answer.await()
+            }
         }
     }
 
@@ -190,6 +197,9 @@ fun ModuleWebUiScreen(
                             return when {
                                 uri.scheme == "https" && uri.host == moduleHost ->
                                     serveModuleWebFile(appContext, webRoot, uri)
+                                // KernelSU pages load app icons as ksu://icon/<pkg>.
+                                uri.scheme == "ksu" && uri.host == "icon" ->
+                                    servePackageIcon(appContext, uri.pathSegments.firstOrNull())
                                 // data:/blob: are the page's own bytes, not a load.
                                 uri.scheme == "data" || uri.scheme == "blob" -> null
                                 // No internet and no file/content access: every
@@ -286,7 +296,7 @@ fun ModuleWebUiScreen(
  * id so each module gets its own origin (and its own DOM storage), and never
  * a name that resolves anywhere real.
  */
-private fun moduleWebUiHost(moduleId: String): String {
+internal fun moduleWebUiHost(moduleId: String): String {
     val digest = MessageDigest.getInstance("SHA-256")
         .digest(moduleId.toByteArray(Charsets.UTF_8))
     val hex = digest.take(8).joinToString("") { "%02x".format(it) }
@@ -376,3 +386,32 @@ private fun serveModuleWebFile(
         stream
     )
 }
+
+
+    /** One package's launcher icon as PNG, for `ksu://icon/<pkg>` image loads. */
+    private fun servePackageIcon(
+        context: android.content.Context,
+        packageName: String?,
+    ): WebResourceResponse {
+        fun notFound() = WebResourceResponse(
+            "text/plain", "utf-8", 404, "Not Found",
+            emptyMap(), ByteArrayInputStream(ByteArray(0))
+        )
+        if (packageName.isNullOrBlank()) return notFound()
+        val bytes = runCatching {
+            val drawable = context.packageManager.getApplicationIcon(packageName)
+            val bitmap = android.graphics.Bitmap.createBitmap(
+                96, 96, android.graphics.Bitmap.Config.ARGB_8888
+            )
+            drawable.setBounds(0, 0, 96, 96)
+            drawable.draw(android.graphics.Canvas(bitmap))
+            val out = java.io.ByteArrayOutputStream()
+            bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out)
+            out.toByteArray()
+        }.getOrNull() ?: return notFound()
+        return WebResourceResponse(
+            "image/png", null, 200, "OK",
+            mapOf("Cache-Control" to "no-store"),
+            ByteArrayInputStream(bytes)
+        )
+    }

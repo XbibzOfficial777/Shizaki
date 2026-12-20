@@ -339,7 +339,14 @@ fun axeronPluginLinkCommand(module: AdbModule): String {
         append("cp -a \"\$link/.config/.\" ")
         append(shellQuote(File(module.directory, ".config").absolutePath)).append("/ 2>/dev/null; ")
         append("rm -rf \"\$link\"; ln -s ").append(target).append(" \"\$link\"; fi; ")
-        append("elif [ ! -e \"\$link\" ]; then ln -s ").append(target).append(" \"\$link\"; fi; true")
+        append("elif [ ! -e \"\$link\" ]; then ln -s ").append(target).append(" \"\$link\"; fi; ")
+        // Pages write config.json into .config without creating it first (Stellar does).
+        append("mkdir -p ").append(shellQuote(File(module.directory, ".config").absolutePath)).append(" 2>/dev/null; ")
+        // The hardcoded AxManager bin path in module PATH prefixes points at the real bin.
+        val root = module.directory.parentFile ?: module.directory
+        append("binlink='/data/user_de/0/com.android.shell/axeron/bin'; ")
+        append("if [ ! -e \"\$binlink\" ]; then ln -s ")
+        append(shellQuote(File(root, "bin").absolutePath)).append(" \"\$binlink\" 2>/dev/null; fi; true")
     }
 }
 

@@ -1,6 +1,9 @@
 package moe.shizuku.manager.module
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.util.Base64
 import android.content.pm.ApplicationInfo
 import android.os.Handler
 import android.os.Looper
@@ -444,6 +447,37 @@ class ModuleKsuBridge(
         val requested = ModuleKsu.argsFrom(packagesJson) ?: return "[]"
         val found = packages("all").associateBy { it.packageName }
         return ModuleKsu.packagesInfoJson(requested, found)
+    }
+
+    /**
+     * `ksu.getPackagesIcons(packages, size)`: one object per package asked about, with its
+     * launcher icon as a PNG data URI. Stellar's app list asks for this and falls back to
+     * `ksu://icon/<pkg>` images when it is missing; both are served now.
+     */
+    @JavascriptInterface
+    fun getPackagesIcons(packagesJson: String?, size: Int): String {
+        if (!gateOpen()) return "[]"
+        val requested = ModuleKsu.argsFrom(packagesJson) ?: return "[]"
+        val pm = context.packageManager
+        val px = size.coerceIn(16, 256)
+        return buildJsonArray {
+            for (name in requested) {
+                val icon = runCatching {
+                    val drawable = pm.getApplicationIcon(name)
+                    val bitmap = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888)
+                    drawable.setBounds(0, 0, px, px)
+                    drawable.draw(Canvas(bitmap))
+                    val out = java.io.ByteArrayOutputStream()
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+                    "data:image/png;base64," +
+                        Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                }.getOrNull()
+                add(buildJsonObject {
+                    put("packageName", name)
+                    if (icon != null) put("icon", icon)
+                })
+            }
+        }.toString()
     }
 
     /**
