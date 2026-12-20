@@ -47,7 +47,7 @@ work with Shizaki unchanged. It is developed by
 | Tools | Shell, log viewer with filter/search/export, file browser, APK installer |
 | Updates | In-app updater with stable/beta channels, changelog, automatic ABI selection, SHA-256 verification |
 | Backup | Export and restore manager settings and authorizations |
-| Interface | Material 3 with a liquid-glass navigation bar, themes, and 38 locales |
+| Interface | Material 3 with two interface styles — Plain (default) and Liquid Glass — themes, and 38 translated locales plus English |
 
 The device pairs as `Shizaki-Dev` in the wireless-debugging paired
 devices list.
@@ -67,7 +67,7 @@ not ship:
 | Backup | Export and restore settings, theme, language, and authorizations in one file; older backup files stay readable |
 | Quick access | Home-screen status widget and Quick Settings tile to start or stop the server |
 | Diagnostics | Log viewer with filter, search, and export for bug reports |
-| Interface | Material 3, animated splash screen, and a draggable liquid-glass navigation bubble built without realtime backdrop blur, so it stays smooth on mid-range GPUs |
+| Interface | Material 3, animated splash screen, and two interface styles: Plain (default, opaque Material surfaces) or Liquid Glass (a draggable navigation bubble built without realtime backdrop blur, so it stays smooth on mid-range GPUs) |
 | Languages | Indonesian, English, and Chinese documentation, and a fully localized manager interface |
 | Downloads | Universal, arm64-v8a, armeabi-v7a, and x86_64 APK variants, R8-minified and resource-shrunk |
 | Documentation | A trilingual documentation site with complete troubleshooting |
@@ -109,10 +109,10 @@ updater selects the correct variant automatically.
 
 ## Build from source
 
-Requirements: JDK 21 and the Android SDK (API 36).
+Requirements: JDK 21, the Android SDK (API 36), NDK 29 (`29.0.14206865`), and build-tools 37 (`37.0.0`).
 
 ```bash
-git clone https://github.com/XbibzOfficial777/Shizaki.git
+git clone --recurse-submodules https://github.com/XbibzOfficial777/Shizaki.git
 cd Shizaki
 ./gradlew :manager:assembleRelease
 ```

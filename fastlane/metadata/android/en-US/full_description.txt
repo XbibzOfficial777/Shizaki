@@ -1,0 +1,17 @@
+Shizaki is a fork of Shizuku, maintained by Xbibz Official Technology ID. It keeps the same package name (moe.shizuku.privileged.api) and API, so apps that support Shizuku work unchanged, while the manager adds the parts the original does not ship.
+
+Shizuku lets normal apps use system APIs directly with the help of a local process started with adb or root. It works in a different way from traditional root or Xposed modules: the app process itself can call system APIs with the privilege of the shell or root user, without IPC for every call.
+
+What Shizaki adds:
+- In-app updater with stable and beta channels, changelog, automatic ABI selection, and SHA-256 verification of downloaded APKs
+- Per-app authorization with temporary permissions (1 hour, 24 hours, 7 days, or permanent) and authorization history
+- App management: app ops, battery and network controls for authorized apps
+- Tools: shell, log viewer with filter, search and export, file browser, and APK installer
+- Backup and restore of manager settings and authorizations in one file
+- Home-screen status widget and Quick Settings tile
+- Two interface styles, Plain (default) and Liquid Glass, with themes and 38 translated locales plus English
+- Watchdog restart and start-on-boot options; the device pairs as Shizaki-Dev over wireless debugging
+
+Note: Shizaki is signed with a different key than the official Shizuku. Uninstall the official Shizuku (or other forks) before installing Shizaki, and stop any server the old app started, or reboot, first. User apps do not need to be reinstalled.
+
+Requires Android 7.0 (API 24) or newer.

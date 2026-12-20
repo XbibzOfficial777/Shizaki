@@ -47,7 +47,7 @@ untuk Shizuku tetap bekerja tanpa perubahan. Dikembangkan oleh
 | Alat | Shell, penampil log dengan filter/cari/ekspor, browser berkas, installer APK |
 | Pembaruan | Updater dalam aplikasi dengan channel stable/beta, changelog, pemilihan ABI otomatis, verifikasi SHA-256 |
 | Cadangan | Ekspor dan pulihkan pengaturan serta otorisasi manager |
-| Antarmuka | Material 3 dengan bilah navigasi liquid glass, tema, dan 38 bahasa |
+| Antarmuka | Material 3 dengan dua gaya antarmuka — Biasa (default) dan Liquid Glass — tema, dan 38 bahasa terjemahan plus Inggris |
 
 Perangkat terhubung dengan nama `Shizaki-Dev` di daftar perangkat
 wireless debugging.
@@ -67,7 +67,7 @@ menambahkan hal-hal yang tidak ada di manager aslinya:
 | Cadangan | Ekspor dan pulihkan pengaturan, tema, bahasa, dan otorisasi dalam satu file; file backup lama tetap terbaca |
 | Akses cepat | Widget status di home screen dan Quick Settings tile untuk memulai atau menghentikan server |
 | Diagnostik | Penampil log dengan filter, pencarian, dan ekspor untuk laporan bug |
-| Antarmuka | Material 3, splash screen beranimasi, dan gelembung navigasi liquid glass yang bisa digeser tanpa blur backdrop realtime, jadi tetap halus di GPU kelas menengah |
+| Antarmuka | Material 3, splash screen beranimasi, dan dua gaya antarmuka: Biasa (default, permukaan Material opak) atau Liquid Glass (gelembung navigasi yang bisa digeser tanpa blur backdrop realtime, jadi tetap halus di GPU kelas menengah) |
 | Bahasa | Dokumentasi Indonesia, English, dan Mandarin, serta antarmuka manager yang terlokalisasi penuh |
 | Unduhan | Varian APK universal, arm64-v8a, armeabi-v7a, dan x86_64, dengan R8 minify dan shrink resources |
 | Dokumentasi | Situs dokumentasi tiga bahasa dengan troubleshooting lengkap |
@@ -110,10 +110,10 @@ dalam aplikasi memilih varian yang benar secara otomatis.
 
 ## Build dari sumber
 
-Kebutuhan: JDK 21 dan Android SDK (API 36).
+Kebutuhan: JDK 21, Android SDK (API 36), NDK 29 (`29.0.14206865`), dan build-tools 37 (`37.0.0`).
 
 ```bash
-git clone https://github.com/XbibzOfficial777/Shizaki.git
+git clone --recurse-submodules https://github.com/XbibzOfficial777/Shizaki.git
 cd Shizaki
 ./gradlew :manager:assembleRelease
 ```

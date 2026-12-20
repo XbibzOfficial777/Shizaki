@@ -1,0 +1,1 @@
+Pakai API sistem langsung dari aplikasi biasa lewat server lokal khusus.
