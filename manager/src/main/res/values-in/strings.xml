@@ -710,7 +710,7 @@
     <string name="intents_start">Mulai</string>
     <string name="intents_stop">Berhenti</string>
     <string name="intents_watchdog_on">Watchdog menyala</string>
-    <string name="intents_watchdog_off">Anjaymabar12*do</string>
+    <string name="intents_watchdog_off">Watchdog mati</string>
     <string name="intents_adb_command">Mulai melalui Komputer</string>
     <string name="intents_status_broadcast">Status siaran</string>
     <string name="intents_status_broadcast_extra">status ekstra: 1 = berjalan, 0 = tidak</string>
