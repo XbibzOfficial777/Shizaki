@@ -76,6 +76,7 @@ import kotlinx.coroutines.withContext
 import moe.shizuku.manager.R
 import moe.shizuku.manager.module.AdbModuleManager
 import moe.shizuku.manager.module.ModuleCatalog
+import moe.shizuku.manager.module.ModuleCommandRequest
 import moe.shizuku.manager.module.ModuleRepo
 import moe.shizuku.manager.module.ModuleSettings
 import moe.shizuku.manager.module.Release
@@ -102,6 +103,7 @@ fun ModuleRepoScreen(
     installedKeys: Set<String>,
     onBack: () -> Unit,
     onInstalled: () -> Unit,
+    approve: suspend (ModuleCommandRequest) -> Boolean,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -384,11 +386,16 @@ fun ModuleRepoScreen(
                                     installing = repo.fullName
                                     scope.launch {
                                         runCatching {
-                                            AdbModuleManager.install(
+                                            val installed = AdbModuleManager.install(
                                                 context,
                                                 ModuleCatalog.download(zipUrl),
                                                 source = repo.fullName
                                             )
+                                            // Same install lifecycle as a picked zip:
+                                            // customize.sh and system.prop, approved
+                                            // unless trusted. Without it a catalog
+                                            // module was never actually installed.
+                                            AdbModuleManager.runInstallLifecycle(installed, approve)
                                         }
                                             .onSuccess { onInstalled() }
                                             .onFailure {

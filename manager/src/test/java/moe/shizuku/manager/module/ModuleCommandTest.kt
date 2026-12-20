@@ -196,4 +196,32 @@ class ModuleCommandTest {
         assertEquals(1, ModuleRunLimits.MIN_WEB_UI_TIMEOUT_SECONDS)
         assertEquals(600, ModuleRunLimits.MAX_WEB_UI_TIMEOUT_SECONDS)
     }
+
+    @Test
+    fun `extinguish finds the daemon by its plugin environment and binary name`() {
+        val module = module("stellar")
+        val bin = File(module.directory, "system/bin").apply { mkdirs() }
+        File(bin, "stellar-daemon").writeText("x")
+        val command = moduleExtinguishCommand(module)
+        // A daemon started by name has no module path in its command line; the
+        // AXERON_PLUGIN entry it inherited is the marker that finds it.
+        assertTrue(command.contains("/proc/[0-9]*"))
+        assertTrue(command.contains("grep -qx 'AXERON_PLUGIN=stellar'"))
+        assertTrue(command.contains("pkill -x 'stellar-daemon'"))
+        assertTrue(!command.contains("pkill -f"))
+    }
+
+    @Test
+    fun `the axeron plugin path is bridged to the real module directory`() {
+        val module = module("stellar")
+        val command = axeronPluginLinkCommand(module)
+        assertTrue(
+            command.contains(
+                "/data/user_de/0/com.android.shell/axeron/plugins/stellar"
+            )
+        )
+        assertTrue(command.contains("ln -s '${module.directory.absolutePath}'"))
+        // An existing real .config is moved in, never just deleted.
+        assertTrue(command.contains("cp -a"))
+    }
 }

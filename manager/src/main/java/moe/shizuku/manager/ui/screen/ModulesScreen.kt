@@ -291,7 +291,8 @@ fun ModulesScreen(
             onInstalled = {
                 catalogOpen = false
                 reload()
-            }
+            },
+            approve = approve
         )
         return
     }

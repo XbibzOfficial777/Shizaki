@@ -77,6 +77,7 @@ import moe.shizuku.manager.files.PrivilegedFiles
 import moe.shizuku.manager.install.AppInstall
 import moe.shizuku.manager.module.ModuleCatalog
 import moe.shizuku.manager.module.ModuleCatalogException
+import moe.shizuku.manager.module.ModuleCommandRequest
 import moe.shizuku.manager.module.ModuleRepo
 import moe.shizuku.manager.ui.component.televisionTextInput
 import moe.shizuku.manager.ui.component.PillButton
@@ -218,6 +219,7 @@ fun CatalogScreen(
     installedKeys: Set<String>,
     onBack: () -> Unit,
     onInstalled: () -> Unit,
+    approve: suspend (ModuleCommandRequest) -> Boolean = { false },
 ) {
     // The modules list is their Module Repo screen; this screen is only the apps list now. The
     // kind is kept so both callers read the same either way.
@@ -225,7 +227,8 @@ fun CatalogScreen(
         ModuleRepoScreen(
             installedKeys = installedKeys,
             onBack = onBack,
-            onInstalled = onInstalled
+            onInstalled = onInstalled,
+            approve = approve
         )
         return
     }

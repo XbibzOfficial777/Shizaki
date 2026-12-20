@@ -178,6 +178,10 @@ object AdbModuleManager {
         if (module.usesCompatEnv) {
             val root = module.directory.parentFile ?: module.directory
             ModuleShell.appletInstallCommand(File(root, "bin"))?.let { runCommand(it) }
+            // Bridge the hardcoded AxManager plugin path before customize runs, so a
+            // script that deletes or reads under axeron/plugins/<id> acts on the real
+            // module directory (Stellar's .config and WebUI reads live there).
+            runCommand(axeronPluginLinkCommand(module), module)
         }
 
         module.customizeScript?.let { script ->
@@ -429,6 +433,13 @@ object AdbModuleManager {
         approve: suspend (ModuleCommandRequest) -> Boolean,
     ): ModuleActionResult {
         if (!module.enabled) return ModuleActionResult(-1, "", "The module is switched off.")
+        if (module.installFailed) {
+            return ModuleActionResult(
+                -1, "",
+                "The module is not installed yet: its customize.sh failed. Run the install again first."
+            )
+        }
+        if (module.usesCompatEnv) runCommand(axeronPluginLinkCommand(module), module)
         module.postFsDataScript?.let { script ->
             val result = runScript(
                 module = module,
@@ -456,17 +467,16 @@ object AdbModuleManager {
     /**
      * Switches a module off: its service process and whatever daemon it started.
      *
-     * A service script commonly daemonises and exits, leaving the real process behind
-     * with the module directory in its command line; killing only the shell Shizaki
-     * started would leave that daemon running under a switched-off module. The
-     * directory path is the marker - the same one AxManager's AXERON_PLUGIN process
-     * tracking exists to find.
+     * A service script commonly daemonises and exits, leaving the real process behind;
+     * killing only the shell Shizaki started would leave that daemon running under a
+     * switched-off module. [moduleExtinguishCommand] finds it by the AXERON_PLUGIN
+     * environment every module process inherits and by exact binary name - a daemon
+     * started by name carries neither its module directory nor its path in its command
+     * line, which is why the old `pkill -f <module dir>` never stopped Stellar's.
      */
     suspend fun extinguish(module: AdbModule) {
         stopService(module)
-        runCommand(
-            "pkill -f ${shellQuote(module.directory.absolutePath)} 2>/dev/null; true"
-        )
+        runCommand(moduleExtinguishCommand(module), module)
     }
 
     fun stopService(module: AdbModule): Boolean {

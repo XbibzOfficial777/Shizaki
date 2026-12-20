@@ -310,3 +310,68 @@ fun systemPropCommand(props: List<Pair<String, String>>): String =
             append("\"\$actual)\"; fi")
         }
     }
+
+/**
+ * The AxManager plugin folder modules hardcode, and the link that bridges it.
+ *
+ * AxManager keeps plugins in `/data/user_de/0/com.android.shell/axeron/plugins/<id>`, and
+ * modules written for it hardcode that path: Stellar Tweaks' WebUI reads its `module.prop`,
+ * changelog and config from there, and its customize.sh deletes `.config` under there.
+ * Shizaki keeps modules in its own storage, so those reads found nothing - the WebUI Home
+ * page stayed empty. The bridge is a symlink at the hardcoded path pointing at the real
+ * module directory, created as shell (the folder is shell's own data) before customize and
+ * before ignite. An existing real directory is only replaced when it holds nothing but a
+ * `.config` folder, whose contents are moved into the module first, so a config created
+ * before the bridge existed is not lost; anything else is left alone rather than deleted.
+ */
+fun axeronPluginLinkCommand(module: AdbModule): String {
+    val link = "/data/user_de/0/com.android.shell/axeron/plugins/${module.id}"
+    val target = shellQuote(module.directory.absolutePath)
+    return buildString {
+        append("link=").append(shellQuote(link)).append("; ")
+        append("mkdir -p \"\${link%/*}\" 2>/dev/null; ")
+        append("if [ -L \"\$link\" ]; then ")
+        append("[ \"\$(readlink \"\$link\")\" = ").append(target).append(" ] || ")
+        append("{ rm -f \"\$link\"; ln -s ").append(target).append(" \"\$link\"; }; ")
+        append("elif [ -d \"\$link\" ]; then ")
+        append("if [ -d \"\$link/.config\" ] && [ \"\$(ls -A \"\$link\")\" = \".config\" ]; then ")
+        append("mkdir -p ").append(shellQuote(File(module.directory, ".config").absolutePath)).append("; ")
+        append("cp -a \"\$link/.config/.\" ")
+        append(shellQuote(File(module.directory, ".config").absolutePath)).append("/ 2>/dev/null; ")
+        append("rm -rf \"\$link\"; ln -s ").append(target).append(" \"\$link\"; fi; ")
+        append("elif [ ! -e \"\$link\" ]; then ln -s ").append(target).append(" \"\$link\"; fi; true")
+    }
+}
+
+/**
+ * The command that stops everything a module started, daemon included.
+ *
+ * A daemon started from service.sh by name (`stellar-daemon start`) carries neither the
+ * module directory nor its own path in its command line, so `pkill -f <module dir>` never
+ * matched it - switching Stellar off left its daemon and tweaks running, and the pattern
+ * could match the shell running the pkill itself. What every module process does carry is
+ * the environment Shizaki started it with, `AXERON_PLUGIN=<id>` included, inherited by
+ * daemons and WebUI commands alike. So the kill scans `/proc/*/environ` for that exact
+ * entry, plus exact-name kills for binaries in the module's `system/bin` (the way
+ * Stellar's own uninstall.sh stops its daemon), always excluding this shell and its
+ * parent.
+ */
+fun moduleExtinguishCommand(module: AdbModule): String {
+    val marker = shellQuote("AXERON_PLUGIN=${module.id}")
+    val binNames = module.systemBinDir
+        ?.listFiles()
+        ?.filter { it.isFile }
+        ?.map { it.name }
+        .orEmpty()
+    return buildString {
+        append("self=\$\$; parent=\$PPID; ")
+        append("for d in /proc/[0-9]*; do pid=\${d#/proc/}; ")
+        append("if [ \"\$pid\" != \"\$self\" ] && [ \"\$pid\" != \"\$parent\" ]; then ")
+        append("tr '\\0' '\\n' 2>/dev/null < \"\$d/environ\" | grep -qx ").append(marker)
+        append(" && kill \"\$pid\" 2>/dev/null; fi; done; ")
+        for (name in binNames) {
+            append("pkill -x ").append(shellQuote(name)).append(" 2>/dev/null; ")
+        }
+        append("true")
+    }
+}
